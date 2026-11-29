@@ -487,7 +487,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is our estimate of Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to see its tail larger. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
+      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is our estimate of Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
     </article>
   <div class="trio">
     <article class="panel rail"><h3>Cheap and rising</h3><p class="sub hand pink">cold history, climbing now</p><ol id="l1"></ol></article>
@@ -879,14 +879,13 @@ function tailPts(r, X, Y, L){
 function pathSvg(r, labels){
   if (!SC) return '';
   const {x, y, ymax, small} = SC, cy = v => y(Math.max(-ymax, Math.min(ymax, v)));
-  const pts = tailPts(r, x, cy, labels ? (small ? 64 : 110) : (small ? 22 : 34)); if (!pts) return '';
+  const pts = tailPts(r, x, cy, small ? 22 : 34); if (!pts) return '';
   const col = dotCol(r), f = n => n.toFixed(1), a = pts[0];
   let s = '<polyline points="' + pts.map(q => f(q[0]) + ',' + f(q[1])).join(' ') + '" fill="none" stroke="' + col + '" stroke-opacity="' + (labels ? .95 : .7) + '" stroke-width="' + (labels ? 2.5 : 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="' + f(a[0]) + '" cy="' + f(a[1]) + '" r="' + (labels ? 3.5 : 2.2) + '" fill="#0b1029" stroke="' + col + '" stroke-width="1.6"/>';
   if (labels){
     const h = Math.round((r.path[r.path.length - 1][0] - r.path[0][0]) / H);
-    s += '<line x1="' + f(a[0]) + '" x2="' + f(pts[pts.length - 1][0]) + '" y1="' + f(y(0)) + '" y2="' + f(y(0)) + '" stroke="#8e9bb8" stroke-opacity=".5" stroke-dasharray="2 3"/>' +
-      '<text x="' + f(a[0]) + '" y="' + f(a[1] - 11) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dfe5f5">' + (h >= 48 ? Math.round(h / 24) + ' days ago' : h + 'h ago') + '</text>';
+    s += '<text x="' + f(a[0]) + '" y="' + f(a[1] - 11) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dfe5f5">' + (h >= 48 ? Math.round(h / 24) + ' days ago' : h + 'h ago') + '</text>';
   }
   return s;
 }
