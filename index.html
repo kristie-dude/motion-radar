@@ -487,7 +487,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is our estimate of Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. Hover a dot to see its <b>path</b> over the last 12 hours, with a point for each update. The <b>Trails</b> button shows the paths of everyone in the lists below.</p>
+      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is our estimate of Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to see its tail larger. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
     </article>
   <div class="trio">
     <article class="panel rail"><h3>Cheap and rising</h3><p class="sub hand pink">cold history, climbing now</p><ol id="l1"></ol></article>
@@ -676,7 +676,9 @@ function build(end){
     const avg = avgF * (N - 1) + 1;
     const ix = IDX && IDX.creators[id], seenBefore = s0 > 0 || (ix && Date.parse(ix.f) < seg[0].t - H);
     const young = seg[0].t > snapT[0] && seg[0].t > tNow - 24 * H;
-    return {id, name, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
+    const inWin = seg.filter(q => q.t >= base.t), step = Math.max(1, Math.ceil((inWin.length - 1) / 12));
+    const path = inWin.filter((q, i) => i % step === 0 || i === inWin.length - 1).map(q => [q.t, base.r - q.r]);
+    return {id, name, path, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
   });
   // estimated stars like Motion's: creators in order of 14-day average rank, split into 8 equal groups
   const ord = rows.slice().sort((a, b) => a.avg - b.avg || a.rank - b.rank);
@@ -733,17 +735,15 @@ function hideTip(){ tip.style.display = 'none'; }
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
 
 /* ---------- radar view ---------- */
-/* trails: where each creator's dot was in the previous few updates, oldest first */
+/* tails: how each creator's move built up inside the selected window */
 const TRAILN = 3;
 let TRAILS = false;
 TRAILS = true;
 try { TRAILS = localStorage.getItem('mr-trails2') !== '0'; } catch(e) {}
-function trailsFor(rows, prev, tNow){
-  const maps = prev.map(f => { const age = Math.round((tNow - (f.tNow || f.t)) / H); return new Map(f.rows.map(r => [r.id, [r.xs, r.chw, age]])); });
-  const out = new Map();
-  for (const r of rows){ const t = []; for (const m of maps){ const v = m.get(r.id); if (v) t.push(v); else t.length = 0; } if (t.length) out.set(r.id, t); }
-  return out;
-}
+const reach = rows => {
+  const show = TRAILS ? new Set(moverLists(rows).flat().map(r => r.id)) : null;
+  return Math.max(5, ...rows.map(r => Math.max(Math.abs(r.chw), show && show.has(r.id) ? Math.max(...r.path.map(q => Math.abs(q[1]))) : 0)));
+};
 function moverLists(rows){
   return [rows.filter(r => r.cheap && r.chw >= 2).sort((a, b) => b.chw - a.chw || b.heat - a.heat).slice(0, 5),
     rows.filter(r => r.chw > 0).sort((a, b) => b.chw - a.chw).slice(0, 5),
@@ -760,7 +760,7 @@ const agoTxt = h => h + 'h ago';
 const dotCol = r => r.chw > 0 ? (r.cheap && r.chw >= 2 ? PINK : UP) : r.chw < 0 ? DOWN : FOG;
 function sLegend(){
   $('slegend').innerHTML = [[PINK, 'Cheap and rising'], [UP, 'Climbing'], [DOWN, 'Falling'], [FOG, 'No move']].map(([c, l]) => '<span><i style="background:' + c + '"></i>' + l + '</span>').join('') +
-    '<span><svg width="30" height="10" aria-hidden="true"><line x1="2" y1="5" x2="26" y2="5" stroke="#8e9bb8" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="5" r="2.5" fill="#8e9bb8"/><path d="M17 1.5 L23 5 L17 8.5 Z" fill="#8e9bb8"/></svg>' + (TRAILS ? 'Path of the listed movers, last 12 hours. Hover any dot for its own.' : 'Hover a dot to see its path, last 12 hours.') + '</span>';
+    '<span><svg width="34" height="14" aria-hidden="true"><polyline points="3,11 12,9 20,4 29,6" fill="none" stroke="#8e9bb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="11" r="2.2" fill="#0b1029" stroke="#8e9bb8" stroke-width="1.6"/><circle cx="30" cy="6" r="3.5" fill="#8e9bb8"/></svg>' + (TRAILS ? 'Tail: how the move built up over the window, for the listed movers. Hover any dot for its own.' : 'Hover a dot to see how its move built up.') + '</span>';
 }
 /* the live sticker counts down to the next update and pulls it in when it lands */
 function until(ms){ const m = Math.ceil(ms / 60e3); return m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + ' min'; }
@@ -791,8 +791,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) tick
 function render(){
   DATA = build();
   const {rows, N} = DATA, L = SNAPS.length - 1, prev = [];
-  for (let k = Math.max(0, L - TRAILN); k < L; k++) prev.push(build(k));
-  DATA.trails = trailsFor(rows, prev, DATA.tNow);
+  DATA.trails = true;
   if (REPLAY) stopReplay();
   tick();
   paintScatter(rows, N, null, null, DATA.trails);
@@ -817,10 +816,10 @@ function scatter(rows, N, fixedY, trails){
   const Hh = small ? Math.round(W * 1.05) : 460, m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
   const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
   // keep a band at the top and bottom free so dots never sit on the corner labels
-  const ymax = (fixedY || Math.max(5, ...rows.map(r => Math.abs(r.chw))) * 1.12) * ih / (ih - 2 * (small ? 26 : 32));
+  const ymax = (fixedY || reach(rows) * 1.12) * ih / (ih - 2 * (small ? 26 : 32));
   const x = v => m.l + (v - .5) / N * iw;
   const y = v => m.t + ih / 2 - v / ymax * ih / 2;
-  SC = {x, y, ymax, trails, small};
+  SC = {x, y, ymax, small};
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
   let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Scatter of creators: estimated stars against places moved">';
   s += '<defs><linearGradient id="wedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d8f4" stop-opacity="0"/><stop offset="1" stop-color="#00d8f4" stop-opacity=".22"/></linearGradient>' +
@@ -854,7 +853,7 @@ function scatter(rows, N, fixedY, trails){
   if (trails && TRAILS){
     const show = new Set(moverLists(rows).flat().map(r => r.id));
     s += '<g class="trail" pointer-events="none"' + (FIRSTPAINT ? ' style="animation-delay:1.3s"' : '') + '>';
-    for (const r of rows) if (show.has(r.id)) s += pathSvg(r, trails.get(r.id), false);
+    for (const r of rows) if (show.has(r.id)) s += pathSvg(r, false);
     s += '</g>';
   }
   // dots, smallest moves first so big movers sit on top
@@ -870,39 +869,34 @@ function scatter(rows, N, fixedY, trails){
 }
 /* one creator's path over the last updates: small dots where it was, an arrow toward where it is now; labels when hovered */
 let SC = null;
-function pathSvg(r, tr, labels){
-  if (!SC || !tr || !tr.length) return '';
-  const {x, y, ymax} = SC, cy = v => y(Math.max(-ymax, Math.min(ymax, v)));
-  const pts = tr.map(([a, c, h]) => [x(a), cy(c), h]).concat([[x(r.xs), cy(r.chw), 0]]);
-  let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  if (len < 6 && !labels) return '';
-  const col = dotCol(r), op = labels ? .95 : .55, f = n => n.toFixed(1);
-  let s = '<polyline points="' + pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ') + '" fill="none" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + (labels ? 2.5 : 2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-  // arrowhead partway along each step, pointing the way the dot moved
-  for (let i = 1; i < pts.length; i++){
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], d = Math.hypot(x1 - x0, y1 - y0);
-    if (d < 14) continue;
-    const ux = (x1 - x0) / d, uy = (y1 - y0) / d, mx = x0 + (x1 - x0) * .55, my = y0 + (y1 - y0) * .55, k = labels ? 6 : 4.5;
-    s += '<path d="M' + f(mx + ux * k) + ' ' + f(my + uy * k) + ' L' + f(mx - ux * k - uy * k * .8) + ' ' + f(my - uy * k + ux * k * .8) + ' L' + f(mx - ux * k + uy * k * .8) + ' ' + f(my - uy * k - ux * k * .8) + ' Z" fill="' + col + '" fill-opacity="' + op + '"/>';
+/* a tail to the left of the dot: time runs left to right, height is places moved since the window started.
+   It starts on the 0 line at the window start and ends at the dot now. */
+function tailPts(r, X, Y, L){
+  const p = r.path; if (!p || p.length < 2) return null;
+  const t0 = p[0][0], t1 = p[p.length - 1][0], x1 = X(r.xs);
+  return p.map(([t, v]) => [x1 - L * (t1 - t) / Math.max(t1 - t0, 1), Y(v)]);
+}
+function pathSvg(r, labels){
+  if (!SC) return '';
+  const {x, y, ymax, small} = SC, cy = v => y(Math.max(-ymax, Math.min(ymax, v)));
+  const pts = tailPts(r, x, cy, labels ? (small ? 64 : 110) : (small ? 22 : 34)); if (!pts) return '';
+  const col = dotCol(r), f = n => n.toFixed(1), a = pts[0];
+  let s = '<polyline points="' + pts.map(q => f(q[0]) + ',' + f(q[1])).join(' ') + '" fill="none" stroke="' + col + '" stroke-opacity="' + (labels ? .95 : .7) + '" stroke-width="' + (labels ? 2.5 : 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="' + f(a[0]) + '" cy="' + f(a[1]) + '" r="' + (labels ? 3.5 : 2.2) + '" fill="#0b1029" stroke="' + col + '" stroke-width="1.6"/>';
+  if (labels){
+    const h = Math.round((r.path[r.path.length - 1][0] - r.path[0][0]) / H);
+    s += '<line x1="' + f(a[0]) + '" x2="' + f(pts[pts.length - 1][0]) + '" y1="' + f(y(0)) + '" y2="' + f(y(0)) + '" stroke="#8e9bb8" stroke-opacity=".5" stroke-dasharray="2 3"/>' +
+      '<text x="' + f(a[0]) + '" y="' + f(a[1] - 11) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dfe5f5">' + (h >= 48 ? Math.round(h / 24) + ' days ago' : h + 'h ago') + '</text>';
   }
-  // labels newest first, skipping any that would sit on top of one already placed
-  const now = pts[pts.length - 1], placed = [now];
-  let lab = '';
-  pts.slice(0, -1).reverse().forEach(([px, py, h]) => {
-    s += '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + (labels ? 4 : 2.5) + '" fill="' + (labels ? '#0b1029' : col) + '" fill-opacity="' + (labels ? 1 : op) + '" stroke="' + col + '" stroke-width="' + (labels ? 2 : 0) + '"/>';
-    if (labels && placed.every(q => Math.hypot(q[0] - px, q[1] - py) > 30)){ placed.push([px, py]); lab += '<text x="' + f(px) + '" y="' + f(py - 10) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dfe5f5">' + agoTxt(h) + '</text>'; }
-  });
-  // nothing far enough to label: the dot has barely moved on the plot over these updates
-  if (labels && placed.length === 1) lab = '<text x="' + f(now[0]) + '" y="' + f(now[1] - 14) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dfe5f5">about here for ' + pts[0][2] + 'h</text>';
-  return s + lab;
+  return s;
 }
 function showPath(r){
   const svg = $('scatter').querySelector('svg'); hidePath();
-  if (!svg || !SC || !SC.trails) return;
-  const tr = SC.trails.get(r.id); if (!tr) return;
+  if (!svg || !SC) return;
+  const html = pathSvg(r, true); if (!html) return;
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.setAttribute('class', 'hp'); g.setAttribute('pointer-events', 'none');
-  g.innerHTML = pathSvg(r, tr, true);
+  g.innerHTML = html;
   svg.insertBefore(g, svg.querySelector('.hit'));
   svg.classList.add('focus');
 }
@@ -940,9 +934,9 @@ function startReplay(){
   const end = SNAPS.length - 1, from = Math.max(0, SNAPS.findIndex(s => Date.parse(s.asOf) >= Date.parse(SNAPS[end].asOf) - 72 * H));
   if (end - from < 1){ toast('Replay needs at least two saved updates'); return; }
   const all = []; for (let i = Math.max(0, from - TRAILN); i <= end; i++){ const d = build(i); all.push({rows: d.rows, N: d.N, t: d.tNow}); }
-  all.forEach((f, k) => f.trails = trailsFor(f.rows, all.slice(Math.max(0, k - TRAILN), k), f.t));
+  all.forEach(f => f.trails = true);
   const frames = all.slice(all.length - (end - from + 1));
-  const fixedY = Math.max(5, ...frames.flatMap(f => f.rows.map(r => Math.abs(r.chw)))) * 1.12;
+  const fixedY = Math.max(...frames.map(f => reach(f.rows))) * 1.12;
   REPLAY = {k: 0, frames, fixedY, playing: true, t: 0};
   $('replay').textContent = 'Close replay'; $('replay').classList.add('on');
   $('rbar').hidden = false; $('rslider').max = frames.length - 1;
@@ -1273,7 +1267,7 @@ function radarCard(f){
   const P = {x: PAD, y: 246, w: 1000, h: 568};
   cardPanel(g, P.x, P.y, P.w, P.h);
   const m = {l: P.x + 70, r: P.x + P.w - 26, t: P.y + 26, b: P.y + P.h - 70}, iw = m.r - m.l, ih = m.b - m.t;
-  const ymax = (f.fixedY || Math.max(5, ...rows.map(r => Math.abs(r.chw))) * 1.12) * ih / (ih - 2 * 46);
+  const ymax = (f.fixedY || reach(rows) * 1.12) * ih / (ih - 2 * 46);
   const X = v => m.l + (v - .5) / N * iw, Y = v => m.t + ih / 2 - Math.max(-ymax, Math.min(ymax, v)) / ymax * ih / 2;
   g.lineWidth = 1; fnt(g, 600, 14); g.fillStyle = '#5d6a8c'; g.textBaseline = 'middle';
   const ys = niceStep(ymax, 3);
@@ -1300,18 +1294,11 @@ function radarCard(f){
   const cheap = rows.filter(r => r.cheap && r.chw >= 2).sort((a, b) => b.chw - a.chw || b.heat - a.heat).slice(0, 3);
   const climb = rows.filter(r => r.chw > 0 && !cheap.includes(r)).sort((a, b) => b.chw - a.chw).slice(0, cheap.length ? 3 : 4);
   const named = cheap.concat(climb);
-  if (f.trails && TRAILS) for (const r of named){
-    const tr = f.trails.get(r.id); if (!tr) continue;
-    const pts = tr.map(([a, v]) => [X(a), Y(v)]).concat([[X(r.xs), Y(r.chw)]]), col = dotCol(r);
-    g.globalAlpha = .7; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
-    pts.slice(0, -1).forEach(p => { g.beginPath(); g.arc(p[0], p[1], 3.5, 0, 7); g.fill(); });
-    for (let i = 1; i < pts.length; i++){
-      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], d = Math.hypot(x1 - x0, y1 - y0); if (d < 18) continue;
-      const ux = (x1 - x0) / d, uy = (y1 - y0) / d, mx = x0 + (x1 - x0) * .55, my = y0 + (y1 - y0) * .55, k = 7;
-      g.beginPath(); g.moveTo(mx + ux * k, my + uy * k); g.lineTo(mx - ux * k - uy * k * .8, my - uy * k + ux * k * .8); g.lineTo(mx - ux * k + uy * k * .8, my - uy * k - ux * k * .8); g.closePath(); g.fill();
-    }
-    g.globalAlpha = 1;
+  if (TRAILS) for (const r of named){
+    const pts = tailPts(r, X, Y, 52); if (!pts) continue;
+    g.strokeStyle = dotCol(r); g.globalAlpha = .8; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+    g.globalAlpha = 1; g.beginPath(); g.arc(pts[0][0], pts[0][1], 3.5, 0, 7); g.fillStyle = '#0b1029'; g.fill(); g.lineWidth = 2; g.stroke();
   }
   for (const r of rows.slice().sort((a, b) => Math.abs(a.chw) - Math.abs(b.chw))){
     g.beginPath(); g.arc(X(r.xs), Y(r.chw), 6.5, 0, 7); g.fillStyle = dotCol(r); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#0b1029'; g.stroke();
