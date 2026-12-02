@@ -190,14 +190,21 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .qp .lbl{color:var(--fog);font-size:13px}
 .qpd{position:relative}
 #qpb{gap:8px}#qpb[aria-expanded=true] svg{transform:rotate(180deg)}
-.qpm{position:absolute;left:0;top:calc(100% + 8px);z-index:26;background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:8px;width:min(340px,86vw);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.qpm label{display:grid;grid-template-columns:18px 1fr auto;gap:2px 12px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer}
-.qpm label:hover,.qpm label:focus-within{background:#141c42}
+.qpm{position:absolute;left:0;top:calc(100% + 8px);z-index:26;background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:8px;width:min(400px,calc(100vw - 32px));box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.qpm .qr{display:flex;align-items:center;gap:6px;border-radius:10px}
+.qpm .qr:hover,.qpm .qr:focus-within{background:#141c42}
+.qpm label{flex:1;min-width:0;display:grid;grid-template-columns:18px 1fr auto;gap:2px 12px;align-items:center;padding:9px 4px 9px 10px;cursor:pointer}
+.qpm .stp{display:flex;align-items:center;flex:none;margin-right:6px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.qpm .stp button{width:30px;height:30px;border:0;background:#111a3d;color:var(--text);font-family:inherit;font-size:17px;font-weight:600;line-height:1;cursor:pointer}
+.qpm .stp button:hover:not(:disabled){background:#1a2452;color:#00d8f4}
+.qpm .stp button:focus-visible{outline:2px solid #00d8f4;outline-offset:-2px}
+.qpm .stp button:disabled{color:#3a4670;cursor:default}
+.qpm .stp output{min-width:24px;text-align:center;font-size:13.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .qpm input{accent-color:#00d8f4;width:16px;height:16px;margin:0;grid-row:span 2}
 .qpm b{font-size:14px;font-weight:650;color:var(--text)}
 .qpm small{grid-column:2;font-size:12.5px;color:var(--fog)}
 .qpm .n{grid-row:1;grid-column:3;font-size:12px;color:var(--fog);font-variant-numeric:tabular-nums}
-.qpm label.none{opacity:.45}
+.qpm .qr.none{opacity:.45}
 .qpm .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px;font-size:12.5px;color:var(--fog)}
 .qpm .ft button{background:none;border:0;color:#00d8f4;font:inherit;font-weight:650;cursor:pointer;padding:4px}
 .setw{margin-left:auto;position:relative}
@@ -695,8 +702,9 @@ function build(end){
     const ix = IDX && IDX.creators[id], seenBefore = s0 > 0 || (ix && Date.parse(ix.f) < seg[0].t - H);
     const young = seg[0].t > snapT[0] && seg[0].t > tNow - 24 * H;
     const inWin = seg.filter(q => q.t >= base.t), step = Math.max(1, Math.ceil((inWin.length - 1) / 12));
+    let vol = 0; for (let i = 1; i < inWin.length; i++) vol += Math.abs(inWin[i].r - inWin[i - 1].r);   // every place gained or lost along the way
     const path = inWin.filter((q, i) => i % step === 0 || i === inWin.length - 1).map(q => [q.t, base.r - q.r]);
-    return {id, name, path, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
+    return {id, name, path, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, vol, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
   });
   // estimated stars like Motion's: creators in order of 14-day average rank, split into 8 equal groups
   const ord = rows.slice().sort((a, b) => a.avg - b.avg || a.rank - b.rank);
@@ -2299,28 +2307,38 @@ const GROUPS = [
   {k: 'climb', name: 'Biggest climbers', sub: 'Up the most places', f: r => r.chw > 0, o: (a, b) => b.chw - a.chw},
   {k: 'slide', name: 'Cheap and sliding', sub: 'Low stars and falling', f: r => r.cheap && r.chw < 0, o: (a, b) => a.chw - b.chw},
   {k: 'slip', name: 'Popular and slipping', sub: 'High stars, losing places', f: r => !r.cheap && r.chw < 0, o: (a, b) => a.chw - b.chw},
-  {k: 'steady', name: 'Holding steady', sub: 'Same place as the window start', f: r => r.chw === 0 && !r.young, o: (a, b) => a.rank - b.rank}];
+  {k: 'steady', name: 'Holding steady', sub: 'Same place as the window start', f: r => r.chw === 0 && !r.young, o: (a, b) => a.rank - b.rank},
+  {k: 'wild', name: 'Most volatile', sub: 'Most places moved up and down', f: r => r.vol > 0, o: (a, b) => b.vol - a.vol || Math.abs(b.chw) - Math.abs(a.chw)}];
 let QP = null, QPSEL = [];
+const QPN = Object.fromEntries(GROUPS.map(g => [g.k, 5]));   // how many each group adds, 1 to 10, changed with − and +
 function qpList(g){ return DATA.rows.filter(g.f).sort(g.o); }
 function qpMenu(){
   if (!DATA) return;
-  $('qpm').innerHTML = GROUPS.map(g => { const n = qpList(g).length; return '<label class="' + (n ? '' : 'none') + '"><input type="checkbox" data-qg="' + g.k + '"' + (QPSEL.includes(g.k) ? ' checked' : '') + (n ? '' : ' disabled') + '><b>' + g.name + '</b><span class="n">' + n + '</span><small>' + g.sub + '</small></label>'; }).join('') +
-    '<div class="ft"><span>Over ' + winTxt() + '</span><button type="button" id="qpClr">Clear chart</button></div>';
+  $('qpm').innerHTML = GROUPS.map(g => { const n = qpList(g).length, c = QPN[g.k];
+    return '<div class="qr' + (n ? '' : ' none') + '"><label><input type="checkbox" data-qg="' + g.k + '"' + (QPSEL.includes(g.k) ? ' checked' : '') + (n ? '' : ' disabled') + '><b>' + g.name + '</b><span class="n">' + n + '</span><small>' + g.sub + '</small></label>' +
+      '<div class="stp" role="group" aria-label="How many from ' + g.name + '"><button type="button" data-qn="' + g.k + '" data-d="-1" aria-label="Fewer"' + (n && c > 1 ? '' : ' disabled') + '>−</button><output>' + c + '</output><button type="button" data-qn="' + g.k + '" data-d="1" aria-label="More"' + (n && c < Math.min(MAXSEL, n) ? '' : ' disabled') + '>+</button></div></div>'; }).join('') +
+    '<div class="ft"><span>Over ' + winTxt() + ', up to ' + MAXSEL + ' on the chart</span><button type="button" id="qpClr">Clear chart</button></div>';
   $('qpm').querySelectorAll('[data-qg]').forEach(i => i.onchange = () => { QPSEL = [...$('qpm').querySelectorAll('[data-qg]:checked')].map(x => x.dataset.qg); qpRun(); });
+  // changing a count also ticks that group, so the chart shows the change straight away
+  $('qpm').querySelectorAll('[data-qn]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.qn; QPN[k] = Math.max(1, Math.min(MAXSEL, QPN[k] + +b.dataset.d)); if (!QPSEL.includes(k)) QPSEL.push(k); qpRun(); qpMenu(); const nb = $('qpm').querySelector('[data-qn="' + k + '"][data-d="' + b.dataset.d + '"]'); (nb && !nb.disabled ? nb : $('qpm').querySelector('[data-qg="' + k + '"]')).focus(); });
   $('qpClr').onclick = () => { QPSEL = []; QP = null; SEL = []; syncHash(); refreshCharts(); qpMenu(); };
 }
 function qpRun(){
   if (!QPSEL.length){ QP = null; return; }
-  // one group: its top 5. Several: take turns, one creator from each group at a time, until the chart holds 10
-  const lists = QPSEL.map(k => qpList(GROUPS.find(g => g.k === k))), cap = QPSEL.length === 1 ? 5 : MAXSEL, ids = [], at = lists.map(() => 0);
-  for (let more = true; more && ids.length < cap;){
+  // each group adds its own count (5 unless changed); several groups take turns, one creator at a time, so a crowded chart stays fair. 10 at most
+  const lists = QPSEL.map(k => qpList(GROUPS.find(g => g.k === k))), want = QPSEL.map(k => QPN[k]), got = lists.map(() => 0), ids = [], at = lists.map(() => 0);
+  for (let more = true; more && ids.length < MAXSEL;){
     more = false;
-    lists.forEach((L, i) => { while (at[i] < L.length && ids.includes(L[at[i]].id)) at[i]++; if (at[i] < L.length && ids.length < cap){ ids.push(L[at[i]++].id); more = true; } });
+    lists.forEach((L, i) => { if (got[i] >= want[i]) return; while (at[i] < L.length && ids.includes(L[at[i]].id)) at[i]++; if (at[i] < L.length && ids.length < MAXSEL){ ids.push(L[at[i]++].id); got[i]++; more = true; } });
   }
   if (!ids.length){ toast('Nobody fits in ' + winTxt()); return; }
   SEL = []; addSel(ids); QP = {run: qpRun, key: SEL.join()};
 }
-function qpToggle(open){ $('qpm').hidden = !open; $('qpb').setAttribute('aria-expanded', open); if (open) qpMenu(); }
+function qpToggle(open){
+  const m = $('qpm'); m.hidden = !open; $('qpb').setAttribute('aria-expanded', open); if (!open) return;
+  qpMenu(); m.style.left = '0px';   // on a narrow screen, slide the menu left so it stays 16px inside the edge
+  const over = m.getBoundingClientRect().right - (document.documentElement.clientWidth - 16); if (over > 0) m.style.left = -over + 'px';
+}
 $('qpb').onclick = e => { e.stopPropagation(); qpToggle($('qpm').hidden); };
 document.addEventListener('click', e => { if (!$('qpm').hidden && !e.target.closest('.qpd')) qpToggle(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qpm').hidden){ qpToggle(false); $('qpb').focus(); } });
