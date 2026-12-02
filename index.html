@@ -188,6 +188,18 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 #v-charts .chips{margin:0 0 12px}
 #v-charts .chips:empty{display:none}
 .qp .lbl{color:var(--fog);font-size:13px}
+.qpd{position:relative}
+#qpb{gap:8px}#qpb[aria-expanded=true] svg{transform:rotate(180deg)}
+.qpm{position:absolute;left:0;top:calc(100% + 8px);z-index:26;background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:8px;width:min(340px,86vw);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.qpm label{display:grid;grid-template-columns:18px 1fr auto;gap:2px 12px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer}
+.qpm label:hover,.qpm label:focus-within{background:#141c42}
+.qpm input{accent-color:#00d8f4;width:16px;height:16px;margin:0;grid-row:span 2}
+.qpm b{font-size:14px;font-weight:650;color:var(--text)}
+.qpm small{grid-column:2;font-size:12.5px;color:var(--fog)}
+.qpm .n{grid-row:1;grid-column:3;font-size:12px;color:var(--fog);font-variant-numeric:tabular-nums}
+.qpm label.none{opacity:.45}
+.qpm .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px;font-size:12.5px;color:var(--fog)}
+.qpm .ft button{background:none;border:0;color:#00d8f4;font:inherit;font-weight:650;cursor:pointer;padding:4px}
 .setw{margin-left:auto;position:relative}
 .btn.sm{padding:6px 14px;font-size:13px}
 .setp{position:absolute;right:0;top:calc(100% + 8px);z-index:25;background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;min-width:250px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -256,6 +268,10 @@ footer a{color:var(--fog)}
 .btn.pri{background:var(--text);color:var(--ink);border-color:var(--text)}
 .btn.pri:hover{background:#fff}
 .btn:disabled{opacity:.45;cursor:default}
+dialog#rpl{margin:auto;border:1px solid #26305e;border-radius:20px;background:#0b1029;color:var(--text);padding:16px;width:min(1100px,94vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog#rpl::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#rplC{display:block;width:100%;height:auto;border-radius:12px}
+#rplM{font-size:13px}
 dialog#shot{margin:auto;border:1px solid #26305e;border-radius:20px;background:#0b1029;color:var(--text);padding:16px;width:min(1040px,94vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog#shot[open]{animation:pop .22s ease-out}
 dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -504,12 +520,12 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <section id="v-charts" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><h2>Rank charts</h2>
-      <div class="grp setw"><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24" class="on">24h</button><button data-w="48">2 days</button><button data-w="72">3 days</button><button data-w="168">1 week</button><button data-w="0">All</button></div><button class="btn sm" id="saveC" title="Make a picture of this chart to share">Save image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
+      <div class="grp setw"><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24" class="on">24h</button><button data-w="48">2 days</button><button data-w="72">3 days</button><button data-w="168">1 week</button><button data-w="0">All</button></div><button class="btn sm" id="rplB" title="Watch the lines move across the chosen window, and save it as a GIF">Replay</button><button class="btn sm" id="saveC" title="Make a picture of this chart to share">Save image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
         <div class="setp" id="setp" hidden>
           <label><input type="checkbox" id="optLine"> Dotted line at the current rank</label>
           <label><input type="checkbox" id="optDots"> Dot at each update</label>
         </div></div></div>
-    <div class="qp"><span class="lbl">Quick picks</span><button class="btn" id="addTop" title="Replace the chart with the 3 biggest climbers">Top climbers</button><button class="btn" id="addCheap" title="Replace the chart with the 3 best cheap and rising creators">Cheap and rising</button><div class="qpr"><div class="pick"><input class="search" id="q" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
+    <div class="qp"><div class="qpd"><button class="btn" id="qpb" aria-expanded="false" aria-controls="qpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="qpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="q" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
     <div class="chips" id="chips"></div>
     <div class="bar">
       <div class="grp"><span class="lbl">On the lines</span>
@@ -578,10 +594,12 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <div id="itip" role="tooltip"></div>
 <dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
+<dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download GIF</button><button class="btn" id="rplX">Close</button></span></div></dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 const H = 3600e3;
-const SERIES = ['#0aa5c2', '#ff3877', '#c98500', '#9085e9'];
+const SERIES = ['#0aa5c2', '#ff3877', '#c98500', '#9085e9', '#2b9f66', '#e06a2c', '#5a7cf0', '#a39514', '#b95ad0', '#7fa33a'], MAXSEL = 10;
 const UP = '#3fd68f', DOWN = '#ff7849', PINK = '#ff3877', FOG = '#8e9bb8';
 let SNAPS = [], DATA = null, WIN = 24, SORT = {k: 'rank', d: 1}, TQ = '', HQ = '', HSORT = 'rank', HMODE = 'rank', FIRSTPAINT = true;
 
@@ -1205,8 +1223,8 @@ function chips(){
   $('chips').innerHTML = SEL.length ? SEL.map((id, i) => '<span class="chip" data-fid="' + id + '"><i style="background:' + SERIES[i] + '"></i>' + esc(DATA.names[id]) + '<button data-rm="' + id + '" aria-label="Remove ' + esc(DATA.names[id]) + '">×</button></span>').join('') : '';
   document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { SEL = SEL.filter(x => x !== b.dataset.rm); syncHash(); refreshCharts(); });
 }
-function refreshCharts(){ if (!DATA) return; chips(); drawChart(); $('saveC').disabled = !MAIN.length; }
-function addSel(ids){ if (!ALL_LOADED && ids.some(id => !DATA.pts[id] && DATA.names[id])){ loadAll().then(() => addSel(ids)); return; } let full = false; for (const id of ids){ if (!DATA.pts[id] || SEL.includes(id)) continue; if (SEL.length >= 4){ full = true; break; } SEL.push(id); } if (full) toast('Charts compare up to 4 creators'); syncHash(); refreshCharts(); }
+function refreshCharts(){ if (!DATA) return; chips(); drawChart(); $('saveC').disabled = $('rplB').disabled = !MAIN.length; }
+function addSel(ids){ if (!ALL_LOADED && ids.some(id => !DATA.pts[id] && DATA.names[id])){ loadAll().then(() => addSel(ids)); return; } let full = false; for (const id of ids){ if (!DATA.pts[id] || SEL.includes(id)) continue; if (SEL.length >= MAXSEL){ full = true; break; } SEL.push(id); } if (full) toast('Charts compare up to ' + MAXSEL + ' creators'); syncHash(); refreshCharts(); }
 function syncHash(){ const h = '#charts' + (SEL.length ? '=' + SEL.map(id => encodeURIComponent(DATA.names[id])).join(',') : ''); if (location.hash !== h) history.replaceState(null, '', h); remember(); }
 /* the last tab and picks come back on the next visit */
 function remember(){ if (!DATA) return; try { localStorage.setItem('mr-last', JSON.stringify({v: VIEW, sel: SEL.map(id => DATA.names[id])})); } catch(e) {} }
@@ -1225,13 +1243,24 @@ const uHM = t => new Date(t).toLocaleTimeString('en-GB', {timeZone: 'UTC', hour:
 async function cardFonts(){ try { await Promise.all(['850 30px Archivo', '750 46px Archivo', '600 16px Archivo', '400 28px "Permanent Marker"', '700 32px Caveat'].map(f => document.fonts.load(f))); } catch(e) {} }
 function cardBase(){
   const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS;
-  const g = c.getContext('2d'); g.scale(CS, CS);
+  const g = c.getContext('2d'); g.scale(CS, CS); cardBg(g);
+  return [c, g];
+}
+function cardBg(g){
   g.fillStyle = INK; g.fillRect(0, 0, CW, CH);
   let r = g.createRadialGradient(CW * .86, -80, 0, CW * .86, -80, 900); r.addColorStop(0, 'rgba(0,216,244,.14)'); r.addColorStop(1, 'rgba(0,216,244,0)'); g.fillStyle = r; g.fillRect(0, 0, CW, CH);
   r = g.createRadialGradient(-60, 140, 0, -60, 140, 760); r.addColorStop(0, 'rgba(255,56,119,.12)'); r.addColorStop(1, 'rgba(255,56,119,0)'); g.fillStyle = r; g.fillRect(0, 0, CW, CH);
   g.strokeStyle = 'rgba(144,161,185,.05)'; g.lineWidth = 1; g.beginPath();
   for (let x = 40.5; x < CW; x += 40){ g.moveTo(x, 0); g.lineTo(x, CH); } for (let y = 40.5; y < CH; y += 40){ g.moveTo(0, y); g.lineTo(CW, y); } g.stroke();
-  return [c, g];
+}
+function sticker(g, l1, l2){
+  fnt(g, 400, 27, '"Permanent Marker", Archivo'); const w1 = g.measureText(l1).width; fnt(g, 600, 15); const w2 = g.measureText(l2).width;
+  const sw = Math.max(w1, w2) + 40, sh = 78, sx = CW - PAD - sw - 6, sy = 34;
+  g.save(); g.translate(sx + sw / 2, sy + sh / 2); g.rotate(2.5 * Math.PI / 180);
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(-sw / 2 + 5, -sh / 2 + 7, sw, sh); g.fillStyle = '#00d8f4'; g.fillRect(-sw / 2, -sh / 2, sw, sh);
+  g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 400, 27, '"Permanent Marker", Archivo'); g.fillText(l1, -sw / 2 + 20, -sh / 2 + 38);
+  fnt(g, 600, 15); g.fillText(l2, -sw / 2 + 20, -sh / 2 + 62); g.restore();
+  return sw;
 }
 function cardHead(g, title, sub, t){
   g.save(); g.translate(PAD, 50); g.scale(44 / 34, 44 / 34); g.lineWidth = 2; g.strokeStyle = '#1c2550';
@@ -1240,13 +1269,7 @@ function cardHead(g, title, sub, t){
   g.globalAlpha = 1; g.fillStyle = '#00d8f4'; g.beginPath(); g.arc(25, 10, 2.6, 0, 7); g.fill(); g.restore();
   g.textBaseline = 'middle'; g.fillStyle = TXT; fnt(g, 850, 30, null, 'expanded'); g.fillText('Motion Radar', PAD + 58, 73);
   // the cyan sticker carries the time of the update, in UTC so it reads the same everywhere
-  const l1 = uDay(t), l2 = uHM(t) + ' UTC update';
-  fnt(g, 400, 27, '"Permanent Marker", Archivo'); const w1 = g.measureText(l1).width; fnt(g, 600, 15); const w2 = g.measureText(l2).width;
-  const sw = Math.max(w1, w2) + 40, sh = 78, sx = CW - PAD - sw - 6, sy = 34;
-  g.save(); g.translate(sx + sw / 2, sy + sh / 2); g.rotate(2.5 * Math.PI / 180);
-  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(-sw / 2 + 5, -sh / 2 + 7, sw, sh); g.fillStyle = '#00d8f4'; g.fillRect(-sw / 2, -sh / 2, sw, sh);
-  g.fillStyle = INK; g.textBaseline = 'alphabetic'; fnt(g, 400, 27, '"Permanent Marker", Archivo'); g.fillText(l1, -sw / 2 + 20, -sh / 2 + 38);
-  fnt(g, 600, 15); g.fillText(l2, -sw / 2 + 20, -sh / 2 + 62); g.restore();
+  const sw = t == null ? 300 : sticker(g, uDay(t), uHM(t) + ' UTC update');
   g.textBaseline = 'alphabetic'; g.fillStyle = TXT; fnt(g, 750, 46, null, 'semi-expanded'); g.fillText(fit(g, title, CW - PAD * 2 - sw - 40), PAD, 178);
   fnt(g, 700, 32, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText(sub, PAD + 2, 216);
 }
@@ -1334,6 +1357,18 @@ function radarCard(f){
   return c;
 }
 
+/* one compact line per creator when there are more than five: colour bar, name, rank, move */
+function chartBlockSmall(g, m, segs, x, y, bw){
+  const last = segs[segs.length - 1], lp = last[last.length - 1], row = DATA.rows.find(r => r.id === m.id), d = row ? row.chw : null;
+  rr(g, x, y, 5, 34, 2.5); g.fillStyle = m.col; g.fill();
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  fnt(g, 800, 19, null, 'semi-expanded'); const rk = '#' + lp.value, rw = g.measureText(rk).width;
+  let mv = m.gone ? 'left' : d != null ? mvTxt(d) : ''; fnt(g, 750, 16); const mw = mv ? g.measureText(mv).width + 10 : 0;
+  fnt(g, 650, 17); g.fillStyle = TXT; g.fillText(fit(g, m.name, bw - 44 - rw - mw), x + 16, y + 17);
+  fnt(g, 800, 19, null, 'semi-expanded'); g.textAlign = 'right'; g.fillText(rk, x + bw - 24 - mw, y + 17);
+  if (mv){ fnt(g, 750, 16); g.fillStyle = m.gone ? FOG : mvCol(d); g.fillText(mv, x + bw - 20, y + 17); }
+  g.textAlign = 'left';
+}
 function chartCard(){
   const [c, g] = cardBase();
   const vr = TV ? TV.timeScale().getVisibleRange() : null;
@@ -1346,8 +1381,9 @@ function chartCard(){
   const one = MAIN.length === 1;
   cardHead(g, one ? MAIN[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', uDay(t0 * 1000) + ' to ' + uDay(t1 * 1000), DATA.tNow);
   // one block per creator: name, rank now and the move over the chosen window
-  const bw = (CW - PAD * 2) / Math.max(MAIN.length, 2);
+  const many = MAIN.length > 5, perRow = many ? Math.ceil(MAIN.length / 2) : Math.max(MAIN.length, 2), bw = (CW - PAD * 2) / perRow;
   lines.forEach(({m, segs}, i) => {
+    if (many){ chartBlockSmall(g, m, segs, PAD + (i % perRow) * bw, 248 + Math.floor(i / perRow) * 50, bw); return; }
     const x = PAD + i * bw, last = segs[segs.length - 1], lp = last[last.length - 1];
     const row = DATA.rows.find(r => r.id === m.id), d = row ? row.chw : null;
     const inTxt = WIN ? 'in ' + winLabel() : row ? 'since ' + uDayS(row.seg[0].t) : '';
@@ -1359,7 +1395,7 @@ function chartCard(){
     if (m.gone){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('left the leaderboard', w, 304); }
     else if (d != null){ fnt(g, 750, 17); g.fillStyle = mvCol(d); const t = mvTxt(d); g.fillText(t, w, 304); w += g.measureText(t).width + 7; fnt(g, 500, 16); g.fillStyle = FOG; g.fillText(inTxt, w, 304); }
   });
-  const P = {x: PAD, y: 340, w: CW - PAD * 2, h: 476};
+  const P = {x: PAD, y: 356, w: CW - PAD * 2, h: 460};
   cardPanel(g, P.x, P.y, P.w, P.h);
   const m = {l: P.x + 74, r: P.x + P.w - 104, t: P.y + 30, b: P.y + P.h - 54}, iw = m.r - m.l, ih = m.b - m.t;
   const vals = lines.flatMap(l => l.segs.flat().filter(vis).map(p => p.value));
@@ -1437,6 +1473,137 @@ async function shareImage(kind, arg){
 $('saveR').onclick = () => shareImage('radar');
 $('saveC').onclick = () => shareImage('chart');
 $('shotClose').onclick = () => $('shot').close();
+
+/* ---------- chart replay: the lines draw themselves smoothly across the chosen window; it can be saved as a GIF ---------- */
+const GIFENC = 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js';
+let RP = null;
+function replayData(){
+  const vr = TV ? TV.timeScale().getVisibleRange() : null;
+  const lines = MAIN.map(m => ({id: m.id, name: m.name, col: m.col, segs: segsOf(m.id)}));
+  const allT = lines.flatMap(l => l.segs.flat().map(p => p.time));
+  if (!allT.length) return null;
+  let t0 = Math.min(...allT), t1 = Math.max(...allT);
+  if (vr){ t0 = Math.max(t0, +vr.from); t1 = Math.min(t1, +vr.to); }
+  if (t1 <= t0) return null;
+  // keep each piece of line inside the window, plus the point just before it so a line can enter from the left edge
+  lines.forEach(l => l.segs = l.segs.map(sg => { const i0 = sg.findIndex(q => q.time >= t0); if (i0 < 0) return []; let i1 = sg.length - 1; while (i1 > 0 && sg[i1].time > t1) i1--; return sg.slice(Math.max(0, i0 - 1), i1 + 1); }).filter(sg => sg.length && sg[sg.length - 1].time >= t0));
+  const vals = lines.flatMap(l => l.segs.flat().filter(q => q.time >= t0 && q.time <= t1).map(q => q.value));
+  if (!vals.length) return null;
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(1.5, (hi - lo) * .1); lo = Math.max(1, lo - pad); hi += pad; if (hi - lo < 6) hi = lo + 6;
+  const dur = Math.min(12, Math.max(4, (t1 - t0) / 3600 * .07));   // 24h plays in 4 s, a week in about 12 s
+  return {lines: lines.filter(l => l.segs.length), t0, t1, lo, hi, dur};
+}
+const RPM = {l: PAD + 74, r: CW - PAD - 250, t: 276, b: 776};
+function rpStatic(S, sc){
+  const c = document.createElement('canvas'); c.width = Math.round(CW * sc); c.height = Math.round(CH * sc);
+  const g = c.getContext('2d'); g.scale(sc, sc); cardBg(g);
+  const one = S.lines.length === 1;
+  cardHead(g, one ? S.lines[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', 'replay, ' + uDay(S.t0 * 1000) + ' to ' + uDay(S.t1 * 1000), null);
+  cardPanel(g, PAD, 246, CW - PAD * 2, 586);
+  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = v => m.t + (v - S.lo) / (S.hi - S.lo) * ih, X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
+  g.lineWidth = 1; fnt(g, 600, 15); g.textBaseline = 'middle'; g.textAlign = 'right';
+  const ys = niceStep(S.hi - S.lo, 5);
+  for (let v = Math.ceil(S.lo / ys) * ys; v <= S.hi; v += ys){ if (v < 1) continue; g.strokeStyle = '#151d45'; g.beginPath(); g.moveTo(m.l, Math.round(Y(v)) + .5); g.lineTo(m.r, Math.round(Y(v)) + .5); g.stroke(); g.fillStyle = '#5d6a8c'; g.fillText('#' + v, m.l - 14, Y(v)); }
+  const span = S.t1 - S.t0, step = [4, 8, 12, 24, 48, 168].map(h => h * 3600).find(st => span / st <= 8) || 336 * 3600;
+  g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+  for (let t = Math.ceil(S.t0 / step) * step; t <= S.t1; t += step){
+    const x = X(t), mid = t % 86400 === 0;
+    g.strokeStyle = mid ? '#1c2550' : '#121a3d'; g.beginPath(); g.moveTo(Math.round(x) + .5, m.t); g.lineTo(Math.round(x) + .5, m.b); g.stroke();
+    fnt(g, mid ? 700 : 500, 15); g.fillStyle = mid ? '#8e9bb8' : '#5d6a8c'; g.fillText(step >= 86400 || mid ? uDayS(t * 1000) : uHM(t * 1000), x, m.b + 28);
+  }
+  cardFoot(g);
+  return c;
+}
+/* where a piece of line is at time tau: the points so far, plus one point slid smoothly between two updates */
+function rpCut(sg, tau){
+  if (tau < sg[0].time) return null;
+  const pts = []; let k = 0;
+  for (; k < sg.length && sg[k].time <= tau; k++) pts.push([sg[k].time, sg[k].value]);
+  if (k < sg.length && k > 0){ const a = sg[k - 1], b = sg[k], f = (tau - a.time) / (b.time - a.time); pts.push([tau, a.value + (b.value - a.value) * f]); }
+  return pts;
+}
+function rpFrame(g, S, stat, tau, sc){
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(stat, 0, 0); g.scale(sc, sc);
+  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = v => m.t + (v - S.lo) / (S.hi - S.lo) * ih, X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
+  sticker(g, uDay(tau * 1000), uHM(Math.round(tau / 600) * 600000) + ' UTC');
+  // progress along the time axis
+  g.fillStyle = '#1c2550'; g.fillRect(m.l, m.b + 44, iw, 3); g.fillStyle = '#00d8f4'; g.fillRect(m.l, m.b + 44, iw * Math.min(1, (tau - S.t0) / (S.t1 - S.t0)), 3);
+  g.save(); g.beginPath(); g.rect(m.l - 8, m.t - 12, iw + 20, ih + 24); g.clip();
+  const heads = [];
+  S.lines.slice().reverse().forEach(l => {
+    let head = null;
+    for (const sg of l.segs){
+      const pts = rpCut(sg, tau); if (!pts || !pts.length) continue;
+      for (const [w, a] of [[10, '24'], [3.4, '']]){
+        g.strokeStyle = l.col + a; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round';
+        g.beginPath(); pts.forEach(([t, v], k) => k ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); g.stroke();
+      }
+      head = pts[pts.length - 1];
+    }
+    if (head) heads.push({l, x: X(head[0]), y: Y(head[1]), v: head[1]});
+  });
+  g.restore();
+  // a dot at the front of each line, and a label in the column on the right, nudged apart so none overlap
+  heads.sort((a, b) => a.y - b.y);
+  let prev = -Infinity; for (const h of heads){ h.ly = Math.max(h.y, prev + 40); prev = h.ly; }
+  const over = heads.length ? heads[heads.length - 1].ly - (m.b + 14) : 0; if (over > 0) heads.forEach(h => h.ly -= over);
+  const px = m.r + 30;
+  for (const h of heads){
+    g.strokeStyle = h.l.col + '80'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(h.x + 9, h.y); g.lineTo(px - 4, h.ly); g.stroke();
+    g.beginPath(); g.arc(h.x, h.y, 8, 0, 7); g.fillStyle = h.l.col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
+    rr(g, px, h.ly - 17, 216, 34, 17); g.fillStyle = 'rgba(13,20,51,.96)'; g.fill(); g.lineWidth = 2; g.strokeStyle = h.l.col; g.stroke();
+    fnt(g, 800, 17, null, 'semi-expanded'); const rk = '#' + Math.round(h.v), rw = g.measureText(rk).width;
+    g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = h.l.col; g.fillText(rk, px + 204, h.ly + 1);
+    fnt(g, 650, 16); g.textAlign = 'left'; g.fillStyle = TXT; g.fillText(fit(g, h.l.name, 216 - 34 - rw), px + 14, h.ly + 1);
+  }
+}
+const rpTau = () => RP.S.t0 + (RP.S.t1 - RP.S.t0) * Math.min(1, RP.t / RP.S.dur);
+function rpLoop(now){
+  if (!RP || !$('rpl').open) return;
+  const dt = Math.min(.1, (now - (RP.last || now)) / 1000); RP.last = now;
+  if (RP.play){ RP.t += dt * RP.speed; if (RP.t >= RP.S.dur){ RP.t = RP.S.dur; RP.play = false; $('rplP').textContent = 'Play'; } }
+  rpFrame(RP.g, RP.S, RP.stat, rpTau(), 1);
+  requestAnimationFrame(rpLoop);
+}
+async function rplOpen(){
+  if (!DATA || !MAIN.length) return;
+  const S = replayData(); if (!S){ toast('Nothing to replay in this window'); return; }
+  await cardFonts();
+  RP = {S, stat: rpStatic(S, 1), g: $('rplC').getContext('2d'), t: 0, play: !RM.matches, speed: RP ? RP.speed : 1, last: 0};
+  if (RM.matches) RP.t = S.dur;   // reduced motion: open on the finished chart; Play still runs it
+  $('rplP').textContent = RP.play ? 'Pause' : 'Play'; $('rplM').textContent = '';
+  $('rpl').showModal(); requestAnimationFrame(rpLoop);
+}
+$('rplB').onclick = rplOpen;
+$('rplP').onclick = () => { if (!RP) return; if (!RP.play && RP.t >= RP.S.dur) RP.t = 0; RP.play = !RP.play; $('rplP').textContent = RP.play ? 'Pause' : 'Play'; };
+$('rplR').onclick = () => { if (!RP) return; RP.t = 0; RP.play = true; $('rplP').textContent = 'Pause'; };
+document.querySelectorAll('#rplS button').forEach(b => b.onclick = () => { document.querySelectorAll('#rplS button').forEach(x => x.classList.toggle('on', x === b)); if (RP) RP.speed = +b.dataset.s; });
+$('rplX').onclick = () => $('rpl').close();
+$('rpl').addEventListener('click', e => { if (e.target === $('rpl')) $('rpl').close(); });
+/* GIF: 960 x 540 at 15 frames a second, one shared palette so colours don't flicker, the last frame held for 2 s */
+$('rplG').onclick = async () => {
+  if (!RP || RP.busy) return;
+  RP.busy = true; const btn = $('rplG'); btn.disabled = true; $('rplM').textContent = 'Making GIF…';
+  try {
+    const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
+    const S = RP.S, sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(S.dur * fps);
+    const stat = rpStatic(S, sc), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', {willReadFrequently: true});
+    const grab = k => { rpFrame(g, S, stat, S.t0 + (S.t1 - S.t0) * k / n, sc); return g.getImageData(0, 0, W, H).data; };
+    const smp = [0, n >> 1, n].map(grab), all = new Uint8ClampedArray(smp[0].length * 3); smp.forEach((d, i) => all.set(d, i * d.length));
+    const palette = quantize(all, 256), enc = GIFEncoder();
+    for (let k = 0; k <= n; k++){
+      enc.writeFrame(applyPalette(grab(k), palette), W, H, k ? {delay: k === n ? 2000 : Math.round(1000 / fps)} : {palette, delay: Math.round(1000 / fps), repeat: 0});
+      if (k % 4 === 0){ $('rplM').textContent = 'Making GIF… ' + Math.round(k / n * 100) + '%'; await new Promise(r => setTimeout(r)); }
+    }
+    enc.finish();
+    const blob = new Blob([enc.bytes()], {type: 'image/gif'}), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'motion-radar-replay-' + new Date(S.t1 * 1000).toISOString().slice(0, 10) + '.gif';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $('rplM').textContent = 'GIF saved, ' + (blob.size / 1048576).toFixed(1) + ' MB';
+  } catch(e) { $('rplM').textContent = 'Could not make the GIF. Check your connection and try again.'; }
+  RP.busy = false; btn.disabled = false;
+};
 $('shot').addEventListener('click', e => { if (e.target === $('shot')) $('shot').close(); });
 $('shotSave').onclick = () => { const a = document.createElement('a'); a.href = SHOT.url; a.download = SHOT.name; document.body.appendChild(a); a.click(); a.remove(); };
 $('shotCopy').onclick = async () => {
@@ -2071,7 +2238,8 @@ document.querySelectorAll('#win button, #win2 button').forEach(b => b.onclick = 
   if (!WIN && !ALL_LOADED) await loadAll();
   render();
   if (VIEW === 'charts') chartRange();
-  if (QP && SEL.join() === QP.key) QP.run();
+  if (QP && SEL.join() === QP.key) QP.run(); else if (QP){ QP = null; QPSEL = []; }
+  if (!$('qpm').hidden) qpMenu();
 });
 document.querySelectorAll('#hcols button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hcols button').forEach(x => x.classList.toggle('on', x === b)); HCOLS = +b.dataset.c; if (!HCOLS && !ALL_LOADED) await loadAll(); matrix(); });
 document.querySelectorAll('#hshow button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hshow button').forEach(x => x.classList.toggle('on', x === b)); HSHOW = b.dataset.s; if (HSHOW === 'left' && !ALL_LOADED) await loadAll(); matrix(); });
@@ -2093,7 +2261,7 @@ function suggest(){
   if (!DATA) return;
   const v = q.value.trim().toLowerCase();
   const m = DATA.rows.filter(r => !SEL.includes(r.id) && (!v || r.name.toLowerCase().includes(v))).sort((a, b) => a.rank - b.rank);
-  const full = SEL.length >= 4;
+  const full = SEL.length >= MAXSEL;
   const head = '<div class="sh">' + (full ? 'Chart is full. Remove a creator to add another.' : v ? m.length + ' on the leaderboard' : 'On the leaderboard, by rank') + '</div>';
   const gone = full ? [] : DATA.left.filter(r => !SEL.includes(r.id) && (!v || r.name.toLowerCase().includes(v)));
   sug.innerHTML = head + (full ? '' : (m.map((r, i) => '<div class="op' + (i === 0 ? ' act' : '') + '" role="option" data-add="' + r.id + '"><span class="rk">#' + r.rank + '</span>' + avatar(r.name, 26, r.chw) + '<span class="nm">' + esc(r.name) + badge(r) + '</span><span class="mv ' + cls(r.chw) + '">' + (r.chw ? fmt(r.chw) : '·') + '</span></div>').join('') +
@@ -2104,7 +2272,7 @@ function suggest(){
     d.onmouseenter = () => { sug.querySelectorAll('.op.act').forEach(x => x.classList.remove('act')); d.classList.add('act'); };
   });
 }
-function pickOne(id){ addSel([id]); q.value = ''; if (SEL.length >= 4) closeSug(); else { const st = sug.scrollTop; suggest(); sug.scrollTop = st; } }
+function pickOne(id){ addSel([id]); q.value = ''; if (SEL.length >= MAXSEL) closeSug(); else { const st = sug.scrollTop; suggest(); sug.scrollTop = st; } }
 q.oninput = () => { suggest(); sug.scrollTop = 0; };
 q.onfocus = suggest;
 q.onclick = () => { if (sug.style.display !== 'block') suggest(); };
@@ -2119,13 +2287,38 @@ q.onkeydown = e => {
   if (e.key === 'Escape'){ closeSug(); q.blur(); }
 };
 q.onblur = () => setTimeout(closeSug, 120);
-/* quick picks replace what's on the chart, so the button always does what it says */
-let QP = null;
-function quickPick(list, none, run){ if (!list.length){ toast(none + ' in ' + winTxt()); return; } SEL = []; addSel(list.slice(0, 3).map(r => r.id)); QP = {run, key: SEL.join()}; }
-const pickTop = () => quickPick(DATA.rows.filter(r => r.chw > 0).sort((a, b) => b.chw - a.chw), 'Nobody climbed', pickTop);
-const pickCheap = () => quickPick(DATA.rows.filter(r => r.cheap && r.chw >= 2).sort((a, b) => b.chw - a.chw || b.heat - a.heat), 'Nobody is cheap and rising', pickCheap);
-$('addTop').onclick = pickTop;
-$('addCheap').onclick = pickCheap;
+/* quick picks: tick one or more groups and the chart fills with the top creators of each (up to 10 in all).
+   The picks follow the time window, so changing the window refreshes them. */
+const GROUPS = [
+  {k: 'rising', name: 'Cheap and rising', sub: 'Low stars, climbing now', f: r => r.cheap && r.chw >= 2, o: (a, b) => b.chw - a.chw || b.heat - a.heat},
+  {k: 'climb', name: 'Biggest climbers', sub: 'Up the most places', f: r => r.chw > 0, o: (a, b) => b.chw - a.chw},
+  {k: 'slide', name: 'Cheap and sliding', sub: 'Low stars and falling', f: r => r.cheap && r.chw < 0, o: (a, b) => a.chw - b.chw},
+  {k: 'slip', name: 'Popular and slipping', sub: 'High stars, losing places', f: r => !r.cheap && r.chw < 0, o: (a, b) => a.chw - b.chw},
+  {k: 'steady', name: 'Holding steady', sub: 'Same place as the window start', f: r => r.chw === 0 && !r.young, o: (a, b) => a.rank - b.rank}];
+let QP = null, QPSEL = [];
+function qpList(g){ return DATA.rows.filter(g.f).sort(g.o); }
+function qpMenu(){
+  if (!DATA) return;
+  $('qpm').innerHTML = GROUPS.map(g => { const n = qpList(g).length; return '<label class="' + (n ? '' : 'none') + '"><input type="checkbox" data-qg="' + g.k + '"' + (QPSEL.includes(g.k) ? ' checked' : '') + (n ? '' : ' disabled') + '><b>' + g.name + '</b><span class="n">' + n + '</span><small>' + g.sub + '</small></label>'; }).join('') +
+    '<div class="ft"><span>Over ' + winTxt() + '</span><button type="button" id="qpClr">Clear chart</button></div>';
+  $('qpm').querySelectorAll('[data-qg]').forEach(i => i.onchange = () => { QPSEL = [...$('qpm').querySelectorAll('[data-qg]:checked')].map(x => x.dataset.qg); qpRun(); });
+  $('qpClr').onclick = () => { QPSEL = []; QP = null; SEL = []; syncHash(); refreshCharts(); qpMenu(); };
+}
+function qpRun(){
+  if (!QPSEL.length){ QP = null; return; }
+  // one group: its top 5. Several: take turns, one creator from each group at a time, until the chart holds 10
+  const lists = QPSEL.map(k => qpList(GROUPS.find(g => g.k === k))), cap = QPSEL.length === 1 ? 5 : MAXSEL, ids = [], at = lists.map(() => 0);
+  for (let more = true; more && ids.length < cap;){
+    more = false;
+    lists.forEach((L, i) => { while (at[i] < L.length && ids.includes(L[at[i]].id)) at[i]++; if (at[i] < L.length && ids.length < cap){ ids.push(L[at[i]++].id); more = true; } });
+  }
+  if (!ids.length){ toast('Nobody fits in ' + winTxt()); return; }
+  SEL = []; addSel(ids); QP = {run: qpRun, key: SEL.join()};
+}
+function qpToggle(open){ $('qpm').hidden = !open; $('qpb').setAttribute('aria-expanded', open); if (open) qpMenu(); }
+$('qpb').onclick = e => { e.stopPropagation(); qpToggle($('qpm').hidden); };
+document.addEventListener('click', e => { if (!$('qpm').hidden && !e.target.closest('.qpd')) qpToggle(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qpm').hidden){ qpToggle(false); $('qpb').focus(); } });
 /* the (i) buttons: hover or focus shows the explanation, a tap pins it open on phones */
 const INFO = {
   base: ['Star baseline', 'Average position over the last 14 days, the window Motion uses for stars. A rank line above it means the creator is doing better than their stars suggest.', 'It is measured as a share of the board, so it stays fair if the leaderboard grows.'],
