@@ -1491,14 +1491,16 @@ function replayData(){
   if (!vals.length) return null;
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(1.5, (hi - lo) * .1); lo = Math.max(1, lo - pad); hi += pad; if (hi - lo < 6) hi = lo + 6;
   const dur = Math.min(12, Math.max(4, (t1 - t0) / 3600 * .07));   // 24h plays in 4 s, a week in about 12 s
+  // where each line starts: its rank at the window's first moment, or its first rank if it joins later; moves are counted from here
+  lines.forEach(l => { const sg = l.segs[0]; if (!sg) return; const c = rpCut(sg, Math.max(t0, sg[0].time)); l.v0 = Math.round(c[c.length - 1][1]); });
   return {lines: lines.filter(l => l.segs.length), t0, t1, lo, hi, dur};
 }
-const RPM = {l: PAD + 74, r: CW - PAD - 250, t: 276, b: 776};
+const RPM = {l: PAD + 74, r: CW - PAD - 310, t: 276, b: 776}, RPLW = 276;
 function rpStatic(S, sc){
   const c = document.createElement('canvas'); c.width = Math.round(CW * sc); c.height = Math.round(CH * sc);
   const g = c.getContext('2d'); g.scale(sc, sc); cardBg(g);
   const one = S.lines.length === 1;
-  cardHead(g, one ? S.lines[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', 'replay, ' + uDay(S.t0 * 1000) + ' to ' + uDay(S.t1 * 1000), null);
+  cardHead(g, one ? S.lines[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', 'replay, ' + uDay(S.t0 * 1000) + ' to ' + uDay(S.t1 * 1000) + ', with places moved since the start', null);
   cardPanel(g, PAD, 246, CW - PAD * 2, 586);
   const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = v => m.t + (v - S.lo) / (S.hi - S.lo) * ih, X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
   g.lineWidth = 1; fnt(g, 600, 15); g.textBaseline = 'middle'; g.textAlign = 'right';
@@ -1551,10 +1553,13 @@ function rpFrame(g, S, stat, tau, sc){
   for (const h of heads){
     g.strokeStyle = h.l.col + '80'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(h.x + 9, h.y); g.lineTo(px - 4, h.ly); g.stroke();
     g.beginPath(); g.arc(h.x, h.y, 8, 0, 7); g.fillStyle = h.l.col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
-    rr(g, px, h.ly - 17, 216, 34, 17); g.fillStyle = 'rgba(13,20,51,.96)'; g.fill(); g.lineWidth = 2; g.strokeStyle = h.l.col; g.stroke();
-    fnt(g, 800, 17, null, 'semi-expanded'); const rk = '#' + Math.round(h.v), rw = g.measureText(rk).width;
-    g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = h.l.col; g.fillText(rk, px + 204, h.ly + 1);
-    fnt(g, 650, 16); g.textAlign = 'left'; g.fillStyle = TXT; g.fillText(fit(g, h.l.name, 216 - 34 - rw), px + 14, h.ly + 1);
+    rr(g, px, h.ly - 17, RPLW, 34, 17); g.fillStyle = 'rgba(13,20,51,.96)'; g.fill(); g.lineWidth = 2; g.strokeStyle = h.l.col; g.stroke();
+    const now = Math.round(h.v), mv = h.l.v0 - now;   // a lower rank number is better, so climbing gives a positive move
+    fnt(g, 800, 17, null, 'semi-expanded'); const rk = '#' + now, rw = g.measureText(rk).width;
+    g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = h.l.col; g.fillText(rk, px + RPLW - 12, h.ly + 1);
+    fnt(g, 800, 16); const mt = mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : '±0', mw = g.measureText(mt).width;
+    g.fillStyle = mv > 0 ? UP : mv < 0 ? DOWN : FOG; g.fillText(mt, px + RPLW - 22 - rw, h.ly + 1);
+    fnt(g, 650, 16); g.textAlign = 'left'; g.fillStyle = TXT; g.fillText(fit(g, h.l.name, RPLW - 46 - rw - mw), px + 14, h.ly + 1);
   }
 }
 const rpTau = () => RP.S.t0 + (RP.S.t1 - RP.S.t0) * Math.min(1, RP.t / RP.S.dur);
