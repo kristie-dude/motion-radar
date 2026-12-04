@@ -55,9 +55,10 @@ def check(d):
     if len(set(ids)) != len(ids) or not all(ids):
         return "missing or repeated creator ids"
     pos = sorted(r.get("position", 0) for r in rows)
-    # tied creators share a place, the next one skips ahead (1, 2, 2, 4): each place is its own index or the one before it
+    # tied creators share a place; Motion has used both 1, 2, 2, 4 and 1, 2, 2, 3. Each place repeats the one before,
+    # is one more than it, or is its own row number
     for k, p in enumerate(pos):
-        if not (p == k + 1 or (k and p == pos[k - 1])):
+        if not (p == k + 1 or (k and p in (pos[k - 1], pos[k - 1] + 1))):
             return "positions don't form a ranking (got %d rows, place %s at row %d)" % (len(rows), p, k + 1)
     if d.get("total") is not None and d["total"] != len(rows):
         return "only %d of %d creators came back" % (len(rows), d["total"])
