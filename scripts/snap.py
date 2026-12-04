@@ -24,8 +24,9 @@ Files
 """
 import datetime as dt, glob, gzip, json, os, subprocess, sys, time, urllib.error, urllib.request
 
-GAME = os.environ.get("SRC", "https://motion.game/api/analytics/leaderboards/global")
-SUMMARY = os.environ.get("SUMMARY_SRC", "https://motion.game/api/analytics/talents/%s/summary")
+# the game's API host first; motion.game/api is the same API behind the website, which sometimes answers with the web page instead
+GAMES = os.environ.get("SRC", "https://api.motion.game/analytics/leaderboards/global https://motion.game/api/analytics/leaderboards/global").split()
+SUMMARIES = os.environ.get("SUMMARY_SRC", "https://api.motion.game/analytics/talents/%s/summary https://motion.game/api/analytics/talents/%s/summary").split()
 URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard")
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
 STEP = 4 * 3600
@@ -90,11 +91,29 @@ def get(url, tries=3):
     raise IOError("no answer from " + url.split("?")[0])
 
 
+def first_of(urls, tries=3):
+    """The first address that answers with data. None if they all say there is no such update; IOError if none answers."""
+    err = None
+    for u in urls:
+        try:
+            d = get(u, tries)
+        except IOError as e:
+            err = e
+            continue
+        if d is not None:
+            return d
+        err = None
+    if err:
+        raise err
+    return None
+
+
 def game(as_of=None):
     """The game's leaderboard, now or at an earlier update, in the shape save() expects. None if Motion has no such update."""
     res, off, first = [], 0, None
     while True:   # Motion serves at most 200 creators a page
-        d = get(GAME + "?limit=200&offset=%d" % off + ("&asOf=" + as_of if as_of else ""))
+        q = "?limit=200&offset=%d" % off + ("&asOf=" + as_of if as_of else "")
+        d = first_of([g + q for g in GAMES])
         if d is None:
             return None
         first = first or d
@@ -109,27 +128,28 @@ def game(as_of=None):
     return {"asOf": first.get("asOf"), "rows": rows, "src": "g", "total": (first.get("pagination") or {}).get("total")}
 
 
-def problem(msg):
-    print("::error::" + msg)
-    if msg not in BAD:
+def problem(msg, fatal=True):
+    print(("::error::" if fatal else "::warning::") + msg)
+    if fatal and msg not in BAD:
         BAD.append(msg)
 
 
 def fetch():
     """The latest leaderboard: the game's own, or the older feed if that fails."""
     for name, read_it in (("game", game), ("older feed", lambda: get(URL))):
+        last = name != "game"
         try:
             d = read_it()
         except Exception as e:
-            problem("could not read the %s: %s" % (name, e))
+            problem("could not read the %s: %s" % (name, e), last)
             continue
         if not d:
-            problem("the %s returned nothing" % name)
+            problem("the %s returned nothing" % name, last)
             continue
         why = check(d)
         if why is None:
             return d
-        problem("incomplete leaderboard from the %s for %s: %s. Not saved." % (name, d.get("asOf"), why))
+        problem("incomplete leaderboard from the %s for %s: %s. Not saved." % (name, d.get("asOf"), why), last)
     return None
 
 
@@ -289,7 +309,7 @@ def summaries(ids, as_of):
     out, failed, at = {}, 0, None
     for cid in ids:
         try:
-            d = get(SUMMARY % cid, tries=2)
+            d = first_of([u % cid for u in SUMMARIES], tries=2)
         except IOError:
             d = None
         if not d:
@@ -346,6 +366,8 @@ def main():
     deadline = time.time() + int(os.environ.get("WATCH_MIN", "0")) * 60
     ever_ok = False
     while True:
+        if os.environ.get("BACKFILL", "1") == "1" and ever_ok and backfill(index):
+            push("Read saved history again from the game's own leaderboard")
         d = fetch()
         ever_ok = ever_ok or d is not None
         if d and save(index, d):
@@ -359,7 +381,9 @@ def main():
         if left <= 60:
             break
         wait = 300
-        if d:
+        if d and d.get("src") != "g":
+            wait = 1200   # the game's feed failed: try it again soon, and fill this update in from it then
+        elif d:
             nxt = dt.datetime.fromisoformat(d["asOf"].replace("Z", "+00:00")).timestamp() + 4 * 3600 + 90
             if nxt > time.time():
                 wait = nxt - time.time()
