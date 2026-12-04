@@ -226,7 +226,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 
 .av{display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;font-stretch:104%;color:#fff;letter-spacing:.03em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .who{display:inline-flex;align-items:center;gap:12px;min-width:0;vertical-align:middle;padding:3px 0}
-#tip{position:fixed;pointer-events:none;z-index:50;width:264px;background:#0d1433;border:1px solid #26305e;border-radius:14px;font-size:13px;line-height:1.4;display:none;box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden}
+#tip{position:fixed;pointer-events:none;z-index:50;width:290px;background:#0d1433;border:1px solid #26305e;border-radius:14px;font-size:13px;line-height:1.4;display:none;box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden}
 .tc-h{display:flex;align-items:center;gap:12px;padding:14px 14px 12px}
 .tc-n{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tc-s{color:var(--fog);font-size:12.5px;margin-top:2px}
@@ -237,6 +237,17 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .tc-g div{background:#0d1433;padding:9px 14px}
 .tc-g small{display:block;color:var(--fog);font-size:11.5px}
 .tc-g b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.tc-g + .tc-g{border-top:0}
+.tc-st{color:#e0a92e}
+.tc-pl{padding:9px 14px 10px;border-bottom:1px solid var(--line-soft)}
+.tc-pl small{display:block;color:var(--fog);font-size:11.5px;margin-bottom:4px}
+.tc-pl table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tc-pl th,.tc-pl td{background:none;border:0;position:static}
+.tc-pl th{text-align:left;font-weight:600;color:var(--text);padding:2px 0;width:74px}
+.tc-pl td{text-align:right;padding:2px 0;color:var(--text);white-space:nowrap}
+.tc-pl tr:first-child td{color:var(--fog);font-size:11px}
+.tc-pl .mv{font-size:11.5px;margin-left:3px}
+.tc-pl .tc-na{color:var(--dim);font-size:12px}
 .tc-sp{padding:10px 14px 4px}
 .tc-sp small{color:var(--dim);font-size:11px}
 .tc-f{padding:8px 14px 11px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -510,7 +521,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is our estimate of Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
+      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
     </article>
   <div class="trio">
     <article class="panel rail"><h3>Cheap and rising</h3><p class="sub hand pink">cold history, climbing now</p><ol id="l1"></ol></article>
@@ -520,7 +531,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   <article class="panel">
     <div class="head"><h2>All creators</h2><input class="search" id="tq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
     <div class="scroll"><table id="tbl"></table></div>
-    <p class="note"><b>Avg rank</b> is the creator's average position over the saved history, up to 14 days, the same window Motion uses for stars. <b>Heat</b> is how many spots better they rank now than that average. Stars aren't public, so cheap is an estimate. The ring around each avatar shows the move in the selected window: green for climbing, orange for falling. Select a row to open its chart.</p>
+    <p class="note"><b>Avg rank</b> is the creator's average position over the saved history, up to 14 days, the same window Motion uses for stars. <b>Heat</b> is how many spots better they rank now than that average. Cheap means 4 stars or fewer. Hover a name for Motion Score, stars and platform numbers. The ring around each avatar shows the move in the selected window: green for climbing, orange for falling. Select a row to open its chart.</p>
   </article>
 </section>
 
@@ -575,7 +586,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   <article class="panel" id="rwp"><div id="rwBox"></div></article>
   <div id="lup" hidden>
   <article class="panel">
-    <div class="head"><div><h2>Lineup simulator</h2><p class="sub">Draft 5 Creators within 32 stars, the Motion way, and track their estimated score.</p></div>
+    <div class="head"><div><h2>Lineup simulator</h2><p class="sub">Draft 5 Creators within 32 stars, the Motion way, and track their score.</p></div>
       <div class="grp"><span class="lbl">Start from</span><div class="seg sm" id="sstart" aria-label="Start the lineup from"><button data-s="now" class="on">Now</button><button data-s="24">1 day ago</button><button data-s="72">3 days ago</button><button data-s="first">First update</button></div></div></div>
     <div class="rw-quick"><span class="lbl">Quick</span><button class="btn" data-squick="top">Top ranked</button><button class="btn" data-squick="hot">Hot hand</button><button class="btn" data-squick="cheap">Cheap and rising</button><button class="btn" data-squick="rand">Random 5</button></div>
     <div class="slots" id="slots"></div>
@@ -584,10 +595,10 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="bar"><div class="grp"><input class="search" id="sq" type="search" placeholder="Find a creator" aria-label="Find a creator to add"></div>
       <div class="grp"><span class="lbl">Show</span><div class="seg sm" id="sfilt" aria-label="Which creators to list"><button data-f="rank" class="on">By rank</button><button data-f="stars">Fewest stars</button><button data-f="up">Climbing</button><button data-f="cheap">Cheap and rising</button></div></div></div>
     <div class="cands" id="cands"></div>
-    <p class="note"><b>How it works.</b> These are Motion's lineup rules: exactly five different Creators, and their stars together can't go over the cap of 32. Each card's rarity multiplies its score: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. Set them to match the cards you own. Motion also limits the rarity mix, but it hasn't published those limits, so this doesn't check them. <b>The score is an estimate.</b> Motion scores real engagement on X, Instagram, TikTok and YouTube, with #1 earning 1,000, and it doesn't publish the full formula. Here each update gives points by rank instead: #1 earns 1,000 and the last place 0. A pick's score is its average since the lock. Stars run from 1 to 8 and are estimated from each Creator's 14-day average rank, the same window Motion uses. <b>Practice</b> runs start from an earlier update and score straight away. Lineups are saved in this browser only.</p>
+    <p class="note"><b>How it works.</b> These are Motion's lineup rules: exactly five different Creators, and their stars together can't go over the cap of 32. Each card's rarity multiplies its score: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. Set them to match the cards you own. Motion also limits the rarity mix, but it hasn't published those limits, so this doesn't check them. <b>How points work here.</b> Each update gives a pick its Motion Score from the leaderboard (#1 earns 1,000), and a pick's score is its average since the lock. The leaderboard score covers the last 7 days, while a real tournament counts only posts from that week, so treat this as a guide. Stars are Motion's own. <b>Practice</b> runs start from an earlier update and score straight away. Lineups are saved in this browser only.</p>
   </article>
   <article class="panel" id="mylw" hidden>
-    <div class="head"><h2>My lineups</h2><span class="sub">Saved in this browser, up to 8. Estimated scores.</span></div>
+    <div class="head"><h2>My lineups</h2><span class="sub">Saved in this browser, up to 8.</span></div>
     <div id="myl"></div>
   </article>
   </div>
@@ -613,6 +624,7 @@ let SNAPS = [], DATA = null, WIN = 24, SORT = {k: 'rank', d: 1}, TQ = '', HQ = '
 const $ = id => document.getElementById(id);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 const fmt = v => v > 0 ? '▲' + v : v < 0 ? '▼' + (-v) : '0';
+const nf = v => Math.round(v).toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tfmt = (t, o) => new Date(t).toLocaleString([], o);
 const hhmm = t => tfmt(t, {hour: '2-digit', minute: '2-digit'});
@@ -623,7 +635,10 @@ const dayf = t => tfmt(t, {weekday: 'short'}) + ' ' + new Date(t).getDate();
 let IDX = null, ALL_LOADED = false;
 const LOADED = new Set();
 async function getJSON(u){ const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) throw new Error(r.status); return r.json(); }
-function unpack(m){ return m.snapshots.map(s => ({asOf: s.asOf, rows: s.rows.map(([i, pos, d, n]) => [m.ids[i], m.names[i], pos, d, !!n])})); }
+function unpack(m){ return m.snapshots.map(s => ({asOf: s.asOf, rows: s.rows.map(([i, pos, d, n, sc, st, cv]) => [m.ids[i], m.names[i], pos, d, !!n, sc, st, cv])})); }
+/* per-creator details from Motion (Top 20s, platforms, 3-day views and engagement), saved with each update */
+let CR = null;
+async function loadCreators(){ try { CR = await getJSON('data/creators.json'); } catch(e) {} }
 function addSnaps(list){
   for (const s of list){
     const k = SNAPS.findIndex(x => x.asOf === s.asOf);
@@ -654,11 +669,7 @@ async function load(){
     try { addSnaps((await getJSON('data/history.json')).snapshots); } catch(e) {}
     ALL_LOADED = true;
   }
-  try {
-    const live = await (await fetch('https://leaderboard.motion.game/api/leaderboard')).json();
-    if (live && live.rows && !SNAPS.some(s => s.asOf === live.asOf))
-      addSnaps([{asOf: live.asOf, live: true, rows: live.rows.map(r => [r.id, r.name, r.position, r.delta, !!r.isNew])}]);
-  } catch(e) {}
+  await loadCreators();
   if (!SNAPS.length){ $('statusText').textContent = 'No data yet. Check back after the next update.'; return; }
   render(); route();
 }
@@ -672,11 +683,11 @@ function build(end){
   for (const s of S){
     const t = Date.parse(s.asOf), n = s.rows.length, k = Math.round(t / H);
     snapT.push(t);
-    for (const [id, name, pos, delta, isNew] of s.rows){
+    for (const [id, name, pos, delta, isNew, sc, st] of s.rows){
       names[id] = name;
       const m = pm[id] || (pm[id] = new Map());
       if (!isNew && !m.has(k - 4)) m.set(k - 4, {t: t - 4 * H, r: pos + delta, n, d: true});
-      m.set(k, {t, r: pos, n, d: false});
+      m.set(k, {t, r: pos, n, d: false, s: sc, st});
     }
   }
   const sk = snapT.map(t => Math.round(t / H)), pts = {};
@@ -691,7 +702,7 @@ function build(end){
   }
   const last = S[S.length - 1], tNow = Date.parse(last.asOf), N = last.rows.length;
   const from = WIN ? tNow - WIN * H : -Infinity, cut14 = tNow - 14 * 24 * H;
-  const rows = last.rows.map(([id, name, pos, delta, isNew]) => {
+  const rows = last.rows.map(([id, name, pos, delta, isNew, score, ost, cov]) => {
     const p = pts[id];
     let s0 = 0; for (let i = p.length - 1; i > 0; i--) if (p[i].gap){ s0 = i; break; }
     const seg = p.slice(s0);
@@ -704,11 +715,15 @@ function build(end){
     const inWin = seg.filter(q => q.t >= base.t), step = Math.max(1, Math.ceil((inWin.length - 1) / 12));
     let vol = 0; for (let i = 1; i < inWin.length; i++) vol += Math.abs(inWin[i].r - inWin[i - 1].r);   // every place gained or lost along the way
     const path = inWin.filter((q, i) => i % step === 0 || i === inWin.length - 1).map(q => [q.t, base.r - q.r]);
-    return {id, name, path, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, vol, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
+    return {id, name, path, score: score == null ? null : score, ost: ost || null, cov: cov == null ? null : cov, rank: pos, ch4: delta, chw: base.r - pos, tot: seg[0].r - pos, avg, heat: avg - pos, vol, isNew, young, back: young && seenBefore, since: seg[0].t, p, seg, cheap: !young && avgF > 0.5};
   });
-  // estimated stars like Motion's: creators in order of 14-day average rank, split into 8 equal groups
+  // Motion's own stars when the update came from the game; otherwise an estimate: creators in order of 14-day average rank, split into 8 equal groups.
+  // Left to right runs from most stars to fewest, best 14-day average first inside each star group.
+  const off = rows.length > 0 && rows.every(r => r.ost);
   const ord = rows.slice().sort((a, b) => a.avg - b.avg || a.rank - b.rank);
-  ord.forEach((r, i) => { r.stars = 8 - Math.floor(i * 8 / ord.length); r.xs = i + 1; r.cheap = !r.young && r.stars <= 4; });
+  ord.forEach((r, i) => { r.stars = off ? r.ost : 8 - Math.floor(i * 8 / ord.length); });
+  if (off) ord.sort((a, b) => b.stars - a.stars || a.avg - b.avg || a.rank - b.rank);
+  ord.forEach((r, i) => { r.xs = i + 1; r.cheap = !r.young && r.stars <= 4; r.pps = r.score != null && r.stars ? r.score / r.stars : null; });
   const cur = new Set(last.rows.map(r => r[0])), left = [];
   for (const id in pts) if (!cur.has(id)){
     const p = pts[id], lt = p[p.length - 1].t, j = upper(sk, Math.round(lt / H));
@@ -720,7 +735,7 @@ function build(end){
   }
   left.sort((a, b) => b.lastT - a.lastT);
   const all = [...new Set(Object.values(pts).flatMap(p => p.map(q => q.t)))].sort((a, b) => b - a);
-  return {rows, left, N, tNow, live: !!last.live, pts, names, times: all, colsAsc: all.map(t => Math.floor(t / 1000)).reverse(), first: all[all.length - 1]};
+  return {rows, left, N, tNow, off, live: !!last.live, pts, names, times: all, colsAsc: all.map(t => Math.floor(t / 1000)).reverse(), first: all[all.length - 1]};
 }
 
 /* ---------- shared bits ---------- */
@@ -746,14 +761,46 @@ const winTxt = () => (WINS[WIN] || [0, 'the last ' + WIN + ' hours'])[1];
 const tip = $('tip');
 function badge(r){ return r.back ? ' <span class="tag nb">Back</span>' : r.young ? ' <span class="tag nb">New</span>' : ''; }
 function moveTxt(d){ return d === 0 ? '<b style="color:#8e9bb8">No move</b>' : '<b class="mv ' + cls(d) + '" style="font-size:15px">' + fmt(d) + '</b>'; }
-function creatorCard(r){
+/* compact numbers: 642,833 -> 643K */
+const kfmt = v => v == null ? '–' : v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : String(Math.round(v));
+const pct = p => p == null ? '' : ' <span class="mv ' + (p > 0.005 ? 'up' : p < -0.005 ? 'down' : 'flat') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(Math.round(p * 100)) + '%</span>';
+const PLAT = [['x', 'X', 'impressions', 'likes'], ['youtube', 'YouTube', 'views', 'engagements'], ['instagram', 'Instagram', 'views', 'engagements'], ['tiktok', 'TikTok', 'views', 'engagements']];
+/* Motion's own numbers for a creator: score, stars, platforms, and 3-day views and engagement per platform */
+function motionBits(r){
+  const c = CR && CR.c && CR.c[r.id];
+  let h = '<div class="tc-g">';
+  if (r.score != null) h += '<div><small>Motion Score</small><b>' + nf(r.score) + '</b></div><div><small>Points per star</small><b>' + (r.pps == null ? '–' : nf(r.pps)) + '</b></div>';
+  h += '<div><small>' + (DATA.off ? 'Stars' : 'Stars, estimated') + '</small><b class="tc-st">★' + r.stars + '</b>' + (DATA.off ? '' : ' <span class="tc-a">avg #' + r.avg.toFixed(1) + '</span>') + '</div>';
+  h += '<div><small>Platforms counted</small><b>' + (c && c.cv && c.cv[1] ? c.cv[0] + ' of ' + c.cv[1] : r.cov != null ? Math.round(r.cov * 4) + ' of 4' : '–') + '</b></div>';
+  if (c && c.t20 != null) h += '<div><small>Top 20 finishes</small><b>' + c.t20 + '</b></div><div><small>Avg rank, 14 days</small><b>#' + r.avg.toFixed(1) + '</b></div>';
+  h += '</div>';
+  if (c && c.m){
+    let rows = '';
+    for (const [k, label, a, b] of PLAT){
+      const m = c.m[k]; if (!m) continue;
+      const va = m[a], vb = m[b];
+      rows += '<tr><th>' + label + '</th>' + (va || vb ? '<td>' + (va ? kfmt(va[1]) + pct(va[2]) : '–') + '</td><td>' + (vb ? kfmt(vb[1]) + pct(vb[2]) : '–') + '</td>' : '<td colspan="2" class="tc-na">Not counted</td>') + '</tr>';
+    }
+    if (rows) h += '<div class="tc-pl"><small>Per day, last 3 days, vs the 3 days before</small><table><tr><th></th><td>Views</td><td>Engagement</td></tr>' + rows + '</table></div>';
+  }
+  return h;
+}
+function creatorCard(r, foot = 'Select to open chart'){
   return '<div class="tc-h">' + avatar(r.name, 40, r.chw) + '<div style="min-width:0"><div class="tc-n">' + esc(r.name) + '</div><div class="tc-s">' + (r.young ? (r.back ? 'Back on the board since ' : 'New on the board since ') + dayf(r.since) + ', ' + hhmm(r.since) : r.cheap && r.chw >= 2 ? '<span class="tag">Cheap and rising</span>' : r.cheap ? 'Cold recent history' : 'Hot recent history') + '</div></div>' +
     '<div class="tc-r"><b>#' + r.rank + '</b><small>of ' + DATA.N + '</small></div></div>' +
-    '<div class="tc-g"><div><small>Move, ' + winLabel() + '</small>' + moveTxt(r.chw) + '</div><div><small>Last 4h</small>' + moveTxt(r.ch4) + '</div>' +
-    '<div><small>Stars, estimated</small><b>★' + r.stars + ' <span class="tc-a">avg #' + r.avg.toFixed(1) + '</span></b></div><div><small>Heat</small><b>' + (Math.abs(r.heat) < 0.05 ? '0.0' : (r.heat > 0 ? '+' : '') + r.heat.toFixed(1)) + '</b></div></div>' +
-    '<div class="tc-sp"><small>Rank, last 3 days</small>' + (spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N, 236, 34) || '<div class="tc-s">Not enough history yet</div>') + '</div>' +
-    '<div class="tc-f"><span>Select to open chart</span></div>';
+    '<div class="tc-g"><div><small>Move, ' + winLabel() + '</small>' + moveTxt(r.chw) + '</div><div><small>Last 4h</small>' + moveTxt(r.ch4) + '</div></div>' +
+    motionBits(r) +
+    '<div class="tc-sp"><small>Rank, last 3 days</small>' + (spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N, 262, 34) || '<div class="tc-s">Not enough history yet</div>') + '</div>' +
+    (foot ? '<div class="tc-f"><span>' + foot + '</span></div>' : '');
 }
+/* a creator who has left the board: what we last saw */
+function goneCard(r){
+  const q = r.p[r.p.length - 1];
+  return '<div class="tc-h">' + avatar(r.name, 40, null) + '<div style="min-width:0"><div class="tc-n">' + esc(r.name) + '</div><div class="tc-s">Left the leaderboard ' + dayf(r.goneT) + '</div></div>' +
+    (q ? '<div class="tc-r"><b>#' + q.r + '</b><small>last seen</small></div>' : '') + '</div>' +
+    (q && q.s != null ? '<div class="tc-g"><div><small>Last Motion Score</small><b>' + nf(q.s) + '</b></div><div><small>Last stars</small><b class="tc-st">★' + q.st + '</b></div></div>' : '');
+}
+const cardOf = id => { const r = DATA.rows.find(x => x.id === id); if (r) return creatorCard(r); const g = DATA.left.find(x => x.id === id); return g && g.p.length ? goneCard(g) : null; };
 function showTip(e, html){ tip.innerHTML = html; tip.style.display = 'block';
   const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10);
   tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
@@ -776,12 +823,14 @@ function moverLists(rows){
     rows.filter(r => !r.cheap && r.chw < 0).sort((a, b) => a.chw - b.chw).slice(0, 5)];
 }
 /* the 8 star bands along the bottom axis, as ranges of the x position */
-function starBands(n){
-  const b = [];
-  for (let g = 0; g < 8; g++){ const i0 = Math.ceil(g * n / 8), i1 = Math.ceil((g + 1) * n / 8) - 1; if (i1 >= i0) b.push({s: 8 - g, a: i0 + .5, z: i1 + 1.5}); }
-  return b;
+function starBands(rows){
+  const g = {};
+  for (const r of rows){ const b = g[r.stars] || (g[r.stars] = {s: r.stars, a: Infinity, z: -Infinity}); b.a = Math.min(b.a, r.xs - .5); b.z = Math.max(b.z, r.xs + .5); }
+  return Object.values(g).sort((a, b) => b.s - a.s);
 }
-const cheapEdge = n => Math.ceil(n / 2) + .5;
+/* the left edge of the 4-stars-or-fewer zone */
+const cheapEdge = rows => Math.max(.5, ...rows.filter(r => r.stars > 4).map(r => r.xs + .5));
+const starsWord = () => DATA && DATA.off ? 'Stars' : 'Estimated stars';
 const agoTxt = h => h + 'h ago';
 const dotCol = r => r.chw > 0 ? (r.cheap && r.chw >= 2 ? PINK : UP) : r.chw < 0 ? DOWN : FOG;
 function sLegend(){
@@ -804,9 +853,10 @@ function tick(){
 async function refreshLive(){
   tick.tried = Date.now();
   try {
-    const live = await (await fetch('https://leaderboard.motion.game/api/leaderboard')).json();
-    if (!live || !live.rows || SNAPS.some(s => s.asOf === live.asOf) || REPLAY) return;
-    addSnaps([{asOf: live.asOf, live: true, rows: live.rows.map(r => [r.id, r.name, r.position, r.delta, !!r.isNew])}]);
+    // new updates arrive as data files a minute or two after Motion posts them
+    const idx = await getJSON('data/index.json'), keys = Object.keys(idx.months).sort(), k = keys[keys.length - 1];
+    if (REPLAY || !k || idx.months[k].last <= SNAPS[SNAPS.length - 1].asOf) return;
+    IDX = idx; LOADED.delete(k); await loadMonths([k]); await loadCreators();
     render(); if (VIEW === 'charts') drawChart();
     toast('New leaderboard update');
   } catch(e) {}
@@ -847,7 +897,7 @@ function scatter(rows, N, fixedY, trails){
   const y = v => m.t + ih / 2 - v / ymax * ih / 2;
   SC = {x, y, ymax, small};
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
-  let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Scatter of creators: estimated stars against places moved">';
+  let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Scatter of creators: stars against places moved">';
   s += '<defs><linearGradient id="wedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d8f4" stop-opacity="0"/><stop offset="1" stop-color="#00d8f4" stop-opacity=".22"/></linearGradient>' +
        '<clipPath id="pc"><rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '"/></clipPath></defs>';
   // grid and ticks
@@ -858,13 +908,13 @@ function scatter(rows, N, fixedY, trails){
     s += T(m.l - 8, y(v) + 4, v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0', ' text-anchor="end"');
   }
   // star bands: every other band slightly lighter, a star label under each
-  for (const b of starBands(N)){
+  for (const b of starBands(rows)){
     if (b.s % 2) s += '<rect x="' + x(b.a) + '" y="' + m.t + '" width="' + (x(b.z) - x(b.a)) + '" height="' + ih + '" fill="#0f1738" fill-opacity=".55"/>';
     s += T((x(b.a) + x(b.z)) / 2, m.t + ih + 19, '★' + b.s, ' text-anchor="middle" font-weight="700" fill="' + (b.s <= 4 ? '#c9628a' : '#6f7da3') + '"');
   }
   s += '</g>';
   // the cheap-and-climbing zone: 4 stars or fewer
-  const zx = x(cheapEdge(N)), zw = x(N + .5) - zx, zh = y(0) - m.t;
+  const zx = x(cheapEdge(rows)), zw = x(N + .5) - zx, zh = y(0) - m.t;
   s += '<rect x="' + zx + '" y="' + m.t + '" width="' + zw + '" height="' + zh + '" fill="#ff3877" fill-opacity=".07" stroke="#ff3877" stroke-opacity=".45" stroke-dasharray="4 5"/>';
   s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#3a4577"/>';
   if (FIRSTPAINT) s += '<g clip-path="url(#pc)"><path class="sweep" style="transform-origin:' + x(N) + 'px ' + m.t + 'px" d="M' + x(N) + ' ' + m.t + ' L' + (x(N) - iw * 1.3) + ' ' + m.t + ' A' + (iw * 1.3) + ' ' + (iw * 1.3) + ' 0 0 0 ' + (x(N) - iw * 1.3 * Math.cos(.55)) + ' ' + (m.t + iw * 1.3 * Math.sin(.55)) + ' Z" fill="url(#wedge)"/></g>';
@@ -873,7 +923,7 @@ function scatter(rows, N, fixedY, trails){
   s += q(zx + 10, m.t + 20, 'start', 'Cheap and climbing', '#ff6b98', 700) + q(m.l + 10, m.t + 20, 'start', 'Popular and climbing', '#4a5a86') +
        q(m.l + 10, m.t + ih - 10, 'start', 'Popular and falling', '#4a5a86') + q(W - m.r - 10, m.t + ih - 10, 'end', 'Cheap and falling', '#4a5a86');
   // axis titles
-  s += T(m.l + iw / 2, Hh - 8, small ? 'Estimated stars: right is cheaper' : 'Estimated stars, from 14-day average rank: further right is cheaper', ' text-anchor="middle" font-size="12.5" fill="#8e9bb8"');
+  s += T(m.l + iw / 2, Hh - 8, small ? starsWord() + ': right is cheaper' : DATA.off ? "Motion's stars, from the last 14 days: further right is cheaper" : 'Estimated stars, from 14-day average rank: further right is cheaper', ' text-anchor="middle" font-size="12.5" fill="#8e9bb8"');
   s += T(0, 0, 'Places moved', ' transform="translate(' + (small ? 11 : 14) + ',' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" font-size="12.5" fill="#8e9bb8"');
   // trails: only for the creators in the three lists, so the plot stays readable
   if (trails && TRAILS){
@@ -1074,11 +1124,14 @@ function matrix(){
     body.getBoundingClientRect();
     for (const tr of moved){ tr.style.transition = 'transform .55s cubic-bezier(.25,.8,.25,1)'; tr.style.transform = ''; tr.addEventListener('transitionend', () => tr.classList.remove('moving'), {once: true}); }
   }
-  $('matrix').onmousemove = e => { const c = e.target.closest('td.cell'); if (!c || c.classList.contains('na')){ hideTip(); return; }
-    const d = c.dataset.d, n = DATA.names[c.dataset.id];
+  $('matrix').onmousemove = e => {
+    const nm = !e.target.closest('.pinb') && e.target.closest('td.c0[data-open]');
+    if (nm){ const html = cardOf(nm.dataset.open); if (html) showTip(e, html); else hideTip(); return; }
+    const c = e.target.closest('td.cell'); if (!c || c.classList.contains('na')){ hideTip(); return; }
+    const d = c.dataset.d, n = DATA.names[c.dataset.id], q = (DATA.pts[c.dataset.id] || []).find(x => x.t === +c.dataset.t);
     showTip(e, '<div class="tc-h">' + avatar(n, 36, d === '' ? null : +d) + '<div style="min-width:0"><div class="tc-n">' + esc(n) + '</div><div class="tc-s">' + dayf(+c.dataset.t) + ', ' + hhmm(+c.dataset.t) + '</div></div><div class="tc-r"><b>#' + c.dataset.r + '</b><small>of ' + c.dataset.n + '</small></div></div>' +
-      '<div class="tc-g" style="grid-template-columns:1fr"><div><small>Since the previous update</small>' + (d === '' ? '<b style="color:#8e9bb8">' + (c.dataset.g === '1' ? 'Back on the leaderboard' : 'First saved position') + '</b>' : moveTxt(+d)) + '</div></div>' +
-      ''); };
+      '<div class="tc-g"' + (q && q.s != null ? '' : ' style="grid-template-columns:1fr"') + '><div><small>Since the previous update</small>' + (d === '' ? '<b style="color:#8e9bb8">' + (c.dataset.g === '1' ? 'Back on the leaderboard' : 'First saved position') + '</b>' : moveTxt(+d)) + '</div>' +
+      (q && q.s != null ? '<div><small>Motion Score, stars</small><b>' + nf(q.s) + ' <span class="tc-st">★' + q.st + '</span></b></div>' : '') + '</div>'); };
   $('matrix').onmouseleave = hideTip;
 }
 $('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
@@ -1204,7 +1257,22 @@ function drawChart(){
       let lw = ''; if (m.low){ let lv = param && param.seriesData ? valAt(m.low, param) : null; if (!lv && !(param && param.time)) lv = m.lowLast; if (lv && lv.value != null){ const x = lv.value; lw = ' <em class="mv ' + (x > 0 ? 'up' : x < 0 ? 'down' : 'flat') + '" style="font-style:normal;font-size:13px">' + (x > 0 ? '+' : '') + (x % 1 ? x.toFixed(1) : x) + '</em>'; } }
       return '<span data-fid="' + m.id + '"><i style="background:' + m.col + '"></i>' + esc(m.name) + ' <b>' + (val == null ? '' : '#' + Math.round(val)) + '</b>' + lw + (m.gone ? ' <span class="lft" style="margin-left:2px">left the leaderboard</span>' : '') + '</span>'; }).join('');
   };
-  paint(null); TV.subscribeCrosshairMove(paint);
+  paint(null);
+  TV.subscribeCrosshairMove(param => { paint(param); lineTip(param); });
+  el.onmouseleave = () => { hideTip(); focusLine(null); };
+}
+/* hovering near a line: the creator's card, with rank, score and stars at that update */
+function lineTip(param){
+  if (!param || !param.point || !param.time || !TV){ hideTip(); return; }
+  let best = null, bd = 16;
+  MAIN.forEach((m, i) => { const v = valAt(m.ss, param); if (!v || v.value == null) return; const sr = m.ss.find(x => param.seriesData.get(x)); const y = sr && sr.priceToCoordinate(v.value); if (y == null) return; const d = Math.abs(y - param.point.y); if (d < bd){ bd = d; best = {m, i, v}; } });
+  if (!best){ hideTip(); if (MAIN.length > 1) focusLine(null); return; }
+  if (MAIN.length > 1) focusLine(best.i);
+  const t = param.time * 1000, q = (DATA.pts[best.m.id] || []).find(x => Math.abs(x.t - t) < 60e3), r = DATA.rows.find(x => x.id === best.m.id);
+  const at = '<div class="tc-g"><div><small>' + dayf(t) + ', ' + hhmm(t) + '</small><b>#' + Math.round(best.v.value) + '</b></div><div><small>Motion Score, stars</small><b>' + (q && q.s != null ? nf(q.s) + ' <span class="tc-st">★' + q.st + '</span>' : '–') + '</b></div></div>';
+  const card = r ? creatorCard(r, '') : cardOf(best.m.id) || '';
+  const box = $('tv').getBoundingClientRect();
+  showTip({clientX: box.left + param.point.x + 8, clientY: box.top + param.point.y + 8}, card.replace('<div class="tc-g">', at + '<div class="tc-g">'));
 }
 let CROSSINFO = '', FOCUS = null;
 /* hovering a creator in the legend or chips fades everyone else */
@@ -1306,19 +1374,19 @@ function radarCard(f){
     g.textAlign = 'right'; g.fillText(v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0', m.l - 12, Y(v));
   }
   g.textBaseline = 'alphabetic';
-  for (const b of starBands(N)){
+  for (const b of starBands(rows)){
     if (b.s % 2){ g.fillStyle = 'rgba(15,23,56,.55)'; g.fillRect(X(b.a), m.t, X(b.z) - X(b.a), ih); }
     g.textAlign = 'center'; fnt(g, 700, 15); g.fillStyle = b.s <= 4 ? '#c9628a' : '#6f7da3'; g.fillText('★' + b.s, (X(b.a) + X(b.z)) / 2, m.b + 26);
   }
   // the cheap-and-climbing zone: 4 stars or fewer
-  const zx = X(cheapEdge(N));
+  const zx = X(cheapEdge(rows));
   g.fillStyle = 'rgba(255,56,119,.08)'; g.fillRect(zx, m.t, m.r - zx, Y(0) - m.t);
   g.setLineDash([4, 5]); g.strokeStyle = 'rgba(255,56,119,.5)'; g.strokeRect(zx + .5, m.t + .5, m.r - zx - 1, Y(0) - m.t - 1); g.setLineDash([]);
   g.strokeStyle = '#3a4577'; g.beginPath(); g.moveTo(m.l, Math.round(Y(0)) + .5); g.lineTo(m.r, Math.round(Y(0)) + .5); g.stroke();
   const corner = (x, y, a, t, col, w) => { g.textAlign = a; fnt(g, w, 15); g.fillStyle = col; g.fillText(t, x, y); };
   corner(zx + 12, m.t + 24, 'left', 'Cheap and climbing', '#ff6b98', 700); corner(m.l + 12, m.t + 24, 'left', 'Popular and climbing', '#4a5a86', 600);
   corner(m.l + 12, m.b - 14, 'left', 'Popular and falling', '#4a5a86', 600); corner(m.r - 12, m.b - 14, 'right', 'Cheap and falling', '#4a5a86', 600);
-  g.textAlign = 'center'; fnt(g, 500, 14); g.fillStyle = '#8e9bb8'; g.fillText('Estimated stars, from 14-day average rank: further right is cheaper', m.l + iw / 2, m.b + 52);
+  g.textAlign = 'center'; fnt(g, 500, 14); g.fillStyle = '#8e9bb8'; g.fillText(DATA.off ? "Motion's stars, from the last 14 days: further right is cheaper" : 'Estimated stars, from 14-day average rank: further right is cheaper', m.l + iw / 2, m.b + 52);
   g.save(); g.translate(P.x + 22, m.t + ih / 2); g.rotate(-Math.PI / 2); g.fillText('Places moved', 0, 0); g.restore();
   // the named movers get a numbered marker on the plot, a row on the right and, with Trails on, their path
   const cheap = rows.filter(r => r.cheap && r.chw >= 2).sort((a, b) => b.chw - a.chw || b.heat - a.heat).slice(0, 3);
@@ -1625,9 +1693,9 @@ $('shotCopy').onclick = async () => {
 };
 $('shotShare').onclick = async () => { try { await navigator.share({files: [new File([SHOT.blob], SHOT.name, {type: 'image/png'})]}); } catch(e) {} };
 
-/* ---------- simulator: Motion's lineup rules, with estimated scores ---------- */
+/* ---------- simulator: Motion's lineup rules, scored with Motion's leaderboard score ---------- */
 /* Motion: 5 different Creators, total stars within the cap (32), Lineup Score = sum of Motion Score x card Score Boost, #1 earns 1,000.
-   We only see ranks, so each update's points are estimated from rank, and stars (1-8) from the 14-day average rank, split into 8 equal groups. */
+   Each update's points are the Motion Score it carries (older updates without one fall back to an estimate from rank), and stars are Motion's own. */
 const SIM_PICKS = 5, STAR_CAP = 32, SIM_KEEP = 8, SIM_RUNS = 5000, SCORE_COL = '#00d8f4';
 const RARITY = [['Common', 1], ['Rare', 1.5], ['Epic', 2], ['Legendary', 2.5]];
 let SIMRK = null, SIMRK_KEY = '', SIMF = {}, SEEN0 = null, LINEUPS = [];
@@ -1636,7 +1704,6 @@ try { LINEUPS = JSON.parse(localStorage.getItem('mr-lineups2') || '[]').filter(L
 try { const d = JSON.parse(localStorage.getItem('mr-draft2') || 'null'); if (d) Object.assign(DRAFT, {picks: d.picks || [], boost: d.boost || {}, start: d.start || 'now', f: d.f || 'rank'}); } catch(e) {}
 const saveLineups = () => { try { localStorage.setItem('mr-lineups2', JSON.stringify(LINEUPS)); } catch(e) {} };
 const saveDraft = () => { try { localStorage.setItem('mr-draft2', JSON.stringify({picks: DRAFT.picks, boost: DRAFT.boost, start: DRAFT.start, f: DRAFT.f})); } catch(e) {} };
-const nf = v => Math.round(v).toLocaleString('en-US');
 const sg = v => v > 0 ? '+' + nf(v) : v < 0 ? '−' + nf(-v) : '0';
 const sameT = (a, b) => Math.abs(a - b) < 60e3;
 const boostOf = i => RARITY[i || 0][1];
@@ -1646,13 +1713,13 @@ function simRanks(){
   const last = SNAPS[SNAPS.length - 1], key = SNAPS.length + '|' + last.asOf + '|' + !!last.live;
   if (key !== SIMRK_KEY){
     SIMRK_KEY = key; SIMF = {};
-    SIMRK = SNAPS.map(s => { const m = new Map(); for (const r of s.rows) m.set(r[0], r[2]); return {t: Date.parse(s.asOf), asOf: s.asOf, N: s.rows.length, m}; });
+    SIMRK = SNAPS.map(s => { const m = new Map(), sc = new Map(); for (const r of s.rows){ m.set(r[0], r[2]); if (r[5] != null) sc.set(r[0], r[5]); } return {t: Date.parse(s.asOf), asOf: s.asOf, N: s.rows.length, m, sc}; });
   }
   return SIMRK;
 }
 const rankAt = (s, id) => s.m.has(id) ? s.m.get(id) : s.N + 1;
-/* estimated points at one update: #1 earns 1,000, the last place 0, off the board 0 */
-const ptsAt = (s, id) => s.m.has(id) && s.N > 1 ? 1000 * (s.N - s.m.get(id)) / (s.N - 1) : 0;
+/* points at one update: Motion's own score when we have it (#1 earns 1,000), otherwise estimated from rank (the last place 0). Off the board 0 */
+const ptsAt = (s, id) => s.sc.has(id) ? s.sc.get(id) : s.m.has(id) && s.N > 1 ? 1000 * (s.N - s.m.get(id)) / (s.N - 1) : 0;
 /* a pick's score over a stretch: the average of its points at every update after the lock */
 function winPts(i0, i1, id){ const R = simRanks(); if (i1 <= i0) return 0; let s = 0; for (let j = i0 + 1; j <= i1; j++) s += ptsAt(R[j], id); return s / (i1 - i0); }
 function startIdx(opt){
@@ -1668,9 +1735,7 @@ function simFrame(k){
   simRanks();
   if (!SIMF[k]){
     const w = WIN; WIN = 24; const F = build(k); WIN = w;
-    const ord = F.rows.slice().sort((a, b) => a.avg - b.avg || a.rank - b.rank), n = ord.length;
-    F.stars = new Map();
-    ord.forEach((r, i) => { r.stars = 8 - Math.floor(i * 8 / n); F.stars.set(r.id, r.stars); });
+    F.stars = new Map(F.rows.map(r => [r.id, r.stars]));   // Motion's stars at that update, or the estimate for older ones
     SIMF[k] = F;
   }
   return SIMF[k];
@@ -1853,7 +1918,7 @@ function lineupsUI(){
     if (!S) return '<div class="lu" data-lu="' + L.id + '">' + head + '<p class="sub">' + (ALL_LOADED ? 'The update this lineup started from is not in the saved history any more.' : 'Loading the history for this lineup.') + '</p></div>';
     const sk = SEEN0 && SEEN0[L.id] ? S.series.findIndex(p => sameT(p.t, Date.parse(SEEN0[L.id]))) : -1;
     const since = sk >= 0 && sk < S.series.length - 1 ? S.score - S.series[sk].s : null;
-    const left = '<div class="lu-s"><div class="lu-score"><b class="sc">' + nf(S.score) + '</b><span class="pts">estimated points</span>' +
+    const left = '<div class="lu-s"><div class="lu-score"><b class="sc">' + nf(S.score) + '</b><span class="pts">points</span>' +
       (since != null && Math.round(since) ? '<span class="tag ' + (since > 0 ? 'gain' : 'loss') + '">' + sg(since) + ' since your last visit</span>' : '') + '</div>' +
       (S.n ? '<div class="lu-st"><div><small>Random lineups beaten' + (S.boosted ? ', before boosts' : '') + '</small><b>' + S.pct + '%</b></div><div><small>Best possible lineup</small><b>' + nf(S.best.v) + '</b></div></div>' + scoreSvg(S.series)
         : '<p class="sub wait">Scoring starts with the next update. Come back after it lands to see how your picks did.</p>') + '</div>';
@@ -1882,7 +1947,7 @@ function lineupCard(L){
   cardHead(g, L.practice ? 'My Motion lineup, practice run' : 'My Motion lineup', uDay(tl) + ' to ' + uDay(t1) + ', ' + S.n + (S.n === 1 ? ' update' : ' updates'), t1);
   const P = {x: PAD, y: 246, w: 548, h: 568};
   cardPanel(g, P.x, P.y, P.w, P.h);
-  cardScoreBlock(g, P, 'Estimated score', S.score, 'points');
+  cardScoreBlock(g, P, 'Score', S.score, 'points');
   const box = (x, label, val) => { rr(g, x, P.y + 200, 226, 92, 14); g.fillStyle = '#121a3d'; g.fill(); fnt(g, 600, 15); g.fillStyle = FOG; g.textAlign = 'left'; g.fillText(label, x + 20, P.y + 232); fnt(g, 800, 32, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(val, x + 20, P.y + 274); };
   box(P.x + 36, 'Random lineups beaten', S.pct + '%'); box(P.x + 286, 'Best possible', nf(S.best.v));
   const m = {l: P.x + 84, r: P.x + P.w - 36, t: P.y + 336, b: P.y + P.h - 58}, iw = m.r - m.l, ih = m.b - m.t, hi = Math.max(100, ...se.map(p => p.s)) * 1.1;
@@ -1971,7 +2036,7 @@ function rwIntro(){
     '<ol class="rw-steps"><li><b class="n">1</b><div><b>See the board</b><span>at a past update. The date stays hidden until the round ends.</span></div></li>' +
     '<li><b class="n">2</b><div><b>Pick 5 within ' + STAR_CAP + ' stars</b><span>in ' + RW_SECS + ' seconds, like a Motion lineup. Stars run from 1 to 8, so you can\'t take everyone at the top.</span></div></li>' +
     '<li><b class="n">3</b><div><b>Watch the next 24 hours</b><span>race by. At every update #1 earns 1,000 points and lower ranks earn less. Your score is your picks\' average.</span></div></li></ol></div>' +
-    '<p class="note">Based on Motion\'s official rules: five different Creators, a star cap, #1 earns 1,000. Motion scores real social engagement and doesn\'t publish its full formula, so the points here are estimated from rank and the stars from each Creator\'s 14-day average rank.</p>';
+    '<p class="note">Based on Motion\'s official rules: five different Creators, a star cap, #1 earns 1,000. Points are Motion\'s leaderboard score at each update, which covers the last 7 days, and the stars are Motion\'s own.</p>';
   $('rwDaily').onclick = () => rwStart(true);
   $('rwRand').onclick = () => rwStart(false);
 }
@@ -2074,7 +2139,7 @@ function rwRaceUI(done){
   const heads = P.map(p => '<g class="rw-head" id="rwH' + p.i + '" transform="translate(' + X(t0).toFixed(1) + ',' + Y(p.pv[0]).toFixed(1) + ')"><circle r="16" fill="' + p.col + '" stroke="#0b1029" stroke-width="3"/><text y="5" text-anchor="middle" font-size="11" font-weight="800" fill="#050812">' + esc(initials(p.name)) + '</text></g>').join('');
   const side = P.map(p => '<div class="rr"><i style="background:' + p.col + '"></i><span class="nm">' + esc(p.name) + '<small id="rwR' + p.i + '">#' + p.r0 + ', ★' + p.st + '</small></span><b class="pts sc" id="rwP' + p.i + '">0</b></div>').join('');
   $('rwBox').innerHTML = rwTop('<div class="rw-time" id="rwT">' + (done ? '+24h' : '+0h') + '</div>') +
-    '<div class="race"><svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="Estimated points of your picks at each update over the next 24 hours"><defs><clipPath id="rwClip"><rect id="rwClipR" x="0" y="0" width="' + m.l + '" height="' + HH + '"/></clipPath></defs>' + g + lines + heads + '</svg>' +
+    '<div class="race"><svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="Points of your picks at each update over the next 24 hours"><defs><clipPath id="rwClip"><rect id="rwClipR" x="0" y="0" width="' + m.l + '" height="' + HH + '"/></clipPath></defs>' + g + lines + heads + '</svg>' +
     '<div class="race-side"><p class="sub">Your picks, average points so far</p>' + side + '<button class="btn sm skip" id="rwSkip"' + (done ? ' hidden' : '') + '>Skip</button></div></div><div id="rwRes"></div>';
   const paint = p => {
     const tt = t0 + p * T; let tot = 0;
@@ -2204,7 +2269,7 @@ function rewindCard(){
     g.textAlign = 'right'; fnt(g, 850, 26, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.textBaseline = 'middle'; g.fillText(nf(r.pts), Q.x + Q.w - 32, cy + 1); g.textBaseline = 'alphabetic';
   });
   cardFoot(g);
-  fnt(g, 500, 13); g.fillStyle = '#5d6a8c'; g.textAlign = 'left'; g.fillText('Points estimated from rank (#1 = 1,000); stars from 14-day average rank. Motion\'s own formula isn\'t public.', PAD, CH - 14);
+  fnt(g, 500, 13); g.fillStyle = '#5d6a8c'; g.textAlign = 'left'; g.fillText('Points are Motion\'s leaderboard score at each update (#1 = 1,000, last 7 days); stars are Motion\'s own.', PAD, CH - 14);
   return c;
 }
 function simMode(m){
