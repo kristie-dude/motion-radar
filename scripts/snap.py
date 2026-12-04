@@ -56,6 +56,8 @@ def check(d):
     if len(set(ids)) != len(ids) or not all(ids):
         return "missing or repeated creator ids"
     pos = sorted(r.get("position", 0) for r in rows)
+    if len(set(pos)) < len(pos) / 2:
+        return "most creators share a place (%d places for %d creators), so it isn't a real ranking" % (len(set(pos)), len(pos))
     # tied creators share a place; Motion has used both 1, 2, 2, 4 and 1, 2, 2, 3. Each place repeats the one before,
     # is one more than it, or is its own row number
     for k, p in enumerate(pos):
@@ -206,17 +208,21 @@ def add(index, as_of, rows, cache=None, src=None, replace=False):
 
 def load_index():
     idx = read(INDEX, None)
-    if idx is None:
-        idx = {"v": 2, "months": {}, "creators": {}}
-        for path in sorted(glob.glob(os.path.join(DATA, "[0-9][0-9][0-9][0-9]-[0-9][0-9].json"))):
-            m = read(path, {"snapshots": []})
-            for s in m["snapshots"]:
-                for i, *_ in s["rows"]:
-                    cid, name = m["ids"][i], m["names"][i]
-                    c = idx["creators"].setdefault(cid, {"n": name, "f": s["asOf"], "l": s["asOf"]})
-                    c["f"], c["l"] = min(c["f"], s["asOf"]), max(c["l"], s["asOf"])
-            if m["snapshots"]:
-                idx["months"][os.path.basename(path)[:7]] = {"first": m["snapshots"][0]["asOf"], "last": m["snapshots"][-1]["asOf"], "count": len(m["snapshots"])}
+    return idx if idx is not None else rebuild_index()
+
+
+def rebuild_index():
+    """The index built from the month files."""
+    idx = {"v": 2, "months": {}, "creators": {}}
+    for path in sorted(glob.glob(os.path.join(DATA, "[0-9][0-9][0-9][0-9]-[0-9][0-9].json"))):
+        m = read(path, {"snapshots": []})
+        for s in m["snapshots"]:
+            for i, *_ in s["rows"]:
+                cid, name = m["ids"][i], m["names"][i]
+                c = idx["creators"].setdefault(cid, {"n": name, "f": s["asOf"], "l": s["asOf"]})
+                c["f"], c["l"] = min(c["f"], s["asOf"]), max(c["l"], s["asOf"])
+        if m["snapshots"]:
+            idx["months"][os.path.basename(path)[:7]] = {"first": m["snapshots"][0]["asOf"], "last": m["snapshots"][-1]["asOf"], "count": len(m["snapshots"])}
     return idx
 
 
@@ -251,9 +257,13 @@ def backfill(index):
     """Read every saved update again from the game's own leaderboard, so the whole history has
     Motion Score and stars and ranks exactly as the game showed them. Also fills gaps and reaches
     back past the first saved update. Only updates not yet read from the game are asked for."""
-    cache, have = {}, {}
+    cache, have, pruned = {}, {}, 0
     for path in sorted(glob.glob(os.path.join(DATA, "[0-9][0-9][0-9][0-9]-[0-9][0-9].json"))):
         cache[path] = m = read(path, {"ids": [], "names": [], "snapshots": []})
+        # drop updates where nearly everyone shares a place (the game's placeholder board before launch)
+        keep = [s for s in m["snapshots"] if len({r[1] for r in s["rows"]}) >= len(s["rows"]) / 2]
+        pruned += len(m["snapshots"]) - len(keep)
+        m["snapshots"] = keep
         for s in m["snapshots"]:
             have[s["asOf"]] = s.get("src")
     if not have:
@@ -288,12 +298,18 @@ def backfill(index):
             time.sleep(0.5)
     except IOError as e:
         print("backfill stopped:", e)
-    if done:
+    if done or pruned:
         for path, m in cache.items():
             write(path, m)
+        if pruned:
+            # first-seen times and month ranges may have moved: build the index again from the month files
+            fresh = rebuild_index()
+            index.clear()
+            index.update(fresh)
         write(INDEX, index)
+        print("backfill: dropped %d placeholder updates" % pruned)
     print("backfill: %d updates read from the game (%d asked)" % (done, len(todo)))
-    return done
+    return done + pruned
 
 
 def metric(x):
