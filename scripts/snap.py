@@ -83,13 +83,21 @@ def get(url, tries=3):
 
 def game(as_of=None):
     """The game's leaderboard, now or at an earlier update, in the shape save() expects. None if Motion has no such update."""
-    d = get(GAME + "?limit=500&offset=0" + ("&asOf=" + as_of if as_of else ""))
-    if d is None:
-        return None
+    res, off, first = [], 0, None
+    while True:   # Motion serves at most 200 creators a page
+        d = get(GAME + "?limit=200&offset=%d" % off + ("&asOf=" + as_of if as_of else ""))
+        if d is None:
+            return None
+        first = first or d
+        res += d.get("results") or []
+        nxt = (d.get("pagination") or {}).get("nextOffset")
+        if not nxt or nxt <= off:
+            break
+        off = nxt
     rows = [{"id": r.get("talentId"), "name": r.get("talentName"), "position": r.get("rank"),
              "delta": r.get("rankDelta") or 0, "isNew": r.get("previousRank") is None,
-             "score": r.get("score"), "stars": r.get("starScore"), "cov": r.get("coverageScore")} for r in d.get("results") or []]
-    return {"asOf": d.get("asOf"), "rows": rows, "src": "g", "total": (d.get("pagination") or {}).get("total")}
+             "score": r.get("score"), "stars": r.get("starScore"), "cov": r.get("coverageScore")} for r in res]
+    return {"asOf": first.get("asOf"), "rows": rows, "src": "g", "total": (first.get("pagination") or {}).get("total")}
 
 
 def problem(msg):
