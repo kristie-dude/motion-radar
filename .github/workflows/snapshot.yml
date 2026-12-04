@@ -19,7 +19,7 @@ jobs:
         run: |
           git config user.name "motion-radar-bot"
           git config user.email "actions@users.noreply.github.com"
-          WATCH_MIN=330 python3 scripts/snap.py
+          PYTHONUNBUFFERED=1 WATCH_MIN=330 python3 scripts/snap.py
       - name: Hand over to the next watcher
         if: ${{ !cancelled() }}
         env:
