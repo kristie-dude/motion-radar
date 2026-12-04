@@ -22,7 +22,7 @@ Files
                       3-day views and engagement per platform with the change against the 3 days before.
   data/history.json   the old single-file format; moved into month files and removed.
 """
-import datetime as dt, glob, json, os, subprocess, sys, time, urllib.error, urllib.request
+import datetime as dt, glob, gzip, json, os, subprocess, sys, time, urllib.error, urllib.request
 
 GAME = os.environ.get("SRC", "https://motion.game/api/analytics/leaderboards/global")
 SUMMARY = os.environ.get("SUMMARY_SRC", "https://motion.game/api/analytics/talents/%s/summary")
@@ -68,8 +68,16 @@ def get(url, tries=3):
     """JSON from url. None when the server says there is no such update (404)."""
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "motion-radar (github.com/kristie-dude/motion-radar)", "Accept": "application/json"})
-            return json.load(urllib.request.urlopen(req, timeout=30))
+            req = urllib.request.Request(url, headers={"User-Agent": "motion-radar (github.com/kristie-dude/motion-radar)", "Accept": "application/json", "Accept-Encoding": "gzip"})
+            resp = urllib.request.urlopen(req, timeout=30)
+            body = resp.read()
+            if resp.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
+                body = gzip.decompress(body)
+            try:
+                return json.loads(body)
+            except ValueError:
+                print("not JSON:", url.split("?")[0], resp.status, resp.headers.get("Content-Type"), resp.headers.get("Content-Encoding"), body[:160])
+                raise
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
