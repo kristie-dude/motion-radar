@@ -39,7 +39,6 @@ CHAIN = os.path.join(os.environ.get("DATA_DIR", "data"), "chain.json")
 CARD_NAMES = os.path.join(os.environ.get("DATA_DIR", "data"), "cards.json")
 T_SINGLE = "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62"
 T_BATCH = "0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb"
-T_TOURNAMENT = "0x038518b9bb7e748bcf6cce93f519891d1a5be4b7f1683f9efab6bfe8cdd13731"
 T_LINEUP = "0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4"
 T_PICK = "0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19"
 CARDS_FROM, LINEUPS_FROM = 20_000_000, 22_600_000
@@ -410,27 +409,23 @@ def chain(names, as_of):
             else:
                 c["players"] += v
                 c["w"].add(who)
-    # the latest tournament, and each wallet's latest lineup in it
-    tours = logs(LINEUPS, [T_TOURNAMENT], LINEUPS_FROM, head)
+    # lineup entries: topics are [event, lineup, tournament, wallet]; each pick names its lineup in topic 1.
+    # The current tournament is the one in the newest entry; each wallet counts once, with its latest lineup.
+    entries = logs(LINEUPS, [T_LINEUP], LINEUPS_FROM, head, 50_000)
     picks = {"n": 0, "c": {}}
-    if tours:
-        t = tours[-1]
-        # entries can come before the tournament's own event, and Fluent's RPC doesn't filter on the
-        # tournament topic, so read from a few days earlier and keep this tournament's entries here
-        start = max(LINEUPS_FROM, int(t["blockNumber"], 16) - 300_000)
-        entries = [e for e in logs(LINEUPS, [T_LINEUP], start, head, 50_000) if e["topics"][1] == t["topics"][1]]
-        chosen = logs(LINEUPS, [T_PICK], start, head, 50_000)
+    if entries:
+        key = lambda e: (int(e["blockNumber"], 16), int(e["logIndex"], 16))
+        tour = max(entries, key=key)["topics"][2]
         latest = {}
         for e in entries:
-            who, k = e["topics"][3], (int(e["blockNumber"], 16), int(e["logIndex"], 16))
-            if who not in latest or k > latest[who][0]:
-                latest[who] = (k, e["transactionHash"])
-        txs = {tx for _, tx in latest.values()}
-        for p in chosen:
-            if p["transactionHash"] in txs:
+            if e["topics"][2] == tour and (e["topics"][3] not in latest or key(e) > key(latest[e["topics"][3]])):
+                latest[e["topics"][3]] = e
+        ids = {e["topics"][1] for e in latest.values()}
+        for p in logs(LINEUPS, [T_PICK], LINEUPS_FROM, head, 50_000):
+            if p["topics"][1] in ids:
                 cid = talent_id(p["topics"][3])
                 picks["c"][cid] = picks["c"].get(cid, 0) + 1
-        picks.update({"n": len(latest), "tournament": t["topics"][1], "block": start})
+        picks.update({"n": len(latest), "tournament": tour})
     write(CHAIN, {"asOf": as_of, "block": head,
                   "cards": {cid: [c["total"], c["motion"], c["players"], len(c["w"])] for cid, c in cards.items()},
                   "lineups": picks})
