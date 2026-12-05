@@ -332,7 +332,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 @media(max-width:860px){.an-two{grid-template-columns:1fr}}
 .an-two h3{margin-bottom:12px}
 .an-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#1c2550;gap:2px}
-.an-stack i{display:block;height:100%;min-width:3px}
+.an-stack i{display:block;height:100%;min-width:8px;flex-shrink:0}
 .an-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;margin-top:14px;font-size:14px}
 .an-leg div{display:flex;align-items:center;gap:8px;min-width:0}
 .an-leg i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -3229,14 +3229,17 @@ function igMarket(g, t){
   igTitle(g, P.x + 32, P.y + 52, 'Rarity of cards with players', 'only ' + nf(L) + ' Legendary ' + (L === 1 ? 'card' : 'cards') + ' in players\' hands');
   const tot = A.rar.reduce((a, b) => a + b, 0) || 1, bx = P.x + 32, bw = P.w - 64, by = P.y + 120, p = igW(t, .5, 1.1);
   rr(g, bx, by, bw, 30, 15); g.fillStyle = '#151d42'; g.fill();
+  // every rarity that exists gets at least 18px, the 3px gaps come out of the bar, and the rest is shared by count, so the last segment always fits
+  const segs = A.rar.map((c, j) => [c, j]).filter(([c]) => c), GAP = 3, MIN = 18, room = bw - GAP * (segs.length - 1);
+  const small = segs.filter(([c]) => room * c / tot < MIN), bigTot = segs.filter(([c]) => room * c / tot >= MIN).reduce((a, [c]) => a + c, 0) || 1, bigRoom = room - MIN * small.length;
   g.save(); rr(g, bx, by, bw * p, 30, 15); g.clip(); let cx = bx;
-  A.rar.forEach((c, j) => { const w = Math.max(c ? 6 : 0, bw * c / tot); g.fillStyle = RCOL[j]; g.fillRect(cx, by, w, 30); cx += w + (c ? 3 : 0); }); g.restore();
+  segs.forEach(([c, j]) => { const w = room * c / tot < MIN ? MIN : bigRoom * c / bigTot; g.fillStyle = RCOL[j]; g.fillRect(cx, by, w, 30); cx += w + GAP; }); g.restore();
   RARITY.forEach((r, j) => {
     const colW = (P.w - 96) / 2, x = P.x + 32 + (j % 2) * (colW + 32), y = P.y + 206 + Math.floor(j / 2) * 56, a = igW(t, .9 + j * .08, .4);
     g.globalAlpha = a; rr(g, x, y - 16, 18, 18, 5); g.fillStyle = RCOL[j]; g.fill();
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 650, 22); g.fillStyle = TXT; g.fillText(r[0], x + 30, y); const nw = g.measureText(r[0]).width;
     fnt(g, 500, 17); g.fillStyle = FOG; g.fillText(r[1] + '×', x + 40 + nw, y);
-    g.textAlign = 'right'; fnt(g, 800, 26, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(A.rar[j] * igW(t, .9 + j * .08, 1)), x + colW - 66, y + 1);
+    g.textAlign = 'right'; fnt(g, 800, 24, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(A.rar[j] * igW(t, .9 + j * .08, 1)), x + colW - 62, y + 1);
     fnt(g, 500, 17); g.fillStyle = FOG; g.fillText((A.rar[j] / tot * 100).toFixed(1) + '%', x + colW, y); g.globalAlpha = 1;
   });
   // wallets by size
