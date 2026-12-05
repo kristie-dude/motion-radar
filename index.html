@@ -2136,7 +2136,7 @@ function bestLineups(rows, play){
   const own = hasMine(), mine = own ? rows.filter(r => MINE[r.id] != null) : [];
   const yours = own ? make(mine, id => MINE[id]) : [], board = make(rows, () => 0);
   if (yours.length) VBEST = yours.slice(0, 2).map((L, i) => Object.assign(L, {mine: true, title: i ? 'Runner-up from your cards' : 'Best from your cards'})).concat(board.slice(0, 1).map(L => Object.assign(L, {title: 'Best on the board, every card Common'})));
-  else VBEST = board.map((L, i) => Object.assign(L, {title: i ? 'Runner-up ' + i : 'Best lineup'}));
+  else VBEST = board.map((L, i) => Object.assign(L, {title: i ? 'Runner-up ' + i : 'Best lineup, every card Common'}));
   const meter = st => '<span class="vm" role="img" aria-label="' + st + ' of ' + STAR_CAP + ' stars">' + Array.from({length: STAR_CAP}, (_, k) => '<i' + (k < st ? ' class="on"' : '') + ' style="--k:' + k + '"></i>').join('') + '</span>';
   $('vbest').innerHTML = VBEST.map((L, i) => { const st = L.picks.reduce((a, p) => a + p.stars, 0);
     return '<div class="vl' + (i ? '' : ' lead') + '" style="--i:' + i + '"><div class="vl-h"><div><b>' + L.title + '</b><span class="vl-m">' + meter(st) + '<span>' + st + ' of ' + STAR_CAP + ' stars</span></span></div>' +
@@ -2147,7 +2147,7 @@ function bestLineups(rows, play){
   if (play) $('vbest').querySelectorAll('.sc').forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.v, 1100), 250 + i * 160));
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
   const nOwn = mine.length;
-  $('vbSub').textContent = (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.';
+  $('vbSub').textContent = (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
     ? 'Built only from creators you hold a card of, each counted at your rarest card: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), within ' + STAR_CAP + ' stars. Motion also limits the rarities one lineup may combine and has not published those limits, so check the lineup in the game before you lock it. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
@@ -2156,7 +2156,7 @@ function bestLineups(rows, play){
 /* a share image of one of the best lineups: five creator tiles, the total, and the stars used */
 function bestCard(L){
   const [c, g] = cardBase(), st = L.picks.reduce((a, p) => a + p.stars, 0);
-  cardHead(g, L.mine ? (L.title === 'Best from your cards' ? 'My best Motion lineup right now' : 'My runner-up Motion lineup') : L.title === 'Best lineup' ? 'Best Motion lineup right now' : L.title + ', Motion lineup', '5 creators, ' + st + ' of ' + STAR_CAP + ' stars, ' + (L.mine ? 'Motion Score × card Score Boost' : 'highest Motion Score'), DATA.tNow);
+  cardHead(g, L.mine ? (L.title === 'Best from your cards' ? 'My best Motion lineup right now' : 'My runner-up Motion lineup') : L.title === 'Best lineup, every card Common' ? 'Best Motion lineup right now' : L.title + ', Motion lineup', '5 creators, ' + st + ' of ' + STAR_CAP + ' stars, ' + (L.mine ? 'Motion Score × card Score Boost' : 'every card counted as Common (1×)'), DATA.tNow);
   const top = 262, gap = 20, tw = (CW - PAD * 2 - gap * 4) / 5, th = 400;
   L.picks.forEach((p, i) => {
     const x = PAD + i * (tw + gap), col = SERIES[i];
@@ -2167,10 +2167,10 @@ function bestCard(L){
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = TXT;
     let fs = 26; fnt(g, 750, fs, null, 'semi-expanded'); while (fs > 19 && g.measureText(p.name).width > tw - 36){ fs--; fnt(g, 750, fs, null, 'semi-expanded'); }
     g.fillText(fit(g, p.name, tw - 36), x + tw / 2, top + 182);
-    fnt(g, 600, 22); g.fillStyle = '#e0a92e'; g.fillText('★'.repeat(p.stars), x + tw / 2, top + (L.mine ? 210 : 216));
-    if (L.mine){ fnt(g, 750, 17); g.fillStyle = RCOL[p.bi]; g.fillText(RARITY[p.bi][0] + ' ' + RARITY[p.bi][1] + '×', x + tw / 2, top + 240); }
-    fnt(g, 850, 58, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts), x + tw / 2, top + (L.mine ? 304 : 296));
-    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(fit(g, L.mine ? 'Motion Score ' + nf(p.score) + ' × ' + RARITY[p.bi][1] : 'Motion Score, #' + p.rank + ' on the board', tw - 24), x + tw / 2, top + (L.mine ? 330 : 324));
+    fnt(g, 600, 22); g.fillStyle = '#e0a92e'; g.fillText('★'.repeat(p.stars), x + tw / 2, top + 210);
+    fnt(g, 750, 17); g.fillStyle = RCOL[p.bi]; g.fillText(RARITY[p.bi][0] + ' ' + RARITY[p.bi][1] + '×', x + tw / 2, top + 240);
+    fnt(g, 850, 58, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts), x + tw / 2, top + 304);
+    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(fit(g, L.mine ? 'Motion Score ' + nf(p.score) + ' × ' + RARITY[p.bi][1] : 'Motion Score, #' + p.rank + ' on the board', tw - 24), x + tw / 2, top + 330);
     const bw = tw - 64; rr(g, x + 32, top + 352, bw, 8, 4); g.fillStyle = '#1c2550'; g.fill();
     rr(g, x + 32, top + 352, Math.max(8, bw * Math.min(1, p.pts / (L.mine ? 2500 : 1000))), 8, 4); g.fillStyle = col; g.fill();
   });
@@ -2178,7 +2178,12 @@ function bestCard(L){
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Total', PAD + 34, by + 46);
   fnt(g, 850, 54, null, 'semi-expanded'); g.fillStyle = TXT; const tt = nf(L.v); g.fillText(tt, PAD + 34, by + 94);
   const tw2 = g.measureText(tt).width; fnt(g, 700, 30, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText('points', PAD + 46 + tw2, by + 92);
-  const mx = PAD + 520, mw = CW - PAD - 40 - mx, cell = mw / STAR_CAP;
+  const mx = L.mine ? PAD + 520 : PAD + 380, mw = L.mine ? CW - PAD - 40 - mx : 560, cell = mw / STAR_CAP;
+  if (!L.mine){   // an invitation to check your own cards, beside the stars
+    const ix = mx + mw + 64; g.strokeStyle = 'rgba(38,48,94,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(ix - 32, by + 24); g.lineTo(ix - 32, by + 88); g.stroke();
+    fnt(g, 750, 20); g.fillStyle = TXT; g.fillText(fit(g, 'Got Rare, Epic or Legendary cards?', CW - PAD - 30 - ix), ix, by + 44);
+    fnt(g, 500, 16); g.fillStyle = FOG; g.fillText(fit(g, 'Paste your wallet on Motion Radar to see', CW - PAD - 30 - ix), ix, by + 70); g.fillText(fit(g, 'your own best lineup with card boosts.', CW - PAD - 30 - ix), ix, by + 92);
+  }
   fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Stars used: ' + st + ' of ' + STAR_CAP, mx, by + 46);
   for (let k = 0; k < STAR_CAP; k++){ rr(g, mx + k * cell, by + 62, cell - 4, 28, 5); g.fillStyle = k < st ? (k < 16 ? '#00d8f4' : PINK) : '#1c2550'; g.fill(); }
   cardFoot(g);
