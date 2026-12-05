@@ -320,6 +320,113 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 #vwMsg.bad{color:#ff8fae}
 .rr{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.3px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
 .rr0{color:#9aa6c4}.rr1{color:#4da3ff}.rr2{color:#c084ff}.rr3{color:#ffc23d}
+/* analytics */
+.an-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media(max-width:600px){.an-kpi,.an-me{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.an-k b,.an-m b{font-size:24px}.an-k,.an-m{padding:12px 13px}.an-kpi .an-k:last-child:nth-child(odd){grid-column:span 2}}
+.an-k{border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px 15px;background:linear-gradient(180deg,rgba(20,28,70,.55),rgba(11,16,41,.3));min-width:0}
+.an-k small{display:block;color:var(--fog);font-size:13px;font-weight:600}
+.an-k b{display:block;font-size:30px;font-weight:850;font-stretch:115%;letter-spacing:-.01em;line-height:1.1;margin:5px 0 3px;font-variant-numeric:tabular-nums}
+.an-k span{display:block;color:var(--fog);font-size:12.5px;line-height:1.35}
+.an-k.hot{border-color:rgba(0,216,244,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(0,216,244,.12),rgba(11,16,41,.25) 60%)}
+.an-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
+@media(max-width:860px){.an-two{grid-template-columns:1fr}}
+.an-two h3{margin-bottom:12px}
+.an-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#1c2550;gap:2px}
+.an-stack i{display:block;height:100%;min-width:3px}
+.an-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;margin-top:14px;font-size:14px}
+.an-leg div{display:flex;align-items:center;gap:8px;min-width:0}
+.an-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.an-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.an-leg small{color:var(--fog);min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.an-hist{display:grid;gap:7px}
+.an-hist div{display:grid;grid-template-columns:72px minmax(0,1fr) 36px;align-items:center;gap:10px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.an-hist span{color:var(--fog)}
+.an-hist b{text-align:right}
+.an-hist em{display:block;height:12px;border-radius:4px;background:#151d42;overflow:hidden}
+.an-hist em i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#0aa5c2,#00d8f4);border-radius:4px}
+.an-hist .you span,.an-hist .you b{color:#ff8fb0}
+.an-hist .you em i{background:linear-gradient(90deg,#d42a63,var(--pink))}
+.an-hist .you span:after{content:' you';font-family:Caveat,cursive;font-weight:700;font-size:16px;color:var(--pink)}
+.an-wait{display:flex;align-items:center;gap:12px;color:var(--fog);font-size:14px;min-height:120px;justify-content:center;border:1px dashed var(--line);border-radius:16px}
+.an-wait i{width:10px;height:10px;border-radius:50%;background:var(--cyan);animation:blink 1.2s ease-in-out infinite}
+.an-wait.bad{color:#ff8fae}
+.an-wait.bad i{display:none}
+#anKpi:empty,#anRar:empty,#anDist:empty{min-height:120px}
+#anMsg{color:var(--fog);font-size:13px;flex-basis:100%}
+#anMsg.bad{color:#ff8fae}
+.an-me{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.an-m{border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px 16px;background:rgba(17,26,61,.6);min-width:0}
+.an-m small{display:block;color:var(--fog);font-size:13px;font-weight:600}
+.an-m b{display:block;font-size:28px;font-weight:850;font-stretch:115%;line-height:1.1;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.an-m b sup{font-size:14px;font-weight:650;color:var(--fog);vertical-align:8px;margin-left:6px;font-stretch:100%}
+.an-m span{display:block;color:var(--fog);font-size:12.5px;line-height:1.35}
+.an-m .pin{position:relative;height:6px;border-radius:3px;background:#151d42;margin:10px 0 8px}
+.an-m .pin i{position:absolute;top:0;bottom:0;left:0;width:var(--w);border-radius:3px;background:linear-gradient(90deg,#0aa5c2,#00d8f4)}
+.an-m .pin em{position:absolute;top:-4px;left:var(--w);width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:var(--text)}
+.an-m.yes b{color:var(--up)}
+.an-m.no b{color:#ff8fb0}
+.an-lu{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.an-lu .vc{cursor:pointer;flex:1;min-width:150px}
+.an-lu-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;flex-wrap:wrap}
+.an-lu-h b{font-size:15px;font-weight:700}
+.an-lu-h span{color:var(--fog);font-size:13px}
+.an-none{color:var(--fog);font-size:14px;max-width:70ch}
+.an-t td.c0,.an-t th.c0{text-align:left}
+.an-t td.c0{display:table-cell}
+.an-t tbody tr{cursor:default}
+.an-t .w{font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.an-t tr.you td{background:rgba(255,56,119,.1)}
+.an-t tr.you .w:after{content:'you';font-family:Caveat,cursive;font-size:17px;font-weight:700;color:var(--pink);margin-left:8px;letter-spacing:0}
+.an-t tr.gap td{color:var(--dim);text-align:center;padding:4px;border-top:1px dashed var(--line)}
+.an-t th.on{color:var(--text)}
+.an-mix{display:inline-flex;gap:10px;justify-content:flex-end}
+.an-mix span{min-width:16px;text-align:right;font-weight:650}
+.an-mix span.z{color:#2d3866;font-weight:500}
+.an-av{display:inline-flex;gap:4px;vertical-align:middle}
+.an-av .av{outline-offset:1px}
+.an-in{color:var(--up);font-weight:700}
+.an-out{color:var(--dim)}
+@media(max-width:700px){.an-t .hide-s{display:none}.an-leg{grid-template-columns:1fr}}
+/* six tabs don't fit a phone: the bar scrolls sideways, and the open tab is kept in view */
+.tabs{max-width:100%}
+.tabs .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tabs .seg::-webkit-scrollbar{display:none}
+.tabs .seg button{flex:none}
+@media(max-width:600px){.tabs .seg.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs .seg.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.tabs .seg.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}}
+#anSort{max-width:100%;overflow-x:auto;scrollbar-width:none}
+
+.an-cr{display:grid;gap:4px}
+.an-cr-r{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(60px,150px) 64px;align-items:center;gap:12px;padding:8px 8px;margin:0 -8px;border-radius:10px;cursor:pointer}
+.an-cr-r:hover,.an-cr-r:focus-visible{background:var(--raise);outline:none}
+.an-cr-r b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-cr-r small{display:block;color:var(--fog);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-cr-r em{display:block;height:10px;border-radius:5px;background:#151d42;overflow:hidden}
+.an-cr-r em i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,#0aa5c2,#00d8f4)}
+.an-cr.gap em i{background:linear-gradient(90deg,#d42a63,var(--pink))}
+.an-cr-r > span{text-align:right;font-variant-numeric:tabular-nums}
+.an-cr-r > span b{font-size:18px;font-weight:800}
+.an-cr-r > span small{font-size:11.5px}
+@media(max-width:600px){.an-cr-r{grid-template-columns:30px minmax(0,1fr) 54px}.an-cr-r em{display:none}}
+dialog#ig{margin:auto;border:1px solid #26305e;border-radius:20px;background:#0b1029;color:var(--text);padding:16px;width:min(1100px,94vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog#ig::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#igC{display:block;width:100%;height:auto;border-radius:12px}
+#igM{font-size:13px;align-self:center}
+.an-chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;padding:0 6px}
+.an-chk[hidden]{display:none}
+.an-chk input{accent-color:#00d8f4;width:16px;height:16px}
+/* one entrance when the numbers arrive: counters run, bars grow */
+.an-play .an-k,.an-play .an-m{animation:vUp .55s calc(var(--i,0) * 80ms) cubic-bezier(.2,.8,.3,1) backwards}
+.an-play .an-stack{animation:reveal 1.1s .35s cubic-bezier(.3,.7,.2,1) backwards}
+.an-play .an-leg div{animation:vFade .4s calc(.7s + var(--j,0) * 80ms) ease backwards}
+.an-play .an-hist em i,.an-play .an-cr em i{animation:vGrow 1s calc(.35s + var(--j,0) * 70ms) cubic-bezier(.2,.8,.3,1) backwards}
+.an-play .an-cr-r{animation:vUp .45s calc(.2s + var(--j,0) * 60ms) cubic-bezier(.2,.8,.3,1) backwards}
+.an-play .an-m .pin i{animation:vGrow 1.1s .45s cubic-bezier(.2,.8,.3,1) backwards}
+.an-play .an-m .pin em{animation:anSlide 1.1s .45s cubic-bezier(.2,.8,.3,1) backwards}
+.an-play .an-lu .vc{animation:vUp .5s calc(.45s + var(--j,0) * 80ms) cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes anSlide{from{left:0}}
+@media (prefers-reduced-motion: reduce){.an-play *{animation:none!important}}
 .vt select{background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:12.5px;color:var(--text)}
 .vt select.none{color:var(--fog)}
 .vts{max-height:620px;overflow:auto;width:100%;max-width:100%}
@@ -597,6 +704,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   <button role="tab" data-v="charts" aria-selected="false">Charts</button>
   <button role="tab" data-v="value" aria-selected="false">Value</button>
   <button role="tab" data-v="history" aria-selected="false">History</button>
+  <button role="tab" data-v="analytics" aria-selected="false">Analytics</button>
   <button role="tab" data-v="sim" aria-selected="false">Simulator</button>
 </div></nav>
 
@@ -695,6 +803,40 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   </article>
 </section>
 
+<section id="v-analytics" role="tabpanel" hidden>
+  <article class="panel">
+    <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, read live from Fluent.</p></div>
+      <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
+    <div id="anKpi" class="an-kpi"></div>
+    <div class="an-two">
+      <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
+      <div><h3>Cards per wallet</h3><div id="anDist"></div></div>
+    </div>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Where does a wallet stand?</h2><p class="sub">Paste a Fluent wallet to rank it against every wallet that holds Motion cards.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
+    <form class="vown" id="anForm" autocomplete="off">
+      <label for="anW">Wallet</label>
+      <input class="search" id="anW" placeholder="0x…" spellcheck="false" inputmode="text">
+      <button class="btn sm" type="submit" id="anGo">Rank it</button>
+      <button class="btn sm" type="button" id="anClr" hidden>Clear</button>
+      <span id="anMsg" role="status"></span>
+    </form>
+    <div id="anMe"></div>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
+    <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
+    <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
+      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best lineup</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
+    <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
+    <p class="note"><b>Best lineup</b> is the most points a wallet could field right now: 5 different creators within 32 stars, each counted as Motion Score times the boost of the rarest card the wallet holds of them (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×). It's a guide to how strong a wallet's cards are today, not Motion's tournament result. <b>Rarest cards</b> adds up every card's boost, so one Legendary counts as 2.5 Commons. <b>In the tournament</b> means the wallet has a lineup in the current tournament on Motion's lineup contract; picks are never shown. Cards listed by Motion itself are left out. Everything here is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
+  </article>
+</section>
+
 <section id="v-sim" role="tabpanel" hidden>
   <div class="seg smode" id="smode" aria-label="Game"><button data-m="rewind" class="on" aria-pressed="true">Motion Rewind, 5 min</button><button data-m="lineups" aria-pressed="false">Live lineups</button></div>
   <article class="panel" id="rwp"><div id="rwBox"></div></article>
@@ -724,10 +866,10 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 (function(){
   try {
     let h = decodeURIComponent(location.hash.slice(1));
-    if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && ['charts', 'history', 'sim', 'value'].includes(L.v)) h = L.v; }
-    const v = h.startsWith('charts') ? 'charts' : ['history', 'sim', 'value'].includes(h) ? h : 'radar';
+    if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && ['charts', 'history', 'sim', 'value', 'analytics'].includes(L.v)) h = L.v; }
+    const v = h.startsWith('charts') ? 'charts' : ['history', 'sim', 'value', 'analytics'].includes(h) ? h : 'radar';
     if (v === 'radar') return;
-    ['radar', 'charts', 'value', 'history', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
+    ['radar', 'charts', 'value', 'history', 'analytics', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
     document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   } catch(e) {}
 })();
@@ -740,6 +882,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <div id="itip" role="tooltip"></div>
 <dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
+<dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download GIF</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download GIF</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -2636,13 +2779,14 @@ let VIEW = 'radar';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
-  ['radar', 'charts', 'value', 'history', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['radar', 'charts', 'value', 'history', 'analytics', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
   if (v === 'history' && DATA) matrix();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); }
   if (v === 'sim') renderSim();
+  if (v === 'analytics') anOpen();
   remember();
 }
 function route(){
@@ -2651,7 +2795,7 @@ function route(){
   if (!h){
     let L = null; try { L = JSON.parse(localStorage.getItem('mr-last') || 'null'); } catch(e) {}
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
-    else if (L && (L.v === 'history' || L.v === 'sim' || L.v === 'value')){ h = L.v; history.replaceState(null, '', '#' + L.v); }
+    else if (L && (L.v === 'history' || L.v === 'sim' || L.v === 'value' || L.v === 'analytics')){ h = L.v; history.replaceState(null, '', '#' + L.v); }
   }
   if (h.startsWith('charts')){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
@@ -2660,7 +2804,7 @@ function route(){
     if (!ALL_LOADED && ids.some(id => !DATA.pts[id])){ loadAll().then(route); return; }
     if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, MAXSEL);
     show('charts');
-  } else show(h === 'history' || h === 'sim' || h === 'value' ? h : 'radar');
+  } else show(h === 'history' || h === 'sim' || h === 'value' || h === 'analytics' ? h : 'radar');
 }
 document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + v); show(v); });
 document.addEventListener('click', e => { if (e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); });
@@ -2838,6 +2982,404 @@ $('v-sim').addEventListener('click', e => {
 const candKeys = (attr, fn) => e => { const a = e.target.closest('[' + attr + ']'); if (a && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); fn(a.getAttribute(attr)); } };
 $('rwBox').addEventListener('keydown', candKeys('data-radd', id => RW && rwToggle(id)));
 $('cands').addEventListener('keydown', candKeys('data-sadd', simToggle));
+/* ---------- analytics: every Motion card and lineup, read live from Fluent in this browser; nothing is saved ---------- */
+const AN_LINEUPS = '0x9a9256355D69E0dB16771a8F34E5eA8cF52BA8E6', AN_MOTION = '0x6fd2705066f76c834814ce23018fd403cc95d0c9', AN_ZERO = '0x' + '0'.repeat(40);
+const AN_SINGLE = '0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62', AN_BATCH = '0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb';
+const AN_ENTRY = '0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4';
+const AN_FROM_CARDS = 20800000, AN_FROM_LINEUPS = 22600000, AN_STEP = 100000;   // Fluent answers at most 100,000 blocks per query
+const AN_BUCKETS = [[1, 6, '1 to 6'], [7, 7, '7'], [8, 15, '8 to 15'], [16, 30, '16 to 30'], [31, 60, '31 to 60'], [61, Infinity, '61 or more']], AN_GAPTOP = 25;
+let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'lineup', ANW = '';
+try { ANW = localStorage.getItem('mr-anw') || ''; } catch(e) {}
+const anHex = n => '0x' + n.toString(16);
+const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
+async function anRpc(method, params){
+  for (let a = 0; ; a++){
+    try {
+      const r = await fetch(FLUENT_RPC, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params})}).then(r => r.json());
+      if (r.error) throw new Error(r.error.message || 'rpc');
+      return r.result;
+    } catch(e){ if (a >= 3) throw e; await new Promise(r => setTimeout(r, 700 * (a + 1))); }
+  }
+}
+/* the logs in 100,000-block slices, 8 at a time */
+async function anLogs(address, topics, from, head){
+  const jobs = []; for (let a = from; a <= head; a += AN_STEP) jobs.push([a, Math.min(head, a + AN_STEP - 1)]);
+  const out = []; let i = 0;
+  await Promise.all(Array.from({length: Math.min(8, jobs.length)}, async () => { while (i < jobs.length){ const [a, b] = jobs[i++]; out.push(...await anRpc('eth_getLogs', [{address, topics, fromBlock: anHex(a), toBlock: anHex(b)}])); } }));
+  return out;
+}
+async function anFetch(){
+  const head = parseInt(await anRpc('eth_blockNumber', []), 16);
+  const [cards, entries, meta] = await Promise.all([
+    anLogs(CARDS_ADDR, [[AN_SINGLE, AN_BATCH]], AN_FROM_CARDS, head),
+    anLogs(AN_LINEUPS, [AN_ENTRY], AN_FROM_LINEUPS, head),
+    CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
+  CARDMETA = meta;
+  return {head, cards, entries, meta, at: Date.now()};
+}
+/* balances from every transfer, then each wallet's cards, rarity and best lineup */
+function anCompute(raw){
+  const W = d => { const h = d.slice(2), o = []; for (let i = 0; i < h.length; i += 64) o.push(BigInt('0x' + h.slice(i, i + 64))); return o; };
+  const bal = {}; let minted = 0, burned = 0;
+  for (const x of raw.cards){
+    const from = '0x' + x.topics[2].slice(26), to = '0x' + x.topics[3].slice(26), w = W(x.data); let pairs;
+    if (x.topics[0] === AN_SINGLE) pairs = [[w[0], w[1]]];
+    else { const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32, n = Number(w[o1]); pairs = []; for (let i = 0; i < n; i++) pairs.push([w[o1 + 1 + i], w[o2 + 1 + i]]); }
+    for (const [tok, v] of pairs){
+      const k = tok.toString(16).padStart(64, '0'), n = Number(v);
+      if (from === AN_ZERO) minted += n; if (to === AN_ZERO) burned += n;
+      const b = bal[to] || (bal[to] = {}); b[k] = (b[k] || 0) + n;
+      const c = bal[from] || (bal[from] = {}); c[k] = (c[k] || 0) - n;
+    }
+  }
+  // the current tournament is the one with the newest lineup; each wallet has one lineup in it
+  let tour = null, tb = -1; for (const e of raw.entries){ const b = parseInt(e.blockNumber, 16); if (b > tb){ tb = b; tour = e.topics[2]; } }
+  const tourEntries = raw.entries.filter(e => e.topics[2] === tour), entrants = new Set(tourEntries.map(e => '0x' + e.topics[3].slice(26)));
+  const byId = {}, nameId = {}; for (const r of DATA.rows) byId[r.id] = r; for (const id in DATA.names) nameId[DATA.names[id]] = id;
+  const wallets = [], rar = [0, 0, 0, 0], crowd = {}; let motionHeld = 0;
+  for (const w in bal){
+    if (w === AN_ZERO) continue;
+    let n = 0, power = 0; const mix = [0, 0, 0, 0], best = {}, per = {};
+    for (const k in bal[w]){
+      const v = bal[w][k], m = raw.meta[k]; if (v <= 0 || !m) continue;
+      const j = rarIdx(m[1]); n += v; mix[j] += v; power += v * RARITY[j][1];
+      const id = nameId[m[0]]; if (id){ per[id] = (per[id] || 0) + v; if (best[id] == null || j > best[id]) best[id] = j; }
+    }
+    if (!n) continue;
+    if (w === AN_MOTION){ motionHeld = n; continue; }
+    mix.forEach((c, j) => rar[j] += c);
+    for (const id in per){ const q = crowd[id] || (crowd[id] = {w: 0, c: 0}); q.w++; q.c += per[id]; }
+    const items = []; for (const id in best){ const r = byId[id]; if (r && r.stars && r.score != null) items.push({id, st: r.stars, v: r.score * RARITY[best[id]][1]}); }
+    const pick = bestPick(items, SIM_PICKS);
+    wallets.push({w, n, power, mix, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
+      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: best[id], r: byId[id]})) : [], entered: entrants.has(w)});
+  }
+  const held = wallets.reduce((a, x) => a + x.n, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
+  const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
+  const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
+  const holdersIn = wallets.filter(x => x.entered).length;
+  return {head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
+    entrants, tourEntries: tourEntries.length, holdersIn, crowd, byW: Object.fromEntries(wallets.map(x => [x.w, x]))};
+}
+const AN_KEYS = {lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
+function anRank(A, x, key){
+  const f = AN_KEYS[key], v = f(x), ahead = A.wallets.filter(y => f(y) > v).length, tied = A.wallets.filter(y => f(y) === v).length - 1, below = A.wallets.filter(y => f(y) < v).length;
+  return {v, rank: ahead + 1, tied, beat: A.wallets.length > 1 ? below / (A.wallets.length - 1) : 1};
+}
+/* the most-held creators, and the top scorers the fewest wallets hold */
+function anCrowd(A){
+  const rows = DATA.rows.filter(r => r.score != null && r.stars), it = r => ({r, w: (A.crowd[r.id] || {}).w || 0, c: (A.crowd[r.id] || {}).c || 0});
+  const held = rows.map(it).filter(x => x.w).sort((a, b) => b.w - a.w || b.c - a.c || b.r.score - a.r.score).slice(0, 5);
+  const gap = rows.slice().sort((a, b) => b.score - a.score).slice(0, AN_GAPTOP).map(it).sort((a, b) => a.w - b.w || b.r.score - a.r.score).slice(0, 5);
+  return {held, gap};
+}
+const AN_FMT = {int: v => nf(v), dec: v => v.toFixed(1), pct: v => Math.round(v) + '%', pow: v => (Math.round(v * 10) / 10).toLocaleString('en-US')};
+function anCount(root){ root.querySelectorAll('[data-cu]').forEach(el => countUp(el, +el.dataset.cu, 1100, AN_FMT[el.dataset.fmt || 'int'])); }
+function anPlay(el){ if (RM.matches) return; el.classList.remove('an-play'); void el.offsetWidth; el.classList.add('an-play'); anCount(el); clearTimeout(el.anH); el.anH = setTimeout(() => el.classList.remove('an-play'), 2600); }
+function anWait(txt, bad){ const h = '<div class="an-wait' + (bad ? ' bad' : '') + '"><i></i>' + txt + '</div>'; $('anKpi').innerHTML = h; $('anRar').innerHTML = ''; $('anDist').innerHTML = ''; }
+async function anOpen(force){
+  if (!DATA) return;
+  if (AN && !force){ anRender(true); return; }
+  if (ANBUSY) return ANBUSY;
+  if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
+  $('anRe').disabled = true;
+  ANBUSY = (async () => {
+    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'analytics') anRender(true); }
+    catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
+    $('anRe').disabled = false; ANBUSY = null;
+  })();
+  return ANBUSY;
+}
+function anRender(play){
+  const A = AN; if (!A) return;
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', N = A.wallets.length, me = ANW ? A.byW[ANW.toLowerCase()] : null;
+  $('anSub').textContent = 'Read live from Fluent at block ' + nf(A.head) + ', ' + dayf(A.at) + ' ' + hhmm(A.at) + '. Cards still listed by Motion are left out.';
+  let ki = 0; const K = (lab, v, fmt, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b data-cu="' + v + '" data-fmt="' + fmt + '">' + AN_FMT[fmt](v) + '</b><span>' + sub + '</span></div>';
+  $('anKpi').innerHTML =
+    K('Wallets with cards', N, 'int', 'hold at least one Motion card', true) +
+    K('Cards with players', A.held, 'int', nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned, ' + nf(A.motionHeld) + ' still listed by Motion') +
+    K('Cards per wallet', N ? A.held / N : 0, 'dec', 'on average; the middle wallet holds ' + (A.median % 1 ? A.median.toFixed(1) : A.median) + ', the biggest ' + nf(A.max)) +
+    K('Top 10 wallets', A.held ? A.top10 / A.held * 100 : 0, 'pct', 'of all cards with players') +
+    K('In the tournament', A.entrants.size, 'int', (A.entrants.size === 1 ? 'wallet has' : 'wallets have') + ' a lineup in the current tournament, ' + pct(A.holdersIn, N) + ' of card holders');
+  const tot = A.rar.reduce((a, b) => a + b, 0);
+  $('anRar').innerHTML = '<div class="an-stack" role="img" aria-label="' + RARITY.map((r, j) => A.rar[j] + ' ' + r[0]).join(', ') + '">' + A.rar.map((c, j) => c ? '<i style="flex:' + c + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</div>' +
+    '<div class="an-leg">' + RARITY.map((r, j) => '<div style="--j:' + j + '"><i style="background:' + RCOL[j] + '"></i>' + r[0] + ' <span class="sub">' + r[1] + '×</span><b data-cu="' + A.rar[j] + '">' + nf(A.rar[j]) + '</b><small>' + (tot ? (A.rar[j] / tot * 100).toFixed(1) : 0) + '%</small></div>').join('') + '</div>';
+  const B = AN_BUCKETS;
+  const cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
+  $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
+    '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
+  anCrowdUI(); anMe(); anTable();
+  $('anSaveM').disabled = $('anSaveC').disabled = false;
+  if (play) anPlay($('v-analytics'));
+}
+function anCrowdUI(){
+  const C = anCrowd(AN), mx = Math.max(1, ...C.held.map(x => x.w), ...C.gap.map(x => x.w));
+  const row = (x, i) => '<div class="an-cr-r" data-open="' + x.r.id + '" role="button" tabindex="0" style="--j:' + i + '">' + avatar(x.r.name, 30) +
+    '<div><b>' + esc(x.r.name) + '</b><small><span class="tc-st">★' + x.r.stars + '</span> Motion Score ' + nf(x.r.score) + ', rank #' + x.r.rank + '</small></div>' +
+    '<em><i style="--w:' + (x.w / mx * 100).toFixed(1) + '%"></i></em><span><b data-cu="' + x.w + '">' + nf(x.w) + '</b><small>' + (x.w === 1 ? 'wallet' : 'wallets') + '</small></span></div>';
+  $('anHeld').innerHTML = C.held.map(row).join('');
+  $('anGapL').innerHTML = C.gap.map(row).join(''); $('anGapL').classList.add('gap');
+  $('anGapH').textContent = 'Top ' + AN_GAPTOP + ' scores, fewest holders';
+}
+function anMe(play){
+  const A = AN, box = $('anMe'); if (ANW) $('anW').value = ANW; $('anClr').hidden = !ANW;
+  const xw = ANW && A.byW[ANW.toLowerCase()]; $('anSaveW').hidden = !(xw && xw.lineup);
+  if (!ANW){ box.innerHTML = ''; return; }
+  const w = ANW.toLowerCase(), x = A.byW[w], N = A.wallets.length;
+  if (!x){
+    box.innerHTML = '<p class="an-none">' + (A.entrants.has(w) ? 'This wallet has a lineup in the current tournament but holds no Motion cards right now.' : 'This wallet holds no Motion cards on Fluent and has no lineup in the current tournament. If you play Motion, check that you pasted the wallet your cards are in: the wallet you sign in with can be a different one.') + '</p>';
+    return;
+  }
+  const L = anRank(A, x, 'lineup'), C = anRank(A, x, 'cards'), P = anRank(A, x, 'power');
+  const tied = r => r.tied ? ', tied with ' + nf(r.tied) + (r.tied === 1 ? ' other' : ' others') : '';
+  let ti = 0; const T = (lab, big, of, r, sub, cls) => '<div class="an-m' + (cls ? ' ' + cls : '') + '" style="--i:' + (ti++) + '"><small>' + lab + '</small><b>' + big + (of ? '<sup>' + of + '</sup>' : '') + '</b>' +
+    (r ? '<div class="pin" role="img" aria-label="Better than ' + Math.round(r.beat * 100) + '% of wallets"><i style="--w:' + (r.beat * 100).toFixed(1) + '%"></i><em style="--w:' + (r.beat * 100).toFixed(1) + '%"></em></div>' : '') + '<span>' + sub + '</span></div>';
+  const ents = A.wallets.filter(y => y.entered).map(y => y.lineup), place = ents.filter(v => v > x.lineup).length + 1;
+  const mix = RARITY.map((r, j) => x.mix[j] ? nf(x.mix[j]) + ' ' + r[0] : '').filter(Boolean).join(', ');
+  box.innerHTML = '<div class="an-me">' +
+    T('Best lineup', x.lineup ? '<span data-cu="' + x.lineup + '">' + nf(x.lineup) + '</span>' : '–', x.lineup ? 'points' : '', x.lineup ? L : null, x.lineup ? '#' + L.rank + ' of ' + nf(N) + tied(L) + '. Better than ' + Math.round(L.beat * 100) + '% of wallets.' : 'A lineup needs 5 different creators; this wallet has cards of ' + x.creators + '.') +
+    T('Cards', '<span data-cu="' + x.n + '">' + nf(x.n) + '</span>', '', C, '#' + C.rank + ' of ' + nf(N) + tied(C) + '. ' + mix + '.') +
+    T('Rarity score', '<span data-cu="' + x.power + '" data-fmt="pow">' + AN_FMT.pow(x.power) + '</span>', '', P, '#' + P.rank + ' of ' + nf(N) + tied(P) + '. Every card adds its boost: Common 1, Rare 1.5, Epic 2, Legendary 2.5.') +
+    T('Current tournament', x.entered ? 'Entered' : 'Not entered', '', null, x.lineup ? (x.entered ? 'Its best lineup ranks #' + place + ' of ' + nf(ents.length) + ' entrants by these points.' : 'Its best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entrants by these points.') : 'Needs 5 different creators to enter.', x.entered ? 'yes' : 'no') +
+    '</div>' +
+    (x.picks.length ? '<div class="an-lu-h"><b>Its best lineup right now</b><span>' + x.picks.reduce((a, p) => a + p.r.stars, 0) + ' of ' + STAR_CAP + ' stars, ' + nf(x.lineup) + ' points</span></div><div class="an-lu">' +
+      x.picks.slice().sort((a, b) => b.r.score * RARITY[b.j][1] - a.r.score * RARITY[a.j][1]).map((p, k) => '<div class="vc" data-open="' + p.r.id + '" role="button" tabindex="0" style="--j:' + k + '">' + avatar(p.r.name, 34) +
+        '<div class="vc-b"><b>' + esc(p.r.name) + '</b><small><span class="tc-st">' + '★'.repeat(p.r.stars) + '</span>' + rarChip(p.j) + '</small><em>' + nf(p.r.score * RARITY[p.j][1]) + '<span>' + (p.j ? nf(p.r.score) + ' × ' + RARITY[p.j][1] : 'Motion Score') + '</span></em></div></div>').join('') + '</div>' : '');
+}
+function anTable(){
+  const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
+  const L = A.wallets.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
+  const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
+  const row = x => '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + rankOf(x) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
+    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="c0 hide-s"><span class="an-av" title="' + esc(x.picks.map(p => p.r.name + ' ' + RARITY[p.j][0]).join(', ')) + '">' + x.picks.map(p => avatar(p.r.name, 22)).join('') + '</span></td>' +
+    '<td>' + (x.entered ? '<span class="an-in">Yes</span>' : '<span class="an-out">No</span>') + '</td></tr>';
+  const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Best lineup', 'Its 5 creators', 'In the tournament'];
+  const on = {cards: 2, lineup: 4}[ANSORT];
+  let body = L.slice(0, top).map(row).join('');
+  const mi = L.findIndex(x => x.w === me);
+  if (mi >= top) body += '<tr class="gap"><td colspan="7">⋯</td></tr>' + row(L[mi]);
+  $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
+  $('anTSub').textContent = 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best lineup points', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus the wallet you ranked' : '') + '.';
+}
+$('anForm').onsubmit = e => {
+  e.preventDefault(); const v = $('anW').value.trim(), msg = $('anMsg'); msg.className = ''; msg.textContent = '';
+  if (!/^0x[0-9a-fA-F]{40}$/.test(v)){ msg.textContent = 'That is not a wallet address. It starts with 0x and is 42 characters long.'; msg.className = 'bad'; return; }
+  ANW = v; try { localStorage.setItem('mr-anw', v); } catch(e) {}
+  if (AN){ anRender(false); anPlay($('anMe')); } else anOpen();
+};
+$('anClr').onclick = () => { ANW = ''; try { localStorage.removeItem('mr-anw'); } catch(e) {} $('anMsg').textContent = ''; if (AN) anRender(false); else { $('anW').value = ''; $('anClr').hidden = true; } };
+$('anRe').onclick = () => anOpen(true);
+$('anSaveM').onclick = () => igOpen('market');
+$('anSaveC').onclick = () => igOpen('crowd');
+$('anSaveW').onclick = () => igOpen('wallet');
+$('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const t = e.target.closest('.an-cr-r'); if (t && e.key === ' '){ e.preventDefault(); openChart([t.dataset.open]); } });
+document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
+$('anW').value = ANW || MINEW; $('anClr').hidden = !ANW;
+/* the tab bar scrolls on phones: fade the side that has more, and keep the open tab in view */
+(() => {
+  const seg = document.querySelector('.tabs .seg');
+  const edges = () => { const m = seg.scrollWidth - seg.clientWidth; seg.classList.toggle('more-l', m > 1 && seg.scrollLeft > 2); seg.classList.toggle('more-r', m > 1 && seg.scrollLeft < m - 2); };
+  const keep = () => { const b = seg.querySelector('[aria-selected=true]'); if (b && seg.scrollWidth > seg.clientWidth){ const l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16 - seg.clientWidth; if (seg.scrollLeft > l) seg.scrollLeft = l; else if (seg.scrollLeft < r) seg.scrollLeft = r; } edges(); };
+  seg.addEventListener('scroll', edges, {passive: true}); addEventListener('resize', keep);
+  new MutationObserver(keep).observe(seg, {subtree: true, attributes: true, attributeFilter: ['aria-selected']}); keep();
+})();
+/* ---------- analytics infographics: drawn on the 1600 x 900 share canvas as a function of time, so one drawing gives the live preview, the PNG and the GIF ---------- */
+const IG_DUR = 2.8, IG_HOLD = 2500;
+const igE = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const igW = (t, a, d) => igE((t - a) / d);
+let IG = null, IGWALLET = false;
+function igHead(g, title, sub){
+  cardHead(g, title, sub, null);
+  sticker(g, uDay(AN.at), uHM(AN.at) + ' UTC, live from Fluent');
+}
+function igFoot(g){
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
+  fnt(g, 500, 15); g.fillStyle = '#5d6a8c'; g.textAlign = 'right'; g.fillText('Unofficial. Cards and lineups read from Fluent, Motion Score from the public leaderboard.', CW - PAD, CH - 40); g.textAlign = 'left';
+}
+function igBar(g, x, y, w, h, p, col){
+  rr(g, x, y, w, h, h / 2); g.fillStyle = '#151d42'; g.fill();
+  if (p > 0){ rr(g, x, y, Math.max(h, w * p), h, h / 2); g.fillStyle = col; g.fill(); }
+}
+function igTitle(g, x, y, t, sub){
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(t, x, y);
+  if (sub){ fnt(g, 700, 26, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText(sub, x, y + 32); }
+}
+/* the market: four counters, the rarity split and wallets by size */
+function igMarket(g, t){
+  const A = AN, N = A.wallets.length;
+  igHead(g, 'Motion cards right now', nf(N) + ' wallets hold ' + nf(A.held) + ' cards, read straight from the chain');
+  const K = [['Wallets with cards', N, nf, 'hold at least one card'], ['Cards with players', A.held, nf, nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned'],
+    ['In the tournament', A.entrants.size, nf, 'wallets with a lineup this week'], ['Top 10 wallets', N ? A.top10 / A.held * 100 : 0, v => Math.round(v) + '%', 'own this share of cards']];
+  const gap = 24, kw = (CW - PAD * 2 - gap * 3) / 4, ky = 258, kh = 196;
+  K.forEach(([lab, v, f, sub], i) => {
+    const x = PAD + i * (kw + gap), a = igW(t, i * .12, .5), e = igW(t, .1 + i * .12, 1.2);
+    g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 16);
+    cardPanel(g, x, ky, kw, kh);
+    if (!i){ g.save(); rr(g, x, ky, kw, kh, 22); g.clip(); g.fillStyle = '#00d8f4'; g.fillRect(x, ky, kw, 5); g.restore(); }
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 19); g.fillStyle = FOG; g.fillText(lab, x + 28, ky + 48);
+    fnt(g, 850, 84, null, 'semi-expanded'); g.fillStyle = i ? TXT : '#00d8f4'; g.fillText(f(v * e), x + 24, ky + 136);
+    fnt(g, 500, 17); g.fillStyle = FOG; g.fillText(sub, x + 28, ky + 172);
+    g.restore();
+  });
+  // rarity split
+  const P = {x: PAD, y: 482, w: 720, h: 320};
+  cardPanel(g, P.x, P.y, P.w, P.h);
+  const L = A.rar[3];
+  igTitle(g, P.x + 32, P.y + 52, 'Rarity of cards with players', 'only ' + nf(L) + ' Legendary ' + (L === 1 ? 'card' : 'cards') + ' in players\' hands');
+  const tot = A.rar.reduce((a, b) => a + b, 0) || 1, bx = P.x + 32, bw = P.w - 64, by = P.y + 120, p = igW(t, .5, 1.1);
+  rr(g, bx, by, bw, 30, 15); g.fillStyle = '#151d42'; g.fill();
+  g.save(); rr(g, bx, by, bw * p, 30, 15); g.clip(); let cx = bx;
+  A.rar.forEach((c, j) => { const w = Math.max(c ? 6 : 0, bw * c / tot); g.fillStyle = RCOL[j]; g.fillRect(cx, by, w, 30); cx += w + (c ? 3 : 0); }); g.restore();
+  RARITY.forEach((r, j) => {
+    const colW = (P.w - 96) / 2, x = P.x + 32 + (j % 2) * (colW + 32), y = P.y + 206 + Math.floor(j / 2) * 56, a = igW(t, .9 + j * .08, .4);
+    g.globalAlpha = a; rr(g, x, y - 16, 18, 18, 5); g.fillStyle = RCOL[j]; g.fill();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 650, 22); g.fillStyle = TXT; g.fillText(r[0], x + 30, y); const nw = g.measureText(r[0]).width;
+    fnt(g, 500, 17); g.fillStyle = FOG; g.fillText(r[1] + '×', x + 40 + nw, y);
+    g.textAlign = 'right'; fnt(g, 800, 26, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(A.rar[j] * igW(t, .9 + j * .08, 1)), x + colW - 66, y + 1);
+    fnt(g, 500, 17); g.fillStyle = FOG; g.fillText((A.rar[j] / tot * 100).toFixed(1) + '%', x + colW, y); g.globalAlpha = 1;
+  });
+  // wallets by size
+  const Q = {x: PAD + 744, y: 482, w: CW - PAD * 2 - 744, h: 320};
+  cardPanel(g, Q.x, Q.y, Q.w, Q.h);
+  igTitle(g, Q.x + 32, Q.y + 52, 'Wallets by how many cards they hold', 'most hold one starter pack of 7');
+  const B = AN_BUCKETS, cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
+  B.forEach(([a, b, lab], i) => {
+    const y = Q.y + 112 + i * 33, q = igW(t, .6 + i * .09, .9);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 600, 17); g.fillStyle = FOG; g.fillText(lab, Q.x + 32, y + 9);
+    igBar(g, Q.x + 140, y, Q.w - 140 - 90, 18, cnt[i] / mx * q, '#00d8f4');
+    g.textAlign = 'right'; fnt(g, 800, 20); g.fillStyle = TXT; g.fillText(nf(cnt[i] * q), Q.x + Q.w - 32, y + 10);
+  });
+  g.textBaseline = 'alphabetic'; igFoot(g);
+}
+/* one wallet: best lineup, its rank, the five cards in it */
+function igWallet(g, t){
+  const A = AN, x = A.byW[ANW.toLowerCase()], N = A.wallets.length, R = anRank(A, x, 'lineup'), C = anRank(A, x, 'cards'), P2 = anRank(A, x, 'power');
+  igHead(g, 'Where my Motion cards stand', 'best lineup from my ' + nf(x.n) + (x.n === 1 ? ' card' : ' cards') + ', against all ' + nf(N) + ' card holders' + (IGWALLET ? ', wallet ' + anShort(x.w) : ''));
+  const P = {x: PAD, y: 250, w: 640, h: 560};
+  cardPanel(g, P.x, P.y, P.w, P.h);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 20); g.fillStyle = FOG; g.fillText('Best lineup right now', P.x + 36, P.y + 54);
+  const fullW = measure(g, nf(x.lineup), 850, 132);
+  fnt(g, 850, 132, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(x.lineup * igW(t, .1, 1.3)), P.x + 30, P.y + 178);
+  fnt(g, 700, 36, 'Caveat, cursive'); g.fillStyle = TXT; g.fillText('points', P.x + 44 + fullW, P.y + 176);
+  const a = igW(t, .9, .5);
+  g.globalAlpha = a; fnt(g, 800, 46, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText('#' + R.rank + ' of ' + nf(N), P.x + 36, P.y + 262);
+  const rw = g.measureText('#' + R.rank + ' of ' + nf(N)).width;
+  fnt(g, 500, 20); g.fillStyle = FOG; g.fillText('card holders' + (R.tied ? ', tied with ' + R.tied : ''), P.x + 48 + rw, P.y + 262);
+  g.globalAlpha = 1;
+  const mx = P.x + 36, mw = P.w - 72, my = P.y + 296, bp = R.beat * igW(t, 1, 1.1);
+  igBar(g, mx, my, mw, 14, bp, SCORE_COL);
+  g.fillStyle = TXT; rr(g, mx + mw * bp - 2, my - 6, 4, 26, 2); g.fill();
+  g.globalAlpha = a; fnt(g, 600, 20); g.fillStyle = FOG; g.fillText('Better than ' + Math.round(R.beat * 100 * igW(t, 1, 1.1)) + '% of wallets', mx, my + 50); g.globalAlpha = 1;
+  // three small boxes
+  const ents = A.wallets.filter(y => y.entered).map(y => y.lineup), place = ents.filter(v => v > x.lineup).length + 1;
+  const boxes = [['Cards', nf(x.n), '#' + C.rank + ' of ' + nf(N), TXT], ['Rarity score', (Math.round(x.power * 10) / 10).toLocaleString('en-US'), '#' + P2.rank + ' of ' + nf(N), TXT],
+    ['Tournament', x.entered ? 'Entered' : 'Not yet', x.entered ? '#' + place + ' of ' + nf(ents.length) + ' entrants' : 'would be #' + place + ' of ' + nf(ents.length + 1), x.entered ? UP : '#ff8fb0']];
+  const bw = (P.w - 72 - 24) / 3;
+  boxes.forEach(([lab, v, sub, col], i) => {
+    const bx = P.x + 36 + i * (bw + 12), by = P.y + 400, q = igW(t, 1.3 + i * .12, .5);
+    g.globalAlpha = q; rr(g, bx, by + (1 - q) * 12, bw, 124, 14); g.fillStyle = '#121a3d'; g.fill();
+    fnt(g, 600, 16); g.fillStyle = FOG; g.textAlign = 'left'; g.fillText(lab, bx + 18, by + 34);
+    fnt(g, 800, i === 2 ? 30 : 38, null, 'semi-expanded'); g.fillStyle = col; g.fillText(v, bx + 16, by + 80);
+    fnt(g, 500, 15); g.fillStyle = FOG; g.fillText(fit(g, sub, bw - 30), bx + 18, by + 108); g.globalAlpha = 1;
+  });
+  // the five cards
+  const Q = {x: PAD + 664, y: 250, w: CW - PAD * 2 - 664, h: 560}, picks = x.picks.map(p => Object.assign({pts: p.r.score * RARITY[p.j][1]}, p)).sort((a, b) => b.pts - a.pts);
+  cardPanel(g, Q.x, Q.y, Q.w, Q.h);
+  igTitle(g, Q.x + 32, Q.y + 52, 'The five cards in it', picks.reduce((s, p) => s + p.r.stars, 0) + ' of ' + STAR_CAP + ' stars, Motion Score times rarity boost');
+  const top = Math.max(...picks.map(p => p.pts), 1), rowH = 86;
+  picks.forEach((p, i) => {
+    const y = Q.y + 116 + i * rowH, cy = y + rowH / 2, q = igW(t, .4 + i * .14, .5), w = igW(t, .5 + i * .14, 1);
+    g.globalAlpha = q;
+    if (i){ g.strokeStyle = '#151d42'; g.lineWidth = 1; g.beginPath(); g.moveTo(Q.x + 32, y + .5); g.lineTo(Q.x + Q.w - 32, y + .5); g.stroke(); }
+    cardAvatar(g, p.r.name, Q.x + 60 - (1 - q) * 20, cy, 26);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 700, 23); g.fillStyle = TXT; g.fillText(fit(g, p.r.name, 270), Q.x + 108, cy - 13);
+    fnt(g, 600, 16); g.fillStyle = '#c98500'; const ss = '★' + p.r.stars + '   '; g.fillText(ss, Q.x + 108, cy + 15);
+    g.fillStyle = RCOL[p.j]; g.fillText(RARITY[p.j][0] + ' ' + RARITY[p.j][1] + '×', Q.x + 108 + g.measureText(ss).width, cy + 15);
+    igBar(g, Q.x + 400, cy - 7, Q.w - 400 - 170, 14, p.pts / top * w, RCOL[p.j] === RCOL[0] ? '#00d8f4' : RCOL[p.j]);
+    g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts * w), Q.x + Q.w - 32, cy + 1);
+    g.globalAlpha = 1;
+  });
+  g.textBaseline = 'alphabetic'; igFoot(g);
+}
+function measure(g, s, w, px){ fnt(g, w, px, null, 'semi-expanded'); const m = g.measureText(s).width; return m; }
+/* who players hold against who scores */
+function igCrowd(g, t){
+  const A = AN, C = anCrowd(A), N = A.wallets.length;
+  igHead(g, 'Who players hold, and who they miss', 'most-held creators against top scorers that few wallets hold');
+  const col = (P, title, sub, list, valFn, barFn, colr, delay) => {
+    cardPanel(g, P.x, P.y, P.w, P.h); igTitle(g, P.x + 32, P.y + 52, title, sub);
+    list.forEach((it, i) => {
+      const y = P.y + 116 + i * 88, cy = y + 44, q = igW(t, delay + i * .13, .5), w = igW(t, delay + .1 + i * .13, 1);
+      g.globalAlpha = q;
+      if (i){ g.strokeStyle = '#151d42'; g.lineWidth = 1; g.beginPath(); g.moveTo(P.x + 32, y + .5); g.lineTo(P.x + P.w - 32, y + .5); g.stroke(); }
+      cardAvatar(g, it.r.name, P.x + 60, cy, 26);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 700, 23); g.fillStyle = TXT; g.fillText(fit(g, it.r.name, 250), P.x + 108, cy - 13);
+      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('★' + it.r.stars + '   Motion Score ' + nf(it.r.score) + ', rank #' + it.r.rank, P.x + 108, cy + 15);
+      igBar(g, P.x + 400, cy - 7, P.w - 400 - 150, 14, barFn(it) * w, colr);
+      g.textAlign = 'right'; fnt(g, 850, 28, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(valFn(it, w), P.x + P.w - 32, cy - 6);
+      fnt(g, 500, 14); g.fillStyle = FOG; g.fillText(it.w === 1 ? 'wallet' : 'wallets', P.x + P.w - 32, cy + 18);
+      g.globalAlpha = 1;
+    });
+  };
+  const hw = (CW - PAD * 2 - 24) / 2, mxH = Math.max(1, ...C.held.map(x => x.w)), mxG = Math.max(1, ...C.gap.map(x => x.w), ...C.held.map(x => x.w));
+  col({x: PAD, y: 250, w: hw, h: 560}, 'Held by the most wallets', 'the crowd\'s favourites', C.held, (it, w) => nf(it.w * w), it => it.w / mxH, '#00d8f4', .2);
+  col({x: PAD + hw + 24, y: 250, w: hw, h: 560}, 'Top ' + AN_GAPTOP + ' scores, fewest holders', 'scoring well, still rare in wallets', C.gap, (it, w) => nf(it.w * w), it => it.w / mxG, PINK, .5);
+  g.textBaseline = 'alphabetic'; igFoot(g);
+}
+const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss']};
+function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
+async function igOpen(kind){
+  if (!AN) return;
+  if (kind === 'wallet' && !(ANW && AN.byW[ANW.toLowerCase()] && AN.byW[ANW.toLowerCase()].lineup)) return;
+  await cardFonts();
+  IG = {kind, t0: performance.now(), raf: 0};
+  $('igWw').hidden = kind !== 'wallet'; $('igWallet').checked = IGWALLET; $('igM').textContent = '';
+  $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
+  $('ig').showModal(); igLoop();
+}
+function igLoop(){
+  if (!IG || !$('ig').open) return;
+  const t = RM.matches ? IG_DUR : (performance.now() - IG.t0) / 1000;
+  igPaint($('igC'), 1, Math.min(t, IG_DUR));
+  if (t < IG_DUR) IG.raf = requestAnimationFrame(igLoop);
+}
+function igName(ext){ return 'motion-radar-' + IG.kind + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
+function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+$('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
+$('igX').onclick = () => $('ig').close();
+$('ig').addEventListener('click', e => { if (e.target === $('ig')) $('ig').close(); });
+$('ig').addEventListener('close', () => { if (IG) cancelAnimationFrame(IG.raf); });
+$('igWallet').onchange = e => { IGWALLET = e.target.checked; if (IG){ cancelAnimationFrame(IG.raf); igPaint($('igC'), 1, IG_DUR); } };
+$('igP').onclick = async () => {
+  if (!IG) return;
+  const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS; igPaint(c, CS, IG_DUR);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  if (!blob){ $('igM').textContent = 'Could not make the image.'; return; }
+  igDownload(blob, igName('png')); $('igM').textContent = 'PNG saved';
+};
+/* GIF: 960 x 540 at 15 frames a second, one shared palette, the last frame held so the numbers can be read */
+$('igG').onclick = async () => {
+  if (!IG || IG.busy) return;
+  IG.busy = true; const btn = $('igG'); btn.disabled = true; $('igM').textContent = 'Making GIF…';
+  try {
+    const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
+    const sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(IG_DUR * fps);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const grab = k => igPaint(c, sc, IG_DUR * k / n).getImageData(0, 0, W, H).data;
+    const smp = [n >> 1, n].map(grab), all = new Uint8ClampedArray(smp[0].length * 2); smp.forEach((d, i) => all.set(d, i * d.length));
+    const palette = quantize(all, 256), enc = GIFEncoder();
+    for (let k = 0; k <= n; k++){
+      enc.writeFrame(applyPalette(grab(k), palette), W, H, k ? {delay: k === n ? IG_HOLD : Math.round(1000 / fps)} : {palette, delay: Math.round(1000 / fps), repeat: 0});
+      if (k % 4 === 0){ $('igM').textContent = 'Making GIF… ' + Math.round(k / n * 100) + '%'; await new Promise(r => setTimeout(r)); }
+    }
+    enc.finish();
+    const blob = new Blob([enc.bytes()], {type: 'image/gif'});
+    igDownload(blob, igName('gif'));
+    $('igM').textContent = 'GIF saved, ' + (blob.size / 1048576).toFixed(1) + ' MB';
+  } catch(e){ $('igM').textContent = 'Could not make the GIF. Check your connection and try again.'; }
+  IG.busy = false; btn.disabled = false;
+};
 load();
 </script>
 </body>
