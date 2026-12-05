@@ -249,6 +249,9 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .tc-g + .tc-g{border-top:0}
 .tc-st{color:#e0a92e}
 .vchart{width:100%}
+#vchart:empty{min-height:440px}
+#scatter:empty{min-height:460px}
+@media(max-width:640px){#vchart:empty{min-height:360px}#scatter:empty{min-height:0;aspect-ratio:1/1.05}}
 .vchart svg{display:block;width:100%;height:auto}
 .vchart .hit{cursor:pointer;outline:none}
 .vchart .hit:focus-visible .dot{stroke:#00d8f4;stroke-width:3}
@@ -294,20 +297,20 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .vbar{display:inline-block;width:46px;height:6px;border-radius:3px;background:#1c2550;margin-right:8px;vertical-align:middle;overflow:hidden}
 .vbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#0aa5c2,#00d8f4);border-radius:3px}
 /* one entrance when the Value tab opens */
-#v-value.play .v-front{stroke-dasharray:1;stroke-dashoffset:1;animation:vDraw 1.2s .35s cubic-bezier(.6,0,.2,1) forwards}
-#v-value.play .v-area{opacity:0;animation:vFade .8s 1.1s ease forwards}
-#v-value.play .hit{opacity:0;animation:vPop .45s var(--d) cubic-bezier(.2,.9,.3,1.3) forwards;transform-box:fill-box;transform-origin:center}
-#v-value.play .v-lab{opacity:0;animation:vFade .5s 1.3s ease forwards}
-#v-value.play .vl{opacity:0;animation:vUp .6s calc(.15s + var(--i) * .14s) cubic-bezier(.2,.8,.3,1) forwards}
-#v-value.play .vc{opacity:0;animation:vUp .5s calc(.3s + var(--i) * .14s + var(--j) * .06s) cubic-bezier(.2,.8,.3,1) forwards}
-#v-value.play .vc-s i,#v-value.play .vbar i{animation:vGrow 1s .6s cubic-bezier(.2,.8,.3,1) backwards}
-#v-value.play .vm i.on{animation:vFade .25s calc(.4s + var(--k) * 22ms) ease backwards}
+#v-value.intro .v-front{stroke-dasharray:1;stroke-dashoffset:1;animation:vDraw 1.2s .35s cubic-bezier(.6,0,.2,1) forwards}
+#v-value.intro .v-area{opacity:0;animation:vFade .8s 1.1s ease forwards}
+#v-value.intro .hit{opacity:0;animation:vPop .45s var(--d) cubic-bezier(.2,.9,.3,1.3) forwards;transform-box:fill-box;transform-origin:center}
+#v-value.intro .v-lab{opacity:0;animation:vFade .5s 1.3s ease forwards}
+#v-value.intro .vl{opacity:0;animation:vUp .6s calc(.15s + var(--i) * .14s) cubic-bezier(.2,.8,.3,1) forwards}
+#v-value.intro .vc{opacity:0;animation:vUp .5s calc(.3s + var(--i) * .14s + var(--j) * .06s) cubic-bezier(.2,.8,.3,1) forwards}
+#v-value.intro .vc-s i,#v-value.intro .vbar i{animation:vGrow 1s .6s cubic-bezier(.2,.8,.3,1) backwards}
+#v-value.intro .vm i.on{animation:vFade .25s calc(.4s + var(--k) * 22ms) ease backwards}
 @keyframes vDraw{to{stroke-dashoffset:0}}
 @keyframes vFade{from{opacity:0}to{opacity:1}}
 @keyframes vPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes vUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes vGrow{from{width:0}}
-@media (prefers-reduced-motion: reduce){#v-value.play *{animation:none!important;opacity:1!important}}
+@media (prefers-reduced-motion: reduce){#v-value.intro *{animation:none!important;opacity:1!important}}
 #v-value .search{max-width:220px}
 .vown{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 .vown label{font-weight:650;font-size:14px}
@@ -349,8 +352,8 @@ footer a{color:var(--fog)}
 .rbar .rtime{min-width:9em;text-align:right}
 .seg button{white-space:nowrap}
 @media(max-width:700px){.rbar{gap:10px;padding-right:12px}.rbar .rtime{min-width:0;font-size:13px}}
-.play{width:34px;height:34px;border-radius:50%;border:0;background:var(--cyan);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
-.play svg{display:block}
+.rbar .play{width:34px;height:34px;border-radius:50%;border:0;background:var(--cyan);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.rbar .play svg{display:block}
 #legend span{cursor:default}
 
 /* history pins */
@@ -715,6 +718,20 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   </div>
 </section>
 </main>
+<script>
+/* before anything else loads: show the tab the address asks for, so a link to #value doesn't open on Radar and then jump.
+   Only the tab and its panel are switched here; route() draws the view once the data is in. */
+(function(){
+  try {
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && ['charts', 'history', 'sim', 'value'].includes(L.v)) h = L.v; }
+    const v = h.startsWith('charts') ? 'charts' : ['history', 'sim', 'value'].includes(h) ? h : 'radar';
+    if (v === 'radar') return;
+    ['radar', 'charts', 'value', 'history', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
+    document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  } catch(e) {}
+})();
+</script>
 
 <footer><span class="hand">made by a Motion fan, for Mogathon</span>Not affiliated with Motion. Data comes from the public <a href="https://leaderboard.motion.game" target="_blank" rel="noopener">Motion leaderboard</a> and is saved since 13 Nov 2026 in <a href="https://github.com/kristie-dude/motion-radar" target="_blank" rel="noopener">this repository</a>. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 </div>
@@ -1048,6 +1065,7 @@ function list(el, rows, emptyMsg){
 
 function niceStep(span, n){ const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
 function scatter(rows, N, fixedY, trails){
+  $('scatter').dataset.w = $('scatter').clientWidth;   // show() redraws if the radar was drawn while hidden or at another width
   const cw = $('scatter').clientWidth || 1140, W = Math.max(320, Math.min(1200, cw)), small = W < 560;
   const Hh = small ? Math.round(W * 1.05) : 460, m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
   const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
@@ -1862,11 +1880,11 @@ function renderValue(){
   if (!DATA || !DATA.off){ $('vchart').innerHTML = '<p class="sub">Motion Score and stars arrive with the next update.</p>'; return; }
   if (!$('vchart').clientWidth){ requestAnimationFrame(() => VIEW === 'value' && renderValue()); return; }   // not laid out yet
   const rows = valueRows(), sec = $('v-value'), play = !VPLAYED && !RM.matches;
-  sec.classList.toggle('play', play);
+  sec.classList.toggle('intro', play);
   $('vchart').innerHTML = valueChart(rows);
   bestLineups(rows, play);
   valueTable(rows);
-  if (play){ VPLAYED = true; clearTimeout(renderValue.h); renderValue.h = setTimeout(() => sec.classList.remove('play'), 2600); }
+  if (play){ VPLAYED = true; clearTimeout(renderValue.h); renderValue.h = setTimeout(() => sec.classList.remove('intro'), 2600); }
 }
 function valueChart(rows){
   const W = Math.max(320, $('vchart').clientWidth || 900), small = W < 640, H = small ? 360 : 440;
@@ -2620,6 +2638,7 @@ function show(v){
   VIEW = v;
   ['radar', 'charts', 'value', 'history', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
   if (v === 'history' && DATA) matrix();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); }
