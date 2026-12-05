@@ -415,8 +415,10 @@ def chain(names, as_of):
     picks = {"n": 0, "c": {}}
     if tours:
         t = tours[-1]
-        start = int(t["blockNumber"], 16)
-        entries = logs(LINEUPS, [T_LINEUP, t["topics"][1]], start, head, 50_000)
+        # entries can come before the tournament's own event, and Fluent's RPC doesn't filter on the
+        # tournament topic, so read from a few days earlier and keep this tournament's entries here
+        start = max(LINEUPS_FROM, int(t["blockNumber"], 16) - 300_000)
+        entries = [e for e in logs(LINEUPS, [T_LINEUP], start, head, 50_000) if e["topics"][1] == t["topics"][1]]
         chosen = logs(LINEUPS, [T_PICK], start, head, 50_000)
         latest = {}
         for e in entries:
