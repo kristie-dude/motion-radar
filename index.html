@@ -2065,40 +2065,45 @@ function valueChart(rows){
   return g + '</svg>';
 }
 /* your cards: creator id -> the rarest card you hold (an index into RARITY), remembered in this browser only */
-let MINE = {}, MINEW = '', CARDMETA = null;
-try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = s.m || {}; MINEW = s.w || ''; } } catch(e) {}
-const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m: MINE, w: MINEW})); } catch(e) {} };
+let MINE = {}, MINEW = '', MINEHAND = false, CARDMETA = null;
+try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = s.m || {}; MINEW = s.w || ''; MINEHAND = !!s.h; } } catch(e) {}
+const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m: MINE, w: MINEW, h: MINEHAND})); } catch(e) {} };
 const hasMine = () => Object.keys(MINE).length > 0;
 const RCOL = ['#9aa6c4', '#4da3ff', '#c084ff', '#ffc23d'];
 const rarIdx = nm => Math.max(0, RARITY.findIndex(r => r[0] === nm));
 const rarChip = j => '<span class="rr rr' + j + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>';
 const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
-/* reads the wallet's balance of every known Motion card in one call (ERC-1155 balanceOfBatch) */
-async function loadMine(addr){
-  const msg = $('vwMsg'); msg.className = '';
-  if (!/^0x[0-9a-fA-F]{40}$/.test(addr)){ msg.textContent = 'That is not a wallet address. It starts with 0x and is 42 characters long.'; msg.className = 'bad'; return; }
-  msg.textContent = 'Reading your cards from Fluent…'; $('vwGo').disabled = true;
-  try {
-    if (!CARDMETA) CARDMETA = await fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); });
-    const ids = Object.keys(CARDMETA), pad = h => h.padStart(64, '0'), a = addr.slice(2).toLowerCase(), N = ids.length.toString(16);
-    const data = '0x4e1273f4' + pad('40') + pad((96 + 32 * ids.length).toString(16)) + pad(N) + ids.map(() => pad(a)).join('') + pad(N) + ids.join('');
-    const r = await fetch(FLUENT_RPC, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{to: CARDS_ADDR, data}, 'latest']})}).then(r => r.json());
-    if (!r || !r.result || r.result.length < 130) throw new Error('rpc');
-    const hex = r.result.slice(2), nameId = {}, m = {}; let cards = 0;
-    for (const id in DATA.names) nameId[DATA.names[id]] = id;
-    ids.forEach((k, i) => { const b = parseInt(hex.slice(128 + 64 * i, 192 + 64 * i), 16); if (!b) return; cards += b; const id = nameId[CARDMETA[k][0]]; if (!id) return; const j = rarIdx(CARDMETA[k][1]); if (m[id] == null || j > m[id]) m[id] = j; });
-    MINE = m; MINEW = addr; saveMine();
-    const nc = Object.keys(m).length;
-    msg.textContent = cards ? 'Found ' + cards + (cards === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '. You can change any rarity in the table below.' : 'No Motion cards found in that wallet.';
-  } catch(e){ msg.textContent = 'Could not read cards from Fluent just now. Try again in a minute.'; msg.className = 'bad'; }
-  $('vwGo').disabled = false;
-  ownChanged();
+/* one wallet for the Value and Analytics tabs, read fresh from every card transfer on Fluent each time it is loaded */
+function setWallet(v){ MINEW = ANW = v; try { if (v) localStorage.setItem('mr-anw', v); else localStorage.removeItem('mr-anw'); } catch(e) {} }
+function walletMsg(t, bad){ for (const id of ['vwMsg', 'anMsg']){ $(id).textContent = t; $(id).className = bad ? 'bad' : ''; } }
+async function walletLoad(addr, src){
+  if (!addr){ walletClear(); return; }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(addr)){ walletMsg('That is not a wallet address. It starts with 0x and is 42 characters long.', true); return; }
+  if (!DATA) return;
+  walletMsg('Reading your cards from Fluent…'); $('vwGo').disabled = $('anGo').disabled = true;
+  setWallet(addr); $('vw').value = $('anW').value = addr;
+  const was = AN && AN.at;
+  await anOpen(true);
+  $('vwGo').disabled = $('anGo').disabled = false;
+  if (!AN || AN.at === was){ walletMsg('Could not read cards from Fluent just now. Try again in a minute.', true); return; }
+  const x = AN.byW[addr.toLowerCase()];
+  MINE = x ? Object.assign({}, x.best) : {}; MINEHAND = false; saveMine();
+  const n = x ? x.n : 0, nc = x ? x.creators : 0, unk = x ? x.unknown : 0;
+  const t = n || unk ? 'Found ' + nf(n + unk) + (n + unk === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '.' +
+    (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' of a new design the site has not identified yet; ' + (unk === 1 ? 'it counts' : 'they count') + ' after the next update, within 4 hours.' : '') : 'No Motion cards found in that wallet.';
+  walletMsg(t);
+  ownChanged(); anRender(false);
+  if (src === 'an' && VIEW === 'analytics') anPlay($('anMe'));
 }
-function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine(); if (DATA && DATA.off){ const rows = valueRows(); bestLineups(rows, false); valueTable(rows); } }
-$('vown').onsubmit = e => { e.preventDefault(); if (DATA) loadMine($('vw').value.trim()); };
-$('vwClear').onclick = () => { MINE = {}; MINEW = ''; saveMine(); $('vwMsg').textContent = ''; ownChanged(); };
-$('vw').value = MINEW; $('vwClear').hidden = !hasMine();
-$('vtable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; saveMine(); ownChanged(); });
+function walletClear(){
+  setWallet(''); MINE = {}; MINEHAND = false; saveMine(); walletMsg('');
+  $('vw').value = $('anW').value = '';
+  ownChanged(); if (AN) anRender(false); else $('anClr').hidden = true;
+}
+function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ const rows = valueRows(); bestLineups(rows, false); valueTable(rows); } }
+$('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
+$('vwClear').onclick = walletClear;
+$('vtable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
 /* the best five within the cap, then the best without each of those five; with your cards, Motion Score x your rarest card's boost */
 let VBEST = [];
 function bestLineups(rows, play){
@@ -2128,7 +2133,7 @@ function bestLineups(rows, play){
   $('vbSub').textContent = (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.';
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
-    ? 'Built only from creators you hold a card of, each counted at your rarest card: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), within ' + STAR_CAP + ' stars. Motion also limits the rarities one lineup may combine and has not published those limits, so check the lineup in the game before you lock it. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. Cards from the last few hours may be missing until the next update.' + tail
+    ? 'Built only from creators you hold a card of, each counted at your rarest card: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), within ' + STAR_CAP + ' stars. Motion also limits the rarities one lineup may combine and has not published those limits, so check the lineup in the game before you lock it. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
     : 'The 5 creators with the highest Motion Score added together, within ' + STAR_CAP + ' stars, with every card counted as Common (1×). Paste your wallet above, or set a rarity per creator in the table, to use your cards\' Score Boost: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. The runner-ups are the best lineups without one of those five.' + tail;
 }
 /* a share image of one of the best lineups: five creator tiles, the total, and the stars used */
@@ -3039,19 +3044,19 @@ function anCompute(raw){
   const wallets = [], rar = [0, 0, 0, 0], crowd = {}; let motionHeld = 0;
   for (const w in bal){
     if (w === AN_ZERO) continue;
-    let n = 0, power = 0; const mix = [0, 0, 0, 0], best = {}, per = {};
+    let n = 0, power = 0, unknown = 0; const mix = [0, 0, 0, 0], best = {}, per = {};
     for (const k in bal[w]){
-      const v = bal[w][k], m = raw.meta[k]; if (v <= 0 || !m) continue;
+      const v = bal[w][k], m = raw.meta[k]; if (v > 0 && !m) unknown += v; if (v <= 0 || !m) continue;
       const j = rarIdx(m[1]); n += v; mix[j] += v; power += v * RARITY[j][1];
       const id = nameId[m[0]]; if (id){ per[id] = (per[id] || 0) + v; if (best[id] == null || j > best[id]) best[id] = j; }
     }
-    if (!n) continue;
+    if (!n && !unknown) continue;
     if (w === AN_MOTION){ motionHeld = n; continue; }
     mix.forEach((c, j) => rar[j] += c);
     for (const id in per){ const q = crowd[id] || (crowd[id] = {w: 0, c: 0}); q.w++; q.c += per[id]; }
     const items = []; for (const id in best){ const r = byId[id]; if (r && r.stars && r.score != null) items.push({id, st: r.stars, v: r.score * RARITY[best[id]][1]}); }
     const pick = bestPick(items, SIM_PICKS);
-    wallets.push({w, n, power, mix, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
+    wallets.push({w, n, power, mix, best, unknown, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
       picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: best[id], r: byId[id]})) : [], entered: entrants.has(w)});
   }
   const held = wallets.reduce((a, x) => a + x.n, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
@@ -3122,7 +3127,7 @@ function anCrowdUI(){
   $('anGapH').textContent = 'Top ' + AN_GAPTOP + ' scores, fewest holders';
 }
 function anMe(play){
-  const A = AN, box = $('anMe'); if (ANW) $('anW').value = ANW; $('anClr').hidden = !ANW;
+  const A = AN, box = $('anMe'); $('anW').value = ANW; $('anClr').hidden = !ANW;
   const xw = ANW && A.byW[ANW.toLowerCase()]; $('anSaveW').hidden = !(xw && xw.lineup);
   if (!ANW){ box.innerHTML = ''; return; }
   const w = ANW.toLowerCase(), x = A.byW[w], N = A.wallets.length;
@@ -3162,20 +3167,17 @@ function anTable(){
   $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
   $('anTSub').textContent = 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best lineup points', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus the wallet you ranked' : '') + '.';
 }
-$('anForm').onsubmit = e => {
-  e.preventDefault(); const v = $('anW').value.trim(), msg = $('anMsg'); msg.className = ''; msg.textContent = '';
-  if (!/^0x[0-9a-fA-F]{40}$/.test(v)){ msg.textContent = 'That is not a wallet address. It starts with 0x and is 42 characters long.'; msg.className = 'bad'; return; }
-  ANW = v; try { localStorage.setItem('mr-anw', v); } catch(e) {}
-  if (AN){ anRender(false); anPlay($('anMe')); } else anOpen();
-};
-$('anClr').onclick = () => { ANW = ''; try { localStorage.removeItem('mr-anw'); } catch(e) {} $('anMsg').textContent = ''; if (AN) anRender(false); else { $('anW').value = ''; $('anClr').hidden = true; } };
+$('anForm').onsubmit = e => { e.preventDefault(); walletLoad($('anW').value.trim(), 'an'); };
+$('anClr').onclick = walletClear;
 $('anRe').onclick = () => anOpen(true);
 $('anSaveM').onclick = () => igOpen('market');
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
 $('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const t = e.target.closest('.an-cr-r'); if (t && e.key === ' '){ e.preventDefault(); openChart([t.dataset.open]); } });
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
-$('anW').value = ANW || MINEW; $('anClr').hidden = !ANW;
+{ const w = ANW || MINEW; MINEW = ANW = w; $('anW').value = $('vw').value = w; $('anClr').hidden = !w; $('vwClear').hidden = !w && !hasMine(); }
+for (const id of ['vw', 'anW']) $(id).addEventListener('input', e => { if (!e.target.value.trim() && MINEW) walletClear(); });
+(function walletWake(){ if (!DATA || !DATA.off) return setTimeout(walletWake, 600); if (MINEW && !MINEHAND) walletLoad(MINEW, 'auto'); })();
 /* the tab bar scrolls on phones: fade the side that has more, and keep the open tab in view */
 (() => {
   const seg = document.querySelector('.tabs .seg');
