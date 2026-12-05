@@ -239,6 +239,38 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .tc-g b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .tc-g + .tc-g{border-top:0}
 .tc-st{color:#e0a92e}
+.vchart{width:100%}
+.vchart svg{display:block;width:100%;height:auto}
+.vchart .hit{cursor:pointer;outline:none}
+.vchart .hit:focus-visible .dot{stroke:#00d8f4;stroke-width:3}
+.vl{border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;margin-top:12px}
+.vl:first-child{margin-top:0;border-color:rgba(0,216,244,.45);background:rgba(0,216,244,.05)}
+.vl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--fog);font-size:13.5px}
+.vl-h > b{color:var(--text);font-size:15px}
+.vl-h .sc{color:var(--text);font-size:18px;font-variant-numeric:tabular-nums}
+.vl-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vc{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:#111a3d;cursor:pointer;min-width:0}
+.vc:hover,.vc:focus-visible{background:#18224d;outline:none}
+.vc > div{min-width:0}
+.vc b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc small{color:var(--fog);font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.vl-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.vt th{text-align:right;font-weight:600;color:var(--fog);font-size:12.5px;padding:0 10px 10px;white-space:nowrap}
+.vt th button{all:unset;cursor:pointer;padding:4px 2px;border-radius:6px}
+.vt th button:hover{color:var(--text)}
+.vt th button:focus-visible{outline:2px solid #00d8f4}
+.vt td{text-align:right;padding:8px 10px;border-top:1px solid var(--line-soft);white-space:nowrap}
+.vt .c0{text-align:left}
+.vt td.c0{display:flex;align-items:center;gap:10px;font-weight:600}
+.vt tbody tr{cursor:pointer}
+.vt tbody tr:hover,.vt tbody tr:focus-visible{background:#111a3d;outline:none}
+.vt small{color:var(--fog);font-size:12px}
+.vbar{display:inline-block;width:46px;height:6px;border-radius:3px;background:#1c2550;margin-right:8px;vertical-align:middle;overflow:hidden}
+.vbar i{display:block;height:100%;background:#00d8f4;border-radius:3px}
+#v-value .search{max-width:220px}
+.vts{max-height:620px;overflow:auto}
+.vt thead th{position:sticky;top:0;background:#0b1029;z-index:1;padding-top:6px}
 .tc-pl{padding:9px 14px 10px;border-bottom:1px solid var(--line-soft)}
 .tc-pl small{display:block;color:var(--fog);font-size:11.5px;margin-bottom:4px}
 .tc-pl table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -508,6 +540,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
   <button role="tab" data-v="radar" aria-selected="true">Radar</button>
   <button role="tab" data-v="charts" aria-selected="false">Charts</button>
+  <button role="tab" data-v="value" aria-selected="false">Value</button>
   <button role="tab" data-v="history" aria-selected="false">History</button>
   <button role="tab" data-v="sim" aria-selected="false">Simulator</button>
 </div></nav>
@@ -560,6 +593,25 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div id="tv"></div>
     <div class="key" id="ikey"></div>
     <p class="note">Rank #1 is at the top, so a rising line means climbing. There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p>
+  </article>
+</section>
+
+<section id="v-value" role="tabpanel" hidden>
+  <article class="panel">
+    <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against the stars each creator costs. Under a 32-star cap, the creators high up and to the right give the most for their stars.</p></div></div>
+    <div id="vchart" class="vchart"></div>
+    <p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Best lineup right now</h2><p class="sub" id="vbSub"></p></div></div>
+    <div id="vbest"></div>
+    <p class="note">The 5 creators with the highest Motion Score added together, within 32 stars, counting every card as Common (1×). The two runner-ups are the best lineups without one of those five. Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.</p>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Every creator</h2><p class="sub" id="vtSub"></p></div>
+      <input class="search" id="vq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
+    <div class="scroll vts"><table class="vt" id="vtable"></table></div>
+    <p class="note" id="vtNote"></p>
   </article>
 </section>
 
@@ -638,7 +690,11 @@ async function getJSON(u){ const r = await fetch(u + '?t=' + Date.now()); if (!r
 function unpack(m){ return m.snapshots.map(s => ({asOf: s.asOf, rows: s.rows.map(([i, pos, d, n, sc, st, cv]) => [m.ids[i], m.names[i], pos, d, !!n, sc, st, cv])})); }
 /* per-creator details from Motion (Top 20s, platforms, 3-day views and engagement), saved with each update */
 let CR = null;
-async function loadCreators(){ try { CR = await getJSON('data/creators.json'); } catch(e) {} }
+async function loadCreators(){ try { CR = await getJSON('data/creators.json'); } catch(e) {} try { CHN = await getJSON('data/chain.json'); } catch(e) {} }
+/* cards per creator and how many entered lineups include them, read from Motion's contracts on Fluent */
+let CHN = null;
+const chCards = id => CHN && CHN.cards && CHN.cards[id];
+const chPicks = id => CHN && CHN.lineups && CHN.lineups.n ? (CHN.lineups.c[id] || 0) : null;
 function addSnaps(list){
   for (const s of list){
     const k = SNAPS.findIndex(x => x.asOf === s.asOf);
@@ -773,6 +829,8 @@ function motionBits(r){
   h += '<div><small>' + (DATA.off ? 'Stars' : 'Stars, estimated') + '</small><b class="tc-st">★' + r.stars + '</b>' + (DATA.off ? '' : ' <span class="tc-a">avg #' + r.avg.toFixed(1) + '</span>') + '</div>';
   h += '<div><small>Platforms counted</small><b>' + (c && c.cv && c.cv[1] ? c.cv[0] + ' of ' + c.cv[1] : r.cov != null ? Math.round(r.cov * 4) + ' of 4' : '–') + '</b></div>';
   if (c && c.t20 != null) h += '<div><small>Top 20 finishes</small><b>' + c.t20 + '</b></div><div><small>Avg rank, 14 days</small><b>#' + r.avg.toFixed(1) + '</b></div>';
+  const pk = chPicks(r.id), cd = chCards(r.id);
+  if (pk != null || cd) h += '<div><small>In lineups</small><b>' + (pk == null ? '–' : pk + ' of ' + CHN.lineups.n) + '</b></div><div><small>Cards with players</small><b>' + (cd ? cd[2] + ' of ' + cd[0] : '–') + '</b></div>';
   h += '</div>';
   if (c && c.m){
     let rows = '';
@@ -878,6 +936,7 @@ function render(){
   list('l3', l3, 'Nobody is cooling off.');
   table();
   if (VIEW === 'history') matrix();
+  if (VIEW === 'value') renderValue();
   if (VIEW === 'sim') renderSim();
   FIRSTPAINT = false;
 }
@@ -1693,6 +1752,82 @@ $('shotCopy').onclick = async () => {
 };
 $('shotShare').onclick = async () => { try { await navigator.share({files: [new File([SHOT.blob], SHOT.name, {type: 'image/png'})]}); } catch(e) {} };
 
+/* ---------- value: points per star, the best lineup now, and every creator's numbers ---------- */
+let VSORT = {k: 'pps', d: -1};
+function valueRows(){ return DATA.rows.filter(r => r.score != null && r.stars); }
+function renderValue(){
+  if (!DATA || !DATA.off){ $('vchart').innerHTML = '<p class="sub">Motion Score and stars arrive with the next update.</p>'; return; }
+  const rows = valueRows();
+  $('vchart').innerHTML = valueChart(rows);
+  bestLineups(rows);
+  valueTable(rows);
+}
+function valueChart(rows){
+  const W = Math.max(320, $('vchart').clientWidth || 900), small = W < 640, H = small ? 360 : 440;
+  const m = {l: small ? 40 : 56, r: 12, t: 16, b: 46}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const top = Math.max(1000, ...rows.map(r => r.score)), y = v => m.t + ih - v / top * ih;
+  const colW = iw / 8, colX = st => m.l + (8 - st) * colW;   // ★8 on the left, like the Radar
+  const byStar = {}; rows.forEach(r => (byStar[r.stars] = byStar[r.stars] || []).push(r));
+  const pos = {};
+  for (const st in byStar){ const L = byStar[st].sort((a, b) => b.score - a.score); L.forEach((r, i) => pos[r.id] = colX(+st) + colW * (.18 + .64 * (L.length > 1 ? i / (L.length - 1) : .5))); }
+  const ranked = rows.slice().sort((a, b) => b.pps - a.pps), named = new Set(ranked.slice(0, 6).map(r => r.id));
+  const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
+  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Motion Score against stars for every creator">';
+  for (let st = 8; st >= 1; st--) if (st % 2) g += '<rect x="' + colX(st) + '" y="' + m.t + '" width="' + colW + '" height="' + ih + '" fill="rgba(255,255,255,.025)"/>';
+  for (let v = 0; v <= top; v += 250){ g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1c2550"/>' + T(m.l - 8, y(v) + 4, nf(v), ' text-anchor="end" font-size="12" fill="#5d6a8c"'); }
+  for (let st = 8; st >= 1; st--) g += T(colX(st) + colW / 2, H - 22, '★' + st, ' text-anchor="middle" font-size="13" font-weight="600" fill="' + (st <= 4 ? PINK : '#8e9bb8') + '"');
+  g += T(m.l + iw / 2, H - 4, "Motion's stars: further right is cheaper", ' text-anchor="middle" font-size="12" fill="#8e9bb8"');
+  if (!small) g += '<text transform="translate(14 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="#8e9bb8">Motion Score</text>';
+  // the top score in each star column, joined left to right
+  const front = []; for (let st = 8; st >= 1; st--){ const L = byStar[st]; if (L && L.length) front.push(L[0]); }
+  g += '<polyline points="' + front.map(r => pos[r.id] + ',' + y(r.score)).join(' ') + '" fill="none" stroke="' + PINK + '" stroke-width="2" stroke-opacity=".7"/>';
+  for (const r of rows){
+    const cx = pos[r.id], cy = y(r.score), hot = named.has(r.id);
+    g += '<g class="hit" data-open="' + r.id + '" tabindex="0" role="button" aria-label="' + esc(r.name) + ', ' + r.stars + ' stars, Motion Score ' + nf(r.score) + '"><circle cx="' + cx + '" cy="' + cy + '" r="14" fill="transparent"/>' +
+      '<circle class="dot" cx="' + cx + '" cy="' + cy + '" r="' + (hot ? 6 : 4.5) + '" fill="' + (hot ? '#00d8f4' : front.includes(r) ? PINK : '#5d6a8c') + '" stroke="#0b1029" stroke-width="2"/></g>';
+  }
+  // names for the six best scores per star, nudged apart vertically
+  const labs = ranked.slice(0, 6).map(r => ({r, x: pos[r.id], y: y(r.score)})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) for (let j = 0; j < i; j++) if (Math.abs(labs[i].x - labs[j].x) < 150 && labs[i].y - labs[j].y < 17) labs[i].y = labs[j].y + 17;
+  for (const L of labs){ const left = L.x > W - 170; g += T(L.x + (left ? -10 : 10), L.y + 4, esc(L.r.name) + ' <tspan fill="#8e9bb8">' + nf(L.r.pps) + '/★</tspan>', ' font-size="12.5" font-weight="600" fill="#e9edf8"' + (left ? ' text-anchor="end"' : '')); }
+  return g + '</svg>';
+}
+/* the best five within the cap, then the best without each of those five */
+function bestLineups(rows){
+  const items = rows.map(r => ({id: r.id, st: r.stars, v: r.score}));
+  const best = bestPick(items, SIM_PICKS), alts = [];
+  for (const id of best.ids){ const b = bestPick(items.filter(x => x.id !== id), SIM_PICKS); const key = b.ids.slice().sort().join(); if (b.ids.length === SIM_PICKS && !alts.some(a => a.key === key)) alts.push({...b, key}); }
+  alts.sort((a, b) => b.v - a.v);
+  const by = Object.fromEntries(rows.map(r => [r.id, r]));
+  const line = (L, title) => { const ps = L.ids.map(id => by[id]).sort((a, b) => b.score - a.score), st = ps.reduce((a, p) => a + p.stars, 0);
+    return '<div class="vl"><div class="vl-h"><b>' + title + '</b><span><b class="sc">' + nf(L.v) + '</b> points, ' + st + ' of ' + STAR_CAP + ' stars</span></div><div class="vl-p">' +
+      ps.map(p => '<div class="vc" data-open="' + p.id + '" role="button" tabindex="0">' + avatar(p.name, 30, p.chw) + '<div><b>' + esc(p.name) + '</b><small><span class="tc-st">★' + p.stars + '</span> ' + nf(p.score) + '</small></div></div>').join('') + '</div></div>'; };
+  $('vbest').innerHTML = line(best, 'Best') + alts.slice(0, 2).map((a, i) => line(a, 'Runner-up ' + (i + 1))).join('');
+  $('vbSub').textContent = 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update.';
+}
+const VCOLS = [['name', 'Creator'], ['rank', 'Rank'], ['stars', 'Stars'], ['score', 'Score'], ['pps', 'Per star'], ['picks', 'In lineups'], ['cards', 'Cards with players']];
+function valueTable(rows){
+  const n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('vq').value || '').trim().toLowerCase();
+  const val = (r, k) => k === 'picks' ? (chPicks(r.id) || 0) : k === 'cards' ? ((chCards(r.id) || [0, 0, 0])[2]) : k === 'name' ? r.name.toLowerCase() : r[k];
+  const L = rows.filter(r => !q || r.name.toLowerCase().includes(q)).sort((a, b) => { const x = val(a, VSORT.k), y = val(b, VSORT.k); return (x < y ? -1 : x > y ? 1 : 0) * VSORT.d || a.rank - b.rank; });
+  const maxPick = Math.max(1, ...rows.map(r => chPicks(r.id) || 0));
+  $('vtable').innerHTML = '<thead><tr>' + VCOLS.map(([k, t]) => '<th' + (k === 'name' ? ' class="c0"' : '') + ' aria-sort="' + (VSORT.k === k ? (VSORT.d > 0 ? 'ascending' : 'descending') : 'none') + '"><button data-vs="' + k + '">' + t + (VSORT.k === k ? (VSORT.d > 0 ? ' ↑' : ' ↓') : '') + '</button></th>').join('') + '</tr></thead><tbody>' +
+    L.map(r => { const pk = chPicks(r.id), cd = chCards(r.id);
+      return '<tr data-open="' + r.id + '" tabindex="0"><td class="c0">' + avatar(r.name, 26, r.chw) + '<span>' + esc(r.name) + '</span></td><td>#' + r.rank + '</td><td class="tc-st">★' + r.stars + '</td><td>' + nf(r.score) + '</td><td><b>' + nf(r.pps) + '</b></td>' +
+        '<td>' + (pk == null ? '–' : '<span class="vbar"><i style="width:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span>' + pk + (n ? ' <small>' + Math.round(pk / n * 100) + '%</small>' : '')) + '</td>' +
+        '<td>' + (cd ? cd[2] + ' <small>of ' + cd[0] + ', ' + cd[3] + (cd[3] === 1 ? ' wallet' : ' wallets') + '</small>' : '–') + '</td></tr>'; }).join('') + '</tbody>';
+  $('vtable').querySelectorAll('[data-vs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.vs; VSORT = VSORT.k === k ? {k, d: -VSORT.d} : {k, d: k === 'name' || k === 'rank' ? 1 : -1}; valueTable(valueRows()); });
+  $('vtSub').textContent = n ? n + ' lineups entered so far for the current tournament.' : 'Lineup counts appear once lineups are entered.';
+  $('vtNote').innerHTML = '<b>Per star</b> is Motion Score divided by stars. <b>In lineups</b> counts the lineups entered so far for the current tournament, each player\'s latest one, read from Motion\'s lineup contract on Fluent. <b>Cards with players</b> counts this creator\'s cards held outside Motion\'s own marketplace listings, and how many wallets hold them. Only totals are shown, never a single player\'s picks. Updated every 4 hours.';
+}
+$('vq').oninput = () => DATA && valueTable(valueRows());
+$('vtable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr && !e.target.closest('th')){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+$('vtable').onmouseleave = hideTip;
+$('vbest').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+$('vbest').onmouseleave = hideTip;
+$('vchart').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+$('vchart').onmouseleave = hideTip;
+
 /* ---------- simulator: Motion's lineup rules, scored with Motion's leaderboard score ---------- */
 /* Motion: 5 different Creators, total stars within the cap (32), Lineup Score = sum of Motion Score x card Score Boost, #1 earns 1,000.
    Each update's points are the Motion Score it carries (older updates without one fall back to an estimate from rank), and stars are Motion's own. */
@@ -2282,10 +2417,11 @@ let VIEW = 'radar';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
-  ['radar', 'charts', 'history', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['radar', 'charts', 'value', 'history', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'charts') refreshCharts();
   if (v === 'history' && DATA) matrix();
+  if (v === 'value' && DATA) renderValue();
   if (v === 'sim') renderSim();
   remember();
 }
@@ -2295,16 +2431,16 @@ function route(){
   if (!h){
     let L = null; try { L = JSON.parse(localStorage.getItem('mr-last') || 'null'); } catch(e) {}
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
-    else if (L && (L.v === 'history' || L.v === 'sim')){ h = L.v; history.replaceState(null, '', '#' + L.v); }
+    else if (L && (L.v === 'history' || L.v === 'sim' || L.v === 'value')){ h = L.v; history.replaceState(null, '', '#' + L.v); }
   }
   if (h.startsWith('charts')){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
     const byName = {}; for (const id in DATA.names) byName[DATA.names[id].toLowerCase()] = id;
     const ids = want.map(n => byName[n.trim().toLowerCase()]).filter(Boolean);
     if (!ALL_LOADED && ids.some(id => !DATA.pts[id])){ loadAll().then(route); return; }
-    if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, 4);
+    if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, MAXSEL);
     show('charts');
-  } else show(h === 'history' || h === 'sim' ? h : 'radar');
+  } else show(h === 'history' || h === 'sim' || h === 'value' ? h : 'radar');
 }
 document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + v); show(v); });
 document.addEventListener('click', e => { if (e.target.closest('[data-pin]')) return; const t = e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); });
@@ -2453,7 +2589,7 @@ $('setb').onclick = e => { e.stopPropagation(); const open = $('setp').hidden; $
 document.addEventListener('click', e => { if (!$('setp').hidden && !e.target.closest('.setw')){ $('setp').hidden = true; $('setb').setAttribute('aria-expanded', false); } });
 $('replay').onclick = () => REPLAY ? stopReplay() : startReplay();
 window.addEventListener('hashchange', () => { if (DATA) route(); });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } }, 200); });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); }, 200); });
 /* simulator events */
 document.querySelectorAll('#sstart button').forEach(b => b.onclick = async () => { DRAFT.start = b.dataset.s; saveDraft(); if (DRAFT.start === 'first' && !ALL_LOADED) await loadAll(); draftUI(); });
 document.querySelectorAll('#sfilt button').forEach(b => b.onclick = () => { DRAFT.f = b.dataset.f; saveDraft(); draftUI(); $('cands').scrollTop = 0; });
