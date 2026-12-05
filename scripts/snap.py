@@ -29,6 +29,20 @@ GAMES = os.environ.get("SRC", "https://api.motion.game/analytics/leaderboards/gl
 SUMMARIES = os.environ.get("SUMMARY_SRC", "https://api.motion.game/analytics/talents/%s/summary https://motion.game/api/analytics/talents/%s/summary").split()
 URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard")
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
+# Motion's contracts on Fluent (docs.motion.game, Technical): cards, and the registry where lineups are entered
+RPC = os.environ.get("RPC", "https://rpc.fluent.xyz")
+CARDS = "0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778"
+LINEUPS = "0x9a9256355D69E0dB16771a8F34E5eA8cF52BA8E6"
+MOTION_WALLET = "0x6fd2705066f76c834814ce23018fd403cc95d0c9"   # "Motion Official" marketplace listings
+CARD_META = os.environ.get("CARD_META", "https://cdn.motion.game/metadata/cards/%s.json")
+CHAIN = os.path.join(os.environ.get("DATA_DIR", "data"), "chain.json")
+CARD_NAMES = os.path.join(os.environ.get("DATA_DIR", "data"), "cards.json")
+T_SINGLE = "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62"
+T_BATCH = "0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb"
+T_TOURNAMENT = "0x038518b9bb7e748bcf6cce93f519891d1a5be4b7f1683f9efab6bfe8cdd13731"
+T_LINEUP = "0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4"
+T_PICK = "0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19"
+CARDS_FROM, LINEUPS_FROM = 20_000_000, 22_600_000
 STEP = 4 * 3600
 DATA = os.environ.get("DATA_DIR", "data")
 LEGACY = os.path.join(DATA, "history.json")
@@ -312,6 +326,115 @@ def backfill(index):
     return done + pruned
 
 
+def rpc(method, params):
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(RPC, body, {"Content-Type": "application/json", "User-Agent": "motion-radar"})
+            d = json.load(urllib.request.urlopen(req, timeout=60))
+            if "error" in d:
+                raise IOError(d["error"].get("message"))
+            return d["result"]
+        except Exception as e:
+            print("rpc failed:", method, e)
+            time.sleep(10)
+    raise IOError("Fluent RPC did not answer " + method)
+
+
+def logs(address, topics, start, end, step=100_000):
+    out = []
+    for a in range(start, end + 1, step):
+        out += rpc("eth_getLogs", [{"address": address, "topics": topics, "fromBlock": hex(a), "toBlock": hex(min(end, a + step - 1))}])
+    return out
+
+
+def words(data):
+    h = data[2:]
+    return [int(h[i:i + 64], 16) for i in range(0, len(h), 64)]
+
+
+def talent_id(topic):
+    """A creator's id is packed into the first 16 bytes of a log topic."""
+    h = topic[2:34]
+    return "%s-%s-%s-%s-%s" % (h[:8], h[8:12], h[12:16], h[16:20], h[20:32])
+
+
+def chain(names, as_of):
+    """Who holds which cards, and which creators players put in their lineups, from Motion's contracts on Fluent.
+    Only totals are saved: cards per creator and how many lineups include each creator, never single wallets."""
+    head = int(rpc("eth_blockNumber", []), 16)
+    # card balances from every transfer since the contract started
+    bal = {}
+    for x in logs(CARDS, [[T_SINGLE, T_BATCH]], CARDS_FROM, head):
+        frm, to = "0x" + x["topics"][2][26:], "0x" + x["topics"][3][26:]
+        w = words(x["data"])
+        if x["topics"][0] == T_SINGLE:
+            pairs = [(w[0], w[1])]
+        else:
+            o1, o2 = w[0] // 32, w[1] // 32
+            ids, vals = w[o1 + 1:o1 + 1 + w[o1]], w[o2 + 1:o2 + 1 + w[o2]]
+            pairs = list(zip(ids, vals))
+        for tok, v in pairs:
+            b = bal.setdefault(tok, {})
+            b[to] = b.get(to, 0) + v
+            b[frm] = b.get(frm, 0) - v
+    # which creator each card shows, from its public metadata (kept in cards.json so each card is looked up once)
+    known = read(CARD_NAMES, {})
+    by_name = {n: cid for cid, n in names.items()}
+    for tok in bal:
+        key = "%064x" % tok
+        if key not in known:
+            try:
+                meta = get(CARD_META % key, tries=2) or {}
+                attrs = {a.get("trait_type"): a.get("value") for a in meta.get("attributes", [])}
+                if attrs.get("Creator"):
+                    known[key] = [attrs.get("Creator"), attrs.get("Rarity")]
+            except IOError:
+                pass
+            time.sleep(0.1)
+    write(CARD_NAMES, known)
+    zero = "0x" + "0" * 40
+    cards = {}
+    for tok, b in bal.items():
+        meta = known.get("%064x" % tok)
+        cid = meta and by_name.get(meta[0])
+        if not cid:
+            continue
+        c = cards.setdefault(cid, {"total": 0, "motion": 0, "players": 0, "w": set()})
+        for who, v in b.items():
+            if who == zero or v <= 0:
+                continue
+            c["total"] += v
+            if who == MOTION_WALLET:
+                c["motion"] += v
+            else:
+                c["players"] += v
+                c["w"].add(who)
+    # the latest tournament, and each wallet's latest lineup in it
+    tours = logs(LINEUPS, [T_TOURNAMENT], LINEUPS_FROM, head)
+    picks = {"n": 0, "c": {}}
+    if tours:
+        t = tours[-1]
+        start = int(t["blockNumber"], 16)
+        entries = logs(LINEUPS, [T_LINEUP, t["topics"][1]], start, head, 50_000)
+        chosen = logs(LINEUPS, [T_PICK], start, head, 50_000)
+        latest = {}
+        for e in entries:
+            who, k = e["topics"][3], (int(e["blockNumber"], 16), int(e["logIndex"], 16))
+            if who not in latest or k > latest[who][0]:
+                latest[who] = (k, e["transactionHash"])
+        txs = {tx for _, tx in latest.values()}
+        for p in chosen:
+            if p["transactionHash"] in txs:
+                cid = talent_id(p["topics"][3])
+                picks["c"][cid] = picks["c"].get(cid, 0) + 1
+        picks.update({"n": len(latest), "tournament": t["topics"][1], "block": start})
+    write(CHAIN, {"asOf": as_of, "block": head,
+                  "cards": {cid: [c["total"], c["motion"], c["players"], len(c["w"])] for cid, c in cards.items()},
+                  "lineups": picks})
+    print("chain: %d creators with cards, %d lineups" % (len(cards), picks["n"]))
+
+
 def metric(x):
     if not x or not x.get("available"):
         return None
@@ -344,6 +467,16 @@ def summaries(ids, as_of):
     print("summaries: %d creators, %d failed" % (len(ids), failed))
     if failed > len(ids) / 2:
         problem("creator summaries failed for %d of %d creators" % (failed, len(ids)))
+
+
+def on_chain(d):
+    """chain(), without ever stopping the leaderboard work if Fluent can't be reached."""
+    try:
+        chain({r["id"]: r["name"] for r in d["rows"]}, d["asOf"])
+        return True
+    except Exception as e:
+        problem("cards and lineups not read: %s" % e, False)
+        return False
 
 
 def save(index, d):
@@ -389,10 +522,15 @@ def main():
         if d and save(index, d):
             if d.get("src") == "g":
                 summaries([r["id"] for r in d["rows"]], d["asOf"])
+            on_chain(d)
             push("snapshot " + d["asOf"])
         elif d and d.get("src") == "g" and read(CREATORS, {}).get("asOf") != d["asOf"]:
             summaries([r["id"] for r in d["rows"]], d["asOf"])
+            on_chain(d)
             push("creator details " + d["asOf"])
+        elif d and read(CHAIN, {}).get("asOf") != d["asOf"]:
+            if on_chain(d):
+                push("cards and lineups " + d["asOf"])
         left = deadline - time.time()
         if left <= 60:
             break
