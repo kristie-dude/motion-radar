@@ -42,6 +42,7 @@ T_BATCH = "0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb"
 T_LINEUP = "0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4"
 T_PICK = "0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19"
 CARDS_FROM, LINEUPS_FROM = 20_000_000, 22_600_000
+CHAIN_V = 2   # raise to make the next run read cards and lineups again
 STEP = 4 * 3600
 DATA = os.environ.get("DATA_DIR", "data")
 LEGACY = os.path.join(DATA, "history.json")
@@ -426,7 +427,7 @@ def chain(names, as_of):
                 cid = talent_id(p["topics"][3])
                 picks["c"][cid] = picks["c"].get(cid, 0) + 1
         picks.update({"n": len(latest), "tournament": tour})
-    write(CHAIN, {"asOf": as_of, "block": head,
+    write(CHAIN, {"v": CHAIN_V, "asOf": as_of, "block": head,
                   "cards": {cid: [c["total"], c["motion"], c["players"], len(c["w"])] for cid, c in cards.items()},
                   "lineups": picks})
     print("chain: %d creators with cards, %d lineups" % (len(cards), picks["n"]))
@@ -525,7 +526,7 @@ def main():
             summaries([r["id"] for r in d["rows"]], d["asOf"])
             on_chain(d)
             push("creator details " + d["asOf"])
-        elif d and read(CHAIN, {}).get("asOf") != d["asOf"]:
+        elif d and (read(CHAIN, {}).get("asOf") != d["asOf"] or read(CHAIN, {}).get("v") != CHAIN_V):
             if on_chain(d):
                 push("cards and lineups " + d["asOf"])
         left = deadline - time.time()
