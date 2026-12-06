@@ -22,7 +22,7 @@ Files
                       3-day views and engagement per platform with the change against the 3 days before.
   data/history.json   the old single-file format; moved into month files and removed.
 """
-import datetime as dt, glob, gzip, json, os, subprocess, sys, time, urllib.error, urllib.request
+import datetime as dt, glob, gzip, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 # the game's API host first; motion.game/api is the same API behind the website, which sometimes answers with the web page instead
 GAMES = os.environ.get("SRC", "https://api.motion.game/analytics/leaderboards/global https://motion.game/api/analytics/leaderboards/global").split()
@@ -255,8 +255,24 @@ def migrate(index):
     return True
 
 
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+
+
+def num(v):
+    """A number from the API, or None: anything else (text, lists) is not saved."""
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
 def rows_of(d):
-    return [[r["id"], r["name"], r["position"], r["delta"], r.get("isNew", False), r.get("score"), r.get("stars"), r.get("cov")] for r in d["rows"]]
+    """Only well-formed rows are saved: a real creator id, a plain-text name and numbers where numbers belong,
+    so nothing odd from the API can reach the data files the site reads."""
+    out = []
+    for r in d["rows"]:
+        if not isinstance(r.get("id"), str) or not UUID.match(r["id"]) or num(r.get("position")) is None:
+            continue
+        name = re.sub(r"[\x00-\x1f\x7f]", "", str(r.get("name") or ""))[:80]
+        out.append([r["id"], name, r["position"], num(r.get("delta")) or 0, bool(r.get("isNew", False)), num(r.get("score")), num(r.get("stars")), num(r.get("cov"))])
+    return out
 
 
 def iso(t):
@@ -295,7 +311,11 @@ def backfill(index):
         if why:
             print("skipped %s: %s" % (a, why))
             return False
-        add(index, a, rows_of(d), cache, src="g", replace=True)
+        rows = rows_of(d)
+        if len(rows) < len(d["rows"]) / 2:
+            print("skipped %s: most rows were malformed" % a)
+            return False
+        add(index, a, rows, cache, src="g", replace=True)
         return True
     try:
         for a in todo:
@@ -479,6 +499,9 @@ def on_chain(d):
 
 def save(index, d):
     rows = rows_of(d)
+    if len(rows) < len(d["rows"]) / 2:
+        print("skipped", d["asOf"], "- most rows were malformed")
+        return False
     if not add(index, d["asOf"], rows, src=d.get("src")):
         print("already saved", d["asOf"])
         return False
