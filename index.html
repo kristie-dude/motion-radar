@@ -296,6 +296,31 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .vt th button:focus-visible{outline:2px solid #00d8f4}
 .vt td{text-align:right;padding:8px 10px;border-top:1px solid var(--line-soft);white-space:nowrap}
 .vt .c0{text-align:left}
+/* creators table */
+.cts{max-height:72vh;overflow:auto;width:100%;max-width:100%}
+.ct thead th{position:sticky;top:0;z-index:2;background:#0b1029;padding-top:6px;box-shadow:0 1px 0 var(--line-soft)}
+.ct td.rk,.ct th:first-child{color:var(--fog);text-align:right;width:28px;padding-left:4px}
+.ct td.c0{position:sticky;left:0;z-index:1;background:#0b1029}
+.ct th.c0{position:sticky;left:0;z-index:3}
+.ct tbody tr:hover td.c0,.ct tbody tr:focus-visible td.c0{background:#111a3d}
+.ct .nm{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.ct .na{color:#4b577c}
+.ct th.ns{cursor:default}
+.ct td.sp{padding-top:4px;padding-bottom:4px}
+.ct td.sp svg{display:block;margin-left:auto}
+.mv.up{color:var(--up)}.mv.down{color:var(--down)}
+.stdy{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:var(--fog);font-weight:600}
+.stdy i{width:5px;height:12px;border-radius:2px;background:#1c2550}
+.stdy i:nth-child(3){margin-right:6px}
+.stdy.s0 i:nth-child(1){background:var(--up)}
+.stdy.s1 i:nth-child(-n+2){background:#e0a92e}
+.stdy.s2 i{background:var(--down)}
+.cov{font-weight:600}
+.cov.low{color:#ff9a3d}
+.cov.low::before{content:'!';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:rgba(255,154,61,.16);font-size:10.5px;font-weight:850;margin-right:6px;vertical-align:1px}
+@media(max-width:600px){.ct .nm{max-width:118px}}
+.tabs .seg button.tplay{color:#ff8fb0}
+.tabs .seg button.tplay[aria-selected=true]{color:#050812}
 .vt td.c0{font-weight:600}
 .vt td.c0 .cw{display:flex;align-items:center;gap:10px}
 .vpk{display:inline-grid;grid-template-columns:46px 24px 34px;align-items:center;column-gap:8px;text-align:right}
@@ -708,25 +733,24 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="#radar" aria-label="Motion Radar home">
+  <a class="brand" href="#lineup" aria-label="Motion Radar home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
     <span class="wordmark">Motion Radar</span>
   </a>
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
 </header>
-<p class="lede">Every move on the Motion creator leaderboard, saved every four hours. Find who's <span class="hl">climbing</span> before their stars catch up.</p>
+<p class="lede">Build your best Motion lineup from your <span class="hl">own cards</span>: live scores, stars, and what other players hold.</p>
 
 <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
-  <button role="tab" data-v="radar" aria-selected="true">Radar</button>
+  <button role="tab" data-v="value" aria-selected="true">Lineup</button>
+  <button role="tab" data-v="creators" aria-selected="false">Creators</button>
+  <button role="tab" data-v="radar" aria-selected="false">Radar</button>
   <button role="tab" data-v="charts" aria-selected="false">Charts</button>
-  <button role="tab" data-v="value" aria-selected="false">Value</button>
-  <button role="tab" data-v="history" aria-selected="false">History</button>
-  <button role="tab" data-v="analytics" aria-selected="false">Analytics</button>
-  <button role="tab" data-v="sim" aria-selected="false">Simulator</button>
+  <button role="tab" data-v="sim" aria-selected="false" class="tplay">Rewind</button>
 </div></nav>
 
 <main>
-<section id="v-radar" role="tabpanel">
+<section id="v-radar" role="tabpanel" hidden>
     <article class="panel">
       <div class="head"><h2>Who's moving</h2>
         <div class="tools"><span class="tog" id="trailw"><button id="trails" aria-pressed="false" title="Show where each dot was over the last 12 hours">Trails</button></span><button class="btn sm" id="replay" title="Play the last 3 days, one update at a time">Replay 3 days</button><button class="btn sm" id="saveR" title="Make a picture of this chart to share">Save image</button>
@@ -734,24 +758,14 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for everyone in the lists below.</p>
+      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day, so pick by Motion Score on the Lineup tab.</p>
     </article>
-  <div class="trio">
-    <article class="panel rail"><h3>Cheap and rising</h3><p class="sub hand pink">cold history, climbing now</p><ol id="l1"></ol></article>
-    <article class="panel rail"><h3>Biggest climbers</h3><p class="sub hand" style="color:#3fd68f">up the most in this window</p><ol id="l2"></ol></article>
-    <article class="panel rail"><h3>Cooling off</h3><p class="sub hand" style="color:#ff7849">hot history, falling now</p><ol id="l3"></ol></article>
-  </div>
-  <article class="panel">
-    <div class="head"><h2>All creators</h2><input class="search" id="tq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
-    <div class="scroll"><table id="tbl"></table></div>
-    <p class="note"><b>Avg rank</b> is the creator's average position over the saved history, up to 14 days, the same window Motion uses for stars. <b>Heat</b> is how many spots better they rank now than that average. Cheap means 4 stars or fewer. Hover a name for Motion Score, stars and platform numbers. The ring around each avatar shows the move in the selected window: green for climbing, orange for falling. Select a row to open its chart.</p>
-  </article>
 </section>
 
 <section id="v-charts" role="tabpanel" hidden>
   <article class="panel">
-    <div class="head"><h2>Rank charts</h2>
-      <div class="grp setw"><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24" class="on">24h</button><button data-w="48">2 days</button><button data-w="72">3 days</button><button data-w="168">1 week</button><button data-w="0">All</button></div><button class="btn sm" id="rplB" title="Watch the lines move across the chosen window, and save it as a GIF">Replay</button><button class="btn sm" id="saveC" title="Make a picture of this chart to share">Save image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
+    <div class="head"><h2>Charts</h2>
+      <div class="grp setw"><div class="seg sm" id="metric" aria-label="What the lines show"><button data-m="score">Score</button><button data-m="rank" class="on">Rank</button></div><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24" class="on">24h</button><button data-w="48">2 days</button><button data-w="72">3 days</button><button data-w="168">1 week</button><button data-w="0">All</button></div><button class="btn sm" id="rplB" title="Watch the lines move across the chosen window, and save it as a video">Replay</button><button class="btn sm" id="saveC" title="Make a picture of this chart to share">Save image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
         <div class="setp" id="setp" hidden>
           <label><input type="checkbox" id="optLine"> Dotted line at the current rank</label>
           <label><input type="checkbox" id="optDots"> Dot at each update</label>
@@ -760,30 +774,23 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="chips" id="chips"></div>
     <div class="bar">
       <div class="grp"><span class="lbl">On the lines</span>
-        <span class="tog" data-ind="base"><button aria-pressed="false">Star baseline</button><button class="info" type="button" data-info="base" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>
         <span class="tog" data-ind="trend"><button aria-pressed="false">Trend</button><input id="pT" type="number" value="6" min="2" max="90" aria-label="Trend smoothing, in updates"><button class="info" type="button" data-info="trend" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>
-        <span class="tog" data-ind="turns"><button aria-pressed="false">Turns</button><input id="pF" type="number" value="6" min="2" max="90" aria-label="Fast average, in updates"><input id="pS" type="number" value="18" min="3" max="180" aria-label="Slow average, in updates"><button class="info" type="button" data-info="turns" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>
         <span class="tog" data-ind="jumps"><button aria-pressed="false">Big jumps</button><input id="pJ" type="number" value="8" min="2" max="200" aria-label="Smallest jump to mark, in places"><button class="info" type="button" data-info="jumps" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>
       </div>
       <div class="grp"><span class="lbl">Lower panel</span>
-        <div class="seg sm" id="lower" aria-label="Lower panel"><button data-l="heat">Heat</button><button data-l="chg">24h change</button><button data-l="off" class="on">Off</button></div><button class="info" type="button" data-info="lower" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="seg sm" id="lower" aria-label="Lower panel"><button data-l="chg">24h change</button><button data-l="off" class="on">Off</button></div><button class="info" type="button" data-info="lower" aria-label="What is this?"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
     </div>
     <div id="legend"></div>
     <div id="tv"></div>
     <div class="key" id="ikey"></div>
-    <p class="note">Rank #1 is at the top, so a rising line means climbing. There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p>
+    <p class="note" id="cnote"><span id="cmet">Rank #1 is at the top, so a rising line means climbing.</span> There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p>
   </article>
 </section>
 
-<section id="v-value" role="tabpanel" hidden>
+<section id="v-value" role="tabpanel">
   <article class="panel">
-    <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against the stars each creator costs. Under a 32-star cap, the creators high up and to the right give the most for their stars.</p></div></div>
-    <div id="vchart" class="vchart"></div>
-    <p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p>
-  </article>
-  <article class="panel">
-    <div class="head"><div><h2>Best lineup right now</h2><p class="sub" id="vbSub"></p></div></div>
+    <div class="head"><div><h2>Your best lineup</h2><p class="sub" id="vbSub"></p></div></div>
     <form class="vown" id="vown" autocomplete="off">
       <label for="vw">Your cards</label>
       <input class="search" id="vw" placeholder="Paste your Fluent wallet, 0x…" spellcheck="false" inputmode="text">
@@ -794,51 +801,8 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div id="vbest"></div>
     <p class="note" id="vbNote"></p>
   </article>
-  <article class="panel">
-    <div class="head"><div><h2>Every creator</h2><p class="sub" id="vtSub"></p></div>
-      <input class="search" id="vq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
-    <div class="scroll vts"><table class="vt" id="vtable"></table></div>
-    <p class="note" id="vtNote"></p>
-  </article>
-</section>
-
-<section id="v-history" role="tabpanel" hidden>
-  <article class="panel">
-    <div class="head"><h2>Every position, every update</h2>
-      <div class="tools">
-        <input class="search" id="hq" type="search" placeholder="Find a creator" aria-label="Find a creator">
-        <select class="btn" id="hsort" aria-label="Sort creators"><option value="rank">Sort by current rank</option><option value="climb">Biggest climb since tracking began</option><option value="fall">Biggest fall since tracking began</option><option value="name">Sort by name</option></select>
-        <div class="seg sm" id="hmode" aria-label="Cell values"><button data-m="rank" class="on">Ranks</button><button data-m="move">Moves</button></div>
-      </div></div>
-    <div class="bar">
-      <div class="grp"><span class="lbl">Columns</span><div class="seg sm" id="hcols" aria-label="How far back"><button data-c="18" class="on">3 days</button><button data-c="84">2 weeks</button><button data-c="0">All</button></div></div>
-      <div class="grp"><span class="lbl">Show</span><div class="seg sm" id="hshow" aria-label="Which creators to show"><button data-s="board" class="on">On the board</button><button data-s="new">New</button><button data-s="left">Left</button></div></div>
-    </div>
-    <div class="scroll matrix"><table id="matrix"></table></div>
-    <div class="key"><span>Fell</span><span class="ramp" id="ramp"></span><span>Climbed</span></div>
-    <p class="note">One column per 4-hour update, newest first, in your local time. Cell color shows the move since the previous update. Switch to <b>Moves</b> to see the change itself. A dash means the creator wasn't on the leaderboard at that update. <b>New</b> lists creators who joined or came back in the last 24 hours. Use the pin next to a name to keep up to 3 creators at the top while you scroll.</p>
-  </article>
-</section>
-
-<section id="v-analytics" role="tabpanel" hidden>
-  <article class="panel">
-    <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, read live from Fluent.</p></div>
-      <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
-    <div id="anKpi" class="an-kpi"></div>
-    <div class="an-two">
-      <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
-      <div><h3>Cards per wallet</h3><div id="anDist"></div></div>
-    </div>
-  </article>
-  <article class="panel">
-    <div class="head"><div><h2>Where does a wallet stand?</h2><p class="sub">Paste a Fluent wallet to rank it against every wallet that holds Motion cards.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
-    <form class="vown" id="anForm" autocomplete="off">
-      <label for="anW">Wallet</label>
-      <input class="search" id="anW" placeholder="0x…" spellcheck="false" inputmode="text">
-      <button class="btn sm" type="submit" id="anGo">Rank it</button>
-      <button class="btn sm" type="button" id="anClr" hidden>Clear</button>
-      <span id="anMsg" role="status"></span>
-    </form>
+  <article class="panel" id="anMeP" hidden>
+    <div class="head"><div><h2>Where your cards stand</h2><p class="sub">Your wallet against every wallet that holds Motion cards, read live from Fluent.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
     <div id="anMe"></div>
   </article>
   <article class="panel">
@@ -847,46 +811,37 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best lineup</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
-    <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
-    <p class="note"><b>Best lineup</b> is the most points a wallet could field right now: 5 different creators within 32 stars, each counted as Motion Score times the boost of the rarest card the wallet holds of them (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×). It's a guide to how strong a wallet's cards are today, not Motion's tournament result. <b>Rarest cards</b> adds up every card's boost, so one Legendary counts as 2.5 Commons. <b>In the tournament</b> means the wallet has a lineup in the current tournament on Motion's lineup contract; picks are never shown. Cards listed by Motion itself are left out. Everything here is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
+    <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against the stars each creator costs. Under a 32-star cap, the creators high up and to the right give the most for their stars.</p></div></div>
+    <div id="vchart" class="vchart"></div>
+    <p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p>
+  </article>
+</section>
+
+<section id="v-creators" role="tabpanel" hidden>
+  <article class="panel">
+    <div class="head"><div><h2>Creators</h2><p class="sub" id="ctSub"></p></div>
+      <input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
+    <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
+    <p class="note" id="ctNote"></p>
   </article>
 </section>
 
 <section id="v-sim" role="tabpanel" hidden>
-  <div class="seg smode" id="smode" aria-label="Game"><button data-m="rewind" class="on" aria-pressed="true">Motion Rewind, 5 min</button><button data-m="lineups" aria-pressed="false">Live lineups</button></div>
   <article class="panel" id="rwp"><div id="rwBox"></div></article>
-  <div id="lup" hidden>
-  <article class="panel">
-    <div class="head"><div><h2>Lineup simulator</h2><p class="sub">Draft 5 Creators within 32 stars, the Motion way, and track their score.</p></div>
-      <div class="grp"><span class="lbl">Start from</span><div class="seg sm" id="sstart" aria-label="Start the lineup from"><button data-s="now" class="on">Now</button><button data-s="24">1 day ago</button><button data-s="72">3 days ago</button><button data-s="first">First update</button></div></div></div>
-    <div class="rw-quick"><span class="lbl">Quick</span><button class="btn" data-squick="top">Top ranked</button><button class="btn" data-squick="hot">Hot hand</button><button class="btn" data-squick="cheap">Cheap and rising</button><button class="btn" data-squick="rand">Random 5</button></div>
-    <div class="slots" id="slots"></div>
-    <div id="sstars"></div>
-    <div class="lockbar"><p class="sub" id="lockTxt"></p><button class="btn pri" id="lock" disabled>Lock lineup</button></div>
-    <div class="bar"><div class="grp"><input class="search" id="sq" type="search" placeholder="Find a creator" aria-label="Find a creator to add"></div>
-      <div class="grp"><span class="lbl">Show</span><div class="seg sm" id="sfilt" aria-label="Which creators to list"><button data-f="rank" class="on">By rank</button><button data-f="stars">Fewest stars</button><button data-f="up">Climbing</button><button data-f="cheap">Cheap and rising</button></div></div></div>
-    <div class="cands" id="cands"></div>
-    <p class="note"><b>How it works.</b> These are Motion's lineup rules: exactly five different Creators, and their stars together can't go over the cap of 32. Each card's rarity multiplies its score: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. Set them to match the cards you own. Motion also limits the rarity mix, but it hasn't published those limits, so this doesn't check them. <b>How points work here.</b> Each update gives a pick its Motion Score from the leaderboard (#1 earns 1,000), and a pick's score is its average since the lock. The leaderboard score covers the last 7 days, while a real tournament counts only posts from that week, so treat this as a guide. Stars are Motion's own. <b>Practice</b> runs start from an earlier update and score straight away. Lineups are saved in this browser only.</p>
-  </article>
-  <article class="panel" id="mylw" hidden>
-    <div class="head"><h2>My lineups</h2><span class="sub">Saved in this browser, up to 8.</span></div>
-    <div id="myl"></div>
-  </article>
-  </div>
 </section>
 </main>
 <script>
+/* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
+function viewOf(h){ h = (h || '').split('=')[0]; return h.startsWith('charts') ? 'charts' : {lineup: 'value', value: 'value', analytics: 'value', creators: 'creators', history: 'creators', radar: 'radar', rewind: 'sim', sim: 'sim'}[h] || 'value'; }
+const HASHOF = {value: 'lineup', creators: 'creators', radar: 'radar', charts: 'charts', sim: 'rewind'};
 /* before anything else loads: show the tab the address asks for, so a link to #value doesn't open on Radar and then jump.
    Only the tab and its panel are switched here; route() draws the view once the data is in. */
 (function(){
   try {
     let h = decodeURIComponent(location.hash.slice(1));
-    if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && ['charts', 'history', 'sim', 'value', 'analytics'].includes(L.v)) h = L.v; }
-    const v = h.startsWith('charts') ? 'charts' : ['history', 'sim', 'value', 'analytics'].includes(h) ? h : 'radar';
-    if (v === 'radar') return;
-    ['radar', 'charts', 'value', 'history', 'analytics', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
+    if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && L.v) h = L.v; }
+    const v = viewOf(h);
+    ['value', 'creators', 'radar', 'charts', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
     document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   } catch(e) {}
 })();
@@ -899,8 +854,8 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <div id="itip" role="tooltip"></div>
 <dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
-<dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download GIF</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
-<dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download GIF</button><button class="btn" id="rplX">Close</button></span></div></dialog>
+<dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
+<dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -1208,19 +1163,10 @@ function render(){
   tick();
   paintScatter(rows, N, null, null, DATA.trails);
   sLegend();
-  const [l1, l2, l3] = moverLists(rows);
-  list('l1', l1, 'Nobody fits right now. Try a longer window.');
-  list('l2', l2, 'No climbers in this window.');
-  list('l3', l3, 'Nobody is cooling off.');
-  table();
-  if (VIEW === 'history') matrix();
+  if (VIEW === 'creators') creatorsTable();
   if (VIEW === 'value') renderValue();
   if (VIEW === 'sim') renderSim();
   FIRSTPAINT = false;
-}
-
-function list(el, rows, emptyMsg){
-  $(el).innerHTML = rows.length ? rows.map(r => '<li data-open="' + r.id + '" tabindex="0"><span class="rk">#' + r.rank + '</span><span class="who">' + avatar(r.name, 28, r.chw) + '<span class="nm">' + esc(r.name) + '</span>' + badge(r) + '</span>' + spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N) + '<span class="mv ' + cls(r.chw) + '">' + fmt(r.chw) + '</span></li>').join('') : '<li class="empty" style="display:block;cursor:default">' + emptyMsg + '</li>';
 }
 
 function niceStep(span, n){ const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
@@ -1382,101 +1328,69 @@ function bindScatter(rows){
   });
 }
 
-function table(){
-  const {rows, N} = DATA;
-  const cols = [['rank', 'Rank', 1], ['name', 'Creator', 0], ['ch4', 'Last 4h', 1], ['chw', WIN ? winLabel() : 'All', 1], ['avg', 'Avg rank', 1], ['heat', 'Heat', 1], ['p', '3-day trend', 0]];
-  const q = TQ.trim().toLowerCase();
-  const sorted = rows.filter(r => !q || r.name.toLowerCase().includes(q)).sort((a, b) => { const k = SORT.k; const va = k === 'name' ? a.name.toLowerCase() : a[k], vb = k === 'name' ? b.name.toLowerCase() : b[k]; return (va < vb ? -1 : va > vb ? 1 : 0) * SORT.d; });
-  let t = '<thead><tr>' + cols.map(c => '<th class="' + (c[2] ? 'num' : '') + '" data-k="' + c[0] + '"' + (SORT.k === c[0] ? ' aria-sort="' + (SORT.d > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + c[1] + (SORT.k === c[0] ? (SORT.d > 0 ? ' ↑' : ' ↓') : '') + '</th>').join('') + '</tr></thead><tbody>';
-  for (const r of sorted) t += '<tr data-open="' + r.id + '" tabindex="0"><td class="num rkc">' + r.rank + '</td><td><span class="who">' + avatar(r.name, 26, r.chw) + '<span class="nm">' + esc(r.name) + '</span></span>' + badge(r) + (r.cheap && r.chw >= 2 ? ' <span class="tag">Cheap and rising</span>' : '') + '</td><td class="num"><span class="mv ' + cls(r.ch4) + '">' + fmt(r.ch4) + '</span></td><td class="num"><span class="mv ' + cls(r.chw) + '">' + fmt(r.chw) + '</span></td><td class="num">' + r.avg.toFixed(1) + '</td><td class="num">' + (Math.abs(r.heat) < 0.05 ? '0.0' : (r.heat > 0 ? '+' : '') + r.heat.toFixed(1)) + '</td><td>' + spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), N, 90, 22) + '</td></tr>';
-  if (!sorted.length) t += '<tr><td colspan="7" class="empty" style="padding:16px">No creator matches "' + esc(TQ) + '".</td></tr>';
-  $('tbl').innerHTML = t + '</tbody>';
-  $('tbl').querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === 'p') return; SORT = {k, d: SORT.k === k ? -SORT.d : (k === 'name' || k === 'rank' || k === 'avg' ? 1 : -1)}; table(); });
+/* ---------- creators: one table with what matters for a pick ---------- */
+let CSORT = {k: 'score', d: -1};
+const mineSel = r => { const j = MINE[r.id]; return '<select data-mine="' + r.id + '" aria-label="Your card for ' + esc(r.name) + '"' + (j == null ? ' class="none"' : ' style="color:' + RCOL[j] + '"') + '><option value="">None</option>' + RARITY.map(([nm, m], k) => '<option value="' + k + '"' + (j === k ? ' selected' : '') + '>' + nm + ' ' + m + '×</option>').join('') + '</select>'; };
+/* places moved over the last 24 hours, and the average size of a 4-hour move over the last 7 days */
+function crExtra(r){
+  const t24 = DATA.tNow - 24 * H, t7 = DATA.tNow - 7 * 24 * H;
+  let q24 = null; for (const q of r.seg) if (q.t <= t24 + 60e3) q24 = q;
+  let sw = 0, n = 0; const w = r.seg.filter(q => q.t >= t7 && !q.d);
+  for (let i = 1; i < w.length; i++){ sw += Math.abs(w[i].r - w[i - 1].r); n++; }
+  return {d24: q24 ? q24.r - r.rank : null, swing: n >= 6 ? sw / n : null};
 }
-
-/* ---------- history view ---------- */
-function tintC(d){
-  if (!d) return '';
-  const a = (0.26 + Math.min(Math.abs(d), 12) / 12 * 0.6).toFixed(2);
-  return d > 0 ? 'rgba(63,214,143,' + a + ')' : 'rgba(255,120,73,' + a + ')';
+const CCOLS = [['rank', '#'], ['name', 'Creator'], ['score', 'Score'], ['stars', 'Stars'], ['pps', 'Per star'], ['d24', '24h'], ['swing', 'Steadiness'], ['cov', 'Platforms'], ['picks', 'In lineups'], ['hold', 'Holders'], ['mine', 'Your card'], ['trend', 'Last 3 days']];
+function creatorsTable(){
+  if (!DATA) return;
+  const rows = DATA.rows, n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('cq').value || '').trim().toLowerCase();
+  const X = new Map(rows.map(r => [r.id, crExtra(r)]));
+  const sw = rows.map(r => X.get(r.id).swing).filter(v => v != null).sort((a, b) => a - b), cut1 = sw[Math.floor(sw.length / 3)], cut2 = sw[Math.floor(sw.length * 2 / 3)];
+  const steady = v => v == null ? null : v <= cut1 ? 0 : v <= cut2 ? 1 : 2;
+  const covOf = r => { const c = CR && CR.c && CR.c[r.id]; return c && c.cv && c.cv[1] ? [c.cv[0], c.cv[1]] : r.cov != null ? [Math.round(r.cov * 4), 4] : null; };
+  const val = (r, k) => { const x = X.get(r.id);
+    if (k === 'name') return r.name.toLowerCase(); if (k === 'd24') return x.d24; if (k === 'swing') return x.swing;
+    if (k === 'cov'){ const c = covOf(r); return c ? c[0] / c[1] : null; } if (k === 'picks') return chPicks(r.id); if (k === 'hold'){ const c = chCards(r.id); return c ? c[3] : null; }
+    if (k === 'mine') return MINE[r.id] == null ? -1 : MINE[r.id]; return r[k]; };
+  const L = rows.filter(r => !q || r.name.toLowerCase().includes(q)).sort((a, b) => { const x = val(a, CSORT.k), y = val(b, CSORT.k);
+    if (x == null && y == null) return a.rank - b.rank; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * CSORT.d || a.rank - b.rank; });
+  const maxPick = Math.max(1, ...rows.map(r => chPicks(r.id) || 0)), SW = ['Steady', 'Mixed', 'Swingy'];
+  const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
+  $('ctable').innerHTML = '<thead><tr>' + CCOLS.map(([k, t]) => '<th class="' + (k === 'name' ? 'c0' : '') + (k === 'trend' ? ' ns' : '') + '" aria-sort="' + (CSORT.k === k ? (CSORT.d > 0 ? 'ascending' : 'descending') : 'none') + '">' + (k === 'trend' ? t : '<button data-cs="' + k + '">' + t + (CSORT.k === k ? (CSORT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
+    L.map(r => { const x = X.get(r.id), st = steady(x.swing), c = covOf(r), pk = chPicks(r.id), cd = chCards(r.id);
+      return '<tr data-open="' + r.id + '" tabindex="0"><td class="rk">' + r.rank + '</td><td class="c0"><span class="cw">' + avatar(r.name, 26, x.d24) + '<span class="nm">' + esc(r.name) + '</span>' + badge(r) + '</span></td>' +
+        '<td><b>' + (r.score == null ? '–' : nf(r.score)) + '</b></td><td class="tc-st">★' + r.stars + '</td><td>' + (r.pps == null ? '–' : nf(r.pps)) + '</td><td>' + mv(x.d24) + '</td>' +
+        '<td>' + (st == null ? '<span class="na">–</span>' : '<span class="stdy s' + st + '"><i></i><i></i><i></i>' + SW[st] + '</span>') + '</td>' +
+        '<td>' + (c ? (c[0] < c[1] ? '<span class="cov low" title="Motion counts ' + c[0] + ' of this creator\'s ' + c[1] + ' platforms">' + c[0] + ' of ' + c[1] + '</span>' : '<span class="cov">' + c[0] + ' of ' + c[1] + '</span>') : '<span class="na">–</span>') + '</td>' +
+        '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
+        '<td>' + (cd ? cd[3] : '<span class="na">–</span>') + '</td><td>' + mineSel(r) + '</td>' +
+        '<td class="sp">' + (spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N, 88, 22) || '') + '</td></tr>'; }).join('') +
+    (L.length ? '' : '<tr><td colspan="12" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
+  $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
+  $('ctSub').textContent = DATA.rows.length + ' creators on the board, from the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Select a row for the creator\'s chart.';
+  $('ctNote').innerHTML = '<b>Score</b> is the Motion Score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
+    '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; swingy creators tend to stay swingy, so they are the riskier picks. ' +
+    '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing, which can cut the score sharply. ' +
+    '<b>In lineups</b> and <b>Holders</b> come from Motion\'s contracts on Fluent: lineups entered for the current tournament, and wallets holding the creator\'s cards. Only totals are shown. ' +
+    '<b>Your card</b> is your rarest card of each creator, from your wallet on the Lineup tab or set by hand here.';
 }
-function tint(d){ const c = tintC(d); return c ? 'background:' + c : ''; }
-let HCOLS = 18, HSHOW = 'board', HTOKEN = 0, PINS = [];
-try { PINS = JSON.parse(localStorage.getItem('mr-pins') || '[]'); } catch(e) {}
-const ICO_PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6l-1 6.5 3.5 3V15h-11v-2.5L10 9.5z"/><path d="M12 15v6"/></svg>';
-function togglePin(id){
-  if (PINS.includes(id)) PINS = PINS.filter(x => x !== id);
-  else { if (PINS.length >= 3){ toast('You can pin up to 3 creators'); return; } PINS.push(id); }
-  try { localStorage.setItem('mr-pins', JSON.stringify(PINS)); } catch(e) {}
-  matrix();
-}
-function matrix(){
-  const {rows, left, times, pts} = DATA;
-  const q = HQ.trim().toLowerCase(), hit = r => !q || r.name.toLowerCase().includes(q);
-  const sorts = {rank: (a, b) => a.rank - b.rank, climb: (a, b) => b.tot - a.tot || a.rank - b.rank, fall: (a, b) => a.tot - b.tot || a.rank - b.rank, name: (a, b) => a.name.localeCompare(b.name)};
-  const shown = left.filter(r => !r.unloaded).map(r => Object.assign({gone: true}, r)), fresh = rows.filter(r => r.young);
-  document.querySelectorAll('#hshow button').forEach(b => { const s = b.dataset.s, n = s === 'new' ? fresh.length : s === 'left' ? left.length : rows.length; b.textContent = {board: 'On the board', new: 'New', left: 'Left'}[s] + ' (' + n + ')'; });
-  const pool = HSHOW === 'left' ? shown : HSHOW === 'new' ? fresh : rows;
-  const srt = HSHOW === 'left' && HSORT !== 'name' ? (a, b) => b.goneT - a.goneT : sorts[HSORT];
-  const pinned = PINS.map(id => rows.find(r => r.id === id) || shown.find(r => r.id === id)).filter(Boolean);
-  const rest = pool.filter(r => hit(r) && !PINS.includes(r.id)).sort(srt), list = pinned.concat(rest);
-  const cols = times.slice(0, HCOLS || Infinity);
-  let lastDay = '';
-  const head = '<thead><tr><th class="c0">Creator</th>' + cols.map(t => { const d = dayf(t); const show = d !== lastDay; lastDay = d; return '<th>' + hhmm(t) + '<small>' + (show ? d : '&nbsp;') + '</small></th>'; }).join('') + '</tr></thead>';
-  const rowHtml = (r, pi) => {
-    const byT = new Map(pts[r.id].map(q => [q.t, q])), pin = pi < pinned.length;
-    const cl = (r.gone ? 'gone ' : '') + (pin ? 'pin' + (pi === pinned.length - 1 ? ' lastpin' : '') : '');
-    let h = '<tr' + (cl ? ' class="' + cl.trim() + '"' : '') + '><td class="c0" data-open="' + r.id + '"><span class="rk">' + (r.gone ? '' : '#' + r.rank) + '</span><span class="who">' + avatar(r.name, 22, r.gone ? null : r.chw) + '<span class="nm">' + esc(r.name) + '</span>' + (r.gone ? '<span class="lft">left ' + dayf(r.goneT) + '</span>' : badge(r)) + '</span>' +
-      '<button class="pinb" data-pin="' + r.id + '" aria-pressed="' + pin + '" aria-label="' + (pin ? 'Unpin ' : 'Pin ') + esc(r.name) + '" title="' + (pin ? 'Unpin' : 'Pin to the top') + '">' + ICO_PIN + '</button></td>';
-    cols.forEach((t, i) => {
-      const cur = byT.get(t);
-      if (!cur){ h += '<td class="cell na">–</td>'; return; }
-      let prev = null;
-      if (!cur.gap) for (let j = i + 1; j < times.length; j++){ prev = byT.get(times[j]); if (prev) break; }
-      const d = prev ? prev.r - cur.r : 0;
-      const val = HMODE === 'rank' ? cur.r : (prev ? (d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '0') : '');
-      const tc = tintC(d), st = pin ? (tc ? 'background:linear-gradient(' + tc + ',' + tc + '),#0f1738' : '') : tint(d);
-      h += '<td class="cell' + (cur.d ? ' d' : '') + '" style="' + st + '" data-id="' + r.id + '" data-t="' + t + '" data-r="' + cur.r + '" data-n="' + cur.n + '" data-d="' + (prev ? d : '') + '" data-x="' + (cur.d ? 1 : 0) + '" data-g="' + (cur.gap ? 1 : 0) + '">' + val + '</td>';
-    });
-    return h + '</tr>';
-  };
-  const before = new Map();
-  if (!RM.matches && $('matrix').offsetParent) $('matrix').querySelectorAll('tbody tr').forEach(tr => { const c = tr.querySelector('[data-open]'); if (c) before.set(c.dataset.open, tr.getBoundingClientRect().top); });
-  $('matrix').innerHTML = head + '<tbody></tbody>';
-  const body = $('matrix').tBodies[0], tok = ++HTOKEN;
-  const emptyRow = rest.length ? '' : '<tr><td class="c0 empty" style="padding:16px">' + (q ? 'No creator matches "' + esc(HQ) + '".' : HSHOW === 'new' ? 'Nobody joined or came back in the last 24 hours.' : HSHOW === 'left' ? 'Nobody has left the leaderboard since tracking began.' : 'No creators yet.') + '</td></tr>';
-  let i = 0;
-  const step = () => { if (tok !== HTOKEN) return; let out = ''; for (const end = Math.min(list.length, i + 50); i < end; i++) out += rowHtml(list[i], i); if (i >= list.length) out += emptyRow; body.insertAdjacentHTML('beforeend', out); if (i < list.length) setTimeout(step, 0); };
-  step();
-  if (pinned.length){ let top = $('matrix').tHead.offsetHeight; body.querySelectorAll('tr.pin').forEach(tr => { tr.querySelectorAll('td').forEach(td => td.style.top = top + 'px'); top += tr.offsetHeight; }); }
-  if (before.size){
-    const vh = innerHeight, moved = [];
-    body.querySelectorAll('tr').forEach(tr => {
-      const c = tr.querySelector('[data-open]'); if (!c) return;
-      const top = tr.getBoundingClientRect().top, o = before.get(c.dataset.open);
-      if (top > vh + 200) return;
-      if (o == null){ tr.classList.add('fade-in'); return; }
-      const dy = Math.max(-vh, Math.min(vh, o - top)); if (Math.abs(dy) < 1) return;
-      tr.style.transform = 'translateY(' + dy + 'px)'; tr.classList.add('moving'); moved.push(tr);
-    });
-    body.getBoundingClientRect();
-    for (const tr of moved){ tr.style.transition = 'transform .55s cubic-bezier(.25,.8,.25,1)'; tr.style.transform = ''; tr.addEventListener('transitionend', () => tr.classList.remove('moving'), {once: true}); }
-  }
-  $('matrix').onmousemove = e => {
-    const nm = !e.target.closest('.pinb') && e.target.closest('td.c0[data-open]');
-    if (nm){ const html = cardOf(nm.dataset.open); if (html) showTip(e, html); else hideTip(); return; }
-    const c = e.target.closest('td.cell'); if (!c || c.classList.contains('na')){ hideTip(); return; }
-    const d = c.dataset.d, n = DATA.names[c.dataset.id], q = (DATA.pts[c.dataset.id] || []).find(x => x.t === +c.dataset.t);
-    showTip(e, '<div class="tc-h">' + avatar(n, 36, d === '' ? null : +d) + '<div style="min-width:0"><div class="tc-n">' + esc(n) + '</div><div class="tc-s">' + dayf(+c.dataset.t) + ', ' + hhmm(+c.dataset.t) + '</div></div><div class="tc-r"><b>#' + c.dataset.r + '</b><small>of ' + c.dataset.n + '</small></div></div>' +
-      '<div class="tc-g"' + (q && q.s != null ? '' : ' style="grid-template-columns:1fr"') + '><div><small>Since the previous update</small>' + (d === '' ? '<b style="color:#8e9bb8">' + (c.dataset.g === '1' ? 'Back on the leaderboard' : 'First saved position') + '</b>' : moveTxt(+d)) + '</div>' +
-      (q && q.s != null ? '<div><small>Motion Score, stars</small><b>' + nf(q.s) + ' <span class="tc-st">★' + q.st + '</span></b></div>' : '') + '</div>'); };
-  $('matrix').onmouseleave = hideTip;
-}
-$('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
+$('cq').oninput = () => creatorsTable();
+$('ctable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr && !e.target.closest('th, select')){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+$('ctable').onmouseleave = hideTip;
 
 /* ---------- charts view ---------- */
 let SEL = [], TV = null, MAIN = [], LASTSEL = '';
-const IND = {base: false, trend: false, turns: false, jumps: false};
+const IND = {trend: false, jumps: false};
+let CHM = 'rank';
+try { CHM = localStorage.getItem('mr-chm') === 'score' ? 'score' : 'rank'; } catch(e) {}
+const isRank = () => CHM === 'rank';
+const fmtV = v => isRank() ? '#' + Math.round(v) : nf(Math.round(v));
+/* a value range with some room, and the y position of a value: rank #1 at the top, a higher score at the top */
+function vRange(vals){ let lo = Math.min(...vals), hi = Math.max(...vals); if (isRank()){ const pad = Math.max(1.5, (hi - lo) * .1); lo = Math.max(1, lo - pad); hi += pad; if (hi - lo < 6) hi = lo + 6; } else { const pad = Math.max(10, (hi - lo) * .1); lo = Math.max(0, lo - pad); hi += pad; if (hi - lo < 60) hi = lo + 60; } return [lo, hi]; }
+const yMap = (lo, hi, top, bot) => v => isRank() ? top + (v - lo) / (hi - lo) * (bot - top) : bot - (v - lo) / (hi - lo) * (bot - top);
+/* the move over the chart's window: places on the Rank chart (the same as everywhere else), points on the Score chart */
+function winMove(m, segs, t0){ if (isRank()){ const row = DATA.rows.find(r => r.id === m.id); return row ? row.chw : null; } const f = segs.flat(), a = f.filter(p => p.time <= t0).pop() || f[0], b = f[f.length - 1]; return a && b ? mvOf(a.value, b.value) : null; }
+const metWord = () => isRank() ? 'Rank' : 'Motion Score';
+const mvOf = (from, to) => isRank() ? Math.round(from) - Math.round(to) : Math.round(to - from);
 let LOWER = 'off';
 const OPT = {rankLine: false, dots: true};
 try { Object.assign(OPT, JSON.parse(localStorage.getItem('mr-chart-opt') || '{}')); } catch(e) {}
@@ -1490,10 +1404,10 @@ function crossings(f, sl){ const slow = new Map(sl.map(p => [p.time, p.value])),
   return out; }
 function sma(d, n){ const o = []; let s = 0; for (let i = 0; i < d.length; i++){ s += d[i].value; if (i >= n) s -= d[i - n].value; if (i >= n - 1) o.push({time: d[i].time, value: s / n}); } return o; }
 function ema(d, n){ const o = [], k = 2 / (n + 1); let e = null; for (const p of d){ e = e === null ? p.value : p.value * k + e * (1 - k); o.push({time: p.time, value: e}); } return o; }
-function change24(d){ const o = []; let j = 0; for (let i = 0; i < d.length; i++){ while (j + 1 < i && d[j + 1].time <= d[i].time - 86400 + 900) j++; if (d[j].time <= d[i].time - 86400 + 900) o.push({time: d[i].time, value: d[j].value - d[i].value}); } return o; }
+function change24(d){ const o = []; let j = 0; for (let i = 0; i < d.length; i++){ while (j + 1 < i && d[j + 1].time <= d[i].time - 86400 + 900) j++; if (d[j].time <= d[i].time - 86400 + 900) o.push({time: d[i].time, value: +mvOf(d[j].value, d[i].value).toFixed(1)}); } return o; }
 function bands(d, n, m){ const u = [], l = []; for (let i = n - 1; i < d.length; i++){ const w = d.slice(i - n + 1, i + 1).map(p => p.value); const a = w.reduce((x, y) => x + y, 0) / n; const sd = Math.sqrt(w.reduce((x, y) => x + (y - a) * (y - a), 0) / n); u.push({time: d[i].time, value: a + m * sd}); l.push({time: d[i].time, value: a - m * sd}); } return [u, l]; }
 /* a creator's points split wherever they were off the leaderboard */
-function segsOf(id){ const out = []; let cur = null; for (const q of (DATA.pts[id] || [])){ if (!cur || q.gap){ cur = []; out.push(cur); } cur.push({time: Math.floor(q.t / 1000), value: q.r, n: q.n, f: q.f}); } return out; }
+function segsOf(id){ const out = []; let cur = null; const sc = !isRank(); for (const q of (DATA.pts[id] || [])){ if (sc && q.s == null) continue; if (!cur || q.gap){ cur = []; out.push(cur); } cur.push({time: Math.floor(q.t / 1000), value: sc ? q.s : q.r, n: q.n, f: q.f}); } return out; }
 /* glue per-segment series back together, with empty slots where the creator was away so the line breaks and the time stays visible */
 function joinSegs(parts, segs){
   const o = [];
@@ -1521,7 +1435,7 @@ function addSplit(type, opts, pane, parts, segs){
 }
 function valAt(list, param){ for (const sr of list){ const v = param.seriesData.get(sr); if (v && v.value != null) return v; } return null; }
 function lineData(id){ return segsOf(id).flat().map(p => ({time: p.time, value: p.value})); }
-const rankFmt = {type: 'custom', minMove: 1, formatter: v => v < 0.5 ? '' : '#' + Math.round(v)};
+const rankFmt = {type: 'custom', minMove: 1, formatter: v => isRank() ? (v < 0.5 ? '' : '#' + Math.round(v)) : nf(Math.round(v))};
 const per = id => Math.max(2, +$(id).value || 2);
 
 /* the chart shows the chosen window (4h shows 12h so there is a line to read); All fits everything */
@@ -1537,12 +1451,12 @@ function drawChart(){
   if (TV){ TV.remove(); TV = null; } MAIN = []; FOCUS = null; el.innerHTML = ''; lg.innerHTML = '';
   if (!window.LightweightCharts){ el.innerHTML = '<div class="blank">The chart library didn\'t load. Check your connection, then reload the page.</div>'; return; }
   $('ikey').innerHTML = ''; CROSSINFO = '';
-  if (!DATA || !SEL.length){ el.innerHTML = '<div class="blank">Add a creator to see their rank over time.<br>You can also select any name on the Radar.</div>'; return; }
+  if (!DATA || !SEL.length){ el.innerHTML = '<div class="blank">Add a creator to see their ' + (isRank() ? 'rank' : 'Motion Score') + ' over time.<br>You can also select any name in Creators or on the Radar.</div>'; return; }
   const LC = window.LightweightCharts;
   TV = LC.createChart(el, {autoSize: true,
     layout: {background: {type: 'solid', color: 'transparent'}, textColor: '#8e9bb8', fontFamily: 'Archivo, sans-serif', fontSize: 12, panes: {separatorColor: '#1c2550', separatorHoverColor: '#26305e'}},
     grid: {vertLines: {color: '#121a3d'}, horzLines: {color: '#121a3d'}},
-    rightPriceScale: {invertScale: true, borderColor: '#1c2550'},
+    rightPriceScale: {invertScale: isRank(), borderColor: '#1c2550'},
     timeScale: {timeVisible: true, secondsVisible: false, borderColor: '#1c2550'},
     crosshair: {mode: 0, vertLine: {color: '#5d6a8c', labelBackgroundColor: '#121a3d'}, horzLine: {color: '#5d6a8c', labelBackgroundColor: '#121a3d'}}});
   const thin = {lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, priceFormat: rankFmt};
@@ -1558,22 +1472,15 @@ function drawChart(){
     const reg = (list, color, w) => { for (const sr of list) M.all.push({sr, color, w}); return list; };
     const ss = reg(addSplit(LC.LineSeries, {color: col, lineWidth: 2, priceFormat: rankFmt, pointMarkersVisible: OPT.dots && npts < 120, pointMarkersRadius: 3, priceLineVisible: OPT.rankLine, lastPriceAnimation: 0}, 0, segs.map(plain), segs), col, 2);
     M.ss = ss; MAIN.push(M);
-    const base = baseSegs(segs), marks = segs.map(() => []);
-    if (IND.base) reg(addSplit(LC.LineSeries, Object.assign({}, thin, {color: col + 'b3', lineWidth: 2, lineStyle: 3}), 0, base, segs), col + 'b3', 2);
+    const marks = segs.map(() => []);
     if (IND.trend) reg(addSplit(LC.LineSeries, Object.assign({}, thin, {color: col, lineWidth: 1, lineStyle: 1}), 0, segs.map(g => ema(g, per('pT'))), segs), col, 1);
-    if (IND.turns){
-      const fN = per('pF'), sN = Math.max(per('pS'), fN + 1);
-      let long = false;
-      segs.forEach((g, k) => { const f = sma(g, fN), sl = sma(g, sN); if (sl.length) long = true; const mk = crossings(f, sl); if (!one) mk.forEach(x => x.text = ''); crossCount += mk.length; marks[k].push(...mk); });
-      if (!long) crossShort = sN;
-    }
     if (IND.jumps){
       const th = per('pJ');
-      segs.forEach((g, k) => { for (let j = 1; j < g.length; j++){ const d = g[j - 1].value - g[j].value; if (Math.abs(d) >= th) marks[k].push({time: g[j].time, position: d > 0 ? 'aboveBar' : 'belowBar', shape: 'circle', color: d > 0 ? UP : DOWN, text: SEL.length <= 2 ? (d > 0 ? '+' : '−') + Math.abs(d) : ''}); } });
+      segs.forEach((g, k) => { for (let j = 1; j < g.length; j++){ const d = mvOf(g[j - 1].value, g[j].value); if (Math.abs(d) >= th * (isRank() ? 1 : 10)) marks[k].push({time: g[j].time, position: d > 0 ? 'aboveBar' : 'belowBar', shape: 'circle', color: d > 0 ? UP : DOWN, text: SEL.length <= 2 ? (d > 0 ? '+' : '−') + nf(Math.abs(d)) : ''}); } });
     }
     marks.forEach((mk, k) => { if (mk.length) LC.createSeriesMarkers(ss[k], mk.sort((a, b) => a.time - b.time)); });
     if (LOWER !== 'off' && npts > 1){
-      const parts = LOWER === 'heat' ? base.map((bp, k) => bp.map((b, j) => ({time: b.time, value: +(b.value - segs[k][j].value).toFixed(1)}))) : segs.map(change24);
+      const parts = segs.map(change24);
       const vals = parts.flat();
       const ls = one
         ? addSplit(LC.HistogramSeries, {priceFormat: lowFmt, priceLineVisible: false, lastValueVisible: true}, 1, parts.map(pt => pt.map(p => ({time: p.time, value: p.value, color: p.value > 0 ? UP : p.value < 0 ? DOWN : '#5d6a8c'}))), segs)
@@ -1583,7 +1490,7 @@ function drawChart(){
     }
   });
   if (lowFirst){ const ps = TV.panes(); if (ps.length > 1){ ps[0].setStretchFactor(3); ps[1].setStretchFactor(1.15); } }
-  CROSSINFO = IND.turns ? (crossShort ? 'Turns need ' + crossShort + ' updates of history. They appear as the history grows.' : crossCount ? '' : 'No turns yet in this history.') : '';
+  CROSSINFO = '';
   chartRange();
   const key = SEL.join(',');
   if (key !== LASTSEL && SEL.length){ el.classList.remove('reveal'); void el.offsetWidth; el.classList.add('reveal'); }
@@ -1593,7 +1500,7 @@ function drawChart(){
     lg.innerHTML = MAIN.map(m => { let v = param && param.seriesData ? valAt(m.ss, param) : null; if (!v) v = param && param.time ? null : m.d[m.d.length - 1];
       const val = v ? v.value : null;
       let lw = ''; if (m.low){ let lv = param && param.seriesData ? valAt(m.low, param) : null; if (!lv && !(param && param.time)) lv = m.lowLast; if (lv && lv.value != null){ const x = lv.value; lw = ' <em class="mv ' + (x > 0 ? 'up' : x < 0 ? 'down' : 'flat') + '" style="font-style:normal;font-size:13px">' + (x > 0 ? '+' : '') + (x % 1 ? x.toFixed(1) : x) + '</em>'; } }
-      return '<span data-fid="' + m.id + '"><i style="background:' + m.col + '"></i>' + esc(m.name) + ' <b>' + (val == null ? '' : '#' + Math.round(val)) + '</b>' + lw + (m.gone ? ' <span class="lft" style="margin-left:2px">left the leaderboard</span>' : '') + '</span>'; }).join('');
+      return '<span data-fid="' + m.id + '"><i style="background:' + m.col + '"></i>' + esc(m.name) + ' <b>' + (val == null ? '' : fmtV(val)) + '</b>' + lw + (m.gone ? ' <span class="lft" style="margin-left:2px">left the leaderboard</span>' : '') + '</span>'; }).join('');
   };
   paint(null);
   TV.subscribeCrosshairMove(param => { paint(param); lineTip(param); });
@@ -1607,7 +1514,7 @@ function lineTip(param){
   if (!best){ hideTip(); if (MAIN.length > 1) focusLine(null); return; }
   if (MAIN.length > 1) focusLine(best.i);
   const t = param.time * 1000, q = (DATA.pts[best.m.id] || []).find(x => Math.abs(x.t - t) < 60e3), r = DATA.rows.find(x => x.id === best.m.id);
-  const at = '<div class="tc-g"><div data-x="at"><small>' + dayf(t) + ', ' + hhmm(t) + '</small><b>#' + Math.round(best.v.value) + '</b></div><div data-x="atscore"><small>Motion Score, stars</small><b>' + (q && q.s != null ? nf(q.s) + ' <span class="tc-st">★' + q.st + '</span>' : '–') + '</b></div></div>';
+  const at = '<div class="tc-g"><div data-x="at"><small>' + dayf(t) + ', ' + hhmm(t) + '</small><b>' + fmtV(best.v.value) + '</b></div><div data-x="atscore"><small>Motion Score, stars</small><b>' + (q && q.s != null ? nf(q.s) + ' <span class="tc-st">★' + q.st + '</span>' : '–') + '</b></div></div>';
   const card = r ? creatorCard(r, '') : cardOf(best.m.id) || '';
   const box = $('tv').getBoundingClientRect();
   showTip({clientX: box.left + param.point.x + 8, clientY: box.top + param.point.y + 8}, card.replace('<div class="tc-g">', at + '<div class="tc-g">'), 'line' + best.m.id);
@@ -1625,12 +1532,10 @@ function focusLine(i){
 });
 function keyLine(style, color, w){ const da = {solid: '', dash: '6 4', large: '10 5', dot: '1.5 3.5'}[style]; return '<svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="' + color + '" stroke-width="' + (w || 2) + '"' + (da ? ' stroke-dasharray="' + da + '"' : '') + ' stroke-linecap="round"/></svg>'; }
 function ikey(){
-  const k = [[keyLine('solid', '#eef1fa', 2), 'Rank']];
-  if (IND.base) k.push([keyLine('large', '#eef1fa', 2), 'Star baseline']);
+  const k = [[keyLine('solid', '#eef1fa', 2), isRank() ? 'Rank' : 'Motion Score']];
   if (IND.trend) k.push([keyLine('dot', '#eef1fa', 1.5), 'Trend']);
-  if (IND.turns) k.push(['<b style="color:' + UP + '">▲</b><b style="color:' + DOWN + '">▼</b>', 'Turns']);
   if (IND.jumps) k.push(['<b style="color:' + UP + '">●</b><b style="color:' + DOWN + '">●</b>', 'Big jumps']);
-  if (LOWER !== 'off') k.push(['<span style="color:#5d6a8c">▁▃</span>', LOWER === 'heat' ? 'Heat' : '24h change']);
+  if (LOWER !== 'off') k.push(['<span style="color:#5d6a8c">▁▃</span>', '24h change']);
   $('ikey').innerHTML = k.map(([g, l]) => '<span style="display:inline-flex;align-items:center;gap:7px">' + g + l + '</span>').join('') + (CROSSINFO ? '<span style="color:#5d6a8c">' + CROSSINFO + '</span>' : '');
 }
 function chips(){
@@ -1772,11 +1677,11 @@ function radarCard(f){
 }
 
 /* one compact line per creator when there are more than five: colour bar, name, rank, move */
-function chartBlockSmall(g, m, segs, x, y, bw){
-  const last = segs[segs.length - 1], lp = last[last.length - 1], row = DATA.rows.find(r => r.id === m.id), d = row ? row.chw : null;
+function chartBlockSmall(g, m, segs, x, y, bw, t0){
+  const last = segs[segs.length - 1], lp = last[last.length - 1], d = winMove(m, segs, t0);
   rr(g, x, y, 5, 34, 2.5); g.fillStyle = m.col; g.fill();
   g.textAlign = 'left'; g.textBaseline = 'middle';
-  fnt(g, 800, 19, null, 'semi-expanded'); const rk = '#' + lp.value, rw = g.measureText(rk).width;
+  fnt(g, 800, 19, null, 'semi-expanded'); const rk = fmtV(lp.value), rw = g.measureText(rk).width;
   let mv = m.gone ? 'left' : d != null ? mvTxt(d) : ''; fnt(g, 750, 16); const mw = mv ? g.measureText(mv).width + 10 : 0;
   fnt(g, 650, 17); g.fillStyle = TXT; g.fillText(fit(g, m.name, bw - 44 - rw - mw), x + 16, y + 17);
   fnt(g, 800, 19, null, 'semi-expanded'); g.textAlign = 'right'; g.fillText(rk, x + bw - 24 - mw, y + 17);
@@ -1793,18 +1698,18 @@ function chartCard(){
   if (t1 <= t0){ t0 -= 7200; t1 += 7200; }
   const vis = p => p.time >= t0 && p.time <= t1;
   const one = MAIN.length === 1;
-  cardHead(g, one ? MAIN[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', uDay(t0 * 1000) + ' to ' + uDay(t1 * 1000), DATA.tNow);
+  cardHead(g, one ? MAIN[0].name + (isRank() ? ' on the Motion leaderboard' : ', Motion Score') : metWord() + ' on the Motion leaderboard', uDay(t0 * 1000) + ' to ' + uDay(t1 * 1000), DATA.tNow);
   // one block per creator: name, rank now and the move over the chosen window
   const many = MAIN.length > 5, perRow = many ? Math.ceil(MAIN.length / 2) : Math.max(MAIN.length, 2), bw = (CW - PAD * 2) / perRow;
   lines.forEach(({m, segs}, i) => {
-    if (many){ chartBlockSmall(g, m, segs, PAD + (i % perRow) * bw, 248 + Math.floor(i / perRow) * 50, bw); return; }
+    if (many){ chartBlockSmall(g, m, segs, PAD + (i % perRow) * bw, 248 + Math.floor(i / perRow) * 50, bw, t0); return; }
     const x = PAD + i * bw, last = segs[segs.length - 1], lp = last[last.length - 1];
-    const row = DATA.rows.find(r => r.id === m.id), d = row ? row.chw : null;
+    const row = DATA.rows.find(r => r.id === m.id), d = winMove(m, segs, t0);
     const inTxt = WIN ? 'in ' + winLabel() : row ? 'since ' + uDayS(row.seg[0].t) : '';
     rr(g, x, 250, 6, 60, 3); g.fillStyle = m.col; g.fill();
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    if (one){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(m.gone ? 'Last rank' : 'Rank now', x + 20, 272); } else { fnt(g, 700, 20); g.fillStyle = TXT; g.fillText(fit(g, m.name, bw - 40), x + 20, 272); }
-    g.fillStyle = TXT; fnt(g, 800, 26, null, 'semi-expanded'); const rk = '#' + lp.value; g.fillText(rk, x + 20, 306);
+    if (one){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(m.gone ? 'Last ' + metWord().toLowerCase() : metWord() + ' now', x + 20, 272); } else { fnt(g, 700, 20); g.fillStyle = TXT; g.fillText(fit(g, m.name, bw - 40), x + 20, 272); }
+    g.fillStyle = TXT; fnt(g, 800, 26, null, 'semi-expanded'); const rk = fmtV(lp.value); g.fillText(rk, x + 20, 306);
     let w = x + 20 + g.measureText(rk).width + 14;
     if (m.gone){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('left the leaderboard', w, 304); }
     else if (d != null){ fnt(g, 750, 17); g.fillStyle = mvCol(d); const t = mvTxt(d); g.fillText(t, w, 304); w += g.measureText(t).width + 7; fnt(g, 500, 16); g.fillStyle = FOG; g.fillText(inTxt, w, 304); }
@@ -1813,12 +1718,12 @@ function chartCard(){
   cardPanel(g, P.x, P.y, P.w, P.h);
   const m = {l: P.x + 74, r: P.x + P.w - 104, t: P.y + 30, b: P.y + P.h - 54}, iw = m.r - m.l, ih = m.b - m.t;
   const vals = lines.flatMap(l => l.segs.flat().filter(vis).map(p => p.value));
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(1.5, (hi - lo) * .1); lo = Math.max(1, lo - pad); hi = hi + pad; if (hi - lo < 6){ hi = lo + 6; }
-  const X = t => m.l + (t - t0) / (t1 - t0) * iw, Y = v => m.t + (v - lo) / (hi - lo) * ih;
+  const [lo, hi] = vRange(vals);
+  const X = t => m.l + (t - t0) / (t1 - t0) * iw, Y = yMap(lo, hi, m.t, m.b);
   // rank grid, #1 at the top
   g.lineWidth = 1; fnt(g, 600, 14); g.textBaseline = 'middle'; g.textAlign = 'right';
   const ys = niceStep(hi - lo, 5);
-  for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys){ if (v < 1) continue; g.strokeStyle = '#151d45'; g.beginPath(); g.moveTo(m.l, Math.round(Y(v)) + .5); g.lineTo(m.r, Math.round(Y(v)) + .5); g.stroke(); g.fillStyle = '#5d6a8c'; g.fillText('#' + v, m.l - 14, Y(v)); }
+  for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys){ if (isRank() && v < 1) continue; g.strokeStyle = '#151d45'; g.beginPath(); g.moveTo(m.l, Math.round(Y(v)) + .5); g.lineTo(m.r, Math.round(Y(v)) + .5); g.stroke(); g.fillStyle = '#5d6a8c'; g.fillText(fmtV(v), m.l - 14, Y(v)); }
   // time ticks in UTC
   const span = t1 - t0, step = [4, 8, 12, 24, 48, 168].map(h => h * 3600).find(s => span / s <= 8) || 336 * 3600;
   g.textBaseline = 'alphabetic'; g.textAlign = 'center';
@@ -1853,7 +1758,7 @@ function chartCard(){
     const x = X(e.p.time), y = Y(e.p.value), px = m.r + 16;
     g.strokeStyle = e.s.col + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + 8, y); g.lineTo(px - 2, e.y); g.stroke();
     g.beginPath(); g.arc(x, y, 7, 0, 7); g.fillStyle = e.s.col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
-    fnt(g, 800, 16, null, 'semi-expanded'); const t = '#' + e.p.value, tw = g.measureText(t).width;
+    fnt(g, 800, 16, null, 'semi-expanded'); const t = fmtV(e.p.value), tw = g.measureText(t).width;
     rr(g, px, e.y - 14, tw + 22, 28, 14); g.fillStyle = e.s.col; g.fill();
     g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, px + 11, e.y + 1);
   }
@@ -1904,7 +1809,7 @@ function replayData(){
   lines.forEach(l => l.segs = l.segs.map(sg => { const i0 = sg.findIndex(q => q.time >= t0); if (i0 < 0) return []; let i1 = sg.length - 1; while (i1 > 0 && sg[i1].time > t1) i1--; return sg.slice(Math.max(0, i0 - 1), i1 + 1); }).filter(sg => sg.length && sg[sg.length - 1].time >= t0));
   const vals = lines.flatMap(l => l.segs.flat().filter(q => q.time >= t0 && q.time <= t1).map(q => q.value));
   if (!vals.length) return null;
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max(1.5, (hi - lo) * .1); lo = Math.max(1, lo - pad); hi += pad; if (hi - lo < 6) hi = lo + 6;
+  const [lo, hi] = vRange(vals);
   const dur = Math.min(12, Math.max(4, (t1 - t0) / 3600 * .07));   // 24h plays in 4 s, a week in about 12 s
   // where each line starts: its rank at the window's first moment, or its first rank if it joins later; moves are counted from here
   lines.forEach(l => { const sg = l.segs[0]; if (!sg) return; const c = rpCut(sg, Math.max(t0, sg[0].time)); l.v0 = Math.round(c[c.length - 1][1]); });
@@ -1915,12 +1820,12 @@ function rpStatic(S, sc){
   const c = document.createElement('canvas'); c.width = Math.round(CW * sc); c.height = Math.round(CH * sc);
   const g = c.getContext('2d'); g.scale(sc, sc); cardBg(g);
   const one = S.lines.length === 1;
-  cardHead(g, one ? S.lines[0].name + ' on the Motion leaderboard' : 'Rank on the Motion leaderboard', 'replay, ' + uDay(S.t0 * 1000) + ' to ' + uDay(S.t1 * 1000) + ', with places moved since the start', null);
+  cardHead(g, one ? S.lines[0].name + (isRank() ? ' on the Motion leaderboard' : ', Motion Score') : metWord() + ' on the Motion leaderboard', 'replay, ' + uDay(S.t0 * 1000) + ' to ' + uDay(S.t1 * 1000) + (isRank() ? ', with places moved since the start' : ', with points gained since the start'), null);
   cardPanel(g, PAD, 246, CW - PAD * 2, 586);
-  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = v => m.t + (v - S.lo) / (S.hi - S.lo) * ih, X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
+  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = yMap(S.lo, S.hi, m.t, m.b), X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
   g.lineWidth = 1; fnt(g, 600, 15); g.textBaseline = 'middle'; g.textAlign = 'right';
   const ys = niceStep(S.hi - S.lo, 5);
-  for (let v = Math.ceil(S.lo / ys) * ys; v <= S.hi; v += ys){ if (v < 1) continue; g.strokeStyle = '#151d45'; g.beginPath(); g.moveTo(m.l, Math.round(Y(v)) + .5); g.lineTo(m.r, Math.round(Y(v)) + .5); g.stroke(); g.fillStyle = '#5d6a8c'; g.fillText('#' + v, m.l - 14, Y(v)); }
+  for (let v = Math.ceil(S.lo / ys) * ys; v <= S.hi; v += ys){ if (isRank() && v < 1) continue; g.strokeStyle = '#151d45'; g.beginPath(); g.moveTo(m.l, Math.round(Y(v)) + .5); g.lineTo(m.r, Math.round(Y(v)) + .5); g.stroke(); g.fillStyle = '#5d6a8c'; g.fillText(fmtV(v), m.l - 14, Y(v)); }
   const span = S.t1 - S.t0, step = [4, 8, 12, 24, 48, 168].map(h => h * 3600).find(st => span / st <= 8) || 336 * 3600;
   g.textBaseline = 'alphabetic'; g.textAlign = 'center';
   for (let t = Math.ceil(S.t0 / step) * step; t <= S.t1; t += step){
@@ -1941,7 +1846,7 @@ function rpCut(sg, tau){
 }
 function rpFrame(g, S, stat, tau, sc){
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(stat, 0, 0); g.scale(sc, sc);
-  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = v => m.t + (v - S.lo) / (S.hi - S.lo) * ih, X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
+  const m = RPM, iw = m.r - m.l, ih = m.b - m.t, Y = yMap(S.lo, S.hi, m.t, m.b), X = t => m.l + (t - S.t0) / (S.t1 - S.t0) * iw;
   sticker(g, uDay(tau * 1000), uHM(Math.round(tau / 600) * 600000) + ' UTC');
   // progress along the time axis
   g.fillStyle = '#1c2550'; g.fillRect(m.l, m.b + 44, iw, 3); g.fillStyle = '#00d8f4'; g.fillRect(m.l, m.b + 44, iw * Math.min(1, (tau - S.t0) / (S.t1 - S.t0)), 3);
@@ -1969,10 +1874,10 @@ function rpFrame(g, S, stat, tau, sc){
     g.strokeStyle = h.l.col + '80'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(h.x + 9, h.y); g.lineTo(px - 4, h.ly); g.stroke();
     g.beginPath(); g.arc(h.x, h.y, 8, 0, 7); g.fillStyle = h.l.col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
     rr(g, px, h.ly - 17, RPLW, 34, 17); g.fillStyle = 'rgba(13,20,51,.96)'; g.fill(); g.lineWidth = 2; g.strokeStyle = h.l.col; g.stroke();
-    const now = Math.round(h.v), mv = h.l.v0 - now;   // a lower rank number is better, so climbing gives a positive move
-    fnt(g, 800, 17, null, 'semi-expanded'); const rk = '#' + now, rw = g.measureText(rk).width;
+    const now = Math.round(h.v), mv = mvOf(h.l.v0, now);   // climbing, or gaining points, gives a positive move
+    fnt(g, 800, 17, null, 'semi-expanded'); const rk = fmtV(now), rw = g.measureText(rk).width;
     g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = h.l.col; g.fillText(rk, px + RPLW - 12, h.ly + 1);
-    fnt(g, 800, 16); const mt = mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : '±0', mw = g.measureText(mt).width;
+    fnt(g, 800, 16); const mt = mv > 0 ? '▲' + nf(mv) : mv < 0 ? '▼' + nf(-mv) : '±0', mw = g.measureText(mt).width;
     g.fillStyle = mv > 0 ? UP : mv < 0 ? DOWN : FOG; g.fillText(mt, px + RPLW - 22 - rw, h.ly + 1);
     fnt(g, 650, 16); g.textAlign = 'left'; g.fillStyle = TXT; g.fillText(fit(g, h.l.name, RPLW - 46 - rw - mw), px + 14, h.ly + 1);
   }
@@ -2000,10 +1905,50 @@ $('rplR').onclick = () => { if (!RP) return; RP.t = 0; RP.play = true; $('rplP')
 document.querySelectorAll('#rplS button').forEach(b => b.onclick = () => { document.querySelectorAll('#rplS button').forEach(x => x.classList.toggle('on', x === b)); if (RP) RP.speed = +b.dataset.s; });
 $('rplX').onclick = () => $('rpl').close();
 $('rpl').addEventListener('click', e => { if (e.target === $('rpl')) $('rpl').close(); });
-/* GIF: 960 x 540 at 15 frames a second, one shared palette so colours don't flicker, the last frame held for 2 s */
+/* MP4: 1920 x 1080 H.264 at 30 frames a second, made with the browser's own video encoder and packed by mp4-muxer (MIT).
+   Browsers without a video encoder fall back to the GIF. */
+const MP4MUX = 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
+async function mp4Codec(W, H){
+  if (!window.VideoEncoder || !window.VideoFrame) return null;
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']){
+    try { const r = await VideoEncoder.isConfigSupported({codec, width: W, height: H, bitrate: 8e6, framerate: 30}); if (r && r.supported) return codec; } catch(e) {}
+  }
+  return null;
+}
+/* draw(k) returns the canvas for frame k of n; the last frame is held for hold seconds */
+async function makeMp4(W, H, n, hold, draw, prog){
+  const codec = await mp4Codec(W, H); if (!codec) return null;
+  const {Muxer, ArrayBufferTarget} = await import(MP4MUX), fps = 30;
+  const muxer = new Muxer({target: new ArrayBufferTarget(), video: {codec: 'avc', width: W, height: H, frameRate: fps}, fastStart: 'in-memory'});
+  let fail = null;
+  const enc = new VideoEncoder({output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: e => { fail = e; }});
+  enc.configure({codec, width: W, height: H, bitrate: 8e6, framerate: fps, avc: {format: 'avc'}});
+  const total = n + 1 + Math.round(hold * fps);
+  for (let k = 0; k < total; k++){
+    if (fail) throw fail;
+    const f = new VideoFrame(draw(Math.min(k, n)), {timestamp: Math.round(k * 1e6 / fps), duration: Math.round(1e6 / fps)});
+    enc.encode(f, {keyFrame: k % (fps * 2) === 0}); f.close();
+    while (enc.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 5));
+    if (k % 6 === 0){ prog(k / total); await new Promise(r => setTimeout(r)); }
+  }
+  await enc.flush(); muxer.finalize();
+  if (fail) throw fail;
+  return new Blob([muxer.target.buffer], {type: 'video/mp4'});
+}
+function saveBlob(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const mbTxt = b => (b.size / 1048576).toFixed(1) + ' MB';
 $('rplG').onclick = async () => {
   if (!RP || RP.busy) return;
-  RP.busy = true; const btn = $('rplG'); btn.disabled = true; $('rplM').textContent = 'Making GIF…';
+  RP.busy = true; const btn = $('rplG'); btn.disabled = true; $('rplM').textContent = 'Making video…';
+  const base = 'motion-radar-replay-' + new Date(RP.S.t1 * 1000).toISOString().slice(0, 10);
+  try {
+    const S = RP.S, sc = 1.2, W = Math.round(CW * sc), H = Math.round(CH * sc), n = Math.round(S.dur * 30);
+    const stat = rpStatic(S, sc), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const blob = await makeMp4(W, H, n, 2.5, k => { rpFrame(g, S, stat, S.t0 + (S.t1 - S.t0) * k / n, sc); return c; }, p => { $('rplM').textContent = 'Making video… ' + Math.round(p * 100) + '%'; });
+    if (blob){ saveBlob(blob, base + '.mp4'); $('rplM').textContent = 'MP4 saved, ' + mbTxt(blob); RP.busy = false; btn.disabled = false; return; }
+  } catch(e) { $('rplM').textContent = 'Could not make the video. Trying a GIF instead…'; }
+  /* GIF fallback: 960 x 540 at 15 frames a second, one shared palette so colours don't flicker, the last frame held for 2 s */
+  $('rplM').textContent = 'Making GIF…';
   try {
     const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
     const S = RP.S, sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(S.dur * fps);
@@ -2017,10 +1962,9 @@ $('rplG').onclick = async () => {
       if (k % 4 === 0){ $('rplM').textContent = 'Making GIF… ' + Math.round(k / n * 100) + '%'; await new Promise(r => setTimeout(r)); }
     }
     enc.finish();
-    const blob = new Blob([enc.bytes()], {type: 'image/gif'}), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'motion-radar-replay-' + new Date(S.t1 * 1000).toISOString().slice(0, 10) + '.gif';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    $('rplM').textContent = 'GIF saved, ' + (blob.size / 1048576).toFixed(1) + ' MB';
+    const blob = new Blob([enc.bytes()], {type: 'image/gif'});
+    saveBlob(blob, base + '.gif');
+    $('rplM').textContent = 'This browser can\'t make videos, so it saved a GIF, ' + mbTxt(blob);
   } catch(e) { $('rplM').textContent = 'Could not make the GIF. Check your connection and try again.'; }
   RP.busy = false; btn.disabled = false;
 };
@@ -2033,7 +1977,6 @@ $('shotCopy').onclick = async () => {
 $('shotShare').onclick = async () => { try { await navigator.share({files: [new File([SHOT.blob], SHOT.name, {type: 'image/png'})]}); } catch(e) {} };
 
 /* ---------- value: points per star, the best lineup now, and every creator's numbers ---------- */
-let VSORT = {k: 'pps', d: -1};
 function valueRows(){ return DATA.rows.filter(r => r.score != null && r.stars); }
 let VPLAYED = false;
 function renderValue(){
@@ -2043,7 +1986,6 @@ function renderValue(){
   sec.classList.toggle('intro', play);
   $('vchart').innerHTML = valueChart(rows);
   bestLineups(rows, play);
-  valueTable(rows);
   if (play){ VPLAYED = true; clearTimeout(renderValue.h); renderValue.h = setTimeout(() => sec.classList.remove('intro'), 2600); }
 }
 function valueChart(rows){
@@ -2092,16 +2034,16 @@ const rarChip = j => '<span class="rr rr' + j + '">' + RARITY[j][0] + ' ' + RARI
 const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
 /* one wallet for the Value and Analytics tabs, read fresh from every card transfer on Fluent each time it is loaded */
 function setWallet(v){ MINEW = ANW = v; try { if (v) localStorage.setItem('mr-anw', v); else localStorage.removeItem('mr-anw'); } catch(e) {} }
-function walletMsg(t, bad){ for (const id of ['vwMsg', 'anMsg']){ $(id).textContent = t; $(id).className = bad ? 'bad' : ''; } }
+function walletMsg(t, bad){ $('vwMsg').textContent = t; $('vwMsg').className = bad ? 'bad' : ''; }
 async function walletLoad(addr, src){
   if (!addr){ walletClear(); return; }
   if (!/^0x[0-9a-fA-F]{40}$/.test(addr)){ walletMsg('That is not a wallet address. It starts with 0x and is 42 characters long.', true); return; }
   if (!DATA) return;
-  walletMsg('Reading your cards from Fluent…'); $('vwGo').disabled = $('anGo').disabled = true;
-  setWallet(addr); $('vw').value = $('anW').value = addr;
+  walletMsg('Reading your cards from Fluent…'); $('vwGo').disabled = true;
+  setWallet(addr); $('vw').value = addr;
   const was = AN && AN.at;
   await anOpen(true);
-  $('vwGo').disabled = $('anGo').disabled = false;
+  $('vwGo').disabled = false;
   if (!AN || AN.at === was){ walletMsg('Could not read cards from Fluent just now. Try again in a minute.', true); return; }
   const x = AN.byW[addr.toLowerCase()];
   MINE = x ? Object.assign({}, x.best) : {}; MINEHAND = false; saveMine();
@@ -2110,17 +2052,17 @@ async function walletLoad(addr, src){
     (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' of a new design the site has not identified yet; ' + (unk === 1 ? 'it counts' : 'they count') + ' after the next update, within 4 hours.' : '') : 'No Motion cards found in that wallet.';
   walletMsg(t);
   ownChanged(); anRender(false);
-  if (src === 'an' && VIEW === 'analytics') anPlay($('anMe'));
+  if (VIEW === 'value' && $('anMe').offsetParent) anPlay($('anMe'));
 }
 function walletClear(){
   setWallet(''); MINE = {}; MINEHAND = false; saveMine(); walletMsg('');
-  $('vw').value = $('anW').value = '';
-  ownChanged(); if (AN) anRender(false); else $('anClr').hidden = true;
+  $('vw').value = '';
+  ownChanged(); if (AN) anRender(false); else $('anMeP').hidden = true;
 }
-function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ const rows = valueRows(); bestLineups(rows, false); valueTable(rows); } }
+function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators') creatorsTable(); } }
 $('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
 $('vwClear').onclick = walletClear;
-$('vtable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
+$('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
 /* the best five within the cap, then the best without each of those five; with your cards, Motion Score x your rarest card's boost */
 let VBEST = [];
 function bestLineups(rows, play){
@@ -2189,29 +2131,6 @@ function bestCard(L){
   cardFoot(g);
   return c;
 }
-const mineSel = r => { const j = MINE[r.id]; return '<select data-mine="' + r.id + '" aria-label="Your card for ' + esc(r.name) + '"' + (j == null ? ' class="none"' : ' style="color:' + RCOL[j] + '"') + '><option value="">None</option>' + RARITY.map(([nm, m], k) => '<option value="' + k + '"' + (j === k ? ' selected' : '') + '>' + nm + ' ' + m + '×</option>').join('') + '</select>'; };
-const VCOLS = [['name', 'Creator'], ['rank', 'Rank'], ['stars', 'Stars'], ['score', 'Score'], ['pps', 'Per star'], ['mine', 'Your card'], ['picks', 'In lineups'], ['cards', 'Cards with players']];
-function valueTable(rows){
-  const n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('vq').value || '').trim().toLowerCase();
-  const val = (r, k) => k === 'mine' ? (MINE[r.id] == null ? -1 : MINE[r.id]) : k === 'picks' ? (chPicks(r.id) || 0) : k === 'cards' ? ((chCards(r.id) || [0, 0, 0])[2]) : k === 'name' ? r.name.toLowerCase() : r[k];
-  const L = rows.filter(r => !q || r.name.toLowerCase().includes(q)).sort((a, b) => { const x = val(a, VSORT.k), y = val(b, VSORT.k); return (x < y ? -1 : x > y ? 1 : 0) * VSORT.d || a.rank - b.rank; });
-  const maxPick = Math.max(1, ...rows.map(r => chPicks(r.id) || 0));
-  $('vtable').innerHTML = '<thead><tr>' + VCOLS.map(([k, t]) => '<th' + (k === 'name' ? ' class="c0"' : '') + ' aria-sort="' + (VSORT.k === k ? (VSORT.d > 0 ? 'ascending' : 'descending') : 'none') + '"><button data-vs="' + k + '">' + t + (VSORT.k === k ? (VSORT.d > 0 ? ' ↑' : ' ↓') : '') + '</button></th>').join('') + '</tr></thead><tbody>' +
-    L.map(r => { const pk = chPicks(r.id), cd = chCards(r.id);
-      return '<tr data-open="' + r.id + '" tabindex="0"><td class="c0"><span class="cw">' + avatar(r.name, 26, r.chw) + '<span>' + esc(r.name) + '</span></span></td><td>#' + r.rank + '</td><td class="tc-st">★' + r.stars + '</td><td>' + nf(r.score) + '</td><td><b>' + nf(r.pps) + '</b></td>' +
-        '<td>' + mineSel(r) + '</td>' +
-        '<td>' + (pk == null ? '–' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
-        '<td>' + (cd ? cd[2] + ' <small>of ' + cd[0] + ', ' + cd[3] + (cd[3] === 1 ? ' wallet' : ' wallets') + '</small>' : '–') + '</td></tr>'; }).join('') + '</tbody>';
-  $('vtable').querySelectorAll('[data-vs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.vs; VSORT = VSORT.k === k ? {k, d: -VSORT.d} : {k, d: k === 'name' || k === 'rank' ? 1 : -1}; valueTable(valueRows()); });
-  $('vtSub').textContent = n ? n + ' lineups entered so far for the current tournament.' : 'Lineup counts appear once lineups are entered.';
-  $('vtNote').innerHTML = '<b>Per star</b> is Motion Score divided by stars. <b>In lineups</b> counts the lineups entered so far for the current tournament, each player\'s latest one, read from Motion\'s lineup contract on Fluent. <b>Cards with players</b> counts this creator\'s cards held outside Motion\'s own marketplace listings, and how many wallets hold them. Only totals are shown, never a single player\'s picks. Updated every 4 hours. <b>Your card</b> is the rarest card you hold of each creator, from your wallet or set by hand; the best lineup above uses it.';
-}
-$('vq').oninput = () => DATA && valueTable(valueRows());
-/* redraw the chart at its real width whenever that width changes */
-let VW = 0;
-if (window.ResizeObserver) new ResizeObserver(en => { const w = Math.round(en[0].contentRect.width); if (w && Math.abs(w - VW) > 4 && DATA && DATA.off && VIEW === 'value'){ VW = w; $('vchart').innerHTML = valueChart(valueRows()); } }).observe($('vchart'));
-$('vtable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr && !e.target.closest('th')){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
-$('vtable').onmouseleave = hideTip;
 $('vbest').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
 $('vbest').onmouseleave = hideTip;
 $('vchart').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
@@ -2351,70 +2270,14 @@ function scoreLineup(L){
   }
   return {i0, series, picks, score, baseScore, n, pct, best, boosted: L.picks.some(p => p.boost)};
 }
-function simToggle(id){
-  const F = simFrame(startIdx(DRAFT.start)), i = DRAFT.picks.indexOf(id);
-  if (i >= 0){ DRAFT.picks.splice(i, 1); delete DRAFT.boost[id]; }
-  else {
-    if (DRAFT.picks.length >= SIM_PICKS){ toast('A lineup has exactly ' + SIM_PICKS + ' creators. Remove one first.'); return; }
-    if (starSum(F, DRAFT.picks) + (F.stars.get(id) || 0) > STAR_CAP){ toast('That would go over the ' + STAR_CAP + '-star cap'); return; }
-    DRAFT.picks.push(id); DRAFT.fresh = id;
-  }
-  saveDraft(); draftUI();
-}
-function lockLineup(){
-  const R = simRanks(), k = startIdx(DRAFT.start), s = R[k], F = simFrame(k);
-  const picks = DRAFT.picks.filter(id => s.m.has(id));
-  if (picks.length !== SIM_PICKS || starSum(F, picks) > STAR_CAP) return;
-  if (LINEUPS.length >= SIM_KEEP){ toast('You can keep ' + SIM_KEEP + ' lineups. Delete one to lock a new one.'); return; }
-  const L = {v: 2, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), start: s.asOf, practice: DRAFT.start !== 'now', made: Date.now(), seen: R[R.length - 1].asOf,
-    picks: picks.map(id => ({id, name: F.names[id], r0: s.m.get(id), stars: F.stars.get(id), boost: DRAFT.boost[id] || 0}))};
-  LINEUPS.unshift(L); saveLineups();
-  if (SEEN0) SEEN0[L.id] = L.seen;
-  DRAFT.picks = []; DRAFT.boost = {}; saveDraft();
-  renderSim();
-  toast(L.practice ? 'Practice run scored' : 'Lineup locked. Points start with the next update.');
-  const el = document.querySelector('[data-lu="' + L.id + '"]'); if (el) el.scrollIntoView({behavior: RM.matches ? 'auto' : 'smooth', block: 'start'});
-}
 function renderSim(){
   if (!DATA || VIEW !== 'sim') return;
-  const R = simRanks(), latest = R[R.length - 1].asOf;
-  if (!ALL_LOADED && (DRAFT.start === 'first' || LINEUPS.some(L => Date.parse(L.start) < R[0].t - 60e3))) loadAll();
-  if (!SEEN0){ SEEN0 = {}; for (const L of LINEUPS) SEEN0[L.id] = L.seen; }
-  let ch = false; for (const L of LINEUPS) if (L.seen !== latest){ L.seen = latest; ch = true; } if (ch) saveLineups();
-  $('rwp').hidden = SIMMODE !== 'rewind'; $('lup').hidden = SIMMODE !== 'lineups';
-  document.querySelectorAll('#smode button').forEach(b => { b.classList.toggle('on', b.dataset.m === SIMMODE); b.setAttribute('aria-pressed', b.dataset.m === SIMMODE); });
-  if (SIMMODE === 'rewind'){ if (!RW || !$('rwBox').innerHTML) rwRender(); }   // never redraw a game in progress
-  else { draftUI(); lineupsUI(); }
+  if (!RW || !$('rwBox').innerHTML) rwRender();   // never redraw a game in progress
 }
 function slotHtml(x, i, n, fresh, rm, extra){
   if (!x) return '<div class="slot none"><span class="plus" aria-hidden="true">+</span><span>' + (i === n ? 'Pick a creator' : 'Empty') + '</span></div>';
   return '<div class="slot' + (fresh === x.id ? ' fresh' : '') + '"><button class="sx" ' + rm + '="' + x.id + '" aria-label="Remove ' + esc(x.name) + '">×</button>' + avatar(x.name, 42, x.chw) +
     '<div class="nm">' + esc(x.name) + '</div><div class="sub">#' + x.rank + ', <span class="st">★' + x.stars + '</span>, ' + (x.chw ? '<span class="mv ' + cls(x.chw) + '">' + fmt(x.chw) + '</span> in 24h' : 'no move in 24h') + '</div>' + (extra || '') + '</div>';
-}
-function draftUI(){
-  const k = startIdx(DRAFT.start), F = simFrame(k), s = simRanks()[k], n0 = DRAFT.picks.length;
-  DRAFT.picks = DRAFT.picks.filter(id => s.m.has(id)).slice(0, SIM_PICKS);
-  if (DRAFT.picks.length < n0) toast('Dropped picks who were not on the board at that update');
-  document.querySelectorAll('#sstart button').forEach(b => b.classList.toggle('on', b.dataset.s === DRAFT.start));
-  document.querySelectorAll('#sfilt button').forEach(b => b.classList.toggle('on', b.dataset.f === DRAFT.f));
-  const byId = new Map(F.rows.map(r => [r.id, r])), n = DRAFT.picks.length, used = starSum(F, DRAFT.picks);
-  let html = '';
-  for (let i = 0; i < SIM_PICKS; i++){
-    const id = DRAFT.picks[i], x = id && byId.get(id);
-    const sel = x ? '<label class="rar"><span class="sr">Card rarity for ' + esc(x.name) + '</span><select data-sboost="' + id + '">' + RARITY.map(([nm, m], j) => '<option value="' + j + '"' + ((DRAFT.boost[id] || 0) === j ? ' selected' : '') + '>' + nm + ' ' + m + '×</option>').join('') + '</select></label>' : '';
-    html += slotHtml(x, i, n, DRAFT.fresh, 'data-srm', sel);
-  }
-  DRAFT.fresh = null;
-  $('slots').innerHTML = html;
-  $('sstars').innerHTML = starMeter(used);
-  const ok = n === SIM_PICKS && used <= STAR_CAP, when = dayf(s.t) + ', ' + hhmm(s.t);
-  $('lock').disabled = !ok;
-  $('lock').textContent = DRAFT.start === 'now' ? 'Lock lineup' : 'Run practice';
-  $('lockTxt').textContent = (n < SIM_PICKS ? 'Pick ' + (SIM_PICKS - n) + ' more. ' : '') +
-    (DRAFT.start === 'now' ? 'Locks at the ' + when + ' update. Points start with the next one.' : 'Starts at the ' + when + ' update and scores every update since, straight away.');
-  const foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.sadd : null;
-  $('cands').innerHTML = candRows(F, DRAFT.picks, DRAFT.q, DRAFT.f, 'data-sadd');
-  if (foc){ const e = $('cands').querySelector('[data-sadd="' + foc + '"]'); if (e) e.focus({preventScroll: true}); }
 }
 function scoreSvg(se){
   const W = 420, HH = 150, m = {l: 46, r: 12, t: 12, b: 26}, iw = W - m.l - m.r, ih = HH - m.t - m.b;
@@ -2431,27 +2294,6 @@ function scoreSvg(se){
     '<text x="' + (W - m.r) + '" y="' + (HH - 6) + '" text-anchor="end" fill="#5d6a8c" font-size="11">' + dayf(t1) + ', ' + hhmm(t1) + '</text></svg>';
 }
 const nextTxt = () => { const left = simRanks()[SIMRK.length - 1].t + 4 * H - Date.now(); return left > 60e3 ? 'next update in ' + until(left) : 'next update any minute'; };
-function lineupsUI(){
-  $('mylw').hidden = !LINEUPS.length;
-  if (!LINEUPS.length){ $('myl').innerHTML = ''; return; }
-  $('myl').innerHTML = LINEUPS.map(L => {
-    const S = scoreLineup(L), t0 = Date.parse(L.start);
-    const head = '<div class="lu-h"><div><h3>' + (L.practice ? 'Practice from ' : 'Locked ') + dayf(t0) + ', ' + hhmm(t0) + ' ' + (L.practice ? '<span class="tag nb">Practice</span>' : '<span class="tag live">Live</span>') + '</h3>' +
-      '<p class="sub">' + L.picks.reduce((a, p) => a + p.stars, 0) + ' of ' + STAR_CAP + ' stars' + (S ? ', ' + S.n + (S.n === 1 ? ' update' : ' updates') + ' scored' : '') + ', <span class="nxt">' + nextTxt() + '</span></p></div>' +
-      '<div class="tools"><button class="btn sm" data-lsave="' + L.id + '"' + (S && S.n ? '' : ' disabled') + '>Save image</button><button class="btn sm" data-ldel="' + L.id + '">Delete</button></div></div>';
-    if (!S) return '<div class="lu" data-lu="' + L.id + '">' + head + '<p class="sub">' + (ALL_LOADED ? 'The update this lineup started from is not in the saved history any more.' : 'Loading the history for this lineup.') + '</p></div>';
-    const sk = SEEN0 && SEEN0[L.id] ? S.series.findIndex(p => sameT(p.t, Date.parse(SEEN0[L.id]))) : -1;
-    const since = sk >= 0 && sk < S.series.length - 1 ? S.score - S.series[sk].s : null;
-    const left = '<div class="lu-s"><div class="lu-score"><b class="sc">' + nf(S.score) + '</b><span class="pts">points</span>' +
-      (since != null && Math.round(since) ? '<span class="tag ' + (since > 0 ? 'gain' : 'loss') + '">' + sg(since) + ' since your last visit</span>' : '') + '</div>' +
-      (S.n ? '<div class="lu-st"><div><small>Random lineups beaten' + (S.boosted ? ', before boosts' : '') + '</small><b>' + S.pct + '%</b></div><div><small>Best possible lineup</small><b>' + nf(S.best.v) + '</b></div></div>' + scoreSvg(S.series)
-        : '<p class="sub wait">Scoring starts with the next update. Come back after it lands to see how your picks did.</p>') + '</div>';
-    const rows = S.picks.map(p => '<tr data-open="' + p.id + '" tabindex="0"><td><span class="who">' + avatar(p.name, 28, p.r0 - p.rn) + '<span class="nwrap"><span class="nm">' + esc(p.name) + '</span><span class="sub2">★' + p.stars + (p.boost ? ', ' + RARITY[p.boost][0] + ' ' + RARITY[p.boost][1] + '×' : '') + '</span></span></span></td>' +
-      '<td class="num">#' + p.r0 + ' → ' + (p.gone ? 'off the board' : '#' + p.rn) + '</td><td class="hide-s">' + spark(p.path, 0, 72, 22) + '</td><td class="num"><b class="sc">' + (S.n ? nf(p.pts) : '–') + '</b></td></tr>').join('');
-    return '<div class="lu" data-lu="' + L.id + '">' + head + '<div class="lu-g">' + left + '<div class="lu-p"><table><thead><tr><th>Pick</th><th class="num">Locked, now</th><th class="hide-s">Since the lock</th><th class="num">Points</th></tr></thead><tbody>' + rows + '</tbody></table></div></div></div>';
-  }).join('');
-}
-
 /* the lineup share image */
 function avCols(n){ let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0; return AVBG[h % AVBG.length]; }
 function cardAvatar(g, name, x, y, r, ring){
@@ -2796,44 +2638,40 @@ function rewindCard(){
   fnt(g, 500, 13); g.fillStyle = '#5d6a8c'; g.textAlign = 'left'; g.fillText('Points are Motion\'s leaderboard score at each update (#1 = 1,000, last 7 days); stars are Motion\'s own.', PAD, CH - 14);
   return c;
 }
-function simMode(m){
-  SIMMODE = m; try { localStorage.setItem('mr-simmode', m); } catch(e) {}
-  renderSim();
-}
 
 /* ---------- routing & events ---------- */
-let VIEW = 'radar';
+let VIEW = 'value';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
-  ['radar', 'charts', 'value', 'history', 'analytics', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['value', 'creators', 'radar', 'charts', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
-  if (v === 'history' && DATA) matrix();
-  if (v === 'value' && DATA){ VPLAYED = false; renderValue(); }
+  if (v === 'creators' && DATA) creatorsTable();
+  if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
   if (v === 'sim') renderSim();
-  if (v === 'analytics') anOpen();
   remember();
 }
 function route(){
-  if (!DATA){ show('radar'); return; }
+  if (!DATA){ show('value'); return; }
   let h = decodeURIComponent(location.hash.slice(1));
   if (!h){
     let L = null; try { L = JSON.parse(localStorage.getItem('mr-last') || 'null'); } catch(e) {}
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
-    else if (L && (L.v === 'history' || L.v === 'sim' || L.v === 'value' || L.v === 'analytics')){ h = L.v; history.replaceState(null, '', '#' + L.v); }
+    else if (L && L.v){ h = HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
-  if (h.startsWith('charts')){
+  const v = viewOf(h);
+  if (v === 'charts'){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
     const byName = {}; for (const id in DATA.names) byName[DATA.names[id].toLowerCase()] = id;
     const ids = want.map(n => byName[n.trim().toLowerCase()]).filter(Boolean);
     if (!ALL_LOADED && ids.some(id => !DATA.pts[id])){ loadAll().then(route); return; }
     if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, MAXSEL);
-    show('charts');
-  } else show(h === 'history' || h === 'sim' || h === 'value' || h === 'analytics' ? h : 'radar');
+  } else if (h && HASHOF[v] !== h) history.replaceState(null, '', '#' + HASHOF[v]);
+  show(v);
 }
-document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + v); show(v); });
+document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + HASHOF[v]); show(v); });
 document.addEventListener('click', e => { if (e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter'){ if (e.target.closest && e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest && e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); } });
 /* the Radar window and the Charts quick-pick window are the same setting, so they always match */
@@ -2846,19 +2684,12 @@ document.querySelectorAll('#win button, #win2 button').forEach(b => b.onclick = 
   if (QP && SEL.join() === QP.key) QP.run(); else if (QP){ QP = null; QPSEL = []; }
   if (!$('qpm').hidden) qpMenu();
 });
-document.querySelectorAll('#hcols button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hcols button').forEach(x => x.classList.toggle('on', x === b)); HCOLS = +b.dataset.c; if (!HCOLS && !ALL_LOADED) await loadAll(); matrix(); });
-document.querySelectorAll('#hshow button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hshow button').forEach(x => x.classList.toggle('on', x === b)); HSHOW = b.dataset.s; if (HSHOW === 'left' && !ALL_LOADED) await loadAll(); matrix(); });
-$('matrix').addEventListener('click', e => { const b = e.target.closest('[data-pin]'); if (b) togglePin(b.dataset.pin); });
 $('trails').onclick = () => {
   TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {}
   $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); sLegend();
   if (REPLAY) showFrame(REPLAY.k, 0); else if (DATA) paintScatter(DATA.rows, DATA.N, null, 0, DATA.trails);
 };
 $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS);
-$('tq').oninput = e => { TQ = e.target.value; table(); };
-$('hq').oninput = e => { HQ = e.target.value; matrix(); };
-$('hsort').onchange = e => { HSORT = e.target.value; matrix(); };
-document.querySelectorAll('#hmode button').forEach(b => b.onclick = () => { document.querySelectorAll('#hmode button').forEach(x => x.classList.toggle('on', x === b)); HMODE = b.dataset.m; matrix(); });
 
 const q = $('q'), sug = $('sug');
 function closeSug(){ sug.style.display = 'none'; q.setAttribute('aria-expanded', 'false'); }
@@ -2936,11 +2767,9 @@ document.addEventListener('click', e => { if (!$('qpm').hidden && !e.target.clos
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qpm').hidden){ qpToggle(false); $('qpb').focus(); } });
 /* the (i) buttons: hover or focus shows the explanation, a tap pins it open on phones */
 const INFO = {
-  base: ['Star baseline', 'Average position over the last 14 days, the window Motion uses for stars. A rank line above it means the creator is doing better than their stars suggest.', 'It is measured as a share of the board, so it stays fair if the leaderboard grows.'],
-  trend: ['Trend', 'The rank line smoothed over the last few updates, so the direction shows through the noise.', 'The number is how many updates to smooth over. 6 is one day.'],
-  turns: ['Turns', 'Arrows where the fast average crosses the slow one. Green means the creator started climbing, orange means they started falling.', 'The two numbers are the fast and slow averages, in updates. 6 and 18 are one day and three days.'],
-  jumps: ['Big jumps', 'A dot wherever a creator moved at least this many places between two updates. Green for a climb, orange for a fall.', 'The number is the smallest move to mark.'],
-  lower: ['Lower panel', '<b style="display:inline;font-size:inherit">Heat</b> is how many spots a creator sits above (+) or below (−) their own 14-day average right now. High heat means hot now while the stars still reflect the past.', '<b style="display:inline;font-size:inherit">24h change</b> is spots gained (+) or lost (−) over the previous 24 hours, at every point. Easy to compare between creators.']
+  trend: ['Trend', 'The line smoothed over the last few updates, so the direction shows through the noise.', 'The number is how many updates to smooth over. 6 is one day.'],
+  jumps: ['Big jumps', 'A dot wherever a creator moved at least this many places between two updates, or ten times as many points on the Score chart. Green for a climb, orange for a fall.', 'The number is the smallest move to mark. After a big climb, creators usually give a little of it back within a day.'],
+  lower: ['Lower panel', '<b style="display:inline;font-size:inherit">24h change</b> is how far each creator moved over the previous 24 hours at every update: places on the Rank chart, points on the Score chart.']
 };
 let ITIP = null;
 function infoShow(b, pin){
@@ -2971,6 +2800,9 @@ document.querySelectorAll('.tog[data-ind]').forEach(w => {
   b.onclick = () => { IND[k] = !IND[k]; b.setAttribute('aria-pressed', IND[k]); w.classList.toggle('on', IND[k]); drawChart(); };
   if (inp) inp.onchange = () => { if (!IND[k]){ IND[k] = true; b.setAttribute('aria-pressed', true); w.classList.add('on'); } drawChart(); };
 });
+const syncMetric = () => { document.querySelectorAll('#metric button').forEach(x => x.classList.toggle('on', x.dataset.m === CHM)); $('cmet').textContent = isRank() ? 'Rank #1 is at the top, so a rising line means climbing.' : 'Motion Score over the last 7 days at each update. Higher is better, and it is what lineups are scored on.'; };
+document.querySelectorAll('#metric button').forEach(b => b.onclick = () => { CHM = b.dataset.m; try { localStorage.setItem('mr-chm', CHM); } catch(e) {} syncMetric(); drawChart(); });
+syncMetric();
 document.querySelectorAll('#lower button').forEach(b => b.onclick = () => { document.querySelectorAll('#lower button').forEach(x => x.classList.toggle('on', x === b)); LOWER = b.dataset.l; drawChart(); });
 $('optLine').checked = OPT.rankLine; $('optDots').checked = OPT.dots;
 const saveOpt = () => { try { localStorage.setItem('mr-chart-opt', JSON.stringify(OPT)); } catch(e) {} };
@@ -2981,34 +2813,15 @@ document.addEventListener('click', e => { if (!$('setp').hidden && !e.target.clo
 $('replay').onclick = () => REPLAY ? stopReplay() : startReplay();
 window.addEventListener('hashchange', () => { if (DATA) route(); });
 let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); }, 200); });
-/* simulator events */
-document.querySelectorAll('#sstart button').forEach(b => b.onclick = async () => { DRAFT.start = b.dataset.s; saveDraft(); if (DRAFT.start === 'first' && !ALL_LOADED) await loadAll(); draftUI(); });
-document.querySelectorAll('#sfilt button').forEach(b => b.onclick = () => { DRAFT.f = b.dataset.f; saveDraft(); draftUI(); $('cands').scrollTop = 0; });
-$('sq').oninput = e => { DRAFT.q = e.target.value; draftUI(); $('cands').scrollTop = 0; };
-$('lock').onclick = lockLineup;
-document.querySelectorAll('#smode button').forEach(b => b.onclick = () => simMode(b.dataset.m));
-$('v-sim').addEventListener('change', e => { const sel = e.target.closest('[data-sboost]'); if (sel){ DRAFT.boost[sel.dataset.sboost] = +sel.value; saveDraft(); } });
+/* rewind events */
 $('v-sim').addEventListener('click', e => {
   if (e.target.closest('select')) return;
-  const a = e.target.closest('[data-sadd]'); if (a){ simToggle(a.dataset.sadd); return; }
-  const r = e.target.closest('[data-srm]'); if (r){ simToggle(r.dataset.srm); return; }
-  const sq = e.target.closest('[data-squick]');
-  if (sq){ const F = simFrame(startIdx(DRAFT.start)); DRAFT.picks = capFill(F, quickList(F, sq.dataset.squick), []); DRAFT.boost = {}; DRAFT.fresh = DRAFT.picks[0]; saveDraft(); draftUI(); return; }
   const ra = e.target.closest('[data-radd]'); if (ra && RW){ rwToggle(ra.dataset.radd); return; }
   const rm = e.target.closest('[data-rrm]'); if (rm && RW){ rwToggle(rm.dataset.rrm); return; }
   const rq = e.target.closest('[data-rq]'); if (rq && RW){ rwQuick(rq.dataset.rq); return; }
-  const sv = e.target.closest('[data-lsave]'); if (sv){ shareImage('lineup', sv.dataset.lsave); return; }
-  const d = e.target.closest('[data-ldel]');
-  if (d){
-    // two taps to delete, so a slip never loses a lineup
-    if (d.dataset.armed){ LINEUPS = LINEUPS.filter(L => L.id !== d.dataset.ldel); saveLineups(); lineupsUI(); toast('Lineup deleted'); return; }
-    d.dataset.armed = '1'; d.textContent = 'Delete for good?'; d.classList.add('pri');
-    setTimeout(() => { if (d.isConnected){ delete d.dataset.armed; d.textContent = 'Delete'; d.classList.remove('pri'); } }, 3500);
-  }
 });
 const candKeys = (attr, fn) => e => { const a = e.target.closest('[' + attr + ']'); if (a && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); fn(a.getAttribute(attr)); } };
 $('rwBox').addEventListener('keydown', candKeys('data-radd', id => RW && rwToggle(id)));
-$('cands').addEventListener('keydown', candKeys('data-sadd', simToggle));
 /* ---------- analytics: every Motion card and lineup, read live from Fluent in this browser; nothing is saved ---------- */
 const AN_LINEUPS = '0x9a9256355D69E0dB16771a8F34E5eA8cF52BA8E6', AN_MOTION = '0x6fd2705066f76c834814ce23018fd403cc95d0c9', AN_ZERO = '0x' + '0'.repeat(40);
 const AN_SINGLE = '0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62', AN_BATCH = '0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb';
@@ -3103,41 +2916,24 @@ function anCrowd(A){
 const AN_FMT = {int: v => nf(v), dec: v => v.toFixed(1), pct: v => Math.round(v) + '%', pow: v => (Math.round(v * 10) / 10).toLocaleString('en-US')};
 function anCount(root){ root.querySelectorAll('[data-cu]').forEach(el => countUp(el, +el.dataset.cu, 1100, AN_FMT[el.dataset.fmt || 'int'])); }
 function anPlay(el){ if (RM.matches) return; el.classList.remove('an-play'); void el.offsetWidth; el.classList.add('an-play'); anCount(el); clearTimeout(el.anH); el.anH = setTimeout(() => el.classList.remove('an-play'), 2600); }
-function anWait(txt, bad){ const h = '<div class="an-wait' + (bad ? ' bad' : '') + '"><i></i>' + txt + '</div>'; $('anKpi').innerHTML = h; $('anRar').innerHTML = ''; $('anDist').innerHTML = ''; }
+function anWait(txt, bad){ $('anHeld').innerHTML = '<div class="an-wait' + (bad ? ' bad' : '') + '"><i></i>' + txt + '</div>'; $('anGapL').innerHTML = ''; }
 async function anOpen(force){
   if (!DATA) return;
   if (AN && !force){ anRender(true); return; }
   if (ANBUSY) return ANBUSY;
   if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
-  $('anRe').disabled = true;
   ANBUSY = (async () => {
-    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'analytics') anRender(true); }
-    catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
-    $('anRe').disabled = false; ANBUSY = null;
+    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'value') anRender(true); }
+    catch(e){ if (!AN) anWait('Could not read Fluent just now. Open this tab again in a minute.', true); else toast('Could not refresh from Fluent'); }
+    ANBUSY = null;
   })();
   return ANBUSY;
 }
 function anRender(play){
-  const A = AN; if (!A) return;
-  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', N = A.wallets.length, me = ANW ? A.byW[ANW.toLowerCase()] : null;
-  $('anSub').textContent = 'Read live from Fluent at block ' + nf(A.head) + ', ' + dayf(A.at) + ' ' + hhmm(A.at) + '. Cards still listed by Motion are left out.';
-  let ki = 0; const K = (lab, v, fmt, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b data-cu="' + v + '" data-fmt="' + fmt + '">' + AN_FMT[fmt](v) + '</b><span>' + sub + '</span></div>';
-  $('anKpi').innerHTML =
-    K('Wallets with cards', N, 'int', 'hold at least one Motion card', true) +
-    K('Cards with players', A.held, 'int', nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned, ' + nf(A.motionHeld) + ' still listed by Motion') +
-    K('Cards per wallet', N ? A.held / N : 0, 'dec', 'on average; the middle wallet holds ' + (A.median % 1 ? A.median.toFixed(1) : A.median) + ', the biggest ' + nf(A.max)) +
-    K('Top 10 wallets', A.held ? A.top10 / A.held * 100 : 0, 'pct', 'of all cards with players') +
-    K('In the tournament', A.entrants.size, 'int', (A.entrants.size === 1 ? 'wallet has' : 'wallets have') + ' a lineup in the current tournament, ' + pct(A.holdersIn, N) + ' of card holders');
-  const tot = A.rar.reduce((a, b) => a + b, 0);
-  $('anRar').innerHTML = '<div class="an-stack" role="img" aria-label="' + RARITY.map((r, j) => A.rar[j] + ' ' + r[0]).join(', ') + '">' + A.rar.map((c, j) => c ? '<i style="flex:' + c + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</div>' +
-    '<div class="an-leg">' + RARITY.map((r, j) => '<div style="--j:' + j + '"><i style="background:' + RCOL[j] + '"></i>' + r[0] + ' <span class="sub">' + r[1] + '×</span><b data-cu="' + A.rar[j] + '">' + nf(A.rar[j]) + '</b><small>' + (tot ? (A.rar[j] / tot * 100).toFixed(1) : 0) + '%</small></div>').join('') + '</div>';
-  const B = AN_BUCKETS;
-  const cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
-  $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
-    '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
-  anCrowdUI(); anMe(); anTable();
-  $('anSaveM').disabled = $('anSaveC').disabled = false;
-  if (play) anPlay($('v-analytics'));
+  if (!AN) return;
+  anCrowdUI(); anMe();
+  $('anSaveC').disabled = false;
+  if (play) anPlay($('v-value'));
 }
 function anCrowdUI(){
   const C = anCrowd(AN), mx = Math.max(1, ...C.held.map(x => x.w), ...C.gap.map(x => x.w));
@@ -3149,7 +2945,7 @@ function anCrowdUI(){
   $('anGapH').textContent = 'Top ' + AN_GAPTOP + ' scores, fewest holders';
 }
 function anMe(play){
-  const A = AN, box = $('anMe'); $('anW').value = ANW; $('anClr').hidden = !ANW;
+  const A = AN, box = $('anMe'); $('anMeP').hidden = !ANW;
   const xw = ANW && A.byW[ANW.toLowerCase()]; $('anSaveW').hidden = !(xw && xw.lineup);
   if (!ANW){ box.innerHTML = ''; return; }
   const w = ANW.toLowerCase(), x = A.byW[w], N = A.wallets.length;
@@ -3168,37 +2964,13 @@ function anMe(play){
     T('Cards', '<span data-cu="' + x.n + '">' + nf(x.n) + '</span>', '', C, '#' + C.rank + ' of ' + nf(N) + tied(C) + '. ' + mix + '.') +
     T('Rarity score', '<span data-cu="' + x.power + '" data-fmt="pow">' + AN_FMT.pow(x.power) + '</span>', '', P, '#' + P.rank + ' of ' + nf(N) + tied(P) + '. Every card adds its boost: Common 1, Rare 1.5, Epic 2, Legendary 2.5.') +
     T('Current tournament', x.entered ? 'Entered' : 'Not entered', '', null, x.lineup ? (x.entered ? 'Its best lineup ranks #' + place + ' of ' + nf(ents.length) + ' entrants by these points.' : 'Its best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entrants by these points.') : 'Needs 5 different creators to enter.', x.entered ? 'yes' : 'no') +
-    '</div>' +
-    (x.picks.length ? '<div class="an-lu-h"><b>Its best lineup right now</b><span>' + x.picks.reduce((a, p) => a + p.r.stars, 0) + ' of ' + STAR_CAP + ' stars, ' + nf(x.lineup) + ' points</span></div><div class="an-lu">' +
-      x.picks.slice().sort((a, b) => b.r.score * RARITY[b.j][1] - a.r.score * RARITY[a.j][1]).map((p, k) => '<div class="vc" data-open="' + p.r.id + '" role="button" tabindex="0" style="--j:' + k + '">' + avatar(p.r.name, 34) +
-        '<div class="vc-b"><b>' + esc(p.r.name) + '</b><small><span class="tc-st">' + '★'.repeat(p.r.stars) + '</span>' + rarChip(p.j) + '</small><em>' + nf(p.r.score * RARITY[p.j][1]) + '<span>' + (p.j ? nf(p.r.score) + ' × ' + RARITY[p.j][1] : 'Motion Score') + '</span></em></div></div>').join('') + '</div>' : '');
+    '</div>';
 }
-function anTable(){
-  const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
-  const L = A.wallets.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
-  const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
-  const row = x => '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + rankOf(x) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
-    '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
-    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="c0 hide-s"><span class="an-av" title="' + esc(x.picks.map(p => p.r.name + ' ' + RARITY[p.j][0]).join(', ')) + '">' + x.picks.map(p => avatar(p.r.name, 22)).join('') + '</span></td>' +
-    '<td>' + (x.entered ? '<span class="an-in">Yes</span>' : '<span class="an-out">No</span>') + '</td></tr>';
-  const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Best lineup', 'Its 5 creators', 'In the tournament'];
-  const on = {cards: 2, lineup: 4}[ANSORT];
-  let body = L.slice(0, top).map(row).join('');
-  const mi = L.findIndex(x => x.w === me);
-  if (mi >= top) body += '<tr class="gap"><td colspan="7">⋯</td></tr>' + row(L[mi]);
-  $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
-  $('anTSub').textContent = 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best lineup points', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus the wallet you ranked' : '') + '.';
-}
-$('anForm').onsubmit = e => { e.preventDefault(); walletLoad($('anW').value.trim(), 'an'); };
-$('anClr').onclick = walletClear;
-$('anRe').onclick = () => anOpen(true);
-$('anSaveM').onclick = () => igOpen('market');
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
 $('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const t = e.target.closest('.an-cr-r'); if (t && e.key === ' '){ e.preventDefault(); openChart([t.dataset.open]); } });
-document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
-{ const w = ANW || MINEW; MINEW = ANW = w; $('anW').value = $('vw').value = w; $('anClr').hidden = !w; $('vwClear').hidden = !w && !hasMine(); }
-for (const id of ['vw', 'anW']) $(id).addEventListener('input', e => { if (!e.target.value.trim() && MINEW) walletClear(); });
+{ const w = ANW || MINEW; MINEW = ANW = w; $('vw').value = w; $('vwClear').hidden = !w && !hasMine(); }
+$('vw').addEventListener('input', e => { if (!e.target.value.trim() && MINEW) walletClear(); });
 (function walletWake(){ if (!DATA || !DATA.off) return setTimeout(walletWake, 600); if (MINEW && !MINEHAND) walletLoad(MINEW, 'auto'); })();
 /* the tab bar scrolls on phones: fade the side that has more, and keep the open tab in view */
 (() => {
@@ -3208,7 +2980,7 @@ for (const id of ['vw', 'anW']) $(id).addEventListener('input', e => { if (!e.ta
   seg.addEventListener('scroll', edges, {passive: true}); addEventListener('resize', keep);
   new MutationObserver(keep).observe(seg, {subtree: true, attributes: true, attributeFilter: ['aria-selected']}); keep();
 })();
-/* ---------- analytics infographics: drawn on the 1600 x 900 share canvas as a function of time, so one drawing gives the live preview, the PNG and the GIF ---------- */
+/* ---------- share infographics: drawn on the 1600 x 900 share canvas as a function of time, so one drawing gives the live preview, the PNG and the video ---------- */
 const IG_DUR = 2.8, IG_HOLD = 2500;
 const igE = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
 const igW = (t, a, d) => igE((t - a) / d);
@@ -3385,10 +3157,16 @@ $('igP').onclick = async () => {
   if (!blob){ $('igM').textContent = 'Could not make the image.'; return; }
   igDownload(blob, igName('png')); $('igM').textContent = 'PNG saved';
 };
-/* GIF: 960 x 540 at 15 frames a second, one shared palette, the last frame held so the numbers can be read */
 $('igG').onclick = async () => {
   if (!IG || IG.busy) return;
-  IG.busy = true; const btn = $('igG'); btn.disabled = true; $('igM').textContent = 'Making GIF…';
+  IG.busy = true; const btn = $('igG'); btn.disabled = true; $('igM').textContent = 'Making video…';
+  try {
+    const sc = 1.2, W = Math.round(CW * sc), H = Math.round(CH * sc), n = Math.round(IG_DUR * 30), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const blob = await makeMp4(W, H, n, IG_HOLD / 1000, k => { igPaint(c, sc, IG_DUR * k / n); return c; }, p => { $('igM').textContent = 'Making video… ' + Math.round(p * 100) + '%'; });
+    if (blob){ igDownload(blob, igName('mp4')); $('igM').textContent = 'MP4 saved, ' + mbTxt(blob); IG.busy = false; btn.disabled = false; return; }
+  } catch(e) { $('igM').textContent = 'Could not make the video. Trying a GIF instead…'; }
+  /* GIF fallback: 960 x 540 at 15 frames a second, one shared palette, the last frame held so the numbers can be read */
+  $('igM').textContent = 'Making GIF…';
   try {
     const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
     const sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(IG_DUR * fps);
@@ -3403,7 +3181,7 @@ $('igG').onclick = async () => {
     enc.finish();
     const blob = new Blob([enc.bytes()], {type: 'image/gif'});
     igDownload(blob, igName('gif'));
-    $('igM').textContent = 'GIF saved, ' + (blob.size / 1048576).toFixed(1) + ' MB';
+    $('igM').textContent = 'This browser can\'t make videos, so it saved a GIF, ' + mbTxt(blob);
   } catch(e){ $('igM').textContent = 'Could not make the GIF. Check your connection and try again.'; }
   IG.busy = false; btn.disabled = false;
 };
