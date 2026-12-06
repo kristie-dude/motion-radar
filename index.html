@@ -325,7 +325,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 @media(max-width:600px){.ct .nm{max-width:118px}}
 .playrw{display:block;margin:6px 0 10px;color:#ff8fb0;font-weight:650;text-decoration:none}
 .playrw:hover{text-decoration:underline}
-#v-creators .head .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#v-creators .head .tools,#v-players .head .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .vt td.c0{font-weight:600}
 .vt td.c0 .cw{display:flex;align-items:center;gap:10px}
 .vpk{display:inline-grid;grid-template-columns:46px 24px 34px;align-items:center;column-gap:8px;text-align:right}
@@ -886,7 +886,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
+      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Save top 3 image</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now: 5 different creators within 32 stars, each at its rarest card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
@@ -2994,6 +2994,8 @@ let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'entered', ANW = '', ANOPEN
 const LOCK_FIRST = Date.UTC(2026, 11, 7, 12), LOCK_GAP = 4 * 864e5 + 10 * 36e5;
 const lockOf = E => E && E.end ? E.end - LOCK_GAP : LOCK_FIRST;
 const isLocked = E => Date.now() >= lockOf(E);
+/* Motion's published Prize Table, by tournament end time (docs.motion.game, Help and rules, Prizes) */
+const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']]};
 try { ANW = localStorage.getItem('mr-anw') || ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -3132,7 +3134,7 @@ function anRender(play){
   $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
     '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
   anCrowdUI(); anMe(); anTable();
-  $('anSaveM').disabled = $('anSaveC').disabled = false;
+  $('anSaveM').disabled = $('anSaveC').disabled = false; $('anSaveT').disabled = A.wallets.concat(A.noCards).filter(y => y.ent).length < 3;
   if (play) anPlay($('v-' + VIEW));
 }
 function anCrowdUI(){
@@ -3212,6 +3214,7 @@ $('anTable').addEventListener('click', e => { const ig = e.target.closest('[data
 $('anTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
 $('anRe').onclick = () => anOpen(true);
 $('anSaveM').onclick = () => igOpen('market');
+$('anSaveT').onclick = () => igOpen('top3');
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
@@ -3401,6 +3404,51 @@ function igLineup(g, t){
   g.restore();
   g.textBaseline = 'alphabetic'; igFoot(g);
 }
+/* the three best entered lineups, card by card, with the prize each place pays */
+function igTop3(g, t){
+  const A = AN, top = A.wallets.concat(A.noCards).filter(y => y.ent).sort((a, b) => b.ent.v - a.ent.v).slice(0, 3);
+  const E0 = top[0].ent, locked = isLocked(E0), PZ = PRIZES[E0.end];
+  igHead(g, 'Top 3 ' + (locked ? 'locked' : 'entered') + ' Motion lineups', (locked ? 'locked in' : 'can still change until Mon 7 AM ET') + ', points at the current Motion Scores');
+  const MED = ['#ffc23d', '#c9d1e6', '#d0884e'], rh = 172, gap = 14;
+  top.forEach((x, i) => {
+    const E = x.ent, y = 246 + i * (rh + gap), q = igW(t, .15 + i * .2, .55), cnt = igW(t, .35 + i * .2, 1.1);
+    g.save(); g.globalAlpha = q; g.translate((1 - q) * -30, 0);
+    cardPanel(g, PAD, y, CW - PAD * 2, rh);
+    g.save(); rr(g, PAD, y, CW - PAD * 2, rh, 22); g.clip(); g.fillStyle = MED[i]; g.fillRect(PAD, y, 6, rh); g.restore();
+    // place, wallet, total
+    const lx = PAD + 30;
+    g.beginPath(); g.arc(lx + 24, y + 44, 24, 0, 7); g.fillStyle = MED[i]; g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; fnt(g, 850, 26, null, 'semi-expanded'); g.fillStyle = INK; g.fillText(String(i + 1), lx + 24, y + 45);
+    g.textAlign = 'left'; fnt(g, 700, 19); g.fillStyle = TXT; g.fillText(anShort(x.w), lx + 60, y + 45);
+    g.textBaseline = 'alphabetic'; fnt(g, 850, 46, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(E.v * cnt), lx, y + 124);
+    fnt(g, 500, 15); g.fillStyle = FOG; g.fillText('points, ★' + E.stars + ' of ' + STAR_CAP + ' stars', lx, y + 150);
+    // five cards
+    const cx0 = PAD + 270, pw = PZ ? 268 : 0, cw = (CW - PAD - 24 - pw - (pw ? 16 : 0) - cx0 - 12 * 4) / 5, ch = rh - 28, cy = y + 14;
+    E.picks.forEach((p, k) => {
+      const x0 = cx0 + k * (cw + 12), col = RCOL[p.j], qk = igW(t, .3 + i * .2 + k * .06, .45);
+      g.save(); g.globalAlpha = q * qk;
+      rr(g, x0, cy, cw, ch, 14); g.fillStyle = '#0f1636'; g.fill(); g.strokeStyle = col + '88'; g.lineWidth = 1.5; g.stroke();
+      cardAvatar(g, p.name, x0 + 28, cy + 36, 15, col);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 700, 15); g.fillStyle = TXT; g.fillText(fit(g, p.name, cw - 62), x0 + 52, cy + 32);
+      fnt(g, 700, 14); g.fillStyle = '#ffc23d'; g.fillText('★' + p.st, x0 + 52, cy + 52);
+      fnt(g, 700, 14); g.fillStyle = col; g.fillText(RARITY[p.j][0] + ' ' + RARITY[p.j][1] + '×', x0 + 14, cy + 88);
+      fnt(g, 500, 13); g.fillStyle = FOG; g.fillText('Score ' + (p.r && p.r.score != null ? nf(p.r.score) : '–'), x0 + 14, cy + 118);
+      g.textAlign = 'right'; fnt(g, 850, 24, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts * cnt), x0 + cw - 12, cy + 119);
+      g.restore();
+    });
+    // prize for the place
+    if (PZ){
+      const px = CW - PAD - 24 - pw, pz = PZ[i];
+      g.strokeStyle = '#1c2550'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 8.5, y + 24); g.lineTo(px - 8.5, y + rh - 24); g.stroke();
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 15); g.fillStyle = FOG; g.fillText('Prize for #' + (i + 1), px + 12, y + 50);
+      fnt(g, 850, 34, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(pz[0], px + 12, y + 96); const w0 = g.measureText(pz[0]).width;
+      fnt(g, 700, 16); g.fillStyle = FOG; g.fillText('USDnr', px + 20 + w0, y + 96);
+      fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText('+ ' + pz[1] + ' BLEND', px + 12, y + 132);
+    }
+    g.restore();
+  });
+  g.textBaseline = 'alphabetic'; igFoot(g);
+}
 function measure(g, s, w, px){ fnt(g, w, px, null, 'semi-expanded'); const m = g.measureText(s).width; return m; }
 /* who players hold against who scores */
 function igCrowd(g, t){
@@ -3426,7 +3474,7 @@ function igCrowd(g, t){
   col({x: PAD + hw + 24, y: 250, w: hw, h: 560}, 'Top ' + AN_GAPTOP + ' scores, fewest holders', 'scoring well, still rare in wallets', C.gap, (it, w) => nf(it.w * w), it => it.w / mxG, PINK, .5);
   g.textBaseline = 'alphabetic'; igFoot(g);
 }
-const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup']};
+const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
 function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
 async function igOpen(kind, w){
   if (!AN) return;
