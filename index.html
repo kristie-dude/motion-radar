@@ -36,6 +36,11 @@ button,input,select{font:inherit;color:inherit}
 .wordmark{font-stretch:125%;font-weight:850;font-size:26px;letter-spacing:-.02em;line-height:1}
 .hdr-r{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}
 .mw{position:relative}
+.liveb{display:inline-flex;align-items:center;gap:8px}
+.liveb small{color:var(--fog);font-weight:500}
+.liveb.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.liveb.busy svg{animation:none}}
 .mwb{display:inline-flex;align-items:center;gap:9px}
 .mwb .dot{width:8px;height:8px;border-radius:50%;background:var(--up);flex:none}
 .mwb .dot.off{background:var(--pink)}
@@ -804,6 +809,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <span class="wordmark">Motion Radar</span>
   </a>
   <div class="hdr-r">
+  <button class="btn liveb" id="liveB" type="button" title="Read the current stars and Motion Scores from Motion, and the cards in your wallet from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
   <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
   </div>
@@ -1283,7 +1289,7 @@ setInterval(tick, 30e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
 function render(){
-  DATA = build();
+  DATA = build(); applyLive();
   const {rows, N} = DATA, L = SNAPS.length - 1, prev = [];
   DATA.trails = true;
   if (REPLAY) stopReplay();
@@ -2333,7 +2339,7 @@ function bestLineups(rows, play){
   if (play) $('vbest').querySelectorAll('.sc').forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.v, 1100), 250 + i * 160));
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
   const nOwn = mine.length;
-  $('vbSub').textContent = (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
+  $('vbSub').textContent = liveNote() + (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
     ? 'Built only from creators you hold a card of: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), following Motion\'s lineup rules: 5 different creators, at most ' + STAR_CAP + ' stars, and at most 3 Rare, 2 Epic and 1 Legendary card. When those limits stop you using your rarest card of a creator, a lower one you hold is used, or a different creator. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
@@ -2383,7 +2389,8 @@ $('vchart').onmouseleave = hideTip;
 /* ---------- simulator: Motion's lineup rules, scored with Motion's leaderboard score ---------- */
 /* Motion: 5 different Creators, total stars within the cap (32), Lineup Score = sum of Motion Score x card Score Boost, #1 earns 1,000.
    Each update's points are the Motion Score it carries (older updates without one fall back to an estimate from rank), and stars are Motion's own. */
-const SIM_PICKS = 5, STAR_CAP = 32, SIM_KEEP = 8, SIM_RUNS = 5000, SCORE_COL = '#00d8f4';
+const SIM_PICKS = 5, SIM_KEEP = 8, SIM_RUNS = 5000, SCORE_COL = '#00d8f4';
+let STAR_CAP = 32;   // replaced by the tournament's own star cap once it is read from Motion
 const RARITY = [['Common', 1], ['Rare', 1.5], ['Epic', 2], ['Legendary', 2.5]];
 let SIMRK = null, SIMRK_KEY = '', SIMF = {}, SEEN0 = null, LINEUPS = [];
 const DRAFT = {picks: [], boost: {}, start: 'now', q: '', f: 'rank', fresh: null};
@@ -3201,7 +3208,7 @@ function anCompute(raw){
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
   return {head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
-    entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
+    tour, entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
 }
 const AN_KEYS = {entered: x => x.ent ? x.ent.v : -1, lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
 function anRank(A, x, key){
@@ -3335,6 +3342,58 @@ $('anSaveT').onclick = () => igOpen('top3');
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
+
+/* ---------- live: current stars and scores from Motion, through the site's own /api/live ----------
+   Motion recalculates stars about every 30 minutes, so the saved updates can be behind. This reads the current values
+   (and this tournament's lineup rules) when the page opens, every 10 minutes while it is open, and on Refresh. */
+let LIVE = null, LIVEBUSY = null;
+function applyLive(){
+  if (!LIVE || !DATA) return;
+  const last = SNAPS.length ? Date.parse(SNAPS[SNAPS.length - 1].asOf) : 0;
+  if (Date.parse(LIVE.at) < last) return;   // a newer saved update came in since; it wins
+  for (const r of DATA.rows){
+    const q = LIVE.by[r.id]; if (!q) continue;
+    if (q.stars >= 1 && q.stars <= 8) r.stars = q.stars;
+    if (q.score != null) r.score = q.score;
+    r.cheap = !r.young && r.stars <= 4; r.pps = r.score != null && r.stars ? r.score / r.stars : null;
+  }
+}
+function liveNote(){ return LIVE ? 'Stars and Motion Scores read live from Motion at ' + hhmm(Date.parse(LIVE.at)) + '. ' : ''; }
+function liveLabel(busy){
+  const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
+  b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh';
+  $('liveAt').textContent = !busy && LIVE ? hhmm(Date.parse(LIVE.at)) : '';
+}
+async function liveRefresh(manual){
+  if (LIVEBUSY) return LIVEBUSY;
+  LIVEBUSY = (async () => {
+    liveLabel(true);
+    let ok = false;
+    try {
+      if (manual) await anOpen(true); else if (!AN) await anOpen();
+      const t = AN && /^0x[0-9a-f]{64}$/i.test(AN.tour || '') ? '?t=' + AN.tour : '';
+      const r = await fetch('/api/live' + t, {cache: 'no-store'});
+      if (!r.ok) throw new Error('live ' + r.status);
+      const j = await r.json(), by = {};
+      for (const q of Array.isArray(j.rows) ? j.rows : []) if (isId(q.id)) by[q.id] = {stars: numOr(q.stars), score: numOr(q.score)};
+      if (!Object.keys(by).length || isNaN(Date.parse(j.at))) throw new Error('live empty');
+      const R = j.rules || {};
+      if (numOr(R.starCap) >= 5) STAR_CAP = numOr(R.starCap);
+      [[1, R.rare], [2, R.epic], [3, R.legendary]].forEach(([k, v]) => { if (numOr(v) != null && numOr(v) >= 0) BOOST_CAP[k] = numOr(v); });
+      LIVE = {at: j.at, by};
+      render();
+      if (ANRAW){ AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(false); }
+      if (VIEW === 'charts') refreshCharts();
+      ok = true;
+    } catch(e) {}
+    liveLabel(false); mwLabel(); LIVEBUSY = null;
+    if (manual) toast(ok ? 'Stars, scores and cards are up to date' : 'Could not reach Motion just now. Try again in a minute.');
+  })();
+  return LIVEBUSY;
+}
+$('liveB').onclick = () => liveRefresh(true);
+(function liveWake(){ if (!DATA || !DATA.off) return setTimeout(liveWake, 700); liveRefresh(false); })();
+setInterval(() => { if (!document.hidden) liveRefresh(false); }, 10 * 60e3);
 
 /* ---------- my wallet: entered once, then one button for everything about it ---------- */
 var ICO_WAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg>';
