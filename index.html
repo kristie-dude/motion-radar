@@ -3430,9 +3430,10 @@ function igTop3(g, t){
       rr(g, x0, cy, cw, ch, 14); g.fillStyle = '#0f1636'; g.fill(); g.strokeStyle = col + '88'; g.lineWidth = 1.5; g.stroke();
       cardAvatar(g, p.name, x0 + 28, cy + 36, 15, col);
       g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 700, 15); g.fillStyle = TXT; g.fillText(fit(g, p.name, cw - 62), x0 + 52, cy + 32);
-      fnt(g, 700, 14); g.fillStyle = '#ffc23d'; g.fillText('★' + p.st, x0 + 52, cy + 52);
-      fnt(g, 700, 14); g.fillStyle = col; g.fillText(RARITY[p.j][0] + ' ' + RARITY[p.j][1] + '×', x0 + 14, cy + 88);
-      fnt(g, 500, 13); g.fillStyle = FOG; g.fillText('Score ' + (p.r && p.r.score != null ? nf(p.r.score) : '–'), x0 + 14, cy + 118);
+      fnt(g, 700, 14); g.fillStyle = '#ffc23d'; const stx = '★' + p.st; g.fillText(stx, x0 + 52, cy + 53); const stw = g.measureText(stx).width;
+      fnt(g, 500, 13); g.fillStyle = FOG; g.fillText(fit(g, 'Score ' + (p.r && p.r.score != null ? nf(p.r.score) : '–'), cw - 64 - stw), x0 + 60 + stw, cy + 53);
+      fnt(g, 700, 14); g.fillStyle = col; g.fillText(RARITY[p.j][0] + ' ' + RARITY[p.j][1] + '×', x0 + 14, cy + 90);
+      fnt(g, 500, 13); g.fillStyle = FOG; g.fillText('Points', x0 + 14, cy + 118);
       g.textAlign = 'right'; fnt(g, 850, 24, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts * cnt), x0 + cw - 12, cy + 119);
       g.restore();
     });
