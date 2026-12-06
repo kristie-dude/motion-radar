@@ -432,7 +432,34 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .an-av .av{outline-offset:1px}
 .an-in{color:var(--up);font-weight:700}
 .an-out{color:var(--dim)}
-@media(max-width:700px){.an-t .hide-s{display:none}.an-leg{grid-template-columns:1fr}}
+.an-t tr.an-row{cursor:pointer}
+.an-t tr.an-row:hover td,.an-t tr.an-row.open td{background:rgba(120,140,220,.07)}
+.an-t tr.an-row:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.an-t td.an-chev{color:var(--fog);width:24px;text-align:center}
+.an-rg{display:inline-flex;border-radius:50%;box-shadow:0 0 0 2px var(--c)}
+.an-t tr.an-x > td{padding:0;background:rgba(10,15,40,.55);border-top:0;text-align:left}
+.an-lt thead th{position:static;background:none;padding-top:7px}
+.an-xd{white-space:normal;position:sticky;left:0;box-sizing:border-box;width:var(--xw,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:18px 18px 20px}
+@media(max-width:900px){.an-xd{grid-template-columns:1fr}}
+.an-xd h3{font-size:14px;margin:0 0 10px}
+.an-xd h3 .sub{font-weight:500;font-size:12px;margin-left:6px}
+.an-xd .sub{margin-top:10px;font-size:12.5px}
+.an-lt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.an-lt th,.an-lt td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+.an-lt th{font-size:11.5px;font-weight:600;color:var(--fog)}
+.an-lt .c0{text-align:left}
+.an-lt .who{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.an-lt .rch{margin-left:0}
+.an-lt tfoot td{border-bottom:0;font-weight:700}
+.an-lt tfoot small{color:var(--fog);font-weight:500}
+.an-own{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:6px;max-height:330px;overflow:auto;padding-right:4px}
+.an-oc{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-soft);cursor:pointer;font-size:12.5px}
+.an-oc.in{border-color:var(--pink);background:rgba(255,56,119,.08)}
+.an-oc .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-oc .ct2{display:flex;gap:6px;font-style:normal;flex-wrap:wrap;justify-content:flex-end}
+.an-lt .m-only{display:none}
+.an-oc .ct2 i{font-style:normal;font-weight:650;white-space:nowrap}
+@media(max-width:700px){.an-t .hide-s{display:none}.an-xd{padding:14px 10px 16px}.an-lt .m-only{display:block;margin-top:3px}.an-lt .who{align-items:flex-start}.an-lt .who .nm{white-space:normal}.an-lt th,.an-lt td{padding:7px 4px}.an-lt .who{gap:6px}.an-t .an-lt td.hide-s,.an-t .an-lt th.hide-s{display:none}.an-lt .m-only .rch{white-space:nowrap}.an-leg{grid-template-columns:1fr}}
 /* six tabs don't fit a phone: the bar scrolls sideways, and the open tab is kept in view */
 .tabs{max-width:100%}
 .tabs .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -856,9 +883,9 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best lineup</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
+      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
-    <p class="note"><b>Best lineup</b> is the most points a wallet could field right now: 5 different creators within 32 stars, each counted as Motion Score times the boost of the rarest card the wallet holds of them (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×). It's a guide to how strong a wallet's cards are today, not Motion's tournament result. <b>Rarest cards</b> adds up every card's boost, so one Legendary counts as 2.5 Commons. <b>In the tournament</b> means the wallet has a lineup in the current tournament on Motion's lineup contract; picks are never shown. Cards listed by Motion itself are left out. Everything here is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
+    <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now: 5 different creators within 32 stars, each at its rarest card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
   </article>
 </section>
 
@@ -2941,7 +2968,7 @@ $('setb').onclick = e => { e.stopPropagation(); const open = $('setp').hidden; $
 document.addEventListener('click', e => { if (!$('setp').hidden && !e.target.closest('.setw')){ $('setp').hidden = true; $('setb').setAttribute('aria-expanded', false); } });
 $('replay').onclick = () => REPLAY ? stopReplay() : startReplay();
 window.addEventListener('hashchange', () => { if (DATA) route(); });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); }, 200); });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); if (AN && VIEW === 'players') $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px'); }, 200); });
 /* rewind events */
 $('v-sim').addEventListener('click', e => {
   if (e.target.closest('select')) return;
@@ -2954,10 +2981,10 @@ $('rwBox').addEventListener('keydown', candKeys('data-radd', id => RW && rwToggl
 /* ---------- analytics: every Motion card and lineup, read live from Fluent in this browser; nothing is saved ---------- */
 const AN_LINEUPS = '0x9a9256355D69E0dB16771a8F34E5eA8cF52BA8E6', AN_MOTION = '0x6fd2705066f76c834814ce23018fd403cc95d0c9', AN_ZERO = '0x' + '0'.repeat(40);
 const AN_SINGLE = '0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62', AN_BATCH = '0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb';
-const AN_ENTRY = '0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4';
+const AN_ENTRY = '0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4', AN_PICK = '0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19';
 const AN_FROM_CARDS = 20800000, AN_FROM_LINEUPS = 22600000, AN_STEP = 100000;   // Fluent answers at most 100,000 blocks per query
 const AN_BUCKETS = [[1, 6, '1 to 6'], [7, 7, '7'], [8, 15, '8 to 15'], [16, 30, '16 to 30'], [31, 60, '31 to 60'], [61, Infinity, '61 or more']], AN_GAPTOP = 25;
-let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'lineup', ANW = '';
+let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'entered', ANW = '', ANOPEN = new Set();
 try { ANW = localStorage.getItem('mr-anw') || ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -2979,12 +3006,13 @@ async function anLogs(address, topics, from, head){
 }
 async function anFetch(){
   const head = parseInt(await anRpc('eth_blockNumber', []), 16);
-  const [cards, entries, meta] = await Promise.all([
+  const [cards, entries, picks, meta] = await Promise.all([
     anLogs(CARDS_ADDR, [[AN_SINGLE, AN_BATCH]], AN_FROM_CARDS, head),
     anLogs(AN_LINEUPS, [AN_ENTRY], AN_FROM_LINEUPS, head),
+    anLogs(AN_LINEUPS, [AN_PICK], AN_FROM_LINEUPS, head),
     CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
   CARDMETA = meta;
-  return {head, cards, entries, meta, at: Date.now()};
+  return {head, cards, entries, picks, meta, at: Date.now()};
 }
 /* balances from every transfer, then each wallet's cards, rarity and best lineup */
 function anCompute(raw){
@@ -3005,14 +3033,29 @@ function anCompute(raw){
   let tour = null, tb = -1; for (const e of raw.entries){ const b = parseInt(e.blockNumber, 16); if (b > tb){ tb = b; tour = e.topics[2]; } }
   const tourEntries = raw.entries.filter(e => e.topics[2] === tour), entrants = new Set(tourEntries.map(e => '0x' + e.topics[3].slice(26)));
   const byId = {}, nameId = {}; for (const r of DATA.rows) byId[r.id] = r; for (const id in DATA.names) nameId[DATA.names[id]] = id;
+  // each wallet's entered lineup: its newest entry in this tournament, and the picks logged under that lineup.
+  // A pick's topics are [event, lineup, card, creator]; its data is [1, rarity 1-4, stars].
+  const bk = e => parseInt(e.blockNumber, 16) * 1e5 + parseInt(e.logIndex, 16), latest = {};
+  for (const e of tourEntries){ const w = '0x' + e.topics[3].slice(26); if (!latest[w] || bk(e) > bk(latest[w])) latest[w] = e; }
+  const luW = {}; for (const w in latest) luW[latest[w].topics[1]] = w;
+  const tid = t => { const h = t.slice(2, 34); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20, 32); };
+  const ent = {};
+  for (const p of raw.picks || []){
+    const w = luW[p.topics[1]]; if (!w) continue;
+    const d = W(p.data), id = tid(p.topics[3]), j = Math.min(3, Math.max(0, Number(d[1]) - 1)), r = byId[id];
+    const E = ent[w] || (ent[w] = {picks: [], v: 0, stars: 0, at: parseInt(latest[w].blockNumber, 16)});
+    const pts = r && r.score != null ? r.score * RARITY[j][1] : 0;
+    E.picks.push({id, j, st: Number(d[2]), r, name: r ? r.name : (DATA.names[id] || 'Unknown creator'), pts}); E.v += pts; E.stars += Number(d[2]);
+  }
+  for (const w in ent) ent[w].picks.sort((a, b) => b.pts - a.pts);
   const wallets = [], rar = [0, 0, 0, 0], crowd = {}; let motionHeld = 0;
   for (const w in bal){
     if (w === AN_ZERO) continue;
-    let n = 0, power = 0, unknown = 0; const mix = [0, 0, 0, 0], best = {}, per = {};
+    let n = 0, power = 0, unknown = 0; const mix = [0, 0, 0, 0], best = {}, per = {}, own = {};
     for (const k in bal[w]){
       const v = bal[w][k], m = raw.meta[k]; if (v > 0 && !m) unknown += v; if (v <= 0 || !m) continue;
       const j = rarIdx(m[1]); n += v; mix[j] += v; power += v * RARITY[j][1];
-      const id = nameId[m[0]]; if (id){ per[id] = (per[id] || 0) + v; if (best[id] == null || j > best[id]) best[id] = j; }
+      const id = nameId[m[0]]; if (id){ per[id] = (per[id] || 0) + v; (own[id] || (own[id] = [0, 0, 0, 0]))[j] += v; if (best[id] == null || j > best[id]) best[id] = j; }
     }
     if (!n && !unknown) continue;
     if (w === AN_MOTION){ motionHeld = n; continue; }
@@ -3021,16 +3064,18 @@ function anCompute(raw){
     const items = []; for (const id in best){ const r = byId[id]; if (r && r.stars && r.score != null) items.push({id, st: r.stars, v: r.score * RARITY[best[id]][1]}); }
     const pick = bestPick(items, SIM_PICKS);
     wallets.push({w, n, power, mix, best, unknown, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
-      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: best[id], r: byId[id]})) : [], entered: entrants.has(w)});
+      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: best[id], r: byId[id]})) : [], own, ent: ent[w] || null, entered: entrants.has(w)});
   }
+  // wallets that entered a lineup but hold no cards now still show in the table
+  const seen = new Set(wallets.map(x => x.w)), noCards = [...entrants].filter(w => !seen.has(w) && w !== AN_MOTION).map(w => ({w, n: 0, power: 0, mix: [0, 0, 0, 0], best: {}, own: {}, unknown: 0, creators: 0, lineup: 0, picks: [], ent: ent[w] || null, entered: true}));
   const held = wallets.reduce((a, x) => a + x.n, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
   return {head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
-    entrants, tourEntries: tourEntries.length, holdersIn, crowd, byW: Object.fromEntries(wallets.map(x => [x.w, x]))};
+    entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
 }
-const AN_KEYS = {lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
+const AN_KEYS = {entered: x => x.ent ? x.ent.v : -1, lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
 function anRank(A, x, key){
   const f = AN_KEYS[key], v = f(x), ahead = A.wallets.filter(y => f(y) > v).length, tied = A.wallets.filter(y => f(y) === v).length - 1, below = A.wallets.filter(y => f(y) < v).length;
   return {v, rank: ahead + 1, tied, beat: A.wallets.length > 1 ? below / (A.wallets.length - 1) : 1};
@@ -3095,7 +3140,7 @@ function anMe(play){
   const xw = ANW && A.byW[ANW.toLowerCase()]; $('anSaveW').hidden = !(xw && xw.lineup);
   if (!ANW){ box.innerHTML = ''; return; }
   const w = ANW.toLowerCase(), x = A.byW[w], N = A.wallets.length;
-  if (!x){
+  if (!x || !x.n){
     box.innerHTML = '<p class="an-none">' + (A.entrants.has(w) ? 'This wallet has a lineup in the current tournament but holds no Motion cards right now.' : 'This wallet holds no Motion cards on Fluent and has no lineup in the current tournament. If you play Motion, check that you pasted the wallet your cards are in: the wallet you sign in with can be a different one.') + '</p>';
     return;
   }
@@ -3103,31 +3148,56 @@ function anMe(play){
   const tied = r => r.tied ? ', tied with ' + nf(r.tied) + (r.tied === 1 ? ' other' : ' others') : '';
   let ti = 0; const T = (lab, big, of, r, sub, cls) => '<div class="an-m' + (cls ? ' ' + cls : '') + '" style="--i:' + (ti++) + '"><small>' + lab + '</small><b>' + big + (of ? '<sup>' + of + '</sup>' : '') + '</b>' +
     (r ? '<div class="pin" role="img" aria-label="Better than ' + Math.round(r.beat * 100) + '% of wallets"><i style="--w:' + (r.beat * 100).toFixed(1) + '%"></i><em style="--w:' + (r.beat * 100).toFixed(1) + '%"></em></div>' : '<div class="pin pin-off" aria-hidden="true"></div>') + '<span>' + sub + '</span></div>';
-  const ents = A.wallets.filter(y => y.entered).map(y => y.lineup), place = ents.filter(v => v > x.lineup).length + 1;
+  const ents = A.wallets.concat(A.noCards).filter(y => y.ent).map(y => y.ent.v), place = x.ent ? ents.filter(v => v > x.ent.v).length + 1 : ents.filter(v => v > x.lineup).length + 1;
   const mix = RARITY.map((r, j) => x.mix[j] ? nf(x.mix[j]) + ' ' + r[0] : '').filter(Boolean).join(', ');
   box.innerHTML = '<div class="an-me">' +
     T('Best lineup', x.lineup ? '<span data-cu="' + x.lineup + '">' + nf(x.lineup) + '</span>' : '–', x.lineup ? 'points' : '', x.lineup ? L : null, x.lineup ? '#' + L.rank + ' of ' + nf(N) + tied(L) + '. Better than ' + Math.round(L.beat * 100) + '% of wallets.' : 'A lineup needs 5 different creators; this wallet has cards of ' + x.creators + '.') +
     T('Cards', '<span data-cu="' + x.n + '">' + nf(x.n) + '</span>', '', C, '#' + C.rank + ' of ' + nf(N) + tied(C) + '. ' + mix + '.') +
     T('Rarity score', '<span data-cu="' + x.power + '" data-fmt="pow">' + AN_FMT.pow(x.power) + '</span>', '', P, '#' + P.rank + ' of ' + nf(N) + tied(P) + '. Every card adds its boost: Common 1, Rare 1.5, Epic 2, Legendary 2.5.') +
-    T('Current tournament', x.entered ? 'Entered' : 'Not entered', '', null, x.lineup ? (x.entered ? 'Its best lineup ranks #' + place + ' of ' + nf(ents.length) + ' entrants by these points.' : 'Its best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entrants by these points.') : 'Needs 5 different creators to enter.', x.entered ? 'yes' : 'no') +
+    T('Entered lineup', x.ent ? '<span data-cu="' + x.ent.v + '">' + nf(x.ent.v) + '</span>' : 'Not entered', x.ent ? 'points' : '', null, x.ent ? '#' + place + ' of ' + nf(ents.length) + ' entered lineups at the current Motion Scores.' + (x.lineup > x.ent.v + 0.5 ? ' Your best possible is ' + nf(x.lineup) + '.' : '') : x.lineup ? 'Your best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entered lineups.' : 'Needs 5 different creators to enter.', x.ent ? 'yes' : 'no') +
     '</div>';
 }
 function anTable(){
   const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
-  const L = A.wallets.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
+  const pool = ANSORT === 'entered' ? A.wallets.concat(A.noCards) : A.wallets;
+  const L = pool.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
   const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
-  const row = x => '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + rankOf(x) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+  const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
+  const row = x => { const E = x.ent, open = ANOPEN.has(x.w);
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-expanded="' + open + '"><td class="rkc">' + (ANSORT === 'entered' && !E ? '–' : rankOf(x)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
     '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
-    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="c0 hide-s"><span class="an-av" title="' + esc(x.picks.map(p => p.r.name + ' ' + RARITY[p.j][0]).join(', ')) + '">' + x.picks.map(p => avatar(p.r.name, 22)).join('') + '</span></td>' +
-    '<td>' + (x.entered ? '<span class="an-in">Yes</span>' : '<span class="an-out">No</span>') + '</td></tr>';
-  const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Best lineup', 'Its 5 creators', 'In the tournament'];
-  const on = {cards: 2, lineup: 4}[ANSORT];
+    '<td>' + (E ? '<b>' + nf(E.v) + '</b>' : '<span class="an-out">' + (x.entered ? 'Entered' : 'Not entered') + '</span>') + '</td>' +
+    '<td class="c0 hide-s"><span class="an-av" title="' + (E ? esc(E.picks.map(p => p.name + ' ' + RARITY[p.j][0]).join(', ')) : '') + '">' + (E ? E.picks.map(p => ring(p.name, p.j)).join('') : '') + '</span></td>' +
+    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? anDetail(x) : ''); };
+  const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Entered lineup', 'Its 5 picks', 'Best possible', ''];
+  const on = {cards: 2, entered: 4, lineup: 6}[ANSORT];
   let body = L.slice(0, top).map(row).join('');
   const mi = L.findIndex(x => x.w === me);
-  if (mi >= top) body += '<tr class="gap"><td colspan="7">⋯</td></tr>' + row(L[mi]);
+  if (mi >= top) body += '<tr class="gap"><td colspan="8">⋯</td></tr>' + row(L[mi]);
   $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
-  $('anTSub').textContent = 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best lineup points', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '.';
+  $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px');
+  const nE = pool.filter(x => x.ent).length;
+  $('anTSub').textContent = ANSORT === 'entered'
+    ? 'The top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups, by points at the current Motion Scores' + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.'
+    : 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.';
 }
+/* one wallet opened: its entered lineup card by card, and every card it holds */
+function anDetail(x){
+  const E = x.ent;
+  let lu;
+  if (E){
+    lu = '<table class="an-lt"><thead><tr><th class="c0">Creator</th><th class="c0 hide-s">Card</th><th>Stars</th><th class="hide-s">Motion Score</th><th class="hide-s">Boost</th><th>Points</th></tr></thead><tbody>' +
+      E.picks.map(p => '<tr><td class="c0"><span class="who" data-open="' + p.id + '">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">★' + p.st + '</td><td class="hide-s">' + (p.r && p.r.score != null ? nf(p.r.score) : '–') + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + nf(p.pts) + '</b></td></tr>').join('') +
+      '</tbody><tfoot><tr><td class="c0">Total</td><td class="hide-s"></td><td class="tc-st">★' + E.stars + '<small> of ' + STAR_CAP + '</small></td><td class="hide-s"></td><td class="hide-s"></td><td><b>' + nf(E.v) + '</b></td></tr></tfoot></table>' +
+      '<p class="sub">' + (x.lineup > E.v + 0.5 ? 'With the same cards, the best lineup right now would score ' + nf(x.lineup) + ', ' + nf(x.lineup - E.v) + ' more. ' : x.lineup ? 'This is the best lineup its cards can make right now. ' : '') + 'Entered at block ' + nf(E.at) + '; a wallet can change its lineup until the lock.</p>';
+  } else lu = '<p class="an-none">' + (x.entered ? 'This wallet entered, but its picks could not be read.' : 'No lineup in the current tournament.') + '</p>';
+  const ids = Object.keys(x.own), nm = id => DATA.names[id] || 'Unknown creator', inLu = new Set(E ? E.picks.map(p => p.id) : []);
+  ids.sort((a, b) => (x.best[b] - x.best[a]) || (((DATA.rows.find(r => r.id === b) || {}).score || 0) - ((DATA.rows.find(r => r.id === a) || {}).score || 0)));
+  const cards = ids.length ? '<div class="an-own">' + ids.map(id => '<div class="an-oc' + (inLu.has(id) ? ' in' : '') + '" data-open="' + id + '">' + avatar(nm(id), 22) + '<span class="nm">' + esc(nm(id)) + '</span><span class="ct2">' + x.own[id].map((c, j) => c ? '<i style="color:' + RCOL[j] + '">' + c + ' ' + RARITY[j][0] + '</i>' : '').join('') + '</span></div>').join('') + '</div>' : '<p class="an-none">No Motion cards in this wallet right now.</p>';
+  return '<tr class="an-x"><td colspan="8"><div class="an-xd"><div><h3>Entered lineup</h3>' + lu + '</div><div><h3>All its cards <span class="sub">' + nf(x.n) + ' cards of ' + ids.length + ' creators, the ones in its lineup marked</span></h3>' + cards + '</div></div></td></tr>';
+}
+$('anTable').addEventListener('click', e => { if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; ANOPEN.has(w) ? ANOPEN.delete(w) : ANOPEN.add(w); anTable(); });
+$('anTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
 $('anRe').onclick = () => anOpen(true);
 $('anSaveM').onclick = () => igOpen('market');
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
@@ -3236,9 +3306,9 @@ function igWallet(g, t){
   g.fillStyle = TXT; rr(g, mx + mw * bp - 2, my - 6, 4, 26, 2); g.fill();
   g.globalAlpha = a; fnt(g, 600, 20); g.fillStyle = FOG; g.fillText('Better than ' + Math.round(R.beat * 100 * igW(t, 1, 1.1)) + '% of wallets', mx, my + 50); g.globalAlpha = 1;
   // three small boxes
-  const ents = A.wallets.filter(y => y.entered).map(y => y.lineup), place = ents.filter(v => v > x.lineup).length + 1;
+  const ents = A.wallets.concat(A.noCards).filter(y => y.ent).map(y => y.ent.v), place = x.ent ? ents.filter(v => v > x.ent.v).length + 1 : ents.filter(v => v > x.lineup).length + 1;
   const boxes = [['Cards', nf(x.n), '#' + C.rank + ' of ' + nf(N), TXT], ['Rarity score', (Math.round(x.power * 10) / 10).toLocaleString('en-US'), '#' + P2.rank + ' of ' + nf(N), TXT],
-    ['Tournament', x.entered ? 'Entered' : 'Not yet', x.entered ? '#' + place + ' of ' + nf(ents.length) + ' entrants' : 'would be #' + place + ' of ' + nf(ents.length + 1), x.entered ? UP : '#ff8fb0']];
+    ['Entered lineup', x.ent ? nf(x.ent.v) : 'Not yet', x.ent ? '#' + place + ' of ' + nf(ents.length) + ' entered' : 'would be #' + place + ' of ' + nf(ents.length + 1), x.ent ? UP : '#ff8fb0']];
   const bw = (P.w - 72 - 24) / 3;
   boxes.forEach(([lab, v, sub, col], i) => {
     const bx = P.x + 36 + i * (bw + 12), by = P.y + 400, q = igW(t, 1.3 + i * .12, .5);
