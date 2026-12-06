@@ -2280,7 +2280,7 @@ async function walletLoad(addr, src){
   MINE = x ? Object.assign({}, x.best) : {}; MINEHAND = false; saveMine();
   const n = x ? x.n : 0, nc = x ? x.creators : 0, unk = x ? x.unknown : 0;
   const t = n || unk ? 'Found ' + nf(n + unk) + (n + unk === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '.' +
-    (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' of a new design the site has not identified yet; ' + (unk === 1 ? 'it counts' : 'they count') + ' after the next update, within 4 hours.' : '') : 'No Motion cards found in that wallet.';
+    (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' not identified yet; press Refresh in a minute to try again.' : '') : 'No Motion cards found in that wallet.';
   walletMsg(t);
   ownChanged(); anRender(false); mwLabel();
   if (VIEW === 'value' && $('anMe').offsetParent) anPlay($('anMe'));
@@ -3147,8 +3147,39 @@ async function anFetch(){
     anLogs(AN_LINEUPS, [AN_PICK], AN_FROM_LINEUPS, head),
     CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
   if (meta !== CARDMETA){ const m = {}; for (const k in meta || {}){ const v = meta[k]; if (/^[0-9a-f]{1,64}$/i.test(k) && Array.isArray(v) && RARITY.some(r => r[0] === v[1])) m[k] = [nameOf(v[0]), v[1]]; } CARDMETA = m; }
+  await anNewCards(cards);
   return {head, cards, entries, picks, meta: CARDMETA, at: Date.now()};
 }
+/* cards minted since the saved list (data/cards.json, every 4 hours) are looked up at once through the site's /api/cards */
+const AN_MISS = {};
+function anTokKeys(cards){
+  const keys = new Set();
+  for (const x of cards){
+    const h = x.data.slice(2), w = i => BigInt('0x' + h.slice(i * 64, i * 64 + 64));
+    if (x.topics[0] === AN_SINGLE) keys.add(w(0).toString(16).padStart(64, '0'));
+    else { const o1 = Number(w(0)) / 32, n = Number(w(o1)); for (let i = 0; i < n; i++) keys.add(w(o1 + 1 + i).toString(16).padStart(64, '0')); }
+  }
+  return keys;
+}
+async function anNewCards(cards){
+  let todo;
+  try { todo = [...anTokKeys(cards)].filter(k => !CARDMETA[k] && !(Date.now() - (AN_MISS[k] || 0) < 60e3)).sort(); } catch(e) { return; }
+  for (let i = 0; i < todo.length && i < 400; i += 40){
+    const part = todo.slice(i, i + 40);
+    try {
+      const r = await fetch('/api/cards?ids=' + part.join(','));
+      const j = r.ok ? await r.json() : {}, got = j && j.cards || {};
+      for (const k of part){ const v = got[k]; if (Array.isArray(v) && RARITY.some(q => q[0] === v[1])) CARDMETA[k] = [nameOf(v[0]), v[1]]; else AN_MISS[k] = Date.now(); }
+    } catch(e) { part.forEach(k => AN_MISS[k] = Date.now()); }
+  }
+}
+/* the wallet's cards drive "your cards" everywhere, unless they were set by hand in the Creators table */
+function syncMine(){
+  if (!AN || MINEHAND || !MINEW) return;
+  const x = AN.byW[MINEW.toLowerCase()];
+  MINE = x ? Object.assign({}, x.best) : {}; saveMine();
+}
+function cardSet(x){ const o = {}; if (x) for (const id in x.own) x.own[id].forEach((c, j) => { if (c) o[id + ':' + j] = c; }); return o; }
 /* balances from every transfer, then each wallet's cards, rarity and best lineup */
 function anCompute(raw){
   const W = d => { const h = d.slice(2), o = []; for (let i = 0; i < h.length; i += 64) o.push(BigInt('0x' + h.slice(i, i + 64))); return o; };
@@ -3233,7 +3264,7 @@ async function anOpen(force){
   if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
   $('anRe').disabled = true;
   ANBUSY = (async () => {
-    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(true); }
+    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(true); }
     catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
     $('anRe').disabled = false; ANBUSY = null;
   })();
@@ -3391,15 +3422,31 @@ async function liveRefresh(manual){
       if (DATA) moved = DATA.rows.filter(r => was[r.id] != null && was[r.id] !== r.stars).map(r => r.name + ' ' + was[r.id] + '→' + r.stars + '★');
       ok = true;
     } catch(e) {}
-    if (manual){ try { await anOpen(true); } catch(e) { cards = false; } }
+    let wd = null;
+    if (manual){
+      if (myW()) MINEHAND = false;   // Refresh with a wallet: the wallet's cards win over picks set by hand
+      const x0 = myX(), before = cardSet(x0), at0 = AN && AN.at;
+      try { await anOpen(true); } catch(e) {}
+      if (!AN || AN.at === at0) cards = false;
+      else if (myW()){
+        const after = cardSet(myX()), nm = id => (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id] || 'a creator';
+        wd = [];
+        for (const k of new Set(Object.keys(before).concat(Object.keys(after)))){
+          const d = (after[k] || 0) - (before[k] || 0), [id, j] = k.split(':');
+          if (d) wd.push((d > 0 ? '+' : '−') + (Math.abs(d) > 1 ? Math.abs(d) + ' ' : '') + nm(id) + ' ' + RARITY[+j][0]);
+        }
+      }
+    }
     try {
-      if (ANRAW){ AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(false); }
+      if (ANRAW){ AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(false); }
       if (VIEW === 'charts') refreshCharts();
     } catch(e) {}
     liveLabel(false); mwLabel(); tick(); LIVEBUSY = null;
-    if (manual) toast(!ok ? 'Could not reach Motion just now. Try again in a minute.'
-      : (moved.length ? 'Stars changed: ' + moved.slice(0, 3).join(', ') + (moved.length > 3 ? ' and ' + (moved.length - 3) + ' more' : '') + '.'
-        : 'Checked Motion at ' + hhmm(Date.now()) + ': no star changes.') + (cards ? '' : ' Wallet cards could not be read.'));
+    if (manual) toast((!ok ? 'Could not reach Motion just now; stars may be up to a few hours old.'
+      : moved.length ? 'Stars changed: ' + moved.slice(0, 3).join(', ') + (moved.length > 3 ? ' and ' + (moved.length - 3) + ' more' : '') + '.'
+        : 'Checked Motion at ' + hhmm(Date.now()) + ': no star changes.') +
+      (!cards ? ' Wallet cards could not be read.' : wd == null ? '' : wd.length ? ' Your cards: ' + wd.slice(0, 4).join(', ') + (wd.length > 4 ? ' and ' + (wd.length - 4) + ' more' : '') + '.' : ' Your cards: no changes.') +
+      (cards && myX() && myX().unknown ? ' ' + myX().unknown + (myX().unknown === 1 ? ' new card is' : ' new cards are') + ' not identified yet; try again in a minute.' : ''));
   })();
   return LIVEBUSY;
 }
