@@ -306,6 +306,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .vl.lead .vl-t .sc{background:linear-gradient(90deg,#fff,#7deeff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vl:not(.lead) .vl-t .sc{font-size:24px}
 .vl-t small{color:var(--fog);font-size:13px;margin-right:8px}
+.vl-warn{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:rgba(255,56,119,.1);border:1px solid rgba(255,56,119,.35);color:#ffc0d2;font-size:13px;line-height:1.45}
 .vl-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .vc{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:rgba(17,26,61,.85);border:1px solid rgba(38,48,94,.6);cursor:pointer;min-width:0;transition:transform .18s,border-color .18s,background .18s}
 .vc:hover,.vc:focus-visible{background:#18224d;border-color:rgba(0,216,244,.45);transform:translateY(-2px);outline:none}
@@ -2289,6 +2290,16 @@ $('vwClear').onclick = walletClear;
 $('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
 /* the best five within the cap, then the best without each of those five; with your cards, Motion Score x your rarest card's boost */
 let VBEST = [];
+/* Motion recalculates stars all the time, and a creator near a boundary flips between two values. If the stars a lineup
+   uses could go up past the cap at the moment it is checked, say so, naming the creators and the higher value seen lately. */
+function starRisk(picks){
+  return picks.map(p => { const P = DATA.pts[p.id] || [], hi = Math.max(p.stars, ...P.slice(-12).map(q => q.st || 0)); return {name: p.name, cur: p.stars, hi}; }).filter(x => x.hi > x.cur);
+}
+function starWarn(picks, st){
+  const R = starRisk(picks), worst = st + R.reduce((a, x) => a + x.hi - x.cur, 0);
+  if (worst <= STAR_CAP) return '';
+  return '<p class="vl-warn">Stars change during the day: ' + R.map(x => esc(x.name) + ' had ★' + x.hi + ' in the last 2 days (★' + x.cur + ' now)').join(', ') + '. If ' + (R.length > 1 ? 'they go' : 'it goes') + ' back up, this lineup has ' + worst + ' stars and Motion won\'t accept it. Check the star total in Motion\'s lineup checker before you submit.</p>';
+}
 /* the best lineup from a pool of creators, then the two best that leave out one of its five: best, 2nd, 3rd */
 function lineupsFrom(pool, opts){
   const by = Object.fromEntries(pool.map(r => [r.id, r]));
@@ -2318,7 +2329,7 @@ function bestLineups(rows, play){
       '<div class="vl-t"><b class="sc" data-v="' + Math.round(L.v) + '">' + nf(L.v) + '</b><small>points</small><button class="btn sm vsave" data-k="' + i + '" type="button">Save image</button></div></div><div class="vl-p">' +
       L.picks.map((p, k) => '<div class="vc" data-open="' + p.id + '" role="button" tabindex="0" style="--j:' + k + '">' + avatar(p.name, i ? 32 : 40, p.chw) +
         '<div class="vc-b"><b>' + esc(p.name) + '</b><small><span class="tc-st">' + '★'.repeat(p.stars) + '</span>' + (L.mine ? rarChip(p.bi) : '') + '</small>' +
-        '<span class="vc-s"><i style="--w:' + Math.min(100, p.pts / (L.mine ? 25 : 10)).toFixed(1) + '%"></i></span><em>' + nf(p.pts) + '<span>' + (L.mine && p.bi ? nf(p.score) + ' × ' + RARITY[p.bi][1] : '#' + p.rank) + '</span></em></div></div>').join('') + '</div></div>'; }).join('');
+        '<span class="vc-s"><i style="--w:' + Math.min(100, p.pts / (L.mine ? 25 : 10)).toFixed(1) + '%"></i></span><em>' + nf(p.pts) + '<span>' + (L.mine && p.bi ? nf(p.score) + ' × ' + RARITY[p.bi][1] : '#' + p.rank) + '</span></em></div></div>').join('') + '</div>' + starWarn(L.picks, st) + '</div>'; }).join('');
   if (play) $('vbest').querySelectorAll('.sc').forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.v, 1100), 250 + i * 160));
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
   const nOwn = mine.length;
