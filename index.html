@@ -442,6 +442,9 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .an-xd{white-space:normal;position:sticky;left:0;box-sizing:border-box;width:var(--xw,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:18px 18px 20px}
 @media(max-width:900px){.an-xd{grid-template-columns:1fr}}
 .an-xd h3{font-size:14px;margin:0 0 10px}
+.an-xh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.an-xh h3{margin:0}
+.an-more{display:flex;justify-content:center;margin-top:12px}
 .an-xd h3 .sub{font-weight:500;font-size:12px;margin-left:6px}
 .an-xd .sub{margin-top:10px;font-size:12.5px}
 .an-lt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -885,6 +888,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
       <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
+    <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now: 5 different creators within 32 stars, each at its rarest card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
   </article>
 </section>
@@ -2984,7 +2988,12 @@ const AN_SINGLE = '0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2
 const AN_ENTRY = '0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4', AN_PICK = '0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19';
 const AN_FROM_CARDS = 20800000, AN_FROM_LINEUPS = 22600000, AN_STEP = 100000;   // Fluent answers at most 100,000 blocks per query
 const AN_BUCKETS = [[1, 6, '1 to 6'], [7, 7, '7'], [8, 15, '8 to 15'], [16, 30, '16 to 30'], [31, 60, '31 to 60'], [61, Infinity, '61 or more']], AN_GAPTOP = 25;
-let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'entered', ANW = '', ANOPEN = new Set();
+let AN = null, ANRAW = null, ANBUSY = null, ANSORT = 'entered', ANW = '', ANOPEN = new Set(), ANALL = false;
+/* Lineups lock Monday 7 AM ET (Motion, for the first tournament: Mon 7 Dec 2026, 12:00 UTC). Each entry also carries a time that was
+   Fri 11 Dec 22:00 UTC for that tournament; later locks are taken as that time minus the same 4 days 10 hours. */
+const LOCK_FIRST = Date.UTC(2026, 11, 7, 12), LOCK_GAP = 4 * 864e5 + 10 * 36e5;
+const lockOf = E => E && E.end ? E.end - LOCK_GAP : LOCK_FIRST;
+const isLocked = E => Date.now() >= lockOf(E);
 try { ANW = localStorage.getItem('mr-anw') || ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -3043,7 +3052,7 @@ function anCompute(raw){
   for (const p of raw.picks || []){
     const w = luW[p.topics[1]]; if (!w) continue;
     const d = W(p.data), id = tid(p.topics[3]), j = Math.min(3, Math.max(0, Number(d[1]) - 1)), r = byId[id];
-    const E = ent[w] || (ent[w] = {picks: [], v: 0, stars: 0, at: parseInt(latest[w].blockNumber, 16)});
+    const E = ent[w] || (ent[w] = {picks: [], v: 0, stars: 0, at: parseInt(latest[w].blockNumber, 16), end: Number(W(latest[w].data)[2] || 0n) * 1000});
     const pts = r && r.score != null ? r.score * RARITY[j][1] : 0;
     E.picks.push({id, j, st: Number(d[2]), r, name: r ? r.name : (DATA.names[id] || 'Unknown creator'), pts}); E.v += pts; E.stars += Number(d[2]);
   }
@@ -3160,7 +3169,7 @@ function anMe(play){
 function anTable(){
   const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
   const pool = ANSORT === 'entered' ? A.wallets.concat(A.noCards) : A.wallets;
-  const L = pool.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
+  const L = pool.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = ANALL ? L.length : 20;
   const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
   const row = x => { const E = x.ent, open = ANOPEN.has(x.w);
@@ -3178,8 +3187,9 @@ function anTable(){
   $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px');
   const nE = pool.filter(x => x.ent).length;
   $('anTSub').textContent = ANSORT === 'entered'
-    ? 'The top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups, by points at the current Motion Scores' + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.'
-    : 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.';
+    ? (ANALL ? 'All ' + nf(L.length) + ' wallets, the ' + nf(nE) + ' entered lineups first' : 'The top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups') + ', by points at the current Motion Scores' + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.'
+    : (ANALL ? 'All ' + nf(L.length) + ' wallets' : 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets') + ' by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.';
+  $('anAll').hidden = L.length <= 20; $('anAll').textContent = ANALL ? 'Show the top 20' : 'Show all ' + nf(L.length) + ' wallets';
 }
 /* one wallet opened: its entered lineup card by card, and every card it holds */
 function anDetail(x){
@@ -3190,13 +3200,15 @@ function anDetail(x){
       E.picks.map(p => '<tr><td class="c0"><span class="who" data-open="' + p.id + '">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">★' + p.st + '</td><td class="hide-s">' + (p.r && p.r.score != null ? nf(p.r.score) : '–') + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + nf(p.pts) + '</b></td></tr>').join('') +
       '</tbody><tfoot><tr><td class="c0">Total</td><td class="hide-s"></td><td class="tc-st">★' + E.stars + '<small> of ' + STAR_CAP + '</small></td><td class="hide-s"></td><td class="hide-s"></td><td><b>' + nf(E.v) + '</b></td></tr></tfoot></table>' +
       '<p class="sub">' + (x.lineup > E.v + 0.5 ? 'With the same cards, the best lineup right now would score ' + nf(x.lineup) + ', ' + nf(x.lineup - E.v) + ' more. ' : x.lineup ? 'This is the best lineup its cards can make right now. ' : '') + 'Entered at block ' + nf(E.at) + '; a wallet can change its lineup until the lock.</p>';
-  } else lu = '<p class="an-none">' + (x.entered ? 'This wallet entered, but its picks could not be read.' : 'No lineup in the current tournament.') + '</p>';
+  } else lu = '<p class="an-none">' + (x.entered ? 'This wallet entered, but its picks could not be read.' : 'No lineup in the current tournament.' + (x.lineup ? ' The image shows its best possible lineup instead.' : '')) + '</p>';
+  const can = E || x.picks.length === SIM_PICKS;
   const ids = Object.keys(x.own), nm = id => DATA.names[id] || 'Unknown creator', inLu = new Set(E ? E.picks.map(p => p.id) : []);
   ids.sort((a, b) => (x.best[b] - x.best[a]) || (((DATA.rows.find(r => r.id === b) || {}).score || 0) - ((DATA.rows.find(r => r.id === a) || {}).score || 0)));
   const cards = ids.length ? '<div class="an-own">' + ids.map(id => '<div class="an-oc' + (inLu.has(id) ? ' in' : '') + '" data-open="' + id + '">' + avatar(nm(id), 22) + '<span class="nm">' + esc(nm(id)) + '</span><span class="ct2">' + x.own[id].map((c, j) => c ? '<i style="color:' + RCOL[j] + '">' + c + ' ' + RARITY[j][0] + '</i>' : '').join('') + '</span></div>').join('') + '</div>' : '<p class="an-none">No Motion cards in this wallet right now.</p>';
-  return '<tr class="an-x"><td colspan="8"><div class="an-xd"><div><h3>Entered lineup</h3>' + lu + '</div><div><h3>All its cards <span class="sub">' + nf(x.n) + ' cards of ' + ids.length + ' creators, the ones in its lineup marked</span></h3>' + cards + '</div></div></td></tr>';
+  return '<tr class="an-x"><td colspan="8"><div class="an-xd"><div><div class="an-xh"><h3>' + (E ? (isLocked(E) ? 'Locked lineup' : 'Entered lineup') : 'Entered lineup') + '</h3>' + (can ? '<button class="btn sm" type="button" data-ig="' + x.w + '">Save image</button>' : '') + '</div>' + lu + '</div><div><h3>All its cards <span class="sub">' + nf(x.n) + ' cards of ' + ids.length + ' creators, the ones in its lineup marked</span></h3>' + cards + '</div></div></td></tr>';
 }
-$('anTable').addEventListener('click', e => { if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; ANOPEN.has(w) ? ANOPEN.delete(w) : ANOPEN.add(w); anTable(); });
+$('anAll').onclick = () => { ANALL = !ANALL; anTable(); };
+$('anTable').addEventListener('click', e => { const ig = e.target.closest('[data-ig]'); if (ig){ igOpen('lineup', ig.dataset.ig); return; } if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; ANOPEN.has(w) ? ANOPEN.delete(w) : ANOPEN.add(w); anTable(); });
 $('anTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
 $('anRe').onclick = () => anOpen(true);
 $('anSaveM').onclick = () => igOpen('market');
@@ -3336,6 +3348,59 @@ function igWallet(g, t){
   });
   g.textBaseline = 'alphabetic'; igFoot(g);
 }
+/* one wallet's lineup for a post: what it entered (or locked), else the best its cards can make; five cards, then the totals */
+function lineupOf(x){
+  const E = x.ent;
+  if (E) return {picks: E.picks.map(p => ({name: p.name, j: p.j, st: p.st, score: p.r ? p.r.score : null, pts: p.pts})), v: E.v, stars: E.stars, mode: isLocked(E) ? 'locked' : 'entered', E};
+  const picks = x.picks.map(p => ({name: p.r.name, j: p.j, st: p.r.stars, score: p.r.score, pts: p.r.score * RARITY[p.j][1]})).sort((a, b) => b.pts - a.pts);
+  return {picks, v: x.lineup, stars: picks.reduce((a, p) => a + p.st, 0), mode: 'best'};
+}
+function igLineup(g, t){
+  const A = AN, x = A.byW[IG.w], L = lineupOf(x), mine = ANW && ANW.toLowerCase() === x.w;
+  const ents = A.wallets.concat(A.noCards).filter(y => y.ent).map(y => y.ent.v), place = ents.filter(v => v > L.v).length + 1;
+  const lockTxt = new Date(lockOf(L.E)).toLocaleString('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit'}) + ' ET';
+  const ST = {entered: ['Entered', UP, 'can still change until ' + lockTxt], locked: ['Locked', UP, 'locked in for the tournament'], best: ['Not entered', '#ff8fb0', 'best possible lineup from its cards']}[L.mode];
+  igHead(g, (mine ? 'My Motion lineup' : 'Motion lineup of ' + anShort(x.w)), L.mode === 'best' ? 'not entered yet: the best 5 its ' + nf(x.n) + ' cards can make right now' : (L.mode === 'locked' ? 'the lineup it locked in' : 'the lineup it entered') + ', Motion Score times card boost');
+  // five cards
+  const n = L.picks.length, gap = 20, tw = (CW - PAD * 2 - gap * (n - 1)) / n, ty = 248, th = 404;
+  L.picks.forEach((p, i) => {
+    const x0 = PAD + i * (tw + gap), q = igW(t, .15 + i * .12, .55), cx = x0 + tw / 2, col = RCOL[p.j];
+    g.save(); g.globalAlpha = q; g.translate(0, (1 - q) * 22);
+    cardPanel(g, x0, ty, tw, th);
+    g.save(); rr(g, x0, ty, tw, th, 22); g.clip(); g.fillStyle = col; g.fillRect(x0, ty, tw, 6);
+    const glow = g.createRadialGradient(cx, ty + 150, 0, cx, ty + 150, 170); glow.addColorStop(0, col + '2e'); glow.addColorStop(1, col + '00'); g.fillStyle = glow; g.fillRect(x0, ty, tw, th); g.restore();
+    // rarity pill and stars
+    g.textBaseline = 'middle'; g.textAlign = 'left'; fnt(g, 750, 16); const rl = RARITY[p.j][0] + ' ' + RARITY[p.j][1] + '×', rw = g.measureText(rl).width + 26;
+    rr(g, x0 + 20, ty + 26, rw, 30, 15); g.strokeStyle = col; g.lineWidth = 1.5; g.stroke(); g.fillStyle = col; g.fillText(rl, x0 + 33, ty + 42);
+    g.textAlign = 'right'; fnt(g, 800, 20); g.fillStyle = '#ffc23d'; g.fillText('★' + p.st, x0 + tw - 22, ty + 42);
+    cardAvatar(g, p.name, cx, ty + 142, 50, col);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic'; fnt(g, 750, 25); g.fillStyle = TXT; g.fillText(fit(g, p.name, tw - 36), cx, ty + 236);
+    // score, boost, points
+    const row = (lab, val, y, vc) => { g.textAlign = 'left'; fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(lab, x0 + 24, y); g.textAlign = 'right'; fnt(g, 750, 21); g.fillStyle = vc || TXT; g.fillText(val, x0 + tw - 24, y); };
+    row('Motion Score', p.score == null ? '–' : nf(p.score), ty + 284);
+    row('Boost', '×' + RARITY[p.j][1], ty + 316, col);
+    g.strokeStyle = '#1c2550'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + 24, ty + 336.5); g.lineTo(x0 + tw - 24, ty + 336.5); g.stroke();
+    g.textAlign = 'left'; fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('Points', x0 + 24, ty + 378);
+    g.textAlign = 'right'; fnt(g, 850, 38, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts * igW(t, .4 + i * .12, 1)), x0 + tw - 24, ty + 381);
+    g.restore();
+  });
+  // totals strip
+  const sy = ty + th + 22, sh = 150, a = igW(t, .9, .5);
+  g.save(); g.globalAlpha = a; cardPanel(g, PAD, sy, CW - PAD * 2, sh);
+  const cw = (CW - PAD * 2) / 4, lab = (s, i) => { g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 18); g.fillStyle = FOG; g.fillText(s, PAD + 36 + i * cw, sy + 46); };
+  const sep = i => { g.strokeStyle = '#1c2550'; g.lineWidth = 1; g.beginPath(); g.moveTo(PAD + i * cw + .5, sy + 26); g.lineTo(PAD + i * cw + .5, sy + sh - 26); g.stroke(); };
+  [1, 2, 3].forEach(sep);
+  lab('Lineup points', 0); fnt(g, 850, 64, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(L.v * igW(t, .9, 1.2)), PAD + 32, sy + 118);
+  lab('Stars used', 1); fnt(g, 850, 52, null, 'semi-expanded'); g.fillStyle = '#ffc23d'; const s1 = '★' + L.stars; g.fillText(s1, PAD + 34 + cw, sy + 114); const sw1 = g.measureText(s1).width;
+  fnt(g, 600, 22); g.fillStyle = FOG; g.fillText('of ' + STAR_CAP, PAD + 46 + cw + sw1, sy + 112);
+  lab('Status', 2); fnt(g, 850, 46, null, 'semi-expanded'); g.fillStyle = ST[1]; g.fillText(ST[0], PAD + 34 + cw * 2, sy + 106);
+  fnt(g, 500, 16); g.fillStyle = FOG; g.fillText(fit(g, ST[2], cw - 60), PAD + 36 + cw * 2, sy + 132);
+  lab(L.mode === 'best' ? 'If it entered' : 'Among entered lineups', 3); fnt(g, 850, 52, null, 'semi-expanded'); g.fillStyle = TXT; const s3 = '#' + place; g.fillText(s3, PAD + 34 + cw * 3, sy + 112); const sw3 = g.measureText(s3).width;
+  fnt(g, 600, 22); g.fillStyle = FOG; g.fillText('of ' + nf(ents.length + (L.mode === 'best' ? 1 : 0)), PAD + 46 + cw * 3 + sw3, sy + 110);
+  fnt(g, 500, 16); g.fillText('at the current Motion Scores', PAD + 36 + cw * 3, sy + 132);
+  g.restore();
+  g.textBaseline = 'alphabetic'; igFoot(g);
+}
 function measure(g, s, w, px){ fnt(g, w, px, null, 'semi-expanded'); const m = g.measureText(s).width; return m; }
 /* who players hold against who scores */
 function igCrowd(g, t){
@@ -3361,13 +3426,14 @@ function igCrowd(g, t){
   col({x: PAD + hw + 24, y: 250, w: hw, h: 560}, 'Top ' + AN_GAPTOP + ' scores, fewest holders', 'scoring well, still rare in wallets', C.gap, (it, w) => nf(it.w * w), it => it.w / mxG, PINK, .5);
   g.textBaseline = 'alphabetic'; igFoot(g);
 }
-const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss']};
+const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup']};
 function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
-async function igOpen(kind){
+async function igOpen(kind, w){
   if (!AN) return;
   if (kind === 'wallet' && !(ANW && AN.byW[ANW.toLowerCase()] && AN.byW[ANW.toLowerCase()].lineup)) return;
+  if (kind === 'lineup'){ const x = AN.byW[w]; if (!x || !(x.ent || x.picks.length === SIM_PICKS)) return; }
   await cardFonts();
-  IG = {kind, t0: performance.now(), raf: 0};
+  IG = {kind, w, t0: performance.now(), raf: 0};
   $('igWw').hidden = kind !== 'wallet'; $('igWallet').checked = IGWALLET; $('igM').textContent = '';
   $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
   $('ig').showModal(); igLoop();
@@ -3378,7 +3444,7 @@ function igLoop(){
   igPaint($('igC'), 1, Math.min(t, IG_DUR));
   if (t < IG_DUR) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ return 'motion-radar-' + IG.kind + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
+function igName(ext){ return 'motion-radar-' + IG.kind + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
 $('igX').onclick = () => $('ig').close();
