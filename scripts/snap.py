@@ -44,6 +44,7 @@ T_PICK = "0xa092efd5bc44aa1ac34ab4a2e82a72ea45322e6976ee169cd86d22cb2e6f9b19"
 CARDS_FROM, LINEUPS_FROM = 20_000_000, 22_600_000
 CHAIN_V = 2   # raise to make the next run read cards and lineups again
 STEP = 4 * 3600
+LIVE_EVERY = int(os.environ.get("LIVE_MIN", "15")) * 60   # how often to recheck the latest update's stars
 DATA = os.environ.get("DATA_DIR", "data")
 LEGACY = os.path.join(DATA, "history.json")
 INDEX = os.path.join(DATA, "index.json")
@@ -497,17 +498,36 @@ def on_chain(d):
         return False
 
 
+def stored_stars(as_of):
+    """Stars per creator id in the saved update, or None if that update is not on file."""
+    m = read(month_path(as_of), {"ids": [], "snapshots": []})
+    s = next((s for s in m["snapshots"] if s["asOf"] == as_of), None)
+    if s is None:
+        return None
+    return {m["ids"][r[0]]: (r[5] if len(r) > 5 else None) for r in s["rows"]}
+
+
 def save(index, d):
+    """Returns "new" for a new update, "updated" when Motion changed the stars of an update already on file, else False.
+    Motion recalculates stars live, so the same update can show different stars an hour later, and the stars at
+    the moment a lineup is checked are the ones that count."""
     rows = rows_of(d)
     if len(rows) < len(d["rows"]) / 2:
         print("skipped", d["asOf"], "- most rows were malformed")
         return False
-    if not add(index, d["asOf"], rows, src=d.get("src")):
+    if add(index, d["asOf"], rows, src=d.get("src")):
+        write(INDEX, index)
+        print("saved", d["asOf"], len(rows), "creators")
+        return "new"
+    old = stored_stars(d["asOf"]) if d.get("src") == "g" else None
+    moved = [r[1] for r in rows if old is not None and r[6] is not None and old.get(r[0]) is not None and int(r[6]) != old[r[0]]]
+    if not moved:
         print("already saved", d["asOf"])
         return False
+    add(index, d["asOf"], rows, src=d.get("src"), replace=True)
     write(INDEX, index)
-    print("saved", d["asOf"], len(rows), "creators")
-    return True
+    print("stars changed in", d["asOf"], "for", ", ".join(moved))
+    return "updated"
 
 
 def push(message):
@@ -540,7 +560,10 @@ def main():
             push("Read saved history again from the game's own leaderboard")
         d = fetch()
         ever_ok = ever_ok or d is not None
-        if d and save(index, d):
+        got = save(index, d) if d else False
+        if got == "updated":
+            push("live stars " + d["asOf"])
+        elif got:
             if d.get("src") == "g":
                 summaries([r["id"] for r in d["rows"]], d["asOf"])
             on_chain(d)
@@ -561,7 +584,7 @@ def main():
         elif d:
             nxt = dt.datetime.fromisoformat(d["asOf"].replace("Z", "+00:00")).timestamp() + 4 * 3600 + 90
             if nxt > time.time():
-                wait = nxt - time.time()
+                wait = min(nxt - time.time(), LIVE_EVERY)   # look again before the next update: stars can change in between
         time.sleep(min(wait, left))
     if BAD:
         sys.exit("\n".join(BAD))
