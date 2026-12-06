@@ -1,0 +1,52 @@
+// Motion Radar: current stars and Motion Scores, read from Motion's own leaderboard at the moment you ask.
+// Browsers can't read Motion's API from another site, so this small function reads it on the server and passes
+// it on. Answers are cached for 60 seconds, so many visitors at once still mean at most one request a minute.
+// With ?t=<tournament id> it also passes on that tournament's lineup rules (star cap, rarity limits, lock time).
+const BOARDS = ['https://api.motion.game/analytics/leaderboards/global', 'https://motion.game/api/analytics/leaderboards/global'];
+const TOURNAMENT = 'https://motion.game/api/tournaments/';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+async function getJSON(url){
+  const r = await fetch(url, {headers: {accept: 'application/json', 'user-agent': 'motion-radar (fan site)'}, signal: AbortSignal.timeout(8000)});
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+
+async function board(){
+  let last;
+  for (const base of BOARDS){
+    try {
+      const rows = []; let asOf = null;
+      for (let off = 0; off < 2000; off += 200){
+        const j = await getJSON(base + '?limit=200&offset=' + off);
+        asOf = asOf || j.asOf;
+        for (const r of j.results || []) if (UUID.test(r.talentId) && num(r.starScore) != null)
+          rows.push({id: r.talentId, rank: num(r.rank), score: num(r.score), stars: num(r.starScore), cov: num(r.coverageScore)});
+        if (!j.pagination || j.pagination.nextOffset == null || !(j.results || []).length) break;
+      }
+      if (rows.length) return {asOf, rows};
+    } catch (e) { last = e; }
+  }
+  throw last || new Error('no leaderboard');
+}
+
+async function rules(t){
+  try {
+    const j = await getJSON(TOURNAMENT + t), c = j.constraints || {};
+    return {starCap: num(c.starCap), rare: num(c.rareCardCap), epic: num(c.epicCardCap), legendary: num(c.legendaryCardCap),
+      locksAt: typeof j.lineupLocksAt === 'string' ? j.lineupLocksAt : null, endsAt: typeof j.endsAt === 'string' ? j.endsAt : null};
+  } catch (e) { return null; }
+}
+
+module.exports = async (req, res) => {
+  const t = typeof req.query.t === 'string' && /^0x[0-9a-f]{64}$/i.test(req.query.t) ? req.query.t.toLowerCase() : null;
+  try {
+    const [b, r] = await Promise.all([board(), t ? rules(t) : null]);
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=60');
+    res.status(200).json({at: new Date().toISOString(), asOf: b.asOf, rows: b.rows, rules: r});
+  } catch (e) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(502).json({error: 'Could not read Motion just now'});
+  }
+};
