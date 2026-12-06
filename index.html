@@ -924,7 +924,7 @@ const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
 <script>
 const H = 3600e3;
 const SERIES = ['#0aa5c2', '#ff3877', '#c98500', '#9085e9', '#2b9f66', '#e06a2c', '#5a7cf0', '#a39514', '#b95ad0', '#7fa33a'], MAXSEL = 10;
@@ -935,7 +935,15 @@ const $ = id => document.getElementById(id);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 const fmt = v => v > 0 ? '▲' + v : v < 0 ? '▼' + (-v) : '0';
 const nf = v => Math.round(v).toLocaleString('en-US');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Everything read from the data files and the browser's storage is checked before use: creator ids must be ids,
+   names plain text of a sane length, numbers numbers. Anything else is dropped, so nothing from a data file can
+   end up as markup on the page. */
+const isId = s => typeof s === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+const isAddr = s => typeof s === 'string' && /^0x[0-9a-fA-F]{40}$/.test(s);
+const numOr = (v, d = null) => v == null || v === '' ? d : Number.isFinite(+v) ? +v : d;
+const nameOf = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80);
+const keepIds = o => { const r = {}; if (o && typeof o === 'object') for (const k in o) if (isId(k)) r[k] = o[k]; return r; };
 const tfmt = (t, o) => new Date(t).toLocaleString([], o);
 const hhmm = t => tfmt(t, {hour: '2-digit', minute: '2-digit'});
 const dayf = t => tfmt(t, {weekday: 'short'}) + ' ' + new Date(t).getDate();
@@ -943,18 +951,36 @@ const dayf = t => tfmt(t, {weekday: 'short'}) + ' ' + new Date(t).getDate();
 /* ---------- data ---------- */
 /* ---------- data ---------- */
 let IDX = null, ALL_LOADED = false;
+function cleanIdx(x){
+  if (!x || typeof x !== 'object') return null;
+  const months = {}, creators = {};
+  for (const k in x.months || {}) if (/^\d{4}-\d{2}$/.test(k)) months[k] = x.months[k];
+  for (const k in x.creators || {}) if (isId(k)){ const c = x.creators[k] || {}; creators[k] = {n: nameOf(c.n), f: String(c.f || ''), l: String(c.l || '')}; }
+  return Object.assign({}, x, {months, creators});
+}
 const LOADED = new Set();
 async function getJSON(u){ const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) throw new Error(r.status); return r.json(); }
 function unpack(m){ return m.snapshots.map(s => ({asOf: s.asOf, rows: s.rows.map(([i, pos, d, n, sc, st, cv]) => [m.ids[i], m.names[i], pos, d, !!n, sc, st, cv])})); }
+const cleanRows = rows => (rows || []).filter(r => Array.isArray(r) && isId(r[0]) && numOr(r[2]) != null).map(([id, nm, pos, d, n, sc, st, cv]) => [id, nameOf(nm), numOr(pos), numOr(d, 0), !!n, numOr(sc), numOr(st), numOr(cv)]);
 /* per-creator details from Motion (Top 20s, platforms, 3-day views and engagement), saved with each update */
 let CR = null;
-async function loadCreators(){ try { CR = await getJSON('data/creators.json'); } catch(e) {} try { CHN = await getJSON('data/chain.json'); } catch(e) {} }
+async function loadCreators(){
+  try { const c = await getJSON('data/creators.json'); CR = Object.assign({}, c, {c: keepIds(c && c.c)}); } catch(e) {}
+  try {
+    const c = await getJSON('data/chain.json'), cards = keepIds(c && c.cards), L = c && c.lineups || {}, lc = keepIds(L.c);
+    for (const k in cards) cards[k] = Array.isArray(cards[k]) ? cards[k].map(v => numOr(v, 0)) : [0, 0, 0, 0];
+    for (const k in lc) lc[k] = numOr(lc[k], 0);
+    CHN = Object.assign({}, c, {cards, lineups: {n: numOr(L.n, 0), c: lc}});
+  } catch(e) {}
+}
 /* cards per creator and how many entered lineups include them, read from Motion's contracts on Fluent */
 let CHN = null;
 const chCards = id => CHN && CHN.cards && CHN.cards[id];
 const chPicks = id => CHN && CHN.lineups && CHN.lineups.n ? (CHN.lineups.c[id] || 0) : null;
 function addSnaps(list){
-  for (const s of list){
+  for (const s0 of list || []){
+    if (!s0 || typeof s0.asOf !== 'string' || isNaN(Date.parse(s0.asOf))) continue;
+    const s = Object.assign({}, s0, {rows: cleanRows(s0.rows)});
     const k = SNAPS.findIndex(x => x.asOf === s.asOf);
     if (k < 0) SNAPS.push(s); else if (SNAPS[k].live && !s.live) SNAPS[k] = s;
   }
@@ -973,7 +999,7 @@ function loadAll(){
   return LOADING;
 }
 async function load(){
-  try { IDX = await getJSON('data/index.json'); } catch(e) { IDX = null; }
+  try { IDX = cleanIdx(await getJSON('data/index.json')); } catch(e) { IDX = null; }
   if (IDX){
     const keys = Object.keys(IDX.months).sort(), from = new Date(Date.now() - 35 * 24 * H).toISOString();
     let want = keys.filter(k => IDX.months[k].last >= from);
@@ -1212,7 +1238,7 @@ async function refreshLive(){
   tick.tried = Date.now();
   try {
     // new updates arrive as data files a minute or two after Motion posts them
-    const idx = await getJSON('data/index.json'), keys = Object.keys(idx.months).sort(), k = keys[keys.length - 1];
+    const idx = cleanIdx(await getJSON('data/index.json')), keys = Object.keys(idx.months).sort(), k = keys[keys.length - 1];
     if (REPLAY || !k || idx.months[k].last <= SNAPS[SNAPS.length - 1].asOf) return;
     IDX = idx; LOADED.delete(k); await loadMonths([k]); await loadCreators();
     render(); if (VIEW === 'charts') drawChart();
@@ -1452,7 +1478,7 @@ function tintC(d){
 }
 function tint(d){ const c = tintC(d); return c ? 'background:' + c : ''; }
 let HCOLS = 18, HSHOW = 'board', HTOKEN = 0, PINS = [];
-try { PINS = JSON.parse(localStorage.getItem('mr-pins') || '[]'); } catch(e) {}
+try { PINS = JSON.parse(localStorage.getItem('mr-pins') || '[]'); PINS = Array.isArray(PINS) ? PINS.filter(isId).slice(0, 3) : []; } catch(e) { PINS = []; }
 const ICO_PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6l-1 6.5 3.5 3V15h-11v-2.5L10 9.5z"/><path d="M12 15v6"/></svg>';
 function togglePin(id){
   if (PINS.includes(id)) PINS = PINS.filter(x => x !== id);
@@ -1949,7 +1975,18 @@ $('saveC').onclick = () => shareImage('chart');
 $('shotClose').onclick = () => $('shot').close();
 
 /* ---------- chart replay: the lines draw themselves smoothly across the chosen window; it can be saved as a GIF ---------- */
-const GIFENC = 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js';
+const GIFENC = ['https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js', 'sha384-P7/5O5/b1yQQnqgcqktjBKyP5irxx5L0p6ft3eD1i3ASjVm03RkbLOmZkKr6qFHb'];
+/* Libraries loaded only when a video or GIF is made: fetched, checked against the hash of the exact npm release,
+   and only then run, so a changed file on the CDN is refused instead of executed. */
+const VERIFIED = {};
+function importVerified([url, sri]){
+  return VERIFIED[url] || (VERIFIED[url] = (async () => {
+    const r = await fetch(url, {integrity: sri, cache: 'force-cache', credentials: 'omit'});
+    if (!r.ok) throw new Error('library ' + r.status);
+    const u = URL.createObjectURL(new Blob([await r.text()], {type: 'text/javascript'}));
+    try { return await import(u); } finally { URL.revokeObjectURL(u); }
+  })().catch(e => { delete VERIFIED[url]; throw e; }));
+}
 let RP = null;
 function replayData(){
   const vr = TV ? TV.timeScale().getVisibleRange() : null;
@@ -2061,7 +2098,7 @@ $('rplX').onclick = () => $('rpl').close();
 $('rpl').addEventListener('click', e => { if (e.target === $('rpl')) $('rpl').close(); });
 /* MP4: 1920 x 1080 H.264 at 30 frames a second, made with the browser's own video encoder and packed by mp4-muxer (MIT).
    Browsers without a video encoder fall back to the GIF. */
-const MP4MUX = 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
+const MP4MUX = ['https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs', 'sha384-facaCk61vrPnP06GugWzp+qxQd54szc/tY0CmOuHnyVlgJbZsvP03XsJ4UjHQtGk'];
 async function mp4Codec(W, H){
   if (!window.VideoEncoder || !window.VideoFrame) return null;
   for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']){
@@ -2072,7 +2109,7 @@ async function mp4Codec(W, H){
 /* draw(k) returns the canvas for frame k of n; the last frame is held for hold seconds */
 async function makeMp4(W, H, n, hold, draw, prog){
   const codec = await mp4Codec(W, H); if (!codec) return null;
-  const {Muxer, ArrayBufferTarget} = await import(MP4MUX), fps = 30;
+  const {Muxer, ArrayBufferTarget} = await importVerified(MP4MUX), fps = 30;
   const muxer = new Muxer({target: new ArrayBufferTarget(), video: {codec: 'avc', width: W, height: H, frameRate: fps}, fastStart: 'in-memory'});
   let fail = null;
   const enc = new VideoEncoder({output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: e => { fail = e; }});
@@ -2104,7 +2141,7 @@ $('rplG').onclick = async () => {
   /* GIF fallback: 960 x 540 at 15 frames a second, one shared palette so colours don't flicker, the last frame held for 2 s */
   $('rplM').textContent = 'Making GIF…';
   try {
-    const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
+    const {GIFEncoder, quantize, applyPalette} = await importVerified(GIFENC);
     const S = RP.S, sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(S.dur * fps);
     const stat = rpStatic(S, sc), c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d', {willReadFrequently: true});
@@ -2179,7 +2216,7 @@ function valueChart(rows){
 }
 /* your cards: creator id -> the rarest card you hold (an index into RARITY), remembered in this browser only */
 let MINE = {}, MINEW = '', MINEHAND = false, CARDMETA = null;
-try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = s.m || {}; MINEW = s.w || ''; MINEHAND = !!s.h; } } catch(e) {}
+try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = {}; for (const k in keepIds(s.m)){ const j = s.m[k]; if (j === 0 || j === 1 || j === 2 || j === 3) MINE[k] = j; } MINEW = isAddr(s.w) ? s.w : ''; MINEHAND = !!s.h; } } catch(e) {}
 const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m: MINE, w: MINEW, h: MINEHAND})); } catch(e) {} };
 const hasMine = () => Object.keys(MINE).length > 0;
 const RCOL = ['#9aa6c4', '#4da3ff', '#c084ff', '#ffc23d'];
@@ -2297,8 +2334,8 @@ const SIM_PICKS = 5, STAR_CAP = 32, SIM_KEEP = 8, SIM_RUNS = 5000, SCORE_COL = '
 const RARITY = [['Common', 1], ['Rare', 1.5], ['Epic', 2], ['Legendary', 2.5]];
 let SIMRK = null, SIMRK_KEY = '', SIMF = {}, SEEN0 = null, LINEUPS = [];
 const DRAFT = {picks: [], boost: {}, start: 'now', q: '', f: 'rank', fresh: null};
-try { LINEUPS = JSON.parse(localStorage.getItem('mr-lineups2') || '[]').filter(L => L && L.picks && L.picks.length === SIM_PICKS); } catch(e) { LINEUPS = []; }
-try { const d = JSON.parse(localStorage.getItem('mr-draft2') || 'null'); if (d) Object.assign(DRAFT, {picks: d.picks || [], boost: d.boost || {}, start: d.start || 'now', f: d.f || 'rank'}); } catch(e) {}
+try { LINEUPS = JSON.parse(localStorage.getItem('mr-lineups2') || '[]').filter(L => L && Array.isArray(L.picks) && L.picks.length === SIM_PICKS && L.picks.every(isId)); } catch(e) { LINEUPS = []; }
+try { const d = JSON.parse(localStorage.getItem('mr-draft2') || 'null'); if (d) Object.assign(DRAFT, {picks: Array.isArray(d.picks) ? d.picks.filter(isId) : [], boost: keepIds(d.boost), start: typeof d.start === 'string' ? d.start : 'now', f: ['rank', 'stars', 'up', 'cheap'].includes(d.f) ? d.f : 'rank'}); } catch(e) {}
 const saveLineups = () => { try { localStorage.setItem('mr-lineups2', JSON.stringify(LINEUPS)); } catch(e) {} };
 const saveDraft = () => { try { localStorage.setItem('mr-draft2', JSON.stringify({picks: DRAFT.picks, boost: DRAFT.boost, start: DRAFT.start, f: DRAFT.f})); } catch(e) {} };
 const sg = v => v > 0 ? '+' + nf(v) : v < 0 ? '−' + nf(-v) : '0';
@@ -2996,7 +3033,7 @@ const lockOf = E => E && E.end ? E.end - LOCK_GAP : LOCK_FIRST;
 const isLocked = E => Date.now() >= lockOf(E);
 /* Motion's published Prize Table, by tournament end time (docs.motion.game, Help and rules, Prizes) */
 const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']]};
-try { ANW = localStorage.getItem('mr-anw') || ''; } catch(e) {}
+try { ANW = localStorage.getItem('mr-anw') || ''; if (!isAddr(ANW)) ANW = ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
 async function anRpc(method, params){
@@ -3022,8 +3059,8 @@ async function anFetch(){
     anLogs(AN_LINEUPS, [AN_ENTRY], AN_FROM_LINEUPS, head),
     anLogs(AN_LINEUPS, [AN_PICK], AN_FROM_LINEUPS, head),
     CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
-  CARDMETA = meta;
-  return {head, cards, entries, picks, meta, at: Date.now()};
+  if (meta !== CARDMETA){ const m = {}; for (const k in meta || {}){ const v = meta[k]; if (/^[0-9a-f]{1,64}$/i.test(k) && Array.isArray(v) && RARITY.some(r => r[0] === v[1])) m[k] = [nameOf(v[0]), v[1]]; } CARDMETA = m; }
+  return {head, cards, entries, picks, meta: CARDMETA, at: Date.now()};
 }
 /* balances from every transfer, then each wallet's cards, rarity and best lineup */
 function anCompute(raw){
@@ -3518,7 +3555,7 @@ $('igG').onclick = async () => {
   /* GIF fallback: 960 x 540 at 15 frames a second, one shared palette, the last frame held so the numbers can be read */
   $('igM').textContent = 'Making GIF…';
   try {
-    const {GIFEncoder, quantize, applyPalette} = await import(GIFENC);
+    const {GIFEncoder, quantize, applyPalette} = await importVerified(GIFENC);
     const sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(IG_DUR * fps);
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const grab = k => igPaint(c, sc, IG_DUR * k / n).getImageData(0, 0, W, H).data;
