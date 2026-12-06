@@ -922,7 +922,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Save top 3 image</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
-    <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now: 5 different creators within 32 stars, each at its rarest card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
+    <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, at most 32 stars, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
   </article>
 </section>
 
@@ -2290,20 +2290,26 @@ $('ctable').addEventListener('change', e => { const sl = e.target.closest('selec
 /* the best five within the cap, then the best without each of those five; with your cards, Motion Score x your rarest card's boost */
 let VBEST = [];
 /* the best lineup from a pool of creators, then the two best that leave out one of its five: best, 2nd, 3rd */
-function lineupsFrom(pool, bi){
+function lineupsFrom(pool, opts){
   const by = Object.fromEntries(pool.map(r => [r.id, r]));
-  const items = pool.map(r => ({id: r.id, st: r.stars, v: r.score * RARITY[bi(r.id)][1]}));
+  const items = pool.flatMap(r => opts(r.id).map(j => ({id: r.id, st: r.stars, j, v: r.score * RARITY[j][1]})));
   const best = bestPick(items, SIM_PICKS), alts = [];
   if (best.ids.length < SIM_PICKS) return [];
   for (const id of best.ids){ const b = bestPick(items.filter(x => x.id !== id), SIM_PICKS); const key = b.ids.slice().sort().join(); if (b.ids.length === SIM_PICKS && !alts.some(a => a.key === key)) alts.push({...b, key}); }
   alts.sort((a, b) => b.v - a.v);
-  return [best].concat(alts.slice(0, 2)).map(L => ({v: L.v, picks: L.ids.map(id => Object.assign({}, by[id], {bi: bi(id), pts: by[id].score * RARITY[bi(id)][1]})).sort((a, b) => b.pts - a.pts)}));
+  return [best].concat(alts.slice(0, 2)).map(L => ({v: L.v, picks: L.ids.map(id => Object.assign({}, by[id], {bi: L.js[id], pts: by[id].score * RARITY[L.js[id]][1]})).sort((a, b) => b.pts - a.pts)}));
 }
-const myLineups = () => DATA && hasMine() ? lineupsFrom(valueRows().filter(r => MINE[r.id] != null), id => MINE[id]) : [];
+/* the rarities you can play for a creator: every one your wallet holds, else the one set by hand in the table */
+function myOpts(id){
+  const x = typeof AN !== 'undefined' && AN && !MINEHAND && MINEW ? AN.byW[MINEW.toLowerCase()] : null;
+  if (x && x.own[id]) return heldRarities(x.own[id]);
+  return MINE[id] != null ? [MINE[id]] : [];
+}
+const myLineups = () => DATA && hasMine() ? lineupsFrom(valueRows().filter(r => MINE[r.id] != null), myOpts) : [];
 function bestLineups(rows, play){
   const make = lineupsFrom;
   const own = hasMine(), mine = own ? rows.filter(r => MINE[r.id] != null) : [];
-  const yours = own ? make(mine, id => MINE[id]) : [], board = make(rows, () => 0);
+  const yours = own ? make(mine, myOpts) : [], board = make(rows, () => [0]);
   if (yours.length) VBEST = yours.slice(0, 2).map((L, i) => Object.assign(L, {mine: true, title: i ? 'Runner-up from your cards' : 'Best from your cards'})).concat(board.slice(0, 1).map(L => Object.assign(L, {title: 'Best on the board, every card Common'})));
   else VBEST = board.map((L, i) => Object.assign(L, {title: i ? 'Runner-up ' + i : 'Best lineup, every card Common'}));
   const meter = st => '<span class="vm" role="img" aria-label="' + st + ' of ' + STAR_CAP + ' stars">' + Array.from({length: STAR_CAP}, (_, k) => '<i' + (k < st ? ' class="on"' : '') + ' style="--k:' + k + '"></i>').join('') + '</span>';
@@ -2319,7 +2325,7 @@ function bestLineups(rows, play){
   $('vbSub').textContent = (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
-    ? 'Built only from creators you hold a card of, each counted at your rarest card: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), within ' + STAR_CAP + ' stars. Motion also limits the rarities one lineup may combine and has not published those limits, so check the lineup in the game before you lock it. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
+    ? 'Built only from creators you hold a card of: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), following Motion\'s lineup rules: 5 different creators, at most ' + STAR_CAP + ' stars, and at most 3 Rare, 2 Epic and 1 Legendary card. When those limits stop you using your rarest card of a creator, a lower one you hold is used, or a different creator. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
     : 'The 5 creators with the highest Motion Score added together, within ' + STAR_CAP + ' stars, with every card counted as Common (1×). Paste your wallet above, or set a rarity per creator in the table, to use your cards\' Score Boost: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. The runner-ups are the best lineups without one of those five.' + tail;
 }
 /* a share image of one of the best lineups: five creator tiles, the total, and the stars used */
@@ -2413,17 +2419,44 @@ function simFrame(k){
 function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const strHash = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 /* the best possible 5 in hindsight, within the star cap */
+/* Motion's lineup rules: 5 different creators, at most STAR_CAP stars, and at most 3 Rare, 2 Epic and 1 Legendary card
+   (the tournament's own constraints: rareCardCap 3, epicCardCap 2, legendaryCardCap 1). Each item is one card a creator
+   can play: {id, st, v, j} with j its rarity; a creator may have several items (one per rarity held) and at most one is used.
+   Exact search by dynamic programming over (cards, stars, Rare, Epic, Legendary). */
+const BOOST_CAP = [Infinity, 3, 2, 1];
 function bestPick(items, n){
-  const C = STAR_CAP, W = C + 1, dp = [];
-  for (let c = 0; c <= n; c++) dp.push(new Float64Array(W).fill(-Infinity));
-  dp[0][0] = 0;
-  const take = new Uint8Array(items.length * (n + 1) * W);
-  items.forEach((it, i) => { for (let c = n; c >= 1; c--) for (let s = C; s >= it.st; s--){ const v = dp[c - 1][s - it.st] + it.v; if (v > dp[c][s]){ dp[c][s] = v; take[(i * (n + 1) + c) * W + s] = 1; } } });
-  let s = 0; for (let x = 1; x <= C; x++) if (dp[n][x] > dp[n][s]) s = x;
-  const v = dp[n][s], ids = []; let c = n;
-  for (let i = items.length - 1; i >= 0 && c > 0; i--) if (take[(i * (n + 1) + c) * W + s]){ ids.push(items[i].id); c--; s -= items[i].st; }
-  return {v: isFinite(v) ? v : 0, ids};
+  const C = STAR_CAP, NR = Math.min(n, BOOST_CAP[1]) + 1, NE = Math.min(n, BOOST_CAP[2]) + 1, NL = Math.min(n, BOOST_CAP[3]) + 1;
+  const S = (n + 1) * (C + 1) * NR * NE * NL, at = (c, s, r, e, l) => (((c * (C + 1) + s) * NR + r) * NE + e) * NL + l;
+  const groups = new Map(); for (const it of items){ if (!(it.st >= 1 && it.st <= C) || !isFinite(it.v)) continue; const g = groups.get(it.id) || []; g.push(it); groups.set(it.id, g); }
+  const G = [...groups.values()];
+  let dp = new Float64Array(S).fill(-Infinity); dp[at(0, 0, 0, 0, 0)] = 0;
+  const choice = [];
+  for (const opts of G){
+    const nd = dp.slice(), ch = new Int8Array(S).fill(-1);
+    for (let c = 0; c < n; c++) for (let s = 0; s <= C; s++) for (let r = 0; r < NR; r++) for (let e = 0; e < NE; e++) for (let l = 0; l < NL; l++){
+      const v0 = dp[at(c, s, r, e, l)]; if (v0 === -Infinity) continue;
+      opts.forEach((o, k) => {
+        const s2 = s + o.st, j = o.j || 0, r2 = r + (j === 1), e2 = e + (j === 2), l2 = l + (j === 3);
+        if (s2 > C || r2 >= NR || e2 >= NE || l2 >= NL) return;
+        const x = at(c + 1, s2, r2, e2, l2), v = v0 + o.v; if (v > nd[x]){ nd[x] = v; ch[x] = k; }
+      });
+    }
+    choice.push(ch); dp = nd;
+  }
+  let bx = -1, bv = -Infinity;
+  for (let s = 0; s <= C; s++) for (let r = 0; r < NR; r++) for (let e = 0; e < NE; e++) for (let l = 0; l < NL; l++){ const x = at(n, s, r, e, l); if (dp[x] > bv){ bv = dp[x]; bx = x; } }
+  if (bv === -Infinity) return {v: 0, ids: [], js: {}};
+  // walk back: the state before group g is the state after it minus the card it chose, if any
+  let l = bx % NL, t = (bx - l) / NL, e = t % NE; t = (t - e) / NE; let r = t % NR; t = (t - r) / NR; let s = t % (C + 1), c = (t - s) / (C + 1);
+  const ids = [], js = {};
+  for (let g = G.length - 1; g >= 0 && c > 0; g--){
+    const k = choice[g][at(c, s, r, e, l)]; if (k < 0) continue;
+    const o = G[g][k], j = o.j || 0; ids.push(o.id); js[o.id] = j; c--; s -= o.st; r -= (j === 1); e -= (j === 2); l -= (j === 3);
+  }
+  return {v: bv, ids, js};
 }
+/* the cards a wallet can play for a creator: every rarity it holds of them */
+const heldRarities = own => own ? [0, 1, 2, 3].filter(j => own[j] > 0) : [];
 /* random lineups that obey the same rules: 5 different Creators within the star cap */
 function randScores(items, n, rnd, T){
   const out = new Float64Array(T), idx = items.map((_, i) => i);
@@ -3145,10 +3178,10 @@ function anCompute(raw){
     if (w === AN_MOTION){ motionHeld = n; continue; }
     mix.forEach((c, j) => rar[j] += c);
     for (const id in per){ const q = crowd[id] || (crowd[id] = {w: 0, c: 0}); q.w++; q.c += per[id]; }
-    const items = []; for (const id in best){ const r = byId[id]; if (r && r.stars && r.score != null) items.push({id, st: r.stars, v: r.score * RARITY[best[id]][1]}); }
+    const items = []; for (const id in own){ const r = byId[id]; if (r && r.stars && r.score != null) for (const j of heldRarities(own[id])) items.push({id, st: r.stars, j, v: r.score * RARITY[j][1]}); }
     const pick = bestPick(items, SIM_PICKS);
     wallets.push({w, n, power, mix, best, unknown, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
-      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: best[id], r: byId[id]})) : [], own, ent: ent[w] || null, entered: entrants.has(w)});
+      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: pick.js[id], r: byId[id]})) : [], own, ent: ent[w] || null, entered: entrants.has(w)});
   }
   // wallets that entered a lineup but hold no cards now still show in the table
   const seen = new Set(wallets.map(x => x.w)), noCards = [...entrants].filter(w => !seen.has(w) && w !== AN_MOTION).map(w => ({w, n: 0, power: 0, mix: [0, 0, 0, 0], best: {}, own: {}, unknown: 0, creators: 0, lineup: 0, picks: [], ent: ent[w] || null, entered: true}));
