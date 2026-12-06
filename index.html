@@ -288,7 +288,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .vc em span{color:var(--fog);font-weight:500;font-size:12px;margin-left:8px}
 .vl:not(.lead) .vc{padding:8px 10px}
 .vl:not(.lead) .vc-s{display:none}
-@media(max-width:860px){.vl-p,.an-lu{display:grid;grid-template-columns:1fr;gap:8px}.an-lu .vc{min-width:0}.vc small{white-space:nowrap}.vc .rr{display:inline-block;margin:0 0 0 8px}.vm i{width:4px}}
+@media(max-width:860px){.vl-p,.an-lu{display:grid;grid-template-columns:1fr;gap:8px}.an-lu .vc{min-width:0}.vc small{white-space:nowrap}.vc .rch{display:inline-block;margin:0 0 0 8px}.vm i{width:4px}}
 .vt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .vt th{text-align:right;font-weight:600;color:var(--fog);font-size:12.5px;padding:0 10px 10px;white-space:nowrap}
 .vt th button{all:unset;cursor:pointer;padding:4px 2px;border-radius:6px}
@@ -316,11 +316,16 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .stdy.s1 i:nth-child(-n+2){background:#e0a92e}
 .stdy.s2 i{background:var(--down)}
 .cov{font-weight:600}
+.ct td,.ct th{padding-left:7px;padding-right:7px}
+.ct select{max-width:128px;padding:3px 6px}
+.ct .yp{font-weight:800}
+.ct .ypm{color:var(--fog);font-size:11.5px;margin-left:4px}
 .cov.low{color:#ff9a3d}
 .cov.low::before{content:'!';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:rgba(255,154,61,.16);font-size:10.5px;font-weight:850;margin-right:6px;vertical-align:1px}
 @media(max-width:600px){.ct .nm{max-width:118px}}
-.tabs .seg button.tplay{color:#ff8fb0}
-.tabs .seg button.tplay[aria-selected=true]{color:#050812}
+.playrw{display:block;margin:6px 0 10px;color:#ff8fb0;font-weight:650;text-decoration:none}
+.playrw:hover{text-decoration:underline}
+#v-creators .head .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .vt td.c0{font-weight:600}
 .vt td.c0 .cw{display:flex;align-items:center;gap:10px}
 .vpk{display:inline-grid;grid-template-columns:46px 24px 34px;align-items:center;column-gap:8px;text-align:right}
@@ -354,9 +359,9 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 #v-value .vown .search{max-width:420px}
 #vwMsg{color:var(--fog);font-size:13px;flex-basis:100%}
 #vwMsg.bad{color:#ff8fae}
-.rr{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.3px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
-.vc .rr{display:table;margin:5px 0 0;line-height:1.35}
-.rr0{color:#9aa6c4}.rr1{color:#4da3ff}.rr2{color:#c084ff}.rr3{color:#ffc23d}
+.rch{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.3px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.vc .rch{display:table;margin:5px 0 0;line-height:1.35}
+.rch0{color:#9aa6c4}.rch1{color:#4da3ff}.rch2{color:#c084ff}.rch3{color:#ffc23d}
 /* analytics */
 .an-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 @media(max-width:600px){.an-kpi,.an-me{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.an-k b,.an-m b{font-size:24px}.an-k,.an-m{padding:12px 13px}.an-kpi .an-k:last-child:nth-child(odd){grid-column:span 2}}
@@ -744,9 +749,9 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
   <button role="tab" data-v="value" aria-selected="true">Lineup</button>
   <button role="tab" data-v="creators" aria-selected="false">Creators</button>
+  <button role="tab" data-v="players" aria-selected="false">Players</button>
   <button role="tab" data-v="radar" aria-selected="false">Radar</button>
   <button role="tab" data-v="charts" aria-selected="false">Charts</button>
-  <button role="tab" data-v="sim" aria-selected="false" class="tplay">Rewind</button>
 </div></nav>
 
 <main>
@@ -806,11 +811,6 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div id="anMe"></div>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
-    <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
-    <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
-  </article>
-  <article class="panel">
     <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against the stars each creator costs. Under a 32-star cap, the creators high up and to the right give the most for their stars.</p></div></div>
     <div id="vchart" class="vchart"></div>
     <p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p>
@@ -820,9 +820,45 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2>Creators</h2><p class="sub" id="ctSub"></p></div>
-      <input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
+      <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="now" class="on">Now</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div></div>
+    <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
     <p class="note" id="ctNote"></p>
+    </div>
+    <div id="ctEvery" hidden>
+    <div class="bar">
+      <div class="grp"><span class="lbl">Cells</span><div class="seg sm" id="hmode" aria-label="Cell values"><button data-m="rank" class="on">Ranks</button><button data-m="move">Moves</button></div></div>
+      <div class="grp"><span class="lbl">Columns</span><div class="seg sm" id="hcols" aria-label="How far back"><button data-c="18" class="on">3 days</button><button data-c="84">2 weeks</button><button data-c="0">All</button></div></div>
+      <div class="grp"><span class="lbl">Show</span><div class="seg sm" id="hshow" aria-label="Which creators to show"><button data-s="board" class="on">On the board</button><button data-s="new">New</button><button data-s="left">Left</button></div></div>
+      <div class="grp"><select class="btn" id="hsort" aria-label="Sort creators"><option value="rank">Sort by current rank</option><option value="climb">Biggest climb since tracking began</option><option value="fall">Biggest fall since tracking began</option><option value="name">Sort by name</option></select></div>
+    </div>
+    <div class="scroll matrix"><table id="matrix"></table></div>
+    <div class="key"><span>Fell</span><span class="ramp" id="ramp"></span><span>Climbed</span></div>
+    <p class="note">One column per 4-hour update, newest first, in your local time. Cell color shows the move since the previous update. Switch to <b>Moves</b> to see the change itself. A dash means the creator wasn't on the leaderboard at that update. <b>New</b> lists creators who joined or came back in the last 24 hours. Use the pin next to a name to keep up to 3 creators at the top while you scroll.</p>
+    </div>
+  </article>
+</section>
+
+<section id="v-players" role="tabpanel" hidden>
+  <article class="panel">
+    <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, read live from Fluent.</p></div>
+      <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
+    <div id="anKpi" class="an-kpi"></div>
+    <div class="an-two">
+      <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
+      <div><h3>Cards per wallet</h3><div id="anDist"></div></div>
+    </div>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
+    <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
+    <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
+      <div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best lineup</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div>
+    <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
+    <p class="note"><b>Best lineup</b> is the most points a wallet could field right now: 5 different creators within 32 stars, each counted as Motion Score times the boost of the rarest card the wallet holds of them (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×). It's a guide to how strong a wallet's cards are today, not Motion's tournament result. <b>Rarest cards</b> adds up every card's boost, so one Legendary counts as 2.5 Commons. <b>In the tournament</b> means the wallet has a lineup in the current tournament on Motion's lineup contract; picks are never shown. Cards listed by Motion itself are left out. Everything here is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
   </article>
 </section>
 
@@ -832,8 +868,8 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 </main>
 <script>
 /* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
-function viewOf(h){ h = (h || '').split('=')[0]; return h.startsWith('charts') ? 'charts' : {lineup: 'value', value: 'value', analytics: 'value', creators: 'creators', history: 'creators', radar: 'radar', rewind: 'sim', sim: 'sim'}[h] || 'value'; }
-const HASHOF = {value: 'lineup', creators: 'creators', radar: 'radar', charts: 'charts', sim: 'rewind'};
+function viewOf(h){ h = (h || '').split('=')[0]; return h.startsWith('charts') ? 'charts' : {lineup: 'value', value: 'value', creators: 'creators', history: 'creators', players: 'players', analytics: 'players', radar: 'radar', rewind: 'sim', sim: 'sim'}[h] || 'value'; }
+const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar: 'radar', charts: 'charts', sim: 'rewind'};
 /* before anything else loads: show the tab the address asks for, so a link to #value doesn't open on Radar and then jump.
    Only the tab and its panel are switched here; route() draws the view once the data is in. */
 (function(){
@@ -841,13 +877,13 @@ const HASHOF = {value: 'lineup', creators: 'creators', radar: 'radar', charts: '
     let h = decodeURIComponent(location.hash.slice(1));
     if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && L.v) h = L.v; }
     const v = viewOf(h);
-    ['value', 'creators', 'radar', 'charts', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
+    ['value', 'creators', 'players', 'radar', 'charts', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
     document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   } catch(e) {}
 })();
 </script>
 
-<footer><span class="hand">made by a Motion fan, for Mogathon</span>Not affiliated with Motion. Data comes from the public <a href="https://leaderboard.motion.game" target="_blank" rel="noopener">Motion leaderboard</a> and is saved since 13 Nov 2026 in <a href="https://github.com/kristie-dude/motion-radar" target="_blank" rel="noopener">this repository</a>. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
+<footer><span class="hand">made by a Motion fan, for Mogathon</span><a class="playrw" href="#rewind">Play Motion Rewind, a 5-minute game on the real leaderboard history</a>Not affiliated with Motion. Data comes from the public <a href="https://leaderboard.motion.game" target="_blank" rel="noopener">Motion leaderboard</a> and is saved since 13 Nov 2026 in <a href="https://github.com/kristie-dude/motion-radar" target="_blank" rel="noopener">this repository</a>. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status"></div>
@@ -1163,7 +1199,7 @@ function render(){
   tick();
   paintScatter(rows, N, null, null, DATA.trails);
   sLegend();
-  if (VIEW === 'creators') creatorsTable();
+  if (VIEW === 'creators') creatorsView();
   if (VIEW === 'value') renderValue();
   if (VIEW === 'sim') renderSim();
   FIRSTPAINT = false;
@@ -1339,7 +1375,7 @@ function crExtra(r){
   for (let i = 1; i < w.length; i++){ sw += Math.abs(w[i].r - w[i - 1].r); n++; }
   return {d24: q24 ? q24.r - r.rank : null, swing: n >= 6 ? sw / n : null};
 }
-const CCOLS = [['rank', '#'], ['name', 'Creator'], ['score', 'Score'], ['stars', 'Stars'], ['pps', 'Per star'], ['d24', '24h'], ['swing', 'Steadiness'], ['cov', 'Platforms'], ['picks', 'In lineups'], ['hold', 'Holders'], ['mine', 'Your card'], ['trend', 'Last 3 days']];
+const CCOLS = [['rank', '#'], ['name', 'Creator'], ['score', 'Score'], ['yp', 'Your pts'], ['stars', 'Stars'], ['pps', 'Per star'], ['d24', '24h'], ['swing', 'Steadiness'], ['cov', 'Platforms'], ['picks', 'In lineups'], ['hold', 'Holders'], ['mine', 'Your card'], ['trend', 'Last 3 days']];
 function creatorsTable(){
   if (!DATA) return;
   const rows = DATA.rows, n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('cq').value || '').trim().toLowerCase();
@@ -1350,7 +1386,7 @@ function creatorsTable(){
   const val = (r, k) => { const x = X.get(r.id);
     if (k === 'name') return r.name.toLowerCase(); if (k === 'd24') return x.d24; if (k === 'swing') return x.swing;
     if (k === 'cov'){ const c = covOf(r); return c ? c[0] / c[1] : null; } if (k === 'picks') return chPicks(r.id); if (k === 'hold'){ const c = chCards(r.id); return c ? c[3] : null; }
-    if (k === 'mine') return MINE[r.id] == null ? -1 : MINE[r.id]; return r[k]; };
+    if (k === 'mine') return MINE[r.id] == null ? -1 : MINE[r.id]; if (k === 'yp') return MINE[r.id] == null || r.score == null ? null : r.score * RARITY[MINE[r.id]][1]; return r[k]; };
   const L = rows.filter(r => !q || r.name.toLowerCase().includes(q)).sort((a, b) => { const x = val(a, CSORT.k), y = val(b, CSORT.k);
     if (x == null && y == null) return a.rank - b.rank; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * CSORT.d || a.rank - b.rank; });
   const maxPick = Math.max(1, ...rows.map(r => chPicks(r.id) || 0)), SW = ['Steady', 'Mixed', 'Swingy'];
@@ -1358,25 +1394,112 @@ function creatorsTable(){
   $('ctable').innerHTML = '<thead><tr>' + CCOLS.map(([k, t]) => '<th class="' + (k === 'name' ? 'c0' : '') + (k === 'trend' ? ' ns' : '') + '" aria-sort="' + (CSORT.k === k ? (CSORT.d > 0 ? 'ascending' : 'descending') : 'none') + '">' + (k === 'trend' ? t : '<button data-cs="' + k + '">' + t + (CSORT.k === k ? (CSORT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
     L.map(r => { const x = X.get(r.id), st = steady(x.swing), c = covOf(r), pk = chPicks(r.id), cd = chCards(r.id);
       return '<tr data-open="' + r.id + '" tabindex="0"><td class="rk">' + r.rank + '</td><td class="c0"><span class="cw">' + avatar(r.name, 26, x.d24) + '<span class="nm">' + esc(r.name) + '</span>' + badge(r) + '</span></td>' +
-        '<td><b>' + (r.score == null ? '–' : nf(r.score)) + '</b></td><td class="tc-st">★' + r.stars + '</td><td>' + (r.pps == null ? '–' : nf(r.pps)) + '</td><td>' + mv(x.d24) + '</td>' +
+        '<td><b>' + (r.score == null ? '–' : nf(r.score)) + '</b></td><td>' + (MINE[r.id] == null || r.score == null ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[MINE[r.id]] + '">' + nf(r.score * RARITY[MINE[r.id]][1]) + '</b><small class="ypm">×' + RARITY[MINE[r.id]][1] + '</small>') + '</td><td class="tc-st">★' + r.stars + '</td><td>' + (r.pps == null ? '–' : nf(r.pps)) + '</td><td>' + mv(x.d24) + '</td>' +
         '<td>' + (st == null ? '<span class="na">–</span>' : '<span class="stdy s' + st + '"><i></i><i></i><i></i>' + SW[st] + '</span>') + '</td>' +
         '<td>' + (c ? (c[0] < c[1] ? '<span class="cov low" title="Motion counts ' + c[0] + ' of this creator\'s ' + c[1] + ' platforms">' + c[0] + ' of ' + c[1] + '</span>' : '<span class="cov">' + c[0] + ' of ' + c[1] + '</span>') : '<span class="na">–</span>') + '</td>' +
         '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
         '<td>' + (cd ? cd[3] : '<span class="na">–</span>') + '</td><td>' + mineSel(r) + '</td>' +
         '<td class="sp">' + (spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N, 88, 22) || '') + '</td></tr>'; }).join('') +
-    (L.length ? '' : '<tr><td colspan="12" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
+    (L.length ? '' : '<tr><td colspan="13" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
   $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
   $('ctSub').textContent = DATA.rows.length + ' creators on the board, from the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Select a row for the creator\'s chart.';
   $('ctNote').innerHTML = '<b>Score</b> is the Motion Score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
     '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; swingy creators tend to stay swingy, so they are the riskier picks. ' +
     '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing, which can cut the score sharply. ' +
     '<b>In lineups</b> and <b>Holders</b> come from Motion\'s contracts on Fluent: lineups entered for the current tournament, and wallets holding the creator\'s cards. Only totals are shown. ' +
-    '<b>Your card</b> is your rarest card of each creator, from your wallet on the Lineup tab or set by hand here.';
+    '<b>Your card</b> is your rarest card of each creator, from your wallet on the Lineup tab or set by hand here. <b>Your pts</b> is what that creator would score in your lineup: Motion Score times the card\'s boost. The Motion Score itself is the creator\'s and doesn\'t change with your cards.';
 }
-$('cq').oninput = () => creatorsTable();
+$('cq').oninput = () => creatorsView();
 $('ctable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr && !e.target.closest('th, select')){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
 $('ctable').onmouseleave = hideTip;
 
+/* ---------- creators, every update: every rank at every update ---------- */
+function tintC(d){
+  if (!d) return '';
+  const a = (0.26 + Math.min(Math.abs(d), 12) / 12 * 0.6).toFixed(2);
+  return d > 0 ? 'rgba(63,214,143,' + a + ')' : 'rgba(255,120,73,' + a + ')';
+}
+function tint(d){ const c = tintC(d); return c ? 'background:' + c : ''; }
+let HCOLS = 18, HSHOW = 'board', HTOKEN = 0, PINS = [];
+try { PINS = JSON.parse(localStorage.getItem('mr-pins') || '[]'); } catch(e) {}
+const ICO_PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6l-1 6.5 3.5 3V15h-11v-2.5L10 9.5z"/><path d="M12 15v6"/></svg>';
+function togglePin(id){
+  if (PINS.includes(id)) PINS = PINS.filter(x => x !== id);
+  else { if (PINS.length >= 3){ toast('You can pin up to 3 creators'); return; } PINS.push(id); }
+  try { localStorage.setItem('mr-pins', JSON.stringify(PINS)); } catch(e) {}
+  matrix();
+}
+function matrix(){
+  const {rows, left, times, pts} = DATA;
+  const q = HQ.trim().toLowerCase(), hit = r => !q || r.name.toLowerCase().includes(q);
+  const sorts = {rank: (a, b) => a.rank - b.rank, climb: (a, b) => b.tot - a.tot || a.rank - b.rank, fall: (a, b) => a.tot - b.tot || a.rank - b.rank, name: (a, b) => a.name.localeCompare(b.name)};
+  const shown = left.filter(r => !r.unloaded).map(r => Object.assign({gone: true}, r)), fresh = rows.filter(r => r.young);
+  document.querySelectorAll('#hshow button').forEach(b => { const s = b.dataset.s, n = s === 'new' ? fresh.length : s === 'left' ? left.length : rows.length; b.textContent = {board: 'On the board', new: 'New', left: 'Left'}[s] + ' (' + n + ')'; });
+  const pool = HSHOW === 'left' ? shown : HSHOW === 'new' ? fresh : rows;
+  const srt = HSHOW === 'left' && HSORT !== 'name' ? (a, b) => b.goneT - a.goneT : sorts[HSORT];
+  const pinned = PINS.map(id => rows.find(r => r.id === id) || shown.find(r => r.id === id)).filter(Boolean);
+  const rest = pool.filter(r => hit(r) && !PINS.includes(r.id)).sort(srt), list = pinned.concat(rest);
+  const cols = times.slice(0, HCOLS || Infinity);
+  let lastDay = '';
+  const head = '<thead><tr><th class="c0">Creator</th>' + cols.map(t => { const d = dayf(t); const show = d !== lastDay; lastDay = d; return '<th>' + hhmm(t) + '<small>' + (show ? d : '&nbsp;') + '</small></th>'; }).join('') + '</tr></thead>';
+  const rowHtml = (r, pi) => {
+    const byT = new Map(pts[r.id].map(q => [q.t, q])), pin = pi < pinned.length;
+    const cl = (r.gone ? 'gone ' : '') + (pin ? 'pin' + (pi === pinned.length - 1 ? ' lastpin' : '') : '');
+    let h = '<tr' + (cl ? ' class="' + cl.trim() + '"' : '') + '><td class="c0" data-open="' + r.id + '"><span class="rk">' + (r.gone ? '' : '#' + r.rank) + '</span><span class="who">' + avatar(r.name, 22, r.gone ? null : r.chw) + '<span class="nm">' + esc(r.name) + '</span>' + (r.gone ? '<span class="lft">left ' + dayf(r.goneT) + '</span>' : badge(r)) + '</span>' +
+      '<button class="pinb" data-pin="' + r.id + '" aria-pressed="' + pin + '" aria-label="' + (pin ? 'Unpin ' : 'Pin ') + esc(r.name) + '" title="' + (pin ? 'Unpin' : 'Pin to the top') + '">' + ICO_PIN + '</button></td>';
+    cols.forEach((t, i) => {
+      const cur = byT.get(t);
+      if (!cur){ h += '<td class="cell na">–</td>'; return; }
+      let prev = null;
+      if (!cur.gap) for (let j = i + 1; j < times.length; j++){ prev = byT.get(times[j]); if (prev) break; }
+      const d = prev ? prev.r - cur.r : 0;
+      const val = HMODE === 'rank' ? cur.r : (prev ? (d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '0') : '');
+      const tc = tintC(d), st = pin ? (tc ? 'background:linear-gradient(' + tc + ',' + tc + '),#0f1738' : '') : tint(d);
+      h += '<td class="cell' + (cur.d ? ' d' : '') + '" style="' + st + '" data-id="' + r.id + '" data-t="' + t + '" data-r="' + cur.r + '" data-n="' + cur.n + '" data-d="' + (prev ? d : '') + '" data-x="' + (cur.d ? 1 : 0) + '" data-g="' + (cur.gap ? 1 : 0) + '">' + val + '</td>';
+    });
+    return h + '</tr>';
+  };
+  const before = new Map();
+  if (!RM.matches && $('matrix').offsetParent) $('matrix').querySelectorAll('tbody tr').forEach(tr => { const c = tr.querySelector('[data-open]'); if (c) before.set(c.dataset.open, tr.getBoundingClientRect().top); });
+  $('matrix').innerHTML = head + '<tbody></tbody>';
+  const body = $('matrix').tBodies[0], tok = ++HTOKEN;
+  const emptyRow = rest.length ? '' : '<tr><td class="c0 empty" style="padding:16px">' + (q ? 'No creator matches "' + esc(HQ) + '".' : HSHOW === 'new' ? 'Nobody joined or came back in the last 24 hours.' : HSHOW === 'left' ? 'Nobody has left the leaderboard since tracking began.' : 'No creators yet.') + '</td></tr>';
+  let i = 0;
+  const step = () => { if (tok !== HTOKEN) return; let out = ''; for (const end = Math.min(list.length, i + 50); i < end; i++) out += rowHtml(list[i], i); if (i >= list.length) out += emptyRow; body.insertAdjacentHTML('beforeend', out); if (i < list.length) setTimeout(step, 0); };
+  step();
+  if (pinned.length){ let top = $('matrix').tHead.offsetHeight; body.querySelectorAll('tr.pin').forEach(tr => { tr.querySelectorAll('td').forEach(td => td.style.top = top + 'px'); top += tr.offsetHeight; }); }
+  if (before.size){
+    const vh = innerHeight, moved = [];
+    body.querySelectorAll('tr').forEach(tr => {
+      const c = tr.querySelector('[data-open]'); if (!c) return;
+      const top = tr.getBoundingClientRect().top, o = before.get(c.dataset.open);
+      if (top > vh + 200) return;
+      if (o == null){ tr.classList.add('fade-in'); return; }
+      const dy = Math.max(-vh, Math.min(vh, o - top)); if (Math.abs(dy) < 1) return;
+      tr.style.transform = 'translateY(' + dy + 'px)'; tr.classList.add('moving'); moved.push(tr);
+    });
+    body.getBoundingClientRect();
+    for (const tr of moved){ tr.style.transition = 'transform .55s cubic-bezier(.25,.8,.25,1)'; tr.style.transform = ''; tr.addEventListener('transitionend', () => tr.classList.remove('moving'), {once: true}); }
+  }
+  $('matrix').onmousemove = e => {
+    const nm = !e.target.closest('.pinb') && e.target.closest('td.c0[data-open]');
+    if (nm){ const html = cardOf(nm.dataset.open); if (html) showTip(e, html); else hideTip(); return; }
+    const c = e.target.closest('td.cell'); if (!c || c.classList.contains('na')){ hideTip(); return; }
+    const d = c.dataset.d, n = DATA.names[c.dataset.id], q = (DATA.pts[c.dataset.id] || []).find(x => x.t === +c.dataset.t);
+    showTip(e, '<div class="tc-h">' + avatar(n, 36, d === '' ? null : +d) + '<div style="min-width:0"><div class="tc-n">' + esc(n) + '</div><div class="tc-s">' + dayf(+c.dataset.t) + ', ' + hhmm(+c.dataset.t) + '</div></div><div class="tc-r"><b>#' + c.dataset.r + '</b><small>of ' + c.dataset.n + '</small></div></div>' +
+      '<div class="tc-g"' + (q && q.s != null ? '' : ' style="grid-template-columns:1fr"') + '><div><small>Since the previous update</small>' + (d === '' ? '<b style="color:#8e9bb8">' + (c.dataset.g === '1' ? 'Back on the leaderboard' : 'First saved position') + '</b>' : moveTxt(+d)) + '</div>' +
+      (q && q.s != null ? '<div><small>Motion Score, stars</small><b>' + nf(q.s) + ' <span class="tc-st">★' + q.st + '</span></b></div>' : '') + '</div>'); };
+  $('matrix').onmouseleave = hideTip;
+}
+$('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
+
+let CVIEW = 'now';
+function creatorsView(){
+  document.querySelectorAll('#cview button').forEach(b => b.classList.toggle('on', b.dataset.c === CVIEW));
+  $('ctNow').hidden = CVIEW !== 'now'; $('ctEvery').hidden = CVIEW !== 'every';
+  if (CVIEW === 'now') creatorsTable(); else { HQ = $('cq').value; matrix(); }
+}
+document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; creatorsView(); });
 /* ---------- charts view ---------- */
 let SEL = [], TV = null, MAIN = [], LASTSEL = '';
 const IND = {trend: false, jumps: false};
@@ -2030,7 +2153,7 @@ const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m
 const hasMine = () => Object.keys(MINE).length > 0;
 const RCOL = ['#9aa6c4', '#4da3ff', '#c084ff', '#ffc23d'];
 const rarIdx = nm => Math.max(0, RARITY.findIndex(r => r[0] === nm));
-const rarChip = j => '<span class="rr rr' + j + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>';
+const rarChip = j => '<span class="rch rch' + j + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>';
 const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
 /* one wallet for the Value and Analytics tabs, read fresh from every card transfer on Fluent each time it is loaded */
 function setWallet(v){ MINEW = ANW = v; try { if (v) localStorage.setItem('mr-anw', v); else localStorage.removeItem('mr-anw'); } catch(e) {} }
@@ -2059,7 +2182,7 @@ function walletClear(){
   $('vw').value = '';
   ownChanged(); if (AN) anRender(false); else $('anMeP').hidden = true;
 }
-function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators') creatorsTable(); } }
+function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } }
 $('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
 $('vwClear').onclick = walletClear;
 $('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
@@ -2644,12 +2767,13 @@ let VIEW = 'value';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
-  ['value', 'creators', 'radar', 'charts', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['value', 'creators', 'players', 'radar', 'charts', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
-  if (v === 'creators' && DATA) creatorsTable();
+  if (v === 'creators' && DATA) creatorsView();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
+  if (v === 'players' && DATA) anOpen();
   if (v === 'sim') renderSim();
   remember();
 }
@@ -2668,7 +2792,7 @@ function route(){
     const ids = want.map(n => byName[n.trim().toLowerCase()]).filter(Boolean);
     if (!ALL_LOADED && ids.some(id => !DATA.pts[id])){ loadAll().then(route); return; }
     if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, MAXSEL);
-  } else if (h && HASHOF[v] !== h) history.replaceState(null, '', '#' + HASHOF[v]);
+  } else if (h && HASHOF[v] !== h){ if (h === 'history') CVIEW = 'every'; history.replaceState(null, '', '#' + HASHOF[v]); }
   show(v);
 }
 document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + HASHOF[v]); show(v); });
@@ -2684,6 +2808,11 @@ document.querySelectorAll('#win button, #win2 button').forEach(b => b.onclick = 
   if (QP && SEL.join() === QP.key) QP.run(); else if (QP){ QP = null; QPSEL = []; }
   if (!$('qpm').hidden) qpMenu();
 });
+document.querySelectorAll('#hcols button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hcols button').forEach(x => x.classList.toggle('on', x === b)); HCOLS = +b.dataset.c; if (!HCOLS && !ALL_LOADED) await loadAll(); matrix(); });
+document.querySelectorAll('#hshow button').forEach(b => b.onclick = async () => { document.querySelectorAll('#hshow button').forEach(x => x.classList.toggle('on', x === b)); HSHOW = b.dataset.s; if (HSHOW === 'left' && !ALL_LOADED) await loadAll(); matrix(); });
+$('matrix').addEventListener('click', e => { const b = e.target.closest('[data-pin]'); if (b) togglePin(b.dataset.pin); });
+$('hsort').onchange = e => { HSORT = e.target.value; matrix(); };
+document.querySelectorAll('#hmode button').forEach(b => b.onclick = () => { document.querySelectorAll('#hmode button').forEach(x => x.classList.toggle('on', x === b)); HMODE = b.dataset.m; matrix(); });
 $('trails').onclick = () => {
   TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {}
   $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); sLegend();
@@ -2916,24 +3045,41 @@ function anCrowd(A){
 const AN_FMT = {int: v => nf(v), dec: v => v.toFixed(1), pct: v => Math.round(v) + '%', pow: v => (Math.round(v * 10) / 10).toLocaleString('en-US')};
 function anCount(root){ root.querySelectorAll('[data-cu]').forEach(el => countUp(el, +el.dataset.cu, 1100, AN_FMT[el.dataset.fmt || 'int'])); }
 function anPlay(el){ if (RM.matches) return; el.classList.remove('an-play'); void el.offsetWidth; el.classList.add('an-play'); anCount(el); clearTimeout(el.anH); el.anH = setTimeout(() => el.classList.remove('an-play'), 2600); }
-function anWait(txt, bad){ $('anHeld').innerHTML = '<div class="an-wait' + (bad ? ' bad' : '') + '"><i></i>' + txt + '</div>'; $('anGapL').innerHTML = ''; }
+function anWait(txt, bad){ const h = '<div class="an-wait' + (bad ? ' bad' : '') + '"><i></i>' + txt + '</div>'; $('anKpi').innerHTML = h; $('anRar').innerHTML = ''; $('anDist').innerHTML = ''; $('anHeld').innerHTML = h; $('anGapL').innerHTML = ''; }
 async function anOpen(force){
   if (!DATA) return;
   if (AN && !force){ anRender(true); return; }
   if (ANBUSY) return ANBUSY;
   if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
+  $('anRe').disabled = true;
   ANBUSY = (async () => {
-    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'value') anRender(true); }
-    catch(e){ if (!AN) anWait('Could not read Fluent just now. Open this tab again in a minute.', true); else toast('Could not refresh from Fluent'); }
-    ANBUSY = null;
+    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(true); }
+    catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
+    $('anRe').disabled = false; ANBUSY = null;
   })();
   return ANBUSY;
 }
 function anRender(play){
-  if (!AN) return;
-  anCrowdUI(); anMe();
-  $('anSaveC').disabled = false;
-  if (play) anPlay($('v-value'));
+  const A = AN; if (!A) return;
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', N = A.wallets.length, me = ANW ? A.byW[ANW.toLowerCase()] : null;
+  $('anSub').textContent = 'Read live from Fluent at block ' + nf(A.head) + ', ' + dayf(A.at) + ' ' + hhmm(A.at) + '. Cards still listed by Motion are left out.';
+  let ki = 0; const K = (lab, v, fmt, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b data-cu="' + v + '" data-fmt="' + fmt + '">' + AN_FMT[fmt](v) + '</b><span>' + sub + '</span></div>';
+  $('anKpi').innerHTML =
+    K('Wallets with cards', N, 'int', 'hold at least one Motion card', true) +
+    K('Cards with players', A.held, 'int', nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned, ' + nf(A.motionHeld) + ' still listed by Motion') +
+    K('Cards per wallet', N ? A.held / N : 0, 'dec', 'on average; the middle wallet holds ' + (A.median % 1 ? A.median.toFixed(1) : A.median) + ', the biggest ' + nf(A.max)) +
+    K('Top 10 wallets', A.held ? A.top10 / A.held * 100 : 0, 'pct', 'of all cards with players') +
+    K('In the tournament', A.entrants.size, 'int', (A.entrants.size === 1 ? 'wallet has' : 'wallets have') + ' a lineup in the current tournament, ' + pct(A.holdersIn, N) + ' of card holders');
+  const tot = A.rar.reduce((a, b) => a + b, 0);
+  $('anRar').innerHTML = '<div class="an-stack" role="img" aria-label="' + RARITY.map((r, j) => A.rar[j] + ' ' + r[0]).join(', ') + '">' + A.rar.map((c, j) => c ? '<i style="flex:' + c + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</div>' +
+    '<div class="an-leg">' + RARITY.map((r, j) => '<div style="--j:' + j + '"><i style="background:' + RCOL[j] + '"></i>' + r[0] + ' <span class="sub">' + r[1] + '×</span><b data-cu="' + A.rar[j] + '">' + nf(A.rar[j]) + '</b><small>' + (tot ? (A.rar[j] / tot * 100).toFixed(1) : 0) + '%</small></div>').join('') + '</div>';
+  const B = AN_BUCKETS;
+  const cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
+  $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
+    '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
+  anCrowdUI(); anMe(); anTable();
+  $('anSaveM').disabled = $('anSaveC').disabled = false;
+  if (play) anPlay($('v-' + VIEW));
 }
 function anCrowdUI(){
   const C = anCrowd(AN), mx = Math.max(1, ...C.held.map(x => x.w), ...C.gap.map(x => x.w));
@@ -2966,6 +3112,25 @@ function anMe(play){
     T('Current tournament', x.entered ? 'Entered' : 'Not entered', '', null, x.lineup ? (x.entered ? 'Its best lineup ranks #' + place + ' of ' + nf(ents.length) + ' entrants by these points.' : 'Its best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entrants by these points.') : 'Needs 5 different creators to enter.', x.entered ? 'yes' : 'no') +
     '</div>';
 }
+function anTable(){
+  const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
+  const L = A.wallets.slice().sort((a, b) => f(b) - f(a) || b.lineup - a.lineup || b.n - a.n), top = 20;
+  const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
+  const row = x => '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + rankOf(x) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
+    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="c0 hide-s"><span class="an-av" title="' + esc(x.picks.map(p => p.r.name + ' ' + RARITY[p.j][0]).join(', ')) + '">' + x.picks.map(p => avatar(p.r.name, 22)).join('') + '</span></td>' +
+    '<td>' + (x.entered ? '<span class="an-in">Yes</span>' : '<span class="an-out">No</span>') + '</td></tr>';
+  const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Best lineup', 'Its 5 creators', 'In the tournament'];
+  const on = {cards: 2, lineup: 4}[ANSORT];
+  let body = L.slice(0, top).map(row).join('');
+  const mi = L.findIndex(x => x.w === me);
+  if (mi >= top) body += '<tr class="gap"><td colspan="7">⋯</td></tr>' + row(L[mi]);
+  $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
+  $('anTSub').textContent = 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets by ' + {lineup: 'best lineup points', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '.';
+}
+$('anRe').onclick = () => anOpen(true);
+$('anSaveM').onclick = () => igOpen('market');
+document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
 $('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const t = e.target.closest('.an-cr-r'); if (t && e.key === ' '){ e.preventDefault(); openChart([t.dataset.open]); } });
