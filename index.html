@@ -34,6 +34,36 @@ button,input,select{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
 .brand svg{flex:none}
 .wordmark{font-stretch:125%;font-weight:850;font-size:26px;letter-spacing:-.02em;line-height:1}
+.hdr-r{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}
+.mw{position:relative}
+.mwb{display:inline-flex;align-items:center;gap:9px}
+.mwb .dot{width:8px;height:8px;border-radius:50%;background:var(--up);flex:none}
+.mwb .dot.off{background:var(--pink)}
+.mwb small{color:var(--fog);font-weight:500}
+.mwm{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(340px,calc(100vw - 32px));background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mwm .mwi,.mym .myr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:14px;font-weight:650;padding:10px 12px;border-radius:10px;cursor:pointer}
+.mwm .mwi:hover,.mwm .mwi:focus-visible,.mym .myr:hover:not(:disabled),.mym .myr:focus-visible{background:#141c42;outline:none}
+.mwm .mwi small{color:var(--fog);font-weight:500;font-size:12.5px;white-space:nowrap}
+.mw-h{padding:8px 12px 10px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+.mw-h b{display:block;font-size:15px}
+.mw-h span{display:block;font-size:12.5px;color:var(--fog);margin-top:3px}
+.mw-ft{display:flex;justify-content:space-between;border-top:1px solid var(--line-soft);margin-top:6px;padding:6px 4px 0}
+.mw-ft button{background:none;border:0;color:var(--fog);font:inherit;font-size:13px;cursor:pointer;padding:7px 8px;border-radius:8px}
+.mw-ft button:hover,.mw-ft button:focus-visible{color:var(--text);background:#141c42;outline:none}
+.mw-f{display:grid;gap:8px;padding:8px 8px 4px}
+.mw-f label{font-size:13px;color:var(--fog)}
+.mw-f input{width:100%;box-sizing:border-box}
+.mw-n{font-size:12px;color:var(--fog);margin:4px 8px 6px;line-height:1.45}
+.mw-msg{font-size:12.5px;margin:0 8px 6px;line-height:1.45}
+.mw-msg.bad{color:#ff8fb0}
+.mym{width:min(380px,calc(100vw - 32px))}
+.mym .myr{flex-direction:column;align-items:stretch;gap:3px}
+.mym .myr b{display:flex;justify-content:space-between;gap:10px;font-weight:650}
+.mym .myr b span{color:var(--cyan);font-variant-numeric:tabular-nums}
+.mym .myr small{color:var(--fog);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mym .myr:disabled{opacity:.5;cursor:default}
+.mym .my-e{padding:12px;font-size:13.5px;color:var(--fog);line-height:1.5}
+.mym .my-e .btn{margin-top:10px}
 .sticker{display:inline-flex;flex-direction:column;gap:2px;background:var(--cyan);color:var(--ink);padding:10px 16px 9px;transform:rotate(2.5deg);box-shadow:5px 7px 0 rgba(0,0,0,.5);font-size:13px;font-weight:600;line-height:1.3;max-width:280px}
 .sticker b{font-family:'Permanent Marker',Archivo,sans-serif;font-weight:400;font-size:21px;line-height:1;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
 .sticker b i{width:9px;height:9px;border-radius:50%;background:var(--ink);display:inline-block;animation:blink 2.4s ease-in-out infinite}
@@ -194,7 +224,7 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 #v-charts .chips:empty{display:none}
 .qp .lbl{color:var(--fog);font-size:13px}
 .qpd{position:relative}
-#qpb{gap:8px}#qpb[aria-expanded=true] svg{transform:rotate(180deg)}
+#qpb,#myb{gap:8px}#qpb[aria-expanded=true] svg,#myb[aria-expanded=true] svg{transform:rotate(180deg)}
 .qpm{position:absolute;left:0;top:calc(100% + 8px);z-index:26;background:#0d1433;border:1px solid var(--line);border-radius:14px;padding:8px;width:min(400px,calc(100vw - 32px));box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .qpm .qr{display:flex;align-items:center;gap:6px;border-radius:10px}
 .qpm .qr:hover,.qpm .qr:focus-within{background:#141c42}
@@ -772,7 +802,10 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
     <span class="wordmark">Motion Radar</span>
   </a>
+  <div class="hdr-r">
+  <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
+  </div>
 </header>
 <p class="lede">Build your best Motion lineup from your <span class="hl">own cards</span>: live scores, stars, and what other players hold.</p>
 
@@ -805,7 +838,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
           <label><input type="checkbox" id="optLine"> Dotted line at the current rank</label>
           <label><input type="checkbox" id="optDots"> Dot at each update</label>
         </div></div></div>
-    <div class="qp"><div class="qpd"><button class="btn" id="qpb" aria-expanded="false" aria-controls="qpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="qpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="q" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
+    <div class="qp"><div class="qpd"><button class="btn" id="qpb" aria-expanded="false" aria-controls="qpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="qpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpd myd"><button class="btn" id="myb" type="button" aria-expanded="false" aria-controls="mym" aria-haspopup="true">My cards<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm mym" id="mym" hidden role="group" aria-label="Put your cards on the chart"></div></div><div class="qpr"><div class="pick"><input class="search" id="q" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
     <div class="chips" id="chips"></div>
     <div class="bar">
       <div class="grp"><span class="lbl">On the lines</span>
@@ -2242,7 +2275,7 @@ async function walletLoad(addr, src){
   const t = n || unk ? 'Found ' + nf(n + unk) + (n + unk === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '.' +
     (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' of a new design the site has not identified yet; ' + (unk === 1 ? 'it counts' : 'they count') + ' after the next update, within 4 hours.' : '') : 'No Motion cards found in that wallet.';
   walletMsg(t);
-  ownChanged(); anRender(false);
+  ownChanged(); anRender(false); mwLabel();
   if (VIEW === 'value' && $('anMe').offsetParent) anPlay($('anMe'));
 }
 function walletClear(){
@@ -2250,22 +2283,25 @@ function walletClear(){
   $('vw').value = '';
   ownChanged(); if (AN) anRender(false); else $('anMeP').hidden = true;
 }
-function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } }
+function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } mwLabel(); }
 $('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
 $('vwClear').onclick = walletClear;
 $('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
 /* the best five within the cap, then the best without each of those five; with your cards, Motion Score x your rarest card's boost */
 let VBEST = [];
+/* the best lineup from a pool of creators, then the two best that leave out one of its five: best, 2nd, 3rd */
+function lineupsFrom(pool, bi){
+  const by = Object.fromEntries(pool.map(r => [r.id, r]));
+  const items = pool.map(r => ({id: r.id, st: r.stars, v: r.score * RARITY[bi(r.id)][1]}));
+  const best = bestPick(items, SIM_PICKS), alts = [];
+  if (best.ids.length < SIM_PICKS) return [];
+  for (const id of best.ids){ const b = bestPick(items.filter(x => x.id !== id), SIM_PICKS); const key = b.ids.slice().sort().join(); if (b.ids.length === SIM_PICKS && !alts.some(a => a.key === key)) alts.push({...b, key}); }
+  alts.sort((a, b) => b.v - a.v);
+  return [best].concat(alts.slice(0, 2)).map(L => ({v: L.v, picks: L.ids.map(id => Object.assign({}, by[id], {bi: bi(id), pts: by[id].score * RARITY[bi(id)][1]})).sort((a, b) => b.pts - a.pts)}));
+}
+const myLineups = () => DATA && hasMine() ? lineupsFrom(valueRows().filter(r => MINE[r.id] != null), id => MINE[id]) : [];
 function bestLineups(rows, play){
-  const by = Object.fromEntries(rows.map(r => [r.id, r]));
-  const make = (pool, bi) => {
-    const items = pool.map(r => ({id: r.id, st: r.stars, v: r.score * RARITY[bi(r.id)][1]}));
-    const best = bestPick(items, SIM_PICKS), alts = [];
-    if (best.ids.length < SIM_PICKS) return [];
-    for (const id of best.ids){ const b = bestPick(items.filter(x => x.id !== id), SIM_PICKS); const key = b.ids.slice().sort().join(); if (b.ids.length === SIM_PICKS && !alts.some(a => a.key === key)) alts.push({...b, key}); }
-    alts.sort((a, b) => b.v - a.v);
-    return [best].concat(alts.slice(0, 2)).map(L => ({v: L.v, picks: L.ids.map(id => Object.assign({}, by[id], {bi: bi(id), pts: by[id].score * RARITY[bi(id)][1]})).sort((a, b) => b.pts - a.pts)}));
-  };
+  const make = lineupsFrom;
   const own = hasMine(), mine = own ? rows.filter(r => MINE[r.id] != null) : [];
   const yours = own ? make(mine, id => MINE[id]) : [], board = make(rows, () => 0);
   if (yours.length) VBEST = yours.slice(0, 2).map((L, i) => Object.assign(L, {mine: true, title: i ? 'Runner-up from your cards' : 'Best from your cards'})).concat(board.slice(0, 1).map(L => Object.assign(L, {title: 'Best on the board, every card Common'})));
@@ -3255,6 +3291,105 @@ $('anSaveT').onclick = () => igOpen('top3');
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
+
+/* ---------- my wallet: entered once, then one button for everything about it ---------- */
+var ICO_WAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg>';
+var MWEDIT = false;
+function myW(){ return (ANW || MINEW || '').toLowerCase(); }
+function myX(){ return AN && myW() ? AN.byW[myW()] || null : null; }
+function mwLabel(){
+  const w = myW(), b = $('mwb'); if (!ICO_WAL) return;
+  b.innerHTML = w ? ICO_WAL + '<span>My wallet</span><small>' + anShort(w) + '</small><i class="dot' + (myX() && myX().ent ? '' : ' off') + '" aria-hidden="true"></i>' : ICO_WAL + '<span>Add my wallet</span>';
+  b.setAttribute('aria-label', w ? 'My wallet ' + w + (myX() ? (myX().ent ? ', lineup entered' : ', no lineup entered') : '') : 'Add my wallet');
+  if (!$('mwm').hidden) mwRender();
+}
+function mwRender(){
+  const w = myW(), m = $('mwm');
+  if (!w || MWEDIT){
+    m.innerHTML = '<form class="mw-f" id="mwf"><label for="mwi">Your wallet address</label><input class="search" id="mwi" placeholder="0x…" autocomplete="off" spellcheck="false" value="' + esc(w) + '"><button class="btn" type="submit">Read my cards</button></form>' +
+      '<p class="mw-msg" id="mwMsg" role="status"></p><p class="mw-n">Your cards are read from Fluent. The address is kept only in this browser, so you enter it once' + (w ? '' : ' and then use this button for your lineups and stats') + '.</p>' +
+      (w ? '<div class="mw-ft"><button type="button" data-mw="back">Back</button></div>' : '');
+    $('mwf').onsubmit = async e => {
+      e.preventDefault(); const v = $('mwi').value.trim();
+      if (!isAddr(v)){ $('mwMsg').textContent = 'That is not a wallet address. It starts with 0x and is 42 characters long.'; $('mwMsg').className = 'mw-msg bad'; return; }
+      $('mwMsg').textContent = 'Reading your cards from Fluent…'; $('mwMsg').className = 'mw-msg';
+      await walletLoad(v, 'header');
+      MWEDIT = false; mwLabel(); mwRender(); if ($('mwMsg')) $('mwMsg').textContent = $('vwMsg').textContent;
+    };
+    setTimeout(() => $('mwi') && $('mwi').focus(), 0);
+  } else {
+    const x = myX(), L = myLineups()[0];
+    const head = x ? nf(x.n) + (x.n === 1 ? ' card' : ' cards') + ', ' + x.creators + (x.creators === 1 ? ' creator' : ' creators') + (x.ent ? ', lineup entered' : ', no lineup entered yet') : AN ? 'No Motion cards in this wallet right now' : 'Reading your cards from Fluent…';
+    const it = (k, t, sub, dis) => '<button class="mwi" type="button" data-mw="' + k + '"' + (dis ? ' disabled' : '') + '><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+    m.innerHTML = '<div class="mw-h"><b title="' + esc(w) + '">' + anShort(w) + '</b><span>' + head + '</span></div>' +
+      it('best', 'My best lineup', L ? nf(L.v) + ' pts' : '') +
+      it('entered', x && x.ent ? (isLocked(x.ent) ? 'My locked lineup' : 'My entered lineup') : 'My lineup in the tournament', x ? (x.ent ? nf(x.ent.v) + ' pts' : 'not entered') : '') +
+      it('stand', 'Where my cards stand', x && x.lineup ? '#' + (AN.wallets.filter(y => y.lineup > x.lineup).length + 1) + ' of ' + nf(AN.wallets.length) : '') +
+      it('chart', 'My cards on the chart', '') +
+      it('image', 'Save my lineup image', '', !(x && (x.ent || x.picks.length === SIM_PICKS))) +
+      '<div class="mw-ft"><button type="button" data-mw="change">Change wallet</button><button type="button" data-mw="remove">Remove wallet</button></div>';
+    if (!AN) anOpen().then(() => { if (!$('mwm').hidden) mwRender(); mwLabel(); });
+  }
+}
+function mwToggle(open){
+  const m = $('mwm'); m.hidden = !open; $('mwb').setAttribute('aria-expanded', open);
+  if (open){ MWEDIT = false; mwRender(); }
+}
+function goView(v){ history.replaceState(null, '', '#' + HASHOF[v]); show(v); }
+const scrollToEl = el => { if (el) setTimeout(() => el.scrollIntoView({behavior: 'smooth', block: 'start'}), 120); };
+async function mwDo(k){
+  const w = myW();
+  if (k === 'back'){ MWEDIT = false; mwRender(); return; }
+  if (k === 'change'){ MWEDIT = true; mwRender(); return; }
+  if (k === 'remove'){ walletClear(); MWEDIT = false; mwLabel(); mwRender(); return; }
+  mwToggle(false);
+  if (k === 'best'){ goView('value'); scrollToEl($('vbest')); }
+  if (k === 'stand'){ goView('value'); await anOpen(); scrollToEl($('anMeP')); }
+  if (k === 'entered'){ goView('players'); await anOpen(); if (!AN) return; ANOPEN.add(w); anTable(); scrollToEl(document.querySelector('#anTable tr[data-w="' + w + '"]')); }
+  if (k === 'chart'){ goView('charts'); myToggle(true); }
+  if (k === 'image'){ await anOpen(); igOpen('lineup', w); }
+}
+$('mwb').onclick = e => { e.stopPropagation(); mwToggle($('mwm').hidden); };
+$('mwm').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-mw]'); if (b && !b.disabled) mwDo(b.dataset.mw); });
+document.addEventListener('click', e => { if (!$('mwm').hidden && !e.target.closest('.mw')) mwToggle(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mwm').hidden){ mwToggle(false); $('mwb').focus(); } });
+
+/* ---------- charts: put my lineups or my cards on the chart ---------- */
+function myOptions(){
+  const out = [], x = myX(), Ls = myLineups(), pts = id => { const r = DATA.rows.find(q => q.id === id); return r && r.score != null && MINE[id] != null ? r.score * RARITY[MINE[id]][1] : 0; };
+  const names = ids => ids.map(id => DATA.names[id] || 'Unknown').join(', ');
+  out.push(x && x.ent ? {k: 'ent', t: isLocked(x.ent) ? 'My locked lineup' : 'My entered lineup', v: x.ent.v, ids: x.ent.picks.map(p => p.id)}
+    : {k: 'ent', t: 'My entered lineup', sub: AN ? 'Not entered in this tournament' : 'Reading from Fluent…', ids: []});
+  ['My best lineup', 'My 2nd best lineup', 'My 3rd best lineup'].forEach((t, i) => out.push(Ls[i] ? {k: 'b' + i, t, v: Ls[i].v, ids: Ls[i].picks.map(p => p.id)} : {k: 'b' + i, t, sub: 'Needs more of your cards', ids: []}));
+  const all = Object.keys(MINE).filter(id => DATA.names[id]).sort((a, b) => pts(b) - pts(a));
+  out.push({k: 'all', t: 'All my cards', sub: all.length > MAXSEL ? 'Your top ' + MAXSEL + ' of ' + all.length + ' creators by your points' : all.length + (all.length === 1 ? ' creator' : ' creators'), ids: all.slice(0, MAXSEL)});
+  out.forEach(o => { if (o.ids.length && !o.sub) o.sub = names(o.ids); });
+  return out;
+}
+let MYOPT = [];
+function myMenu(){
+  const m = $('mym');
+  if (!hasMine()){
+    m.innerHTML = '<div class="my-e">' + (myW() ? 'No Motion cards found in your wallet.' : 'Add your wallet to put your lineups and cards on the chart.') + '<br><button class="btn sm" type="button" id="myAdd">' + (myW() ? 'Change wallet' : 'Add my wallet') + '</button></div>';
+    $('myAdd').onclick = e => { e.stopPropagation(); myToggle(false); scrollTo({top: 0, behavior: 'smooth'}); mwToggle(true); if (myW()){ MWEDIT = true; mwRender(); } };
+    return;
+  }
+  MYOPT = myOptions();
+  m.innerHTML = MYOPT.map((o, i) => '<button class="myr" type="button" data-my="' + i + '"' + (o.ids.length ? '' : ' disabled') + '><b>' + o.t + (o.v ? '<span>' + nf(o.v) + ' pts</span>' : '') + '</b><small>' + esc(o.sub || '') + '</small></button>').join('') +
+    '<div class="ft"><span>Replaces what is on the chart</span></div>';
+  if (!AN) anOpen().then(() => { if (!$('mym').hidden) myMenu(); });
+}
+function myToggle(open){
+  const m = $('mym'); m.hidden = !open; $('myb').setAttribute('aria-expanded', open); if (!open) return;
+  if (!$('qpm').hidden) qpToggle(false);
+  myMenu(); m.style.left = '0px';
+  const over = m.getBoundingClientRect().right - (document.documentElement.clientWidth - 16); if (over > 0) m.style.left = -over + 'px';
+}
+$('myb').onclick = e => { e.stopPropagation(); myToggle($('mym').hidden); };
+$('mym').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-my]'); if (!b || b.disabled) return; const o = MYOPT[+b.dataset.my]; QPSEL = []; QP = null; SEL = []; addSel(o.ids); myToggle(false); });
+document.addEventListener('click', e => { if (!$('mym').hidden && !e.target.closest('.myd')) myToggle(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mym').hidden){ myToggle(false); $('myb').focus(); } });
+mwLabel();
 $('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const t = e.target.closest('.an-cr-r'); if (t && e.key === ' '){ e.preventDefault(); openChart([t.dataset.open]); } });
 { const w = ANW || MINEW; MINEW = ANW = w; $('vw').value = w; $('vwClear').hidden = !w && !hasMine(); }
 $('vw').addEventListener('input', e => { if (!e.target.value.trim() && MINEW) walletClear(); });
