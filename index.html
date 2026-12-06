@@ -1229,7 +1229,7 @@ const EXPLAIN = {
   atscore: () => '<b>Motion Score and stars</b> at the update under the pointer.',
   last: () => '<b>Last seen</b> numbers, from the final update before the creator left the leaderboard.'
 };
-function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', Math.max(2200, String(msg).length * 70)); }
 
 /* ---------- radar view ---------- */
 /* tails: how each creator's move built up inside the selected window */
@@ -1268,7 +1268,7 @@ function tick(){
   const {tNow, live, times} = DATA, fresh = Date.now() - tNow < 5 * H, left = tNow + 4 * H - Date.now();
   $('status').className = 'sticker' + (fresh ? '' : ' stale');
   $('stTitle').textContent = fresh ? 'Live' : 'Paused';
-  $('statusText').textContent = fresh ? 'Updated ' + dayf(tNow) + ', ' + hhmm(tNow) + '. ' + (left > 60e3 ? 'Next in ' + until(left) + '.' : 'Next update any minute.')
+  $('statusText').textContent = fresh ? 'Ranks ' + dayf(tNow) + ', ' + hhmm(tNow) + (typeof LIVE !== 'undefined' && LIVE ? ', stars ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '') + '. ' + (left > 60e3 ? 'Next ranks in ' + until(left) + '.' : 'Next ranks any minute.')
     : 'Last update ' + dayf(tNow) + ', ' + hhmm(tNow) + '.';
   if (VIEW === 'sim' && SIMRK) document.querySelectorAll('.nxt').forEach(e => e.textContent = nextTxt());
   $('status').title = times.length + ' updates tracked since ' + dayf(DATA.first) + ' ' + hhmm(DATA.first) + (live ? '. Latest one read live from Motion.' : '');
@@ -3358,21 +3358,26 @@ function applyLive(){
     r.cheap = !r.young && r.stars <= 4; r.pps = r.score != null && r.stars ? r.score / r.stars : null;
   }
 }
-function liveNote(){ return LIVE ? 'Stars and Motion Scores read live from Motion at ' + hhmm(Date.parse(LIVE.at)) + '. ' : ''; }
+function liveNote(){ return LIVE ? 'Stars and Motion Scores read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + '. ' : ''; }
 function liveLabel(busy){
   const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
   b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh';
-  $('liveAt').textContent = !busy && LIVE ? hhmm(Date.parse(LIVE.at)) : '';
+  $('liveAt').textContent = !busy && LIVE ? hhmm(LIVE.checked || Date.parse(LIVE.at)) : '';
 }
 async function liveRefresh(manual){
   if (LIVEBUSY) return LIVEBUSY;
   LIVEBUSY = (async () => {
     liveLabel(true);
-    let ok = false;
+    let ok = false, cards = true, moved = [];
+    // Motion first: a slow or failing wallet read must never hold back the stars
     try {
-      if (manual) await anOpen(true); else if (!AN) await anOpen();
-      const t = AN && /^0x[0-9a-f]{64}$/i.test(AN.tour || '') ? '?t=' + AN.tour : '';
-      const r = await fetch('/api/live' + t, {cache: 'no-store'});
+      if (!AN && !manual) await anOpen().catch(() => {});
+      const t = AN && /^0x[0-9a-f]{64}$/i.test(AN.tour || '') ? 't=' + AN.tour : '';
+      // a click asks for a fresh read (the shared copy is at most 15 seconds old); background checks share the 1-minute copy
+      const n = manual ? 'n=' + Math.floor(Date.now() / 15e3) : '';
+      const q = [t, n].filter(Boolean).join('&');
+      let r = await fetch('/api/live' + (q ? '?' + q : ''), {cache: 'no-store'});
+      if (r.status === 400 && n) r = await fetch('/api/live' + (t ? '?' + t : ''), {cache: 'no-store'});   // device clock far off: use the shared copy
       if (!r.ok) throw new Error('live ' + r.status);
       const j = await r.json(), by = {};
       for (const q of Array.isArray(j.rows) ? j.rows : []) if (isId(q.id)) by[q.id] = {stars: numOr(q.stars), score: numOr(q.score)};
@@ -3380,14 +3385,21 @@ async function liveRefresh(manual){
       const R = j.rules || {};
       if (numOr(R.starCap) >= 5) STAR_CAP = numOr(R.starCap);
       [[1, R.rare], [2, R.epic], [3, R.legendary]].forEach(([k, v]) => { if (numOr(v) != null && numOr(v) >= 0) BOOST_CAP[k] = numOr(v); });
-      LIVE = {at: j.at, by};
+      const was = DATA ? Object.fromEntries(DATA.rows.map(r => [r.id, r.stars])) : {};
+      LIVE = {at: j.at, by, checked: Date.now()};
       render();
-      if (ANRAW){ AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(false); }
-      if (VIEW === 'charts') refreshCharts();
+      if (DATA) moved = DATA.rows.filter(r => was[r.id] != null && was[r.id] !== r.stars).map(r => r.name + ' ' + was[r.id] + '→' + r.stars + '★');
       ok = true;
     } catch(e) {}
-    liveLabel(false); mwLabel(); LIVEBUSY = null;
-    if (manual) toast(ok ? 'Stars, scores and cards are up to date' : 'Could not reach Motion just now. Try again in a minute.');
+    if (manual){ try { await anOpen(true); } catch(e) { cards = false; } }
+    try {
+      if (ANRAW){ AN = anCompute(ANRAW); if (VIEW === 'value' || VIEW === 'players') anRender(false); }
+      if (VIEW === 'charts') refreshCharts();
+    } catch(e) {}
+    liveLabel(false); mwLabel(); tick(); LIVEBUSY = null;
+    if (manual) toast(!ok ? 'Could not reach Motion just now. Try again in a minute.'
+      : (moved.length ? 'Stars changed: ' + moved.slice(0, 3).join(', ') + (moved.length > 3 ? ' and ' + (moved.length - 3) + ' more' : '') + '.'
+        : 'Checked Motion at ' + hhmm(Date.now()) + ': no star changes.') + (cards ? '' : ' Wallet cards could not be read.'));
   })();
   return LIVEBUSY;
 }
