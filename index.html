@@ -940,7 +940,9 @@ details.how .note{margin-top:10px}
 .tv-ph.locked{background:rgba(255,194,61,.14);color:#ffc23d}.tv-ph.locked i{background:#ffc23d}
 .tv-ph.lineupsopen{background:rgba(0,216,244,.12);color:#00d8f4}.tv-ph.lineupsopen i{background:#00d8f4}
 .tv-cd{color:var(--fog);font-size:14px}.tv-cd b{color:var(--text);font-variant-numeric:tabular-nums}
-.tv-hero .an-k b{font-size:28px}
+.tv-hero .an-k b{font-size:30px;margin:0 0 4px}.tv-hero .tv-k b small{display:inline;font-size:14px;font-weight:650;color:var(--fog);margin-left:2px}.tv-k span{font-size:13px}
+@media(max-width:700px){.tv-hero .an-k b{font-size:21px}.tv-hero .tv-k b small{font-size:12px}}
+.tv-rules .tv-lim{margin-left:14px}.tv-lc{font-size:13px;color:var(--fog)}
 .tv-rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .tv-rules .lbl{margin-right:4px}
 .tv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
@@ -4355,17 +4357,19 @@ function tourRender(){
   const T = TIERS[end] || null, ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null), cap = numOr(c.starCap) || STAR_CAP;
   $('tvTitle').textContent = tourName(t);
   $('tvSub').textContent = dayf(start) + ', ' + hhmm(start) + ' to ' + dayf(end) + ', ' + hhmm(end) + ' · your local time';
-  let ki = 0; const K = (lab, v, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b>' + v + '</b><span>' + sub + '</span></div>';
+  let ki = 0; const K = (v, lab, hot) => '<div class="an-k tv-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><b>' + v + '</b><span>' + lab + '</span></div>';
+  // the whole prize pool: every paid place's prize added up
+  const pool = T ? T.reduce((a, q) => [a[0] + (q[1] - q[0] + 1) * Number(String(q[2]).replace(/,/g, '')), a[1] + (q[1] - q[0] + 1) * Number(String(q[3]).replace(/,/g, ''))], [0, 0]) : null;
   const lim = [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => (numOr(v) ?? d) + ' ' + RARITY[j][0]).join(', ');
   $('tvHero').innerHTML =
     '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span></div>' +
     '<div class="an-kpi">' +
-      K('Entrants', ents == null ? '–' : nf(ents), 'lineups in this tournament', true) +
-      K('Paid places', T ? T[T.length - 1][1] : '–', T ? '#1 wins ' + T[0][2] + ' USDnr + ' + T[0][3] + ' BLEND' : 'prize table not published') +
-      K('Star cap', '★' + cap, '5 different creators, at most ' + lim) +
-      K('Updates saved', nf(F.src === 'official' ? fr.length : 0), last && F.src === 'official' ? 'latest ' + dayf(last.t) + ', ' + hhmm(last.t) : 'none from Motion yet') +
+      K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far', true) +
+      K(pool ? usd2(pool[0]) : '–', pool ? 'USDnr prize pool for the top ' + T[T.length - 1][1] : 'Prize table not published') +
+      K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '') +
+      K('★' + cap, 'Star cap for 5 creators') +
     '</div>' +
-    '<div class="tv-rules"><span class="lbl">Score boost</span>' + [0, 1, 2, 3].map(rarChip).join('') + '</div>' +
+    '<div class="tv-rules"><span class="lbl">Score boost</span>' + [0, 1, 2, 3].map(rarChip).join('') + '<span class="lbl tv-lim">Card limits</span><span class="tv-lc">at most ' + lim + '</span></div>' +
     '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>';
   // standings
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
