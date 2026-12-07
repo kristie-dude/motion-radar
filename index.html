@@ -942,9 +942,12 @@ details.how .note{margin-top:10px}
 .tv-cd{color:var(--fog);font-size:14px}.tv-cd b{color:var(--text);font-variant-numeric:tabular-nums}
 .tv-hero .an-k b{font-size:30px;margin:0 0 4px}.tv-hero .tv-k b small{display:inline;font-size:14px;font-weight:650;color:var(--fog);margin-left:2px}.tv-k span{font-size:13px}
 @media(max-width:700px){.tv-hero .an-k b{font-size:21px}.tv-hero .tv-k b small{font-size:12px}}
-.tv-rules .tv-lim{margin-left:14px}.tv-lc{font-size:13px;color:var(--fog)}
-.tv-rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.tv-rules .lbl{margin-right:4px}
+.tv-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.tv-rules .lbl{display:block;margin:0 0 9px;font-size:13px;font-weight:600;color:var(--fog)}
+.tv-tl{margin-top:8px}
+.tv-pills{display:flex;flex-wrap:wrap;gap:8px}
+.tv-pill{display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 22%,transparent),inset 0 0 8px color-mix(in srgb,var(--c) 10%,transparent);white-space:nowrap}
+@media(max-width:700px){.tv-rules{grid-template-columns:1fr}}
 .tv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
 .tv-tl:before{content:'';position:absolute;left:12.5%;right:12.5%;top:7px;border-top:2px solid var(--line)}
 .tv-tl li{position:relative;text-align:center;padding-top:22px}
@@ -4364,12 +4367,13 @@ function tourRender(){
   $('tvHero').innerHTML =
     '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span></div>' +
     '<div class="an-kpi">' +
-      K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far', true) +
+      K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far') +
       K(pool ? usd2(pool[0]) : '–', pool ? 'USDnr prize pool for the top ' + T[T.length - 1][1] : 'Prize table not published') +
       K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '') +
       K('★' + cap, 'Star cap for 5 creators') +
     '</div>' +
-    '<div class="tv-rules"><span class="lbl">Score boost</span>' + [0, 1, 2, 3].map(rarChip).join('') + '<span class="lbl tv-lim">Card limits</span><span class="tv-lc">at most ' + lim + '</span></div>' +
+    '<div class="tv-rules"><div><span class="lbl">Score boost</span><div class="tv-pills">' + [0, 1, 2, 3].map(j => '<span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>').join('') + '</div></div>' +
+      '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4">5 different creators</span>' + [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
     '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>';
   // standings
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
