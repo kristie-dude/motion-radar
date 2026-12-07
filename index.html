@@ -3404,7 +3404,7 @@ function tiersRender(){
       return '<tr' + (myT === t ? ' class="you"' : '') + '><td class="c0"><b>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</b><small><span>' + t[2] + ' USDnr</span> <span>+ ' + t[3] + ' BLEND</span></small></td>' +
         '<td>' + (c == null ? '<span class="sub any">any entered lineup</span>' : '<b>' + nf(c) + '</b>') + '</td><td>' + (c == null ? '–' : '<b>' + Math.round(c / STAR_CAP) + '</b>') + '</td></tr>'; }).join('') + '</tbody>';
   const card = (lab, v, st, extra) => { const pos = posOf(v), t = tierOf(pos);
-    return '<div class="ti-m"><small>' + lab + '</small><b>' + nf(v) + ' points</b><span>★' + st + ' used, <em>' + Math.round(v / st) + ' points per star used</em> (' + Math.round(v / STAR_CAP) + ' per star across all ' + STAR_CAP + ', to compare with the table). ' +
+    return '<div class="ti-m"><small>' + lab + '</small><b>' + nf(v) + ' points</b><span>★' + st + ' used, <em>' + Math.round(v / st) + ' points per star used</em>' + (st < STAR_CAP ? ' (' + Math.round(v / STAR_CAP) + ' per star across all ' + STAR_CAP + ', to compare with the table)' : '') + '. ' +
       'That would be <em>#' + pos + ' of ' + nf(others.length + 1) + '</em> right now, ' + (t ? 'in the <em>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</em> tier (' + t[2] + ' USDnr + ' + t[3] + ' BLEND).' : 'outside the paid places; the last paid place needs more than ' + nf(cut(T[T.length - 1]) || 0) + '.') + (extra || '') + '</span></div>'; };
   let h = '';
   if (!myW()) h = '<p class="sub">Add your wallet at the top of the page to see where your lineup lands.</p>';
