@@ -89,6 +89,7 @@ button,input,select{font:inherit;color:inherit}
 .seg button:hover{color:var(--text)}
 .seg button[aria-selected=true],.seg button.on{background:var(--text);color:var(--ink)}
 .seg.sm button{padding:5px 12px;font-size:13px}
+.an-lo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;color:#ffc23d;background:rgba(255,194,61,.14);border:1px solid rgba(255,194,61,.35);vertical-align:middle;white-space:nowrap;cursor:help}
 /* a row of choices never pushes the page sideways on a phone: it scrolls inside itself instead */
 .panel .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.panel .seg::-webkit-scrollbar{display:none}.panel .seg button{flex:none;white-space:nowrap}.head>*,.tools>*{min-width:0;max-width:100%}
 main{margin-top:22px}
@@ -3354,6 +3355,13 @@ function anMe(play){
     T('Entered lineup', x.ent ? '<span data-cu="' + x.ent.v + '">' + nf(x.ent.v) + '</span>' : 'Not entered', x.ent ? 'points' : '', null, x.ent ? '#' + place + ' of ' + nf(ents.length) + ' entered lineups at the current Motion Scores.' + (x.lineup > x.ent.v + 0.5 ? ' Your best possible is ' + nf(x.lineup) + '.' : '') : x.lineup ? 'Your best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entered lineups.' : 'Needs 5 different creators to enter.', x.ent ? 'yes' : 'no') +
     '</div>';
 }
+/* only where the entered lineup beats the best one its cards can make today: a small tag on that best, with the reason */
+function loTag(x){
+  const E = x.ent; if (!E || !(E.v > x.lineup + 0.5)) return '';
+  const st = E.picks.some(p => p.r && p.r.stars > p.st) && E.picks.reduce((a, p) => a + (p.r ? p.r.stars : p.st), 0) > STAR_CAP;
+  const over = [1, 2, 3].some(j => E.picks.filter(p => p.j === j).length > BOOST_CAP[j]), t = entWhy(x);
+  return ' <span class="an-lo" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + (st ? 'stars rose' : over ? 'over limits' : 'below entered') + '</span>';
+}
 function anTable(){
   const A = AN, f = AN_KEYS[ANSORT], me = ANW.toLowerCase();
   const pool = ANSORT === 'entered' ? A.wallets.concat(A.noCards) : A.wallets;
@@ -3365,7 +3373,7 @@ function anTable(){
     '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
     '<td>' + (E ? '<b>' + nf(E.v) + '</b>' : '<span class="an-out">' + (x.entered ? 'Entered' : 'Not entered') + '</span>') + '</td>' +
     '<td class="c0 hide-s"><span class="an-av" title="' + (E ? esc(E.picks.map(p => p.name + ' ' + RARITY[p.j][0]).join(', ')) : '') + '">' + (E ? E.picks.map(p => ring(p.name, p.j)).join('') : '') + '</span></td>' +
-    '<td>' + (x.lineup ? nf(x.lineup) : '–') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? anDetail(x) : ''); };
+    '<td>' + (x.lineup ? nf(x.lineup) : '–') + loTag(x) + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? anDetail(x) : ''); };
   const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Entered lineup', 'Its 5 picks', 'Best possible', ''];
   const on = {cards: 2, entered: 4, lineup: 6}[ANSORT];
   let body = L.slice(0, top).map(row).join('');
