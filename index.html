@@ -12,7 +12,7 @@
 <style>
 :root{
   --ink:#050812; --panel:#0b1029; --raise:#121a3d; --line:#1c2550; --line-soft:#151d42;
-  --text:#eef1fa; --fog:#8e9bb8; --dim:#5d6a8c;
+  --text:#eef1fa; --fog:#9ba8c5; --dim:#6c7a9e;
   --pink:#ff3877; --cyan:#00d8f4; --up:#3fd68f; --down:#ff7849;
   --r-lg:18px; --r-md:10px; --r-sm:6px;
 }
@@ -21,8 +21,8 @@ html{background:var(--ink)}
 body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--text);min-height:100vh;
   background:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    linear-gradient(rgba(144,161,185,.05) 1px,transparent 1px) 0 0/40px 40px,
-    linear-gradient(90deg,rgba(144,161,185,.05) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg,rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
     radial-gradient(1200px 600px at 85% -10%,rgba(0,216,244,.08),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,56,119,.07),transparent 60%),var(--ink);
   -webkit-font-smoothing:antialiased;line-height:1.5}
 button,input,select{font:inherit;color:inherit}
@@ -370,6 +370,9 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .ct .na{color:#4b577c}
 .ct th.ns{cursor:default}
 .ct td.sp{padding-top:4px;padding-bottom:4px}
+/* fewer columns by default: platforms, lineups, holders and your card sit behind More columns; Your pts only with cards */
+.ct.lite th:nth-child(9),.ct.lite td:nth-child(9),.ct.lite th:nth-child(10),.ct.lite td:nth-child(10),.ct.lite th:nth-child(11),.ct.lite td:nth-child(11),.ct.lite th:nth-child(12),.ct.lite td:nth-child(12){display:none}
+.ct.nomine th:nth-child(4),.ct.nomine td:nth-child(4){display:none}
 .ct td.sp svg{display:block;margin-left:auto}
 .mv.up{color:var(--up)}.mv.down{color:var(--down)}
 .stdy{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:var(--fog);font-weight:600}
@@ -853,10 +856,12 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 .top .mwb.pri:hover{background:#5ae6f8}
 .lede{margin-top:26px}
 .stN{color:var(--dim)}
-@media(max-width:1100px){.top .stN{display:none}.top .wordmark{display:none}}
-@media(max-width:900px){.top .stR{display:none}}
+@media(max-width:1300px){.top .stN{display:none}}
+@media(max-width:1200px){.top .wordmark{display:none}.top .mwb .mwt{display:none}}
+@media(max-width:1100px){.top .tabs .seg button{padding:7px 10px}}
+@media(max-width:1020px){.top .stR{display:none}}
 /* phones: the tabs become a bar at the bottom of the screen, with icons */
-@media(max-width:760px){
+@media(max-width:940px){
   .top{margin:-20px -16px 0;padding:10px 16px;gap:10px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,8,18,.97)}
   .top .wordmark{display:inline;font-size:18px}
   .top .sticker{padding:6px 10px}
@@ -871,6 +876,20 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   .top .mwb .mwt{display:none}
 }
 @media(max-width:440px){.top .wordmark{display:none!important}.top .hdr-r{gap:8px}.top .mwb{padding:7px 11px}}
+.vstick{display:none}
+@media(max-width:940px){
+  .vstick{display:flex;position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:39;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 14px;border-radius:16px;background:rgba(18,26,61,.96);border:1px solid rgba(0,216,244,.35);box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+  .vstick.on{transform:none;opacity:1;pointer-events:auto}
+  .vstick span{font-size:14px;color:var(--fog);line-height:1.25}
+  .vstick b{color:var(--text);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .vstick small{display:block;font-size:11.5px;color:var(--dim)}
+}
+@media(prefers-reduced-motion:reduce){.vstick{transition:none}}
+.blank .sgs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 12px}
+.blank .sgs .btn{background:var(--raise)}
+.blank .sgs .btn:hover{border-color:#00d8f4;color:#fff}
+.panel{transition:border-color .2s}
+.panel:hover{border-color:rgba(46,58,112,.9)}
 /* paste-wallet card on the Lineup tab */
 .vown.big{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:18px;border:1px solid rgba(0,216,244,.3);background:linear-gradient(135deg,rgba(0,216,244,.08),rgba(255,56,119,.05));border-radius:18px}
 .vown.big label{grid-column:1/-1;font-size:17px;font-weight:750}
@@ -913,6 +932,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
   <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   </div>
 </header>
+<div class="vstick" id="vStick" aria-live="polite"></div>
 <p class="lede">Build your best Motion lineup from your <span class="hl">own cards</span>: live scores, stars, and what other players hold.</p>
 
 
@@ -991,7 +1011,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2>Creators</h2><p class="sub" id="ctSub"></p></div>
-      <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="now" class="on">Now</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"></div></div>
+      <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="now" class="on">Now</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
     <p class="note" id="ctNote"></p>
@@ -1607,6 +1627,8 @@ function creatorsTable(){
         '<td>' + (cd ? cd[3] : '<span class="na">–</span>') + '</td><td>' + mineSel(r) + '</td>' +
         '<td class="sp">' + (spark(r.seg.filter(q => q.t >= DATA.tNow - 72 * H), DATA.N, 88, 22) || '') + '</td></tr>'; }).join('') +
     (L.length ? '' : '<tr><td colspan="13" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
+  $('ctable').classList.toggle('lite', !CMORE); $('ctable').classList.toggle('nomine', !hasMine() && !CMORE);
+  $('cMore').textContent = CMORE ? 'Fewer columns' : 'More columns'; $('cMore').setAttribute('aria-pressed', CMORE);
   $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
   $('ctSub').textContent = DATA.rows.length + ' creators on the board, from the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Select a row for the creator\'s chart.';
   $('ctNote').innerHTML = '<b>Score</b> is the Motion Score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
@@ -1615,6 +1637,8 @@ function creatorsTable(){
     '<b>In lineups</b> and <b>Holders</b> come from Motion\'s contracts on Fluent: lineups entered for the current tournament, and wallets holding the creator\'s cards. Only totals are shown. ' +
     '<b>Your card</b> is your rarest card of each creator, from your wallet on the Lineup tab or set by hand here. <b>Your pts</b> is what that creator would score in your lineup: Motion Score times the card\'s boost. The Motion Score itself is the creator\'s and doesn\'t change with your cards.';
 }
+var CMORE = false; try { CMORE = localStorage.getItem('mr-cmore') === '1'; } catch(e) {}
+$('cMore').onclick = () => { CMORE = !CMORE; try { localStorage.setItem('mr-cmore', CMORE ? '1' : '0'); } catch(e) {} creatorsTable(); };
 $('cq').oninput = () => creatorsView();
 $('ctable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr && !e.target.closest('th, select')){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
 $('ctable').onmouseleave = hideTip;
@@ -1702,7 +1726,7 @@ $('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d
 let CVIEW = 'now';
 function creatorsView(){
   document.querySelectorAll('#cview button').forEach(b => b.classList.toggle('on', b.dataset.c === CVIEW));
-  $('ctNow').hidden = CVIEW !== 'now'; $('ctEvery').hidden = CVIEW !== 'every';
+  $('ctNow').hidden = CVIEW !== 'now'; $('ctEvery').hidden = CVIEW !== 'every'; $('cMore').hidden = CVIEW !== 'now';
   if (CVIEW === 'now') creatorsTable(); else { HQ = $('cq').value; matrix(); }
 }
 document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; creatorsView(); });
@@ -1780,7 +1804,14 @@ function drawChart(){
   if (TV){ TV.remove(); TV = null; } MAIN = []; FOCUS = null; el.innerHTML = ''; lg.innerHTML = '';
   if (!window.LightweightCharts){ el.innerHTML = '<div class="blank">The chart library didn\'t load. Check your connection, then reload the page.</div>'; return; }
   $('ikey').innerHTML = ''; CROSSINFO = '';
-  if (!DATA || !SEL.length){ el.innerHTML = '<div class="blank">Add a creator to see their ' + (isRank() ? 'rank' : 'Motion Score') + ' over time.<br>You can also select any name in Creators or on the Radar.</div>'; return; }
+  if (!DATA || !SEL.length){
+    const top = DATA ? DATA.rows.slice().sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 3).map(r => r.id) : [];
+    const up = DATA ? DATA.rows.filter(r => !r.young && r.chw > 0).sort((a, b) => b.chw - a.chw).slice(0, 3).map(r => r.id) : [];
+    const mine = typeof VBEST !== 'undefined' && VBEST[0] && VBEST[0].mine ? VBEST[0].picks.map(p => p.id) : [];
+    const sg = (ids, t) => ids.length ? '<button class="btn sm" type="button" data-sg="' + ids.join(',') + '">' + t + '</button>' : '';
+    el.innerHTML = '<div class="blank"><div><p style="margin:0;color:var(--text);font-size:16px;font-weight:650">Pick creators to see their ' + (isRank() ? 'rank' : 'Motion Score') + ' over time</p><div class="sgs">' + sg(mine, 'My best lineup') + sg(top, 'Top 3 by Motion Score') + sg(up, 'Biggest climbers, last 24h') + '</div><span class="sub">You can also select any name in Creators or on the Radar.</span></div></div>';
+    el.querySelectorAll('[data-sg]').forEach(b => b.onclick = () => openChart(b.dataset.sg.split(',').filter(isId)));
+    return; }
   const LC = window.LightweightCharts;
   TV = LC.createChart(el, {autoSize: true,
     layout: {background: {type: 'solid', color: 'transparent'}, textColor: '#8e9bb8', fontFamily: 'Archivo, sans-serif', fontSize: 12, panes: {separatorColor: '#1c2550', separatorHoverColor: '#26305e'}},
@@ -2416,7 +2447,7 @@ function starRisk(picks){
 function starWarn(picks, st){
   const R = starRisk(picks), worst = st + R.reduce((a, x) => a + x.hi - x.cur, 0);
   if (worst <= STAR_CAP) return '';
-  return '<p class="vl-warn">Stars change during the day: ' + R.map(x => esc(x.name) + ' had ★' + x.hi + ' in the last 2 days (★' + x.cur + ' now)').join(', ') + '. If ' + (R.length > 1 ? 'they go' : 'it goes') + ' back up, this lineup has ' + worst + ' stars and Motion won\'t accept it. Check the star total in Motion\'s lineup checker before you submit.</p>';
+  return '<p class="vl-warn" title="Motion recalculates stars during the day, and these creators had more stars in the last 2 days. Check the star total in Motion\'s lineup checker before you submit."><b>Star risk:</b> ' + R.map(x => esc(x.name) + ' ★' + x.cur + ', was ★' + x.hi).join('; ') + '. If ' + (R.length > 1 ? 'they go' : 'it goes') + ' back up, this lineup is ★' + worst + ', over the cap. Check Motion before you submit.</p>';
 }
 /* the best lineup from a pool of creators, then the two best that leave out one of its five: best, 2nd, 3rd */
 function lineupsFrom(pool, opts){
@@ -2436,6 +2467,21 @@ function myOpts(id){
   return MINE[id] != null ? [MINE[id]] : [];
 }
 const myLineups = () => DATA && hasMine() ? lineupsFrom(valueRows().filter(r => MINE[r.id] != null), myOpts) : [];
+/* phones: once the top lineup scrolls away, a slim bar above the tabs keeps its points, stars and Save image in reach */
+function vStick(){
+  const el = $('vStick'), L = VBEST[0]; if (!el) return;
+  if (!L){ el.hidden = true; return; }
+  const st = L.picks.reduce((a, p) => a + p.stars, 0);
+  el.innerHTML = '<span><b>' + nf(L.v) + '</b> pts · ★' + st + '/' + STAR_CAP + '<small>' + esc(L.mine ? 'your best lineup' : 'best lineup, every card Common') + '</small></span><button class="btn sm" type="button">Save image</button>';
+  el.querySelector('button').onclick = () => shareImage('best', 0);
+  vStickVis();
+}
+function vStickVis(){
+  const el = $('vStick'), lead = document.querySelector('#vbest .vl.lead'); if (!el) return;
+  const off = !lead || VIEW !== 'value' || lead.getBoundingClientRect().bottom > 60;
+  el.classList.toggle('on', !off);
+}
+addEventListener('scroll', () => { if (VIEW === 'value') vStickVis(); }, {passive: true});
 function bestLineups(rows, play){
   const make = lineupsFrom;
   const own = hasMine(), mine = own ? rows.filter(r => MINE[r.id] != null) : [];
@@ -2451,6 +2497,7 @@ function bestLineups(rows, play){
         '<span class="vc-s"><i style="--w:' + Math.min(100, p.pts / (L.mine ? 25 : 10)).toFixed(1) + '%"></i></span><em>' + nf(p.pts) + '<span>' + (L.mine && p.bi ? nf(p.score) + ' × ' + RARITY[p.bi][1] : '#' + p.rank) + '</span></em></div></div>').join('') + '</div>' + starWarn(L.picks, st) + '</div>'; }).join('');
   if (play) $('vbest').querySelectorAll('.sc').forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.v, 1100), 250 + i * 160));
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
+  vStick();
   const nOwn = mine.length;
   $('vbSub').textContent = liveNote() + (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
@@ -3036,6 +3083,7 @@ function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
   ['value', 'creators', 'players', 'radar', 'charts', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  if (typeof vStickVis === 'function') vStickVis();
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
