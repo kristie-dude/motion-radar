@@ -89,6 +89,28 @@ button,input,select{font:inherit;color:inherit}
 .seg button:hover{color:var(--text)}
 .seg button[aria-selected=true],.seg button.on{background:var(--text);color:var(--ink)}
 .seg.sm button{padding:5px 12px;font-size:13px}
+/* reward tiers */
+.ti-warn{margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,194,61,.4);background:rgba(255,194,61,.09);color:#ffd77a;font-size:14px;line-height:1.5;max-width:none}
+.ti-warn b{color:#ffc23d}
+.ti-t td,.ti-t th{padding:10px;text-align:right;border-top:1px solid var(--line)}
+.ti-t thead th{border-top:0}
+.ti-t .c0{text-align:left}
+.ti-t td b{font-size:16px}
+.ti-t .pz small{display:block;color:var(--fog);font-size:12px;font-weight:500}
+.ti-t tr.you td{background:rgba(0,216,244,.07)}
+.ti-t tr.you td:first-child b::after{content:'your lineup';margin-left:8px;font-size:11px;font-weight:700;color:#00d8f4;letter-spacing:.02em}
+.ti-t td:first-child small{display:block;color:var(--fog);font-size:12.5px;font-weight:500;margin-top:2px}
+.ti-t td,.ti-t th{white-space:normal}
+@media(max-width:600px){.ti-t td,.ti-t th{padding:9px 6px}.ti-t th{font-size:11.5px}.ti-t td b{font-size:15px}.ti-t td:first-child small{font-size:11.5px}.ti-t tr.you td:first-child b::after{display:block;margin:2px 0 0}.ti-t td:first-child small span{display:block}.ti-t .any{white-space:normal}}
+.ti-t td:first-child small span{white-space:nowrap}
+.ti-t .ti-s{display:none}
+@media(max-width:600px){.ti-t .ti-l{display:none}.ti-t .ti-s{display:inline}}
+.ti-me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.ti-m{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(11,16,41,.6)}
+.ti-m small{display:block;color:var(--fog);font-size:12.5px;font-weight:600}
+.ti-m b{display:block;font-size:26px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.ti-m span{color:var(--fog);font-size:13.5px;line-height:1.45}
+.ti-m span em{font-style:normal;color:var(--text);font-weight:650}
 .an-lo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;color:#ffc23d;background:rgba(255,194,61,.14);border:1px solid rgba(255,194,61,.35);vertical-align:middle;white-space:nowrap;cursor:help}
 /* a row of choices never pushes the page sideways on a phone: it scrolls inside itself instead */
 .panel .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.panel .seg::-webkit-scrollbar{display:none}.panel .seg button{flex:none;white-space:nowrap}.head>*,.tools>*{min-width:0;max-width:100%}
@@ -926,6 +948,12 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
     <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
     <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
+  </article>
+  <article class="panel" id="tiP">
+    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now, from every entered lineup.</p></div></div>
+    <p class="ti-warn" id="tiWarn"></p>
+    <div class="scroll"><table class="vt ti-t" id="tiTable"></table></div>
+    <div id="tiMe" class="ti-me"></div>
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
@@ -3134,6 +3162,8 @@ const lockOf = E => E && E.end ? E.end - LOCK_GAP : LOCK_FIRST;
 const isLocked = E => Date.now() >= lockOf(E);
 /* Motion's published Prize Table, by tournament end time (docs.motion.game, Help and rules, Prizes) */
 const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']]};
+/* every paid tier: [first place, last place, USDnr each, BLEND each], from the same Prize Table */
+const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']]};
 try { ANW = localStorage.getItem('mr-anw') || ''; if (!isAddr(ANW)) ANW = ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -3320,7 +3350,7 @@ function anRender(play){
   const cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
   $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
     '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
-  anCrowdUI(); anMe(); anTable();
+  anCrowdUI(); anMe(); tiersRender(); anTable();
   $('anSaveM').disabled = $('anSaveC').disabled = false; $('anSaveT').disabled = A.wallets.concat(A.noCards).filter(y => y.ent).length < 3;
   if (play) anPlay($('v-' + VIEW));
 }
@@ -3354,6 +3384,37 @@ function anMe(play){
     T('Rarity score', '<span data-cu="' + x.power + '" data-fmt="pow">' + AN_FMT.pow(x.power) + '</span>', '', P, '#' + P.rank + ' of ' + nf(N) + tied(P) + '. Every card adds its boost: Common 1, Rare 1.5, Epic 2, Legendary 2.5.') +
     T('Entered lineup', x.ent ? '<span data-cu="' + x.ent.v + '">' + nf(x.ent.v) + '</span>' : 'Not entered', x.ent ? 'points' : '', null, x.ent ? '#' + place + ' of ' + nf(ents.length) + ' entered lineups at the current Motion Scores.' + (x.lineup > x.ent.v + 0.5 ? ' Your best possible is ' + nf(x.lineup) + '.' : '') : x.lineup ? 'Your best lineup would rank about #' + place + ' of ' + nf(ents.length + 1) + ' entered lineups.' : 'Needs 5 different creators to enter.', x.ent ? 'yes' : 'no') +
     '</div>';
+}
+/* reward tiers: for each paid tier, the points of the lineup you have to beat right now, and what that takes per star */
+function tiersRender(){
+  const A = AN; if (!A) return;
+  const all = A.wallets.concat(A.noCards).filter(x => x.ent), mx = myX(), mine = mx && mx.ent ? mx : null;
+  const ends = {}; for (const x of all) ends[x.ent.end] = (ends[x.ent.end] || 0) + 1;
+  const end = +Object.keys(ends).sort((a, b) => ends[b] - ends[a])[0], T = TIERS[end];
+  const others = all.filter(x => !mine || x.w !== mine.w).map(x => x.ent.v).sort((a, b) => b - a);
+  const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5, n = all.length;
+  $('tiSub').textContent = nf(n) + ' entered lineups, ranked by points at the current Motion Scores' + (LIVE ? ' (read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ')' : '') + '.';
+  $('tiWarn').innerHTML = '<b>Not a guarantee.</b> These are the points of the lineups ahead of you right now. ' + (started ? 'Motion Scores update every 4 hours until the tournament ends on Friday, and they count only posts published during the tournament, so the lines will move all week.' : 'Motion Scores update every 4 hours, and when the tournament starts every creator\'s Motion Score starts again from 0 and counts only posts published during the tournament, so the lines will move all week.') + (lk ? '' : ' Lineups can also still change until the lock, Mon 7 AM ET.');
+  if (!T){ $('tiTable').innerHTML = ''; $('tiMe').innerHTML = '<p class="sub">The Prize Table for this tournament isn\'t on the site yet.</p>'; return; }
+  const posOf = v => 1 + others.filter(o => o > v).length, tierOf = pos => T.find(t => pos >= t[0] && pos <= t[1]);
+  const myPos = mine ? posOf(mine.ent.v) : null, myT = myPos ? tierOf(myPos) : null;
+  const cut = t => others.length >= t[1] ? others[t[1] - 1] : null;
+  $('tiTable').innerHTML = '<thead><tr><th class="c0"><span class="ti-l">Place and prize each</span><span class="ti-s">Place, prize</span></th><th><span class="ti-l">Points to beat now</span><span class="ti-s">To beat</span></th><th><span class="ti-l">Points per star needed<br><small>with all ' + STAR_CAP + ' stars</small></span><span class="ti-s">Per star<br><small>all ' + STAR_CAP + '★</small></span></th></tr></thead><tbody>' +
+    T.map(t => { const c = cut(t);
+      return '<tr' + (myT === t ? ' class="you"' : '') + '><td class="c0"><b>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</b><small><span>' + t[2] + ' USDnr</span> <span>+ ' + t[3] + ' BLEND</span></small></td>' +
+        '<td>' + (c == null ? '<span class="sub any">any entered lineup</span>' : '<b>' + nf(c) + '</b>') + '</td><td>' + (c == null ? '–' : '<b>' + Math.round(c / STAR_CAP) + '</b>') + '</td></tr>'; }).join('') + '</tbody>';
+  const card = (lab, v, st, extra) => { const pos = posOf(v), t = tierOf(pos);
+    return '<div class="ti-m"><small>' + lab + '</small><b>' + nf(v) + ' points</b><span>★' + st + ' used, <em>' + Math.round(v / st) + ' points per star used</em> (' + Math.round(v / STAR_CAP) + ' per star across all ' + STAR_CAP + ', to compare with the table). ' +
+      'That would be <em>#' + pos + ' of ' + nf(others.length + 1) + '</em> right now, ' + (t ? 'in the <em>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</em> tier (' + t[2] + ' USDnr + ' + t[3] + ' BLEND).' : 'outside the paid places; the last paid place needs more than ' + nf(cut(T[T.length - 1]) || 0) + '.') + (extra || '') + '</span></div>'; };
+  let h = '';
+  if (!myW()) h = '<p class="sub">Add your wallet at the top of the page to see where your lineup lands.</p>';
+  else if (!mx) h = '<p class="sub">No Motion cards or lineup found for your wallet.</p>';
+  else {
+    if (mine) h += card((lk ? 'Your locked lineup' : 'Your entered lineup'), mine.ent.v, mine.ent.stars);
+    if (mx.lineup) h += card('Your best possible lineup', mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), mine && Math.abs(mx.lineup - mine.ent.v) < 0.5 ? ' It scores the same as the lineup you entered.' : '');
+    if (!mine && !mx.lineup) h = '<p class="sub">Your wallet has no lineup entered and not enough cards for five creators.</p>';
+  }
+  $('tiMe').innerHTML = h;
 }
 /* only where the entered lineup beats the best one its cards can make today: a small tag on that best, with the reason */
 function loTag(x){
