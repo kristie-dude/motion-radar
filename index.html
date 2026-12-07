@@ -940,23 +940,31 @@ details.how .note{margin-top:10px}
 .tv-ph.locked{background:rgba(255,194,61,.14);color:#ffc23d}.tv-ph.locked i{background:#ffc23d}
 .tv-ph.lineupsopen{background:rgba(0,216,244,.12);color:#00d8f4}.tv-ph.lineupsopen i{background:#00d8f4}
 .tv-cd{color:var(--fog);font-size:14px}.tv-cd b{color:var(--text);font-variant-numeric:tabular-nums}
-.tv-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tv-k>div{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:rgba(11,16,41,.5)}
-.tv-k small,.tv-sch small{display:block;color:var(--fog);font-size:12px;font-weight:600}
-.tv-k b{font-size:26px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}
-.tv-r{display:flex;flex-wrap:wrap;gap:8px}
-.tv-r span{padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--fog);font-weight:600}
-.tv-sch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.tv-sch>div{padding:12px 16px;border-left:1px solid var(--line)}.tv-sch>div:first-child{border-left:0}
-.tv-sch>div.done{background:rgba(63,214,143,.06)}
-.tv-sch b{display:block;font-size:15px}.tv-sch span{font-size:13px;color:var(--fog)}
+.tv-hero .an-k b{font-size:28px}
+.tv-rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tv-rules .lbl{margin-right:4px}
+.tv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tv-tl:before{content:'';position:absolute;left:12.5%;right:12.5%;top:7px;border-top:2px solid var(--line)}
+.tv-tl li{position:relative;text-align:center;padding-top:22px}
+.tv-tl li i{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#0b1029;border:2px solid var(--line)}
+.tv-tl li.done i{background:#3fd68f;border-color:#3fd68f}
+.tv-tl small{display:block;color:var(--fog);font-size:12px;font-weight:600}
+.tv-tl b{display:block;font-size:15px;margin-top:2px}.tv-tl span{font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}
 .tv-mv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
 .tv-c{padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
 .tv-c.up b{color:var(--up)}.tv-c.down b{color:var(--down)}
-.tv-t tr.you td{background:rgba(0,216,244,.07)}
+.tv-t{width:100%}
+@media(min-width:941px){.tv-t{table-layout:fixed}.tv-t col.c-rk{width:5%}.tv-t col.c-mv{width:7%}.tv-t col.c-w{width:15%}.tv-t col.c-lu{width:21%}.tv-t col.c-st{width:8%}.tv-t col.c-pt{width:10%}.tv-t col.c-ps{width:9%}.tv-t col.c-pz{width:15%}.tv-t col.c-ch{width:4%}}
+.tv-xk .an-k b small{display:inline}
+@media(max-width:700px){.tv-t td.hide-s,.tv-t th.hide-s{display:none}.tv-t th,.tv-t td{padding-left:5px;padding-right:5px}}
+.tv-t td.tv-pz{white-space:nowrap}.tv-t td.tv-pz small{color:var(--fog);font-size:11px;font-weight:600}
+.tv-t td.tc-st{font-variant-numeric:tabular-nums}
+.tv-xk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tv-xk .an-k b{font-size:24px}.tv-xk .an-k b small{font-size:12px;color:var(--fog);font-weight:600}
 .tv-bump{overflow-x:auto}.tv-bump svg{width:100%;min-width:720px;height:auto;display:block}
-@media(max-width:600px){.tv-t .hide-s{display:none}.tv-t th,.tv-t td{padding:8px 6px}}
-@media(max-width:700px){.tv-k,.tv-sch{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-sch>div:nth-child(3){border-left:0}.tv-sch>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.tv-bump .tv-ln{cursor:default}.tv-bump .tv-ln:hover polyline{stroke-width:4}
+.tv-head .tools{gap:8px}
+@media(max-width:700px){.tv-tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.tv-tl:before{display:none}}
 @media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 </style>
 </head>
@@ -1115,13 +1123,14 @@ details.how .note{margin-top:10px}
   <article class="panel">
     <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvMovers" class="tv-mv"></div>
-    <div class="scroll"><table class="vt tv-t" id="tvTable"></table></div>
+    <div class="scroll"><table class="vt an-t tv-t" id="tvTable"></table></div>
     <div class="an-more"><button class="btn sm" id="tvAll" type="button" hidden>Show all lineups</button></div>
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Top 10 over time</h2><p class="sub">Where the current top 10 lineups stood at every update.</p></div></div>
+    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div></div></div>
     <div id="tvBump" class="tv-bump"></div>
+    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Your lineup (or, under Creators, the creators in your lineup) is drawn in cyan. Hover a line for its values.</p></details>
   </article>
 </section>
 
@@ -4220,56 +4229,57 @@ function igTiers(g, t){
   const D = tiersData(); if (!D || !D.T) return;
   const withMe = IGME && D.me.length, L = withMe ? D.me[0] : null;
   igHead(g, 'Motion prize tiers right now', 'points to beat for each paid place, ' + nf(D.n) + ' lineups entered');
-  const gx = PAD, gy = 238, gw = withMe ? 1040 : CW - PAD * 2, gap = 18, cw = (gw - gap * 2) / 3, ch = 268;
-  D.T.forEach((tr, i) => {
-    const x = gx + (i % 3) * (cw + gap), y = gy + Math.floor(i / 3) * (ch + gap), col = TIER_COL[i], q = igW(t, .1 + i * .1, .5), cnt = igW(t, .35 + i * .1, 1.1);
-    const c = D.cut(tr), places = tr[1] - tr[0] + 1, you = L && L.t === tr;
-    g.save(); g.globalAlpha = q; g.translate(0, (1 - q) * 22);
-    rr(g, x, y, cw, ch, 22); const grd = g.createLinearGradient(0, y, 0, y + ch); grd.addColorStop(0, col + (i < 3 ? '38' : '24')); grd.addColorStop(.6, 'rgba(11,16,41,.92)'); g.fillStyle = 'rgba(11,16,41,.92)'; g.fill(); g.fillStyle = grd; g.fill();
-    g.strokeStyle = you ? col : col + '55'; g.lineWidth = you ? 3 : 1.5; g.stroke();
-    g.save(); rr(g, x, y, cw, ch, 22); g.clip(); g.fillStyle = col; g.fillRect(x, y, cw, 6); g.restore();
-    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    fnt(g, 850, 34, null, 'expanded'); g.fillStyle = col; g.fillText(tierName(tr), x + 26, y + 60); const nw = g.measureText(tierName(tr)).width;
-    if (!you){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(places > 1 ? places + ' places' : i === 0 ? 'winner' : 'podium', x + 38 + nw, y + 58); }
-    if (you){ const tx = 'ME #' + L.pos; fnt(g, 850, 16); const tw = g.measureText(tx).width + 24; rr(g, x + cw - 24 - tw, y + 36, tw, 30, 15); g.fillStyle = col; g.fill(); g.fillStyle = INK; g.textAlign = 'center'; g.fillText(tx, x + cw - 24 - tw / 2, y + 57); g.textAlign = 'left'; }
-    fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(tr[2], x + 26, y + 116); const pw = g.measureText(tr[2]).width;
-    fnt(g, 700, 16); g.fillStyle = FOG; g.fillText('USDnr' + (places > 1 ? ' each' : ''), x + 34 + pw, y + 116);
-    fnt(g, 800, 20, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText('+ ' + tr[3] + ' BLEND', x + 26, y + 150);
-    g.strokeStyle = 'rgba(38,48,94,.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 26, y + 176.5); g.lineTo(x + cw - 26, y + 176.5); g.stroke();
-    fnt(g, 600, 15); g.fillStyle = FOG; g.fillText('Points to beat', x + 26, y + 206); g.fillText('Per star, all ' + STAR_CAP, x + cw / 2 + 6, y + 206);
-    fnt(g, 850, 32, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(c == null ? 'any' : nf(c * cnt), x + 26, y + 246); g.fillText(c == null ? '–' : String(Math.round(c / STAR_CAP * cnt)), x + cw / 2 + 6, y + 246);
+  // one row per paid tier, every number in a fixed column and right-aligned, so places, prizes and lines read straight down
+  const x0 = PAD, x1 = CW - PAD, top = 266, rowH = withMe ? 68 : 76, cnt = igW(t, .45, 1.1);
+  const col = {place: x0 + 34, note: x0 + 230, prize: x0 + 700, blend: x0 + 950, beat: x0 + 1230, star: x1 - 30};
+  const money = s => Number(String(s).replace(/,/g, '')).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  g.textBaseline = 'alphabetic'; fnt(g, 650, 15); g.fillStyle = FOG;
+  g.textAlign = 'left'; g.fillText('Place', col.place, top);
+  g.textAlign = 'right'; g.fillText('Prize per place, USDnr', col.prize, top); g.fillText('+ BLEND', col.blend, top); g.fillText('Points to beat', col.beat, top); g.fillText('Per star, all ★' + STAR_CAP, col.star, top);
+  const list = D.T.map((tr, i) => ({tr, i}));
+  if (L){ const k = L.t ? D.T.indexOf(L.t) + 1 : list.length; list.splice(k, 0, {me: true}); }
+  list.forEach((it, k) => {
+    const y = top + 16 + k * rowH, h = rowH - 10, q = igW(t, .1 + k * .07, .45), mid = y + h / 2 + 10;
+    g.save(); g.globalAlpha = q; g.translate((1 - q) * -26, 0);
+    if (it.me){
+      const c = L.t ? TIER_COL[D.T.indexOf(L.t)] : '#7d8bb0';
+      rr(g, x0, y, x1 - x0, h, 14); g.fillStyle = 'rgba(0,216,244,.12)'; g.fill(); g.strokeStyle = '#00d8f4'; g.lineWidth = 2.5; g.stroke();
+      g.textAlign = 'left'; fnt(g, 850, 28, null, 'expanded'); g.fillStyle = '#00d8f4'; g.fillText('#' + L.pos, col.place, mid);
+      fnt(g, 700, 17); g.fillStyle = TXT; g.fillText(L.lab.replace(/^My /, 'My ') + ', ★' + L.st, col.note, mid - 2);
+      g.textAlign = 'right';
+      fnt(g, 800, 28, null, 'semi-expanded'); g.fillStyle = L.t ? TXT : FOG; g.fillText(L.t ? money(L.t[2]) : '–', col.prize, mid);
+      fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = L.t ? PINK : FOG; g.fillText(L.t ? L.t[3] : '–', col.blend, mid);
+      fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = '#00d8f4'; g.fillText(nf(L.v * cnt), col.beat, mid);
+      fnt(g, 750, 26, null, 'semi-expanded'); g.fillStyle = '#00d8f4'; g.fillText(String(Math.round(L.v / STAR_CAP * cnt)), col.star, mid);
+      g.restore(); return;
+    }
+    const {tr, i} = it, c = TIER_COL[i], cut = D.cut(tr), places = tr[1] - tr[0] + 1, you = L && L.t === tr;
+    rr(g, x0, y, x1 - x0, h, 14); g.fillStyle = 'rgba(11,16,41,.92)'; g.fill();
+    const grd = g.createLinearGradient(x0, 0, x0 + 520, 0); grd.addColorStop(0, c + (i < 3 ? '30' : '22')); grd.addColorStop(1, 'rgba(11,16,41,0)'); g.fillStyle = grd; g.fill();
+    g.strokeStyle = c + (you ? 'cc' : '44'); g.lineWidth = you ? 2 : 1.2; g.stroke();
+    g.save(); rr(g, x0, y, x1 - x0, h, 14); g.clip(); g.fillStyle = c; g.fillRect(x0, y, 6, h); g.restore();
+    g.textAlign = 'left'; fnt(g, 850, 30, null, 'expanded'); g.fillStyle = c; g.fillText(tierName(tr), col.place, mid);
+    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(places > 1 ? places + ' places, each' : i === 0 ? 'winner' : 'podium', col.note, mid - 2);
+    g.textAlign = 'right';
+    fnt(g, 800, 30, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(money(tr[2]), col.prize, mid);
+    fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText(tr[3], col.blend, mid);
+    fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(cut == null ? 'any' : nf(cut * cnt), col.beat, mid);
+    fnt(g, 700, 26, null, 'semi-expanded'); g.fillStyle = '#c5cde3'; g.fillText(cut == null ? '–' : String(Math.round(cut / STAR_CAP * cnt)), col.star, mid);
     g.restore();
   });
-  if (withMe){
-    const px = gx + gw + 24, pw = CW - PAD - px, py = gy, ph = ch * 2 + gap, col = L.t ? TIER_COL[D.T.indexOf(L.t)] : '#7d8bb0', q = igW(t, .75, .6), cnt = igW(t, .9, 1.1);
-    g.save(); g.globalAlpha = q; g.translate((1 - q) * 30, 0);
-    rr(g, px, py, pw, ph, 22); g.fillStyle = 'rgba(11,16,41,.92)'; g.fill(); const rg = g.createRadialGradient(px, py, 10, px, py, 520); rg.addColorStop(0, col + '33'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fill(); g.strokeStyle = col; g.lineWidth = 2; g.stroke();
-    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    fnt(g, 700, 20); g.fillStyle = FOG; g.fillText(L.lab, px + 30, py + 54);
-    fnt(g, 850, 76, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(L.v * cnt), px + 28, py + 136);
-    fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('points, ★' + L.st + ', ' + Math.round(L.v / L.st) + ' per star', px + 30, py + 170);
-    fnt(g, 850, 64, null, 'expanded'); g.fillStyle = col; g.fillText('#' + L.pos, px + 28, py + 262); const ww = g.measureText('#' + L.pos).width;
-    fnt(g, 600, 20); g.fillStyle = FOG; g.fillText('of ' + nf(D.others.length + 1) + ' right now', px + 40 + ww, py + 258);
-    if (L.t){ const tx = tierName(L.t) + ' · ' + L.t[2] + ' USDnr'; fnt(g, 800, 18); const tw = g.measureText(tx).width + 28; rr(g, px + 30, py + 288, tw, 36, 18); g.fillStyle = col; g.fill(); g.fillStyle = INK; g.fillText(tx, px + 44, py + 312); }
-    else { fnt(g, 700, 18); g.fillStyle = FOG; g.fillText('outside the paid places', px + 30, py + 312); }
-    if (L.nt && L.need != null){
-      fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('to ' + tierName(L.nt), px + 30, py + 404);
-      fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = '#ffc23d'; g.fillText('+' + nf(L.gap), px + 30, py + 452);
-      fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('points, about +' + Math.max(1, Math.ceil(L.gap / STAR_CAP)) + ' per star', px + 30, py + 480);
-      igBar(g, px + 30, py + 500, pw - 60, 14, L.prog * igW(t, 1, 1.2), col);
-    } else if (L.pos === 1){ fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = '#ffc23d'; g.fillText('Top place', px + 30, py + 452); }
-    g.restore();
-  }
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 16); g.fillStyle = '#ffc23d';
-  g.fillText('Not a guarantee: ' + (D.started ? 'lines move every 4 hours until Friday.' : 'scores restart from 0 at the start and move every 4 hours.'), PAD, gy + ch * 2 + gap + 44);
-  igFoot(g);
+  const yb = top + 16 + list.length * rowH + 28;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (L && L.nt && L.need != null){ fnt(g, 750, 19); g.fillStyle = '#00d8f4'; g.fillText('My lineup needs +' + nf(L.gap) + ' points, about +' + Math.max(1, Math.ceil(L.gap / STAR_CAP)) + ' per star, to reach ' + tierName(L.nt) + '.', PAD, yb); }
+  fnt(g, 600, 16); g.fillStyle = '#ffc23d';
+  g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
+  igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
 const IG_KINDS = {tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
    scored at each saved leaderboard update since the start. */
-const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false};
+const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts'};
 const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
 const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
 async function tourLoad(){
@@ -4277,6 +4287,7 @@ async function tourLoad(){
   let ix = null; try { ix = await getJSON('data/tournaments/index.json'); } catch(e) {}
   const ok = /^0x[0-9a-f]{64}$/;
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
+    .filter(t => Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= Date.now())
     .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}}));
   if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
   const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
@@ -4300,8 +4311,9 @@ function tourRow(u){
 /* a lineup's picks with their boosts: Motion's own lineup when the standings carry it (the boost is final score over base score), else the one read from Fluent */
 function tourPicks(x, C){
   const y = AN && AN.byW[x.w], own = y && y.ent ? y.ent.picks : null;
-  if (x.p) return x.p.map(([id, f]) => { const b = C.get(id), o = own && own.find(q => q.id === id); let j = b ? RARITY.findIndex(r => Math.abs(r[1] - f / b) < .05) : -1; if (j < 0) j = o ? o.j : 0; return {id, name: DATA.names[id] || TOUR.names[id] || 'Unknown creator', j}; });
-  return own;
+  const stOf = (id, o) => o ? o.st : ((DATA.rows.find(r => r.id === id) || {}).stars || null);
+  if (x.p) return x.p.map(([id, f]) => { const b = C.get(id), o = own && own.find(q => q.id === id); let j = b ? RARITY.findIndex(r => Math.abs(r[1] - f / b) < .05) : -1; if (j < 0) j = o ? o.j : 0; return {id, name: DATA.names[id] || TOUR.names[id] || 'Unknown creator', j, st: stOf(id, o), base: b == null ? null : b, pts: f}; });
+  return own ? own.map(p => { const b = C.get(p.id); return {id: p.id, name: p.name, j: p.j, st: p.st, base: b == null ? null : b, pts: b == null ? null : b * RARITY[p.j][1]}; }) : null;
 }
 /* every update as {t, L: lineups [{w, v}], C: creators [{id, v}]}, from Motion's standings when there are any, else the estimate */
 function tourFrames(t, doc){
@@ -4331,68 +4343,128 @@ async function tourOpen(){
 }
 function tourRender(){
   if (VIEW !== 'tour') return;
-  const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel);
-  $('tvPick').innerHTML = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)).map(x => '<option value="' + x.tournamentId + '"' + (x.tournamentId === TOUR.sel ? ' selected' : '') + '>' + esc(tourName(x)) + ', ' + esc(dayf(Date.parse(x.startsAt))) + '</option>').join('');
-  $('tvPick').hidden = !TOUR.list || TOUR.list.length < 2;
+  const list = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)), t = list.find(x => x.tournamentId === TOUR.sel);
+  $('tvPick').innerHTML = list.map(x => '<option value="' + x.tournamentId + '"' + (x.tournamentId === TOUR.sel ? ' selected' : '') + '>' + esc(tourName(x)) + ', ' + esc(dayf(Date.parse(x.startsAt))) + '</option>').join('');
+  $('tvPick').hidden = list.length < 2;
   if (!t){ $('tvHero').innerHTML = '<p class="sub">No tournament on record yet.</p>'; return; }
   const doc = TOUR.docs[t.tournamentId] || {}, c = t.constraints || {}, now = Date.now();
   const lock = Date.parse(t.lineupLocksAt), start = Date.parse(t.startsAt), end = Date.parse(t.endsAt);
   const phase = now < lock ? ['Lineups open', 'locks', lock] : now < start ? ['Locked', 'starts', start] : now < end ? ['Live', 'ends', end] : ['Finished', 'ended', end];
   const left = phase[2] - now, cd = left > 0 ? (left > 864e5 ? Math.floor(left / 864e5) + 'd ' : '') + Math.floor(left % 864e5 / 36e5) + 'h ' + String(Math.floor(left % 36e5 / 6e4)).padStart(2, '0') + 'm' : '';
+  const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
+  const T = TIERS[end] || null, ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null), cap = numOr(c.starCap) || STAR_CAP;
   $('tvTitle').textContent = tourName(t);
   $('tvSub').textContent = dayf(start) + ', ' + hhmm(start) + ' to ' + dayf(end) + ', ' + hhmm(end) + ' · your local time';
-  const mult = Array.isArray(doc.multipliers) ? doc.multipliers.filter(m => m && typeof m.rarity === 'string' && numOr(m.multiplier) != null).map(m => nameOf(m.rarity).replace(/^./, x => x.toUpperCase()) + ' ' + numOr(m.multiplier) + '×') : RARITY.map(r => r[0] + ' ' + r[1] + '×');
-  const ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null);
-  const T = TIERS[end] || null;
+  let ki = 0; const K = (lab, v, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b>' + v + '</b><span>' + sub + '</span></div>';
+  const lim = [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => (numOr(v) ?? d) + ' ' + RARITY[j][0]).join(', ');
   $('tvHero').innerHTML =
-    '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span>' + (cd ? '<span class="tv-cd">' + phase[1] + ' in <b>' + cd + '</b></span>' : '<span class="tv-cd">' + phase[1] + ' ' + dayf(end) + '</span>') + '</div>' +
-    '<div class="tv-k"><div><small>Entrants</small><b>' + (ents == null ? '–' : nf(ents)) + '</b></div><div><small>Star cap</small><b>★' + (numOr(c.starCap) || STAR_CAP) + '</b></div><div><small>Paid places</small><b>' + (T ? T[T.length - 1][1] : '–') + '</b></div><div><small>Updates so far</small><b>' + (tourFrames(t, doc).frames.length) + '</b></div></div>' +
-    '<div class="tv-r"><span>5 different creators</span><span>max ' + (numOr(c.rareCardCap) ?? 3) + ' Rare</span><span>max ' + (numOr(c.epicCardCap) ?? 2) + ' Epic</span><span>max ' + (numOr(c.legendaryCardCap) ?? 1) + ' Legendary</span>' + mult.map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' +
-    '<div class="tv-sch">' + [['Lineups open', t.lineupOpensAt], ['Lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<div class="' + (d <= now ? 'done' : '') + '"><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></div>'; }).join('') + '</div>';
+    '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span></div>' +
+    '<div class="an-kpi">' +
+      K('Entrants', ents == null ? '–' : nf(ents), 'lineups in this tournament', true) +
+      K('Paid places', T ? T[T.length - 1][1] : '–', T ? '#1 wins ' + T[0][2] + ' USDnr + ' + T[0][3] + ' BLEND' : 'prize table not published') +
+      K('Star cap', '★' + cap, '5 different creators, at most ' + lim) +
+      K('Updates saved', nf(F.src === 'official' ? fr.length : 0), last && F.src === 'official' ? 'latest ' + dayf(last.t) + ', ' + hhmm(last.t) : 'none from Motion yet') +
+    '</div>' +
+    '<div class="tv-rules"><span class="lbl">Score boost</span>' + [0, 1, 2, 3].map(rarChip).join('') + '</div>' +
+    '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>';
   // standings
-  const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
   $('tvRaceL').title = $('tvRaceC').title = fr.length < 2 ? 'Needs at least 2 updates' : '';
-  $('tvNote').innerHTML = F.src === 'official' ? 'Standings are Motion\'s own, saved by the site at every update since the start.' : 'Motion hasn\'t published tournament scores yet, so these standings are an <b>estimate</b>: every entered lineup read from Fluent, scored with the public leaderboard\'s Motion Scores at each update since the start. Motion\'s own standings replace them as soon as they appear.';
-  $('tvStSub').textContent = !last ? (now < start ? 'Scores start after ' + dayf(start) + ', ' + hhmm(start) + '.' : 'Waiting for the first update.') : (F.src === 'official' ? 'Motion\'s standings' : 'Estimate') + ' · ' + dayf(last.t) + ', ' + hhmm(last.t) + ' · ' + nf(last.L.length) + ' lineups';
-  if (!last){ $('tvAll').hidden = true; $('tvTable').innerHTML = ''; $('tvMovers').innerHTML = ''; $('tvBump').innerHTML = '<div class="blank">The chart fills in after the first two updates.</div>'; return; }
-  const R = tourRank(last.L), P = prev ? tourRank(prev.L) : null, me = myW();
-  const rows = last.L.slice().sort((a, b) => b.v - a.v);
+  $('tvNote').innerHTML = (F.src === 'official' ? 'Standings are Motion\'s own, saved by the site at every update since the start. ' : 'Motion hasn\'t published tournament scores yet, so these standings are an <b>estimate</b>: every entered lineup read from Fluent, scored with the public leaderboard at each update. ') +
+    '<b>Points</b> is the lineup\'s tournament score: each creator\'s tournament score times the card\'s boost, added up. <b>Prize now</b> is what the place pays if the tournament ended at this update. Select a row to see its five cards.';
+  $('tvStSub').textContent = !last ? (now < start ? 'Scores start after ' + dayf(start) + ', ' + hhmm(start) + '.' : 'Waiting for the first update.') : (F.src === 'official' ? 'Motion\'s standings' : 'Estimate') + ' · ' + dayf(last.t) + ', ' + hhmm(last.t) + ' update · ' + nf(last.L.length) + ' lineups';
+  tourChart();
+  if (!last){ $('tvAll').hidden = true; $('tvTable').innerHTML = ''; $('tvMovers').innerHTML = ''; return; }
+  const R = tourRank(last.L), P = prev ? tourRank(prev.L) : null, me = myW(), N = last.L.length;
+  const rows = last.L.slice().sort((a, b) => b.v - a.v), Cm = new Map(last.C.map(q => [q.id, q.v]));
   const mvOf = w => P && P.has(w) ? P.get(w) - R.get(w) : null;
+  const tierOf = pos => T ? T.find(q => pos >= q[0] && pos <= q[1]) || null : null;
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
-  const Cm = new Map(last.C.map(c => [c.id, c.v]));
-  const row = x => { const pos = R.get(x.w), d = mvOf(x.w), E = tourPicks(x, Cm);
-    return '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + pos + '</td><td>' + (d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>') + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td><td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td><b>' + nf(x.v) + '</b></td></tr>'; };
-  const mi = rows.findIndex(x => x.w === me);
-  $('tvTable').innerHTML = '<thead><tr><th>#</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Points</th></tr></thead><tbody>' + rows.slice(0, TOUR.all ? rows.length : 25).map(row).join('') + (!TOUR.all && mi >= 25 ? '<tr class="gap"><td colspan="5">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
-  $('tvAll').hidden = rows.length <= 25; $('tvAll').textContent = TOUR.all ? 'Show the top 25' : 'Show all ' + nf(rows.length) + ' lineups';
+  const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
+  const row = x => { const pos = R.get(x.w), E = tourPicks(x, Cm), tr = tierOf(pos), open = TOUR.open.has(x.w), st = E ? E.reduce((a, p) => a + (p.st || 0), 0) : null;
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-expanded="' + open + '"><td class="rkc">' + pos + '</td><td>' + mv(mvOf(x.w)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+      '<td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td class="tc-st">' + (st ? '★' + st : '–') + '</td><td><b>' + nf(x.v) + '</b></td><td class="hide-s">' + (st ? nf(x.v / st) : '–') + '</td>' +
+      '<td class="tv-pz">' + (tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '<span class="na">–</span>') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? tourDetail(x, pos, E, st, rows, T, mvOf(x.w)) : ''); };
+  const cutAt = {};
+  if (T) T.forEach((q, i) => { if (q[1] >= 3){ const nt = T[i + 1]; cutAt[q[1]] = nt ? tierName(nt) + ' below: ' + nt[2] + ' USDnr + ' + nt[3] + ' BLEND each' : 'No prize below #' + q[1]; } });
+  const top = TOUR.all ? rows.length : 25, mi = rows.findIndex(x => x.w === me);
+  $('tvTable').innerHTML = '<colgroup><col class="c-rk"><col class="c-mv"><col class="c-w"><col class="c-lu"><col class="c-st"><col class="c-pt"><col class="c-ps"><col class="c-pz"><col class="c-ch"></colgroup><thead><tr><th>#</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Stars</th><th>Points</th><th class="hide-s">Per star</th><th>Prize now</th><th></th></tr></thead><tbody>' +
+    rows.slice(0, top).map((x, i) => row(x) + (cutAt[i + 1] && i + 1 < rows.length ? '<tr class="an-cut"><td colspan="9"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('') +
+    (mi >= top ? '<tr class="gap"><td colspan="9">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
+  $('tvTable').style.setProperty('--xw', $('tvTable').parentElement.clientWidth + 'px');
+  $('tvAll').hidden = N <= 25; $('tvAll').textContent = TOUR.all ? 'Show the top 25' : 'Show all ' + nf(N) + ' lineups';
   if (P){
-    const mv = rows.map(x => ({w: x.w, d: mvOf(x.w)})).filter(x => x.d);
-    const up = mv.slice().sort((a, b) => b.d - a.d).slice(0, 3).filter(x => x.d > 0), dn = mv.slice().sort((a, b) => a.d - b.d).slice(0, 3).filter(x => x.d < 0);
+    const ch = rows.map(x => ({w: x.w, d: mvOf(x.w)})).filter(x => x.d);
+    const up = ch.slice().sort((a, b) => b.d - a.d).slice(0, 3).filter(x => x.d > 0), dn = ch.slice().sort((a, b) => a.d - b.d).slice(0, 3).filter(x => x.d < 0);
     const chip = x => '<span class="tv-c ' + (x.d > 0 ? 'up' : 'down') + '">' + anShort(x.w) + ' <b>' + (x.d > 0 ? '▲' + x.d : '▼' + (-x.d)) + '</b></span>';
-    $('tvMovers').innerHTML = up.length || dn.length ? '<span class="lbl">Since the update before</span>' + up.map(chip).join('') + dn.map(chip).join('') : '';
+    $('tvMovers').innerHTML = up.length || dn.length ? '<span class="lbl">Biggest moves since the update before</span>' + up.map(chip).join('') + dn.map(chip).join('') : '';
   } else $('tvMovers').innerHTML = '';
-  $('tvBump').innerHTML = tourBump(fr, rows.slice(0, 10).map(x => x.w), me);
 }
-/* place over time for today's top 10, one line each */
-function tourBump(fr, ws, me){
-  if (fr.length < 2) return '<div class="blank">The chart fills in after the second update.</div>';
-  const W = 1100, H = 340, l = 40, r = 130, tp = 16, bt = 34, n = fr.length, ranks = fr.map(f => tourRank(f.L));
-  const maxR = Math.max(10, ...ws.map(w => Math.max(...ranks.map(m => m.get(w) || 0))));
-  const x = i => l + (n === 1 ? 0 : i / (n - 1) * (W - l - r)), y = k => tp + (k - 1) / Math.max(1, maxR - 1) * (H - tp - bt);
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Places of the top 10 lineups at every update">';
-  for (let k = 1; k <= maxR; k += Math.max(1, Math.round(maxR / 8))) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + y(k) + '" y2="' + y(k) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (y(k) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">#' + k + '</text>';
-  const step = Math.max(1, Math.ceil(n / 8));
-  fr.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + esc(dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
-  ws.forEach((w, k) => {
-    const col = w === me ? '#00d8f4' : SERIES[k % SERIES.length], pts = ranks.map((m, i) => m.get(w) ? [x(i), y(m.get(w))] : null).filter(Boolean);
-    if (!pts.length) return;
-    s += '<polyline fill="none" stroke="' + col + '" stroke-width="' + (w === me ? 3.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ') + '"/>';
-    pts.forEach(p => s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="' + col + '"/>');
-    const e = pts[pts.length - 1]; s += '<text x="' + (e[0] + 10) + '" y="' + (e[1] + 4) + '" fill="' + col + '" font-size="12" font-weight="700">' + esc(anShort(w)) + '</text>';
+/* one lineup opened: its five cards, each creator's tournament score times the card's boost, and where the lineup stands */
+const usd2 = v => Number(String(v).replace(/,/g, '')).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function tourDetail(x, pos, E, st, rows, T, d){
+  const N = rows.length;
+  const lu = E ? '<table class="an-lt"><thead><tr><th class="c0">Creator</th><th class="c0 hide-s">Card</th><th>Stars</th><th class="hide-s">Tournament score</th><th class="hide-s">Boost</th><th>Points</th></tr></thead><tbody>' +
+      E.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)).map(p => '<tr><td class="c0"><span class="who" data-open="' + p.id + '">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">' + (p.st ? '★' + p.st : '–') + '</td><td class="hide-s">' + (p.base == null ? '–' : nf(p.base)) + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + (p.pts == null ? '–' : nf(p.pts)) + '</b></td></tr>').join('') +
+      '</tbody><tfoot><tr><td class="c0">Total</td><td class="hide-s"></td><td class="tc-st">' + (st ? '★' + st + '<small> of ' + STAR_CAP + '</small>' : '') + '</td><td class="hide-s"></td><td class="hide-s"></td><td><b>' + nf(x.v) + '</b></td></tr></tfoot></table>'
+    : '<p class="an-none">This lineup\'s cards could not be read.</p>';
+  const tr = T ? T.find(q => pos >= q[0] && pos <= q[1]) : null, i = tr ? T.indexOf(tr) : T ? T.length : 0, nt = T && i > 0 ? T[i - 1] : null;
+  const need = nt ? rows[nt[1] - 1] : null, gap = need ? Math.max(1, Math.ceil(need.v - x.v + 0.01)) : null;
+  const S = (lab, v, sub) => '<div class="an-k"><small>' + lab + '</small><b>' + v + '</b><span>' + sub + '</span></div>';
+  const side = '<div class="an-kpi tv-xk">' +
+    S('Place', '#' + pos, 'of ' + nf(N) + (d ? ', ' + (d > 0 ? '▲' + d : '▼' + (-d)) + ' since the update before' : '')) +
+    S('Prize now', tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '–', tr ? '+ ' + tr[3] + ' BLEND, ' + tierName(tr) : 'outside the paid places') +
+    S('Per star', st ? nf(x.v / st) : '–', st ? 'points for each of its ★' + st : '') +
+    S(nt ? 'To ' + tierName(nt) : 'Next place', gap ? '+' + nf(gap) : pos === 1 ? 'Top' : '–', gap ? 'points, about +' + nf(Math.ceil(gap / STAR_CAP)) + ' per star' : pos === 1 ? 'leading right now' : '') +
+    '</div><p class="sub">Not a guarantee: places can change at every update until the finish.</p>';
+  return '<tr class="an-x"><td colspan="9"><div class="an-xd"><div><div class="an-xh"><h3>Lineup <span class="sub">' + anShort(x.w) + '</span></h3></div>' + lu + '</div><div><h3>Where it stands</h3>' + side + '</div></div></td></tr>';
+}
+/* the tournament chart: points (from 0 at the start, as Motion scores every creator) or place at every update,
+   for the current top 10 and your lineup, or for the top 10 creators and the ones in your lineup */
+function tourChart(){
+  const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel), el = $('tvBump'); if (!t || !el) return;
+  document.querySelectorAll('#tvChK button').forEach(b => b.classList.toggle('on', b.dataset.k === TOUR.ck));
+  document.querySelectorAll('#tvChM button').forEach(b => b.classList.toggle('on', b.dataset.m === TOUR.cm));
+  const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}), lin = TOUR.ck === 'L', pts = TOUR.cm === 'pts', me = myW(), start = Date.parse(t.startsAt);
+  let fr = F.frames.map(f => ({t: f.t, list: lin ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(x => ({k: x.id, v: x.v}))})).filter(f => f.list.length);
+  if (pts && fr.length && fr[0].t > start) fr.unshift({t: start, list: fr[0].list.map(x => ({k: x.k, v: 0}))});   // every creator starts the tournament from 0
+  const nameOfK = k => lin ? anShort(k) : DATA.names[k] || TOUR.names[k] || 'Unknown creator';
+  const sub = (lin ? 'The current top 10 lineups' + (me ? ' and yours' : '') : 'The current top 10 creators' + (me ? ' and the ones in your lineup' : '')) + (pts ? ', points from 0 at the start' : ', place') + ' at every update';
+  $('tvChSub').textContent = F.src === 'official' ? sub : sub + ' (estimate)';
+  if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; return; }
+  const lastF = fr[fr.length - 1], ord = lastF.list.slice().sort((a, b) => b.v - a.v), keys = ord.slice(0, 10).map(x => x.k);
+  const mine = new Set();
+  if (me){ if (lin) mine.add(me); else { const x = AN && AN.byW[me]; if (x && x.ent) x.ent.picks.forEach(p => mine.add(p.id)); } }
+  mine.forEach(k => { if (!keys.includes(k) && lastF.list.some(x => x.k === k)) keys.push(k); });
+  const ranks = fr.map(f => { const m = new Map(); f.list.slice().sort((a, b) => b.v - a.v).forEach((x, i) => m.set(x.k, i + 1)); return m; }), vals = fr.map(f => new Map(f.list.map(x => [x.k, x.v])));
+  const W = 1100, H = 380, l = 52, r = 150, tp = 16, bt = 34, t0 = fr[0].t, t1 = lastF.t;
+  const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
+  let lo, hi, Y, ticks;
+  if (pts){ const mx = Math.max(1, ...keys.map(k => Math.max(...vals.map(m => m.get(k) || 0)))), st = niceStep(mx, 5); hi = Math.ceil(mx / st) * st; lo = 0; Y = v => H - bt - (v - lo) / (hi - lo) * (H - tp - bt); ticks = []; for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
+  else { hi = Math.max(10, ...keys.map(k => Math.max(...ranks.map(m => m.get(k) || 0)))); lo = 1; Y = v => tp + (v - 1) / Math.max(1, hi - 1) * (H - tp - bt); ticks = []; const st = Math.max(1, Math.round(hi / 8)); for (let v = 1; v <= hi; v += st) ticks.push([v, '#' + v]); }
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sub) + '">';
+  ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
+  const n = fr.length, step = Math.max(1, Math.ceil(n / 7));
+  fr.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + X(f.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="#6c7a9e" font-size="11">' + esc((i === 0 && pts && f.t === start ? 'Start ' : '') + dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
+  const ends = [];
+  keys.forEach((k, i) => {
+    const hl = mine.has(k), col = hl ? '#00d8f4' : SERIES[i % SERIES.length];
+    const P = fr.map((f, j) => { const v = pts ? vals[j].get(k) : ranks[j].get(k); return v == null ? null : [X(f.t), Y(v), v, f.t]; }).filter(Boolean);
+    if (!P.length) return;
+    const nm = nameOfK(k);
+    s += '<g class="tv-ln' + (hl ? ' me' : '') + '"><title>' + esc(nm) + (hl ? (lin ? ' (you)' : ' (in your lineup)') : '') + ': ' + P.map(p => hhmm(p[3]) + ' ' + (pts ? nf(p[2]) : '#' + p[2])).join(', ') + '</title>' +
+      '<polyline fill="none" stroke="' + col + '" stroke-width="' + (hl ? 3.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' +
+      P.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 4 : 3) + '" fill="' + col + '"/>').join('') + '</g>';
+    const e = P[P.length - 1]; ends.push({y: e[1], x: e[0], col, txt: nm + ' ' + (pts ? nf(e[2]) : '#' + e[2]), hl});
   });
-  return s + '</svg>';
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+  ends.forEach(e => s += '<text x="' + (e.x + 10).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + e.col + '" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(e.txt.length > 24 ? e.txt.slice(0, 23) + '…' : e.txt) + '</text>');
+  el.innerHTML = s + '</svg>';
 }
+document.querySelectorAll('#tvChK button').forEach(b => b.onclick = () => { TOUR.ck = b.dataset.k; tourChart(); });
+document.querySelectorAll('#tvChM button').forEach(b => b.onclick = () => { TOUR.cm = b.dataset.m; tourChart(); });
+$('tvTable').addEventListener('click', e => { if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; TOUR.open.has(w) ? TOUR.open.delete(w) : TOUR.open.add(w); tourRender(); });
+$('tvTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
 $('tvAll').onclick = () => { TOUR.all = !TOUR.all; tourRender(); };
 $('tvPick').onchange = async e => { TOUR.sel = e.target.value; await tourDoc(TOUR.sel); tourRender(); };
 setInterval(() => { if (VIEW === 'tour' && !document.hidden) tourRender(); }, 60e3);
