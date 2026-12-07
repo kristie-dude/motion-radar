@@ -932,6 +932,32 @@ details.how .note{margin-top:10px}
 .vsum .dot.off{background:var(--pink)}
 .vsum button{background:none;border:0;color:#00d8f4;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;padding:4px 6px;border-radius:8px}
 .vsum button:hover{background:var(--raise)}
+.tv-hero{display:grid;gap:16px}
+.tv-st{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tv-ph{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(142,155,184,.12);color:var(--text)}
+.tv-ph i{width:8px;height:8px;border-radius:50%;background:var(--fog)}
+.tv-ph.live{background:rgba(63,214,143,.14);color:#3fd68f}.tv-ph.live i{background:#3fd68f;animation:livep 2.4s ease-out infinite}
+.tv-ph.locked{background:rgba(255,194,61,.14);color:#ffc23d}.tv-ph.locked i{background:#ffc23d}
+.tv-ph.lineupsopen{background:rgba(0,216,244,.12);color:#00d8f4}.tv-ph.lineupsopen i{background:#00d8f4}
+.tv-cd{color:var(--fog);font-size:14px}.tv-cd b{color:var(--text);font-variant-numeric:tabular-nums}
+.tv-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tv-k>div{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:rgba(11,16,41,.5)}
+.tv-k small,.tv-sch small{display:block;color:var(--fog);font-size:12px;font-weight:600}
+.tv-k b{font-size:26px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}
+.tv-r{display:flex;flex-wrap:wrap;gap:8px}
+.tv-r span{padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--fog);font-weight:600}
+.tv-sch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tv-sch>div{padding:12px 16px;border-left:1px solid var(--line)}.tv-sch>div:first-child{border-left:0}
+.tv-sch>div.done{background:rgba(63,214,143,.06)}
+.tv-sch b{display:block;font-size:15px}.tv-sch span{font-size:13px;color:var(--fog)}
+.tv-mv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.tv-c{padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+.tv-c.up b{color:var(--up)}.tv-c.down b{color:var(--down)}
+.tv-t tr.you td{background:rgba(0,216,244,.07)}
+.tv-bump{overflow-x:auto}.tv-bump svg{width:100%;min-width:720px;height:auto;display:block}
+@media(max-width:600px){.tv-t .hide-s{display:none}.tv-t th,.tv-t td{padding:8px 6px}}
+@media(max-width:700px){.tv-k,.tv-sch{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-sch>div:nth-child(3){border-left:0}.tv-sch>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 </style>
 </head>
 <body>
@@ -947,6 +973,7 @@ details.how .note{margin-top:10px}
   <button role="tab" data-v="players" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M15 15c2.6 0 4.6 1.3 5.5 4"/></svg><span>Players</span></button>
   <button role="tab" data-v="radar" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l5-5"/></svg><span>Radar</span></button>
   <button role="tab" data-v="charts" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span>Charts</span></button>
+  <button role="tab" data-v="tour" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Tournaments</span></button>
 </div></nav>
   <div class="hdr-r">
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
@@ -1076,14 +1103,31 @@ details.how .note{margin-top:10px}
   </article>
 </section>
 
+<section id="v-tour" role="tabpanel" hidden>
+  <article class="panel">
+    <div class="head"><div><h2 id="tvTitle">Tournaments</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><div class="tools"><select class="btn" id="tvPick" aria-label="Tournament"></select></div></div>
+    <div id="tvHero" class="tv-hero"></div>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div id="tvMovers" class="tv-mv"></div>
+    <div class="scroll"><table class="vt tv-t" id="tvTable"></table></div>
+    <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Top 10 over time</h2><p class="sub">Where the current top 10 lineups stood at every update.</p></div></div>
+    <div id="tvBump" class="tv-bump"></div>
+  </article>
+</section>
+
 <section id="v-sim" role="tabpanel" hidden>
   <article class="panel" id="rwp"><div id="rwBox"></div></article>
 </section>
 </main>
 <script>
 /* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
-function viewOf(h){ h = (h || '').split('=')[0]; return h.startsWith('charts') ? 'charts' : {lineup: 'value', value: 'value', creators: 'creators', history: 'creators', players: 'players', analytics: 'players', radar: 'radar', rewind: 'sim', sim: 'sim'}[h] || 'value'; }
-const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar: 'radar', charts: 'charts', sim: 'rewind'};
+function viewOf(h){ h = (h || '').split('=')[0]; return h.startsWith('charts') ? 'charts' : {lineup: 'value', value: 'value', creators: 'creators', history: 'creators', players: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[h] || 'value'; }
+const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
 /* before anything else loads: show the tab the address asks for, so a link to #value doesn't open on Radar and then jump.
    Only the tab and its panel are switched here; route() draws the view once the data is in. */
 (function(){
@@ -1091,7 +1135,7 @@ const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar
     let h = decodeURIComponent(location.hash.slice(1));
     if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && L.v) h = L.v; }
     const v = viewOf(h);
-    ['value', 'creators', 'players', 'radar', 'charts', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
+    ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim'].forEach(k => { document.getElementById('v-' + k).hidden = k !== v; });
     document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   } catch(e) {}
 })();
@@ -3104,7 +3148,7 @@ let VIEW = 'value';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   VIEW = v;
-  ['value', 'creators', 'players', 'radar', 'charts', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
+  ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim'].forEach(k => $('v-' + k).hidden = k !== v);
   if (typeof vStickVis === 'function') vStickVis();
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
@@ -3112,6 +3156,7 @@ function show(v){
   if (v === 'creators' && DATA) creatorsView();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
   if (v === 'players' && DATA) anOpen();
+  if (v === 'tour' && DATA) tourOpen();
   if (v === 'sim') renderSim();
   remember();
 }
@@ -3467,7 +3512,7 @@ async function anOpen(force){
   if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
   $('anRe').disabled = true;
   ANBUSY = (async () => {
-    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(true); }
+    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(true); if (VIEW === 'tour') tourRender(); }
     catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
     $('anRe').disabled = false; ANBUSY = null;
   })();
@@ -4148,6 +4193,179 @@ function igTiers(g, t){
   igFoot(g);
 }
 const IG_KINDS = {tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
+/* ---------- tournaments: Motion's weekly tournaments, update by update ----------
+   The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
+   Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
+   scored at each saved leaderboard update since the start. */
+const TOUR = {list: null, docs: {}, sel: null, busy: null};
+const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
+const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
+async function tourLoad(){
+  if (TOUR.list) return;
+  let ix = null; try { ix = await getJSON('data/tournaments/index.json'); } catch(e) {}
+  const ok = /^0x[0-9a-f]{64}$/;
+  TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
+    .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}}));
+  if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
+  const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
+  TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
+}
+async function tourDoc(id){
+  if (!id) return null;
+  if (TOUR.docs[id]) return TOUR.docs[id];
+  try { TOUR.docs[id] = await getJSON('data/tournaments/' + id + '.json'); } catch(e) { TOUR.docs[id] = {snaps: []}; }
+  return TOUR.docs[id];
+}
+/* a wallet, a score and a place from one row of Motion's lineup standings, whatever the field names turn out to be */
+function tourRow(u){
+  if (!u || typeof u !== 'object') return null;
+  let w = null; for (const k of ['owner', 'wallet', 'walletAddress', 'address', 'userAddress', 'ownerAddress', 'account', 'user']) if (isAddr(String(u[k] || ''))){ w = String(u[k]).toLowerCase(); break; }
+  if (!w) for (const k in u) if (typeof u[k] === 'string' && isAddr(u[k])){ w = u[k].toLowerCase(); break; }
+  let v = null; for (const k of ['score', 'totalScore', 'lineupScore', 'points', 'total', 'value']) if (numOr(u[k]) != null){ v = numOr(u[k]); break; }
+  return w && v != null ? {w, v} : null;
+}
+/* every update as {t, L: lineups [{w, v}], C: creators [{id, v}]}, from Motion's standings when there are any, else the estimate */
+function tourFrames(t, doc){
+  const start = Date.parse(t.startsAt), end = Date.parse(t.endsAt), ent = AN ? AN.wallets.concat(AN.noCards).filter(x => x.ent && (!AN.tour || AN.tour === t.tournamentId)) : [];
+  const score = C => ent.map(x => ({w: x.w, v: x.ent.picks.reduce((a, p) => a + (C.get(p.id) || 0) * RARITY[p.j][1], 0)}));
+  const off = [];
+  for (const s of (doc && Array.isArray(doc.snaps) ? doc.snaps : [])){
+    const tt = Date.parse(s.asOf || s.at); if (isNaN(tt)) continue;
+    const C = new Map(); for (const r of Array.isArray(s.talents) ? s.talents : []) if (r && isId(r.talentId) && numOr(r.score) != null) C.set(r.talentId, numOr(r.score));
+    let L = (Array.isArray(s.users) ? s.users : []).map(tourRow).filter(Boolean);
+    if (!L.length && C.size && ent.length) L = score(C);
+    if (L.length || C.size) off.push({t: tt, L, C: [...C].map(([id, v]) => ({id, v}))});
+  }
+  if (off.length) return {src: 'official', frames: off.sort((a, b) => a.t - b.t)};
+  const est = SNAPS.filter(s => { const tt = Date.parse(s.asOf); return tt >= start && tt <= end; }).map(s => {
+    const C = new Map(); for (const r of s.rows) if (r[5] != null) C.set(r[0], r[5]);
+    return {t: Date.parse(s.asOf), L: score(C), C: [...C].map(([id, v]) => ({id, v}))};
+  });
+  return {src: 'estimate', frames: est};
+}
+const tourRank = list => { const o = list.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((x, i) => m.set(x.w || x.id, i + 1)); return m; };
+async function tourOpen(){
+  if (!DATA) return;
+  if (TOUR.busy) return TOUR.busy;
+  TOUR.busy = (async () => { await tourLoad(); if (TOUR.sel) await tourDoc(TOUR.sel); TOUR.busy = null; tourRender(); if (!AN){ await anOpen(); tourRender(); } })();
+  return TOUR.busy;
+}
+function tourRender(){
+  if (VIEW !== 'tour') return;
+  const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel);
+  $('tvPick').innerHTML = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)).map(x => '<option value="' + x.tournamentId + '"' + (x.tournamentId === TOUR.sel ? ' selected' : '') + '>' + esc(tourName(x)) + ', ' + esc(dayf(Date.parse(x.startsAt))) + '</option>').join('');
+  $('tvPick').hidden = !TOUR.list || TOUR.list.length < 2;
+  if (!t){ $('tvHero').innerHTML = '<p class="sub">No tournament on record yet.</p>'; return; }
+  const doc = TOUR.docs[t.tournamentId] || {}, c = t.constraints || {}, now = Date.now();
+  const lock = Date.parse(t.lineupLocksAt), start = Date.parse(t.startsAt), end = Date.parse(t.endsAt);
+  const phase = now < lock ? ['Lineups open', 'locks', lock] : now < start ? ['Locked', 'starts', start] : now < end ? ['Live', 'ends', end] : ['Finished', 'ended', end];
+  const left = phase[2] - now, cd = left > 0 ? (left > 864e5 ? Math.floor(left / 864e5) + 'd ' : '') + Math.floor(left % 864e5 / 36e5) + 'h ' + String(Math.floor(left % 36e5 / 6e4)).padStart(2, '0') + 'm' : '';
+  $('tvTitle').textContent = tourName(t);
+  $('tvSub').textContent = dayf(start) + ', ' + hhmm(start) + ' to ' + dayf(end) + ', ' + hhmm(end) + ' · your local time';
+  const mult = Array.isArray(doc.multipliers) ? doc.multipliers.filter(m => m && typeof m.rarity === 'string' && numOr(m.multiplier) != null).map(m => nameOf(m.rarity).replace(/^./, x => x.toUpperCase()) + ' ' + numOr(m.multiplier) + '×') : RARITY.map(r => r[0] + ' ' + r[1] + '×');
+  const ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null);
+  const T = TIERS[end] || null;
+  $('tvHero').innerHTML =
+    '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span>' + (cd ? '<span class="tv-cd">' + phase[1] + ' in <b>' + cd + '</b></span>' : '<span class="tv-cd">' + phase[1] + ' ' + dayf(end) + '</span>') + '</div>' +
+    '<div class="tv-k"><div><small>Entrants</small><b>' + (ents == null ? '–' : nf(ents)) + '</b></div><div><small>Star cap</small><b>★' + (numOr(c.starCap) || STAR_CAP) + '</b></div><div><small>Paid places</small><b>' + (T ? T[T.length - 1][1] : '–') + '</b></div><div><small>Updates so far</small><b>' + (tourFrames(t, doc).frames.length) + '</b></div></div>' +
+    '<div class="tv-r"><span>5 different creators</span><span>max ' + (numOr(c.rareCardCap) ?? 3) + ' Rare</span><span>max ' + (numOr(c.epicCardCap) ?? 2) + ' Epic</span><span>max ' + (numOr(c.legendaryCardCap) ?? 1) + ' Legendary</span>' + mult.map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' +
+    '<div class="tv-sch">' + [['Lineups open', t.lineupOpensAt], ['Lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<div class="' + (d <= now ? 'done' : '') + '"><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></div>'; }).join('') + '</div>';
+  // standings
+  const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
+  $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
+  $('tvRaceL').title = $('tvRaceC').title = fr.length < 2 ? 'Needs at least 2 updates' : '';
+  $('tvNote').innerHTML = F.src === 'official' ? 'Standings are Motion\'s own, saved by the site at every update since the start.' : 'Motion hasn\'t published tournament scores yet, so these standings are an <b>estimate</b>: every entered lineup read from Fluent, scored with the public leaderboard\'s Motion Scores at each update since the start. Motion\'s own standings replace them as soon as they appear.';
+  $('tvStSub').textContent = !last ? (now < start ? 'Scores start after ' + dayf(start) + ', ' + hhmm(start) + '.' : 'Waiting for the first update.') : (F.src === 'official' ? 'Motion\'s standings' : 'Estimate') + ' · ' + dayf(last.t) + ', ' + hhmm(last.t) + ' · ' + nf(last.L.length) + ' lineups';
+  if (!last){ $('tvTable').innerHTML = ''; $('tvMovers').innerHTML = ''; $('tvBump').innerHTML = '<div class="blank">The chart fills in after the first two updates.</div>'; return; }
+  const R = tourRank(last.L), P = prev ? tourRank(prev.L) : null, me = myW();
+  const byW = AN ? AN.byW : {}, rows = last.L.slice().sort((a, b) => b.v - a.v);
+  const mvOf = w => P && P.has(w) ? P.get(w) - R.get(w) : null;
+  const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
+  const row = x => { const pos = R.get(x.w), d = mvOf(x.w), E = byW[x.w] && byW[x.w].ent;
+    return '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + pos + '</td><td>' + (d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>') + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td><td class="c0 hide-s"><span class="an-av">' + (E ? E.picks.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td><b>' + nf(x.v) + '</b></td></tr>'; };
+  const mi = rows.findIndex(x => x.w === me);
+  $('tvTable').innerHTML = '<thead><tr><th>#</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Points</th></tr></thead><tbody>' + rows.slice(0, 25).map(row).join('') + (mi >= 25 ? '<tr class="gap"><td colspan="5">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
+  if (P){
+    const mv = rows.map(x => ({w: x.w, d: mvOf(x.w)})).filter(x => x.d);
+    const up = mv.slice().sort((a, b) => b.d - a.d).slice(0, 3).filter(x => x.d > 0), dn = mv.slice().sort((a, b) => a.d - b.d).slice(0, 3).filter(x => x.d < 0);
+    const chip = x => '<span class="tv-c ' + (x.d > 0 ? 'up' : 'down') + '">' + anShort(x.w) + ' <b>' + (x.d > 0 ? '▲' + x.d : '▼' + (-x.d)) + '</b></span>';
+    $('tvMovers').innerHTML = up.length || dn.length ? '<span class="lbl">Since the update before</span>' + up.map(chip).join('') + dn.map(chip).join('') : '';
+  } else $('tvMovers').innerHTML = '';
+  $('tvBump').innerHTML = tourBump(fr, rows.slice(0, 10).map(x => x.w), me);
+}
+/* place over time for today's top 10, one line each */
+function tourBump(fr, ws, me){
+  if (fr.length < 2) return '<div class="blank">The chart fills in after the second update.</div>';
+  const W = 1100, H = 340, l = 40, r = 130, tp = 16, bt = 34, n = fr.length, ranks = fr.map(f => tourRank(f.L));
+  const maxR = Math.max(10, ...ws.map(w => Math.max(...ranks.map(m => m.get(w) || 0))));
+  const x = i => l + (n === 1 ? 0 : i / (n - 1) * (W - l - r)), y = k => tp + (k - 1) / Math.max(1, maxR - 1) * (H - tp - bt);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Places of the top 10 lineups at every update">';
+  for (let k = 1; k <= maxR; k += Math.max(1, Math.round(maxR / 8))) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + y(k) + '" y2="' + y(k) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (y(k) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">#' + k + '</text>';
+  const step = Math.max(1, Math.ceil(n / 8));
+  fr.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + esc(dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
+  ws.forEach((w, k) => {
+    const col = w === me ? '#00d8f4' : SERIES[k % SERIES.length], pts = ranks.map((m, i) => m.get(w) ? [x(i), y(m.get(w))] : null).filter(Boolean);
+    if (!pts.length) return;
+    s += '<polyline fill="none" stroke="' + col + '" stroke-width="' + (w === me ? 3.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ') + '"/>';
+    pts.forEach(p => s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="' + col + '"/>');
+    const e = pts[pts.length - 1]; s += '<text x="' + (e[0] + 10) + '" y="' + (e[1] + 4) + '" fill="' + col + '" font-size="12" font-weight="700">' + esc(anShort(w)) + '</text>';
+  });
+  return s + '</svg>';
+}
+$('tvPick').onchange = async e => { TOUR.sel = e.target.value; await tourDoc(TOUR.sel); tourRender(); };
+setInterval(() => { if (VIEW === 'tour' && !document.hidden) tourRender(); }, 60e3);
+/* the race videos: bars that overtake each other from update to update, like the leaderboard race videos */
+const RACE_STEP = 1.3, RACE_LEAD = .8, RACE_N = 12;
+function raceSetup(kind){
+  const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel); if (!t) return null;
+  const F = tourFrames(t, TOUR.docs[t.tournamentId]); if (F.frames.length < 2) return null;
+  const names = id => DATA.names[id] || 'Unknown creator';
+  const fr = F.frames.map(f => { const list = kind === 'L' ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(x => ({k: x.id, v: x.v})); return {t: f.t, m: new Map(list.map(x => [x.k, x.v])), r: tourRank(list.map(x => ({w: x.k, v: x.v})))}; });
+  return {kind, t, src: F.src, fr, names, dur: RACE_LEAD + (fr.length - 1) * RACE_STEP + 1.6};
+}
+function igRace(g, tm){
+  const S = IG.race; if (!S) return;
+  const n = S.fr.length, p = Math.max(0, tm - RACE_LEAD) / RACE_STEP, i = Math.min(n - 1, Math.floor(p)), u = i >= n - 1 ? 0 : igE(p - i), A = S.fr[i], B = S.fr[Math.min(n - 1, i + 1)];
+  const keys = new Set(); [A, B].forEach(f => f.r.forEach((rk, k) => { if (rk <= RACE_N + 1) keys.add(k); }));
+  const items = [...keys].map(k => { const ra = A.r.get(k) || RACE_N + 3, rb = B.r.get(k) || RACE_N + 3, va = A.m.get(k) || 0, vb = B.m.get(k) || 0; return {k, rk: ra + (rb - ra) * u, v: va + (vb - va) * u}; }).filter(x => x.rk <= RACE_N + 1.5);
+  const mx = Math.max(1, ...items.map(x => x.v)), tNow = A.t + (B.t - A.t) * u, me = myW();
+  const title = S.kind === 'L' ? 'Motion ' + tourName(S.t) + ': lineup race' : 'Motion ' + tourName(S.t) + ': creator race';
+  cardHead(g, title, S.src === 'official' ? (S.kind === 'L' ? 'Motion\'s standings at every update' : 'Motion\'s tournament creator scores at every update') : (S.kind === 'L' ? 'estimated from the public leaderboard at every update' : 'public leaderboard Motion Score at every update'), null);
+  const top = 250, rowH = 46, bx = PAD, bw = S.kind === 'L' ? 840 : 960;
+  g.save(); g.beginPath(); g.rect(0, top - 6, CW, rowH * RACE_N + 4); g.clip();
+  items.sort((a, b) => b.rk - a.rk).forEach(it => {
+    const y = top + (it.rk - 1) * rowH, w = Math.max(6, it.v / mx * bw), lab = S.kind === 'L' ? anShort(it.k) : S.names(it.k), col = S.kind === 'L' && it.k === me ? ['#00d8f4', '#0aa5c2'] : avCols(lab);
+    const grd = g.createLinearGradient(bx, 0, bx + w, 0); grd.addColorStop(0, col[1]); grd.addColorStop(1, col[0]);
+    rr(g, bx, y, w, rowH - 9, 8); g.fillStyle = grd; g.fill();
+    g.textBaseline = 'middle'; g.textAlign = 'right'; fnt(g, 750, 20, null, 'semi-expanded'); g.fillStyle = '#fff';
+    if (w > 220) g.fillText(fit(g, lab, w - 30), bx + w - 14, y + (rowH - 9) / 2 + 1);
+    let ex = bx + w + 14;
+    if (S.kind === 'L'){ const x = AN && AN.byW[it.k], E = x && x.ent; if (E) E.picks.forEach((pk, q) => { cardAvatar(g, pk.name, ex + 14 + q * 34, y + (rowH - 9) / 2, 12, RCOL[pk.j]); }); ex += E ? E.picks.length * 34 + 8 : 0; }
+    else { cardAvatar(g, lab, ex + 16, y + (rowH - 9) / 2, 16); ex += 44; }
+    g.textAlign = 'left'; fnt(g, 700, 18); g.fillStyle = TXT; g.fillText(nf(it.v), ex, y + (rowH - 9) / 2 + 1);
+    if (w <= 220){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(fit(g, lab, 200), ex + g.measureText(nf(it.v)).width + 14, y + (rowH - 9) / 2 + 1); }
+  });
+  g.restore();
+  // the clock and the leader
+  g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+  fnt(g, 400, 54, '"Permanent Marker", Archivo'); g.fillStyle = PINK; g.fillText(uDay(tNow), CW - PAD, 300);
+  fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(uHM(Math.round(tNow / 6e5) * 6e5) + ' UTC', CW - PAD, 352);
+  const lead = [...B.r].find(([, rk]) => rk === 1);
+  if (lead){ fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Leading', CW - PAD, 420); fnt(g, 800, 26); g.fillStyle = TXT; g.fillText(fit(g, S.kind === 'L' ? anShort(lead[0]) : S.names(lead[0]), 300), CW - PAD, 454); }
+  if (i < n - 1){
+    let best = null; B.r.forEach((rk, k) => { const d = (A.r.get(k) || 999) - rk; if (A.r.has(k) && d > 0 && (!best || d > best.d)) best = {k, d}; });
+    if (best){ fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Biggest jump', CW - PAD, 512); fnt(g, 800, 26); g.fillStyle = '#3fd68f'; g.fillText(fit(g, (S.kind === 'L' ? anShort(best.k) : S.names(best.k)) + ' ▲' + best.d, 300), CW - PAD, 546); }
+  }
+  g.textAlign = 'left'; igFoot(g);
+}
+IG_KINDS.raceL = [igRace, 'Lineup race'];
+IG_KINDS.raceC = [igRace, 'Creator race'];
+async function raceOpen(kind){
+  const S = raceSetup(kind); if (!S){ toast('The race needs at least 2 updates.'); return; }
+  await igOpen('race' + kind, S);
+}
+$('tvRaceL').onclick = () => raceOpen('L');
+$('tvRaceC').onclick = () => raceOpen('C');
 function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
 async function igOpen(kind, w){
   if (!AN) return;
@@ -4155,6 +4373,7 @@ async function igOpen(kind, w){
   if (kind === 'lineup'){ const x = AN.byW[w]; if (!x || !(x.ent || x.picks.length === SIM_PICKS)) return; }
   await cardFonts();
   IG = {kind, w, t0: performance.now(), raf: 0};
+  if (w && w.fr){ IG.race = w; IG.dur = w.dur; IG.w = null; }
   const tierMe = kind === 'tiers' && (tiersData() || {me: []}).me.length;
   $('igWw').hidden = !(kind === 'wallet' || tierMe); $('igWallet').checked = kind === 'tiers' ? IGME : IGWALLET; $('igM').textContent = '';
   $('igWw').lastChild.textContent = kind === 'tiers' ? ' Include my lineup' : ' Show my wallet';
@@ -4163,20 +4382,20 @@ async function igOpen(kind, w){
 }
 function igLoop(){
   if (!IG || !$('ig').open) return;
-  const t = RM.matches ? IG_DUR : (performance.now() - IG.t0) / 1000;
-  igPaint($('igC'), 1, Math.min(t, IG_DUR));
-  if (t < IG_DUR) IG.raf = requestAnimationFrame(igLoop);
+  const D = IG.dur || IG_DUR, t = RM.matches ? D : (performance.now() - IG.t0) / 1000;
+  igPaint($('igC'), 1, Math.min(t, D));
+  if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ return 'motion-radar-' + IG.kind + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
+function igName(ext){ return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
 $('igX').onclick = () => $('ig').close();
 $('ig').addEventListener('click', e => { if (e.target === $('ig')) $('ig').close(); });
 $('ig').addEventListener('close', () => { if (IG) cancelAnimationFrame(IG.raf); });
-$('igWallet').onchange = e => { if (IG && IG.kind === 'tiers') IGME = e.target.checked; else IGWALLET = e.target.checked; if (IG){ cancelAnimationFrame(IG.raf); igPaint($('igC'), 1, IG_DUR); } };
+$('igWallet').onchange = e => { if (IG && IG.kind === 'tiers') IGME = e.target.checked; else IGWALLET = e.target.checked; if (IG){ cancelAnimationFrame(IG.raf); igPaint($('igC'), 1, IG.dur || IG_DUR); } };
 $('igP').onclick = async () => {
   if (!IG) return;
-  const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS; igPaint(c, CS, IG_DUR);
+  const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS; igPaint(c, CS, IG.dur || IG_DUR);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   if (!blob){ $('igM').textContent = 'Could not make the image.'; return; }
   igDownload(blob, igName('png')); $('igM').textContent = 'PNG saved';
@@ -4185,17 +4404,17 @@ $('igG').onclick = async () => {
   if (!IG || IG.busy) return;
   IG.busy = true; const btn = $('igG'); btn.disabled = true; $('igM').textContent = 'Making video…';
   try {
-    const sc = 1.2, W = Math.round(CW * sc), H = Math.round(CH * sc), n = Math.round(IG_DUR * 30), c = document.createElement('canvas'); c.width = W; c.height = H;
-    const blob = await makeMp4(W, H, n, IG_HOLD / 1000, k => { igPaint(c, sc, IG_DUR * k / n); return c; }, p => { $('igM').textContent = 'Making video… ' + Math.round(p * 100) + '%'; });
+    const sc = 1.2, W = Math.round(CW * sc), H = Math.round(CH * sc), n = Math.round((IG.dur || IG_DUR) * 30), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const blob = await makeMp4(W, H, n, IG_HOLD / 1000, k => { igPaint(c, sc, (IG.dur || IG_DUR) * k / n); return c; }, p => { $('igM').textContent = 'Making video… ' + Math.round(p * 100) + '%'; });
     if (blob){ igDownload(blob, igName('mp4')); $('igM').textContent = 'MP4 saved, ' + mbTxt(blob); IG.busy = false; btn.disabled = false; return; }
   } catch(e) { $('igM').textContent = 'Could not make the video. Trying a GIF instead…'; }
   /* GIF fallback: 960 x 540 at 15 frames a second, one shared palette, the last frame held so the numbers can be read */
   $('igM').textContent = 'Making GIF…';
   try {
     const {GIFEncoder, quantize, applyPalette} = await importVerified(GIFENC);
-    const sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round(IG_DUR * fps);
+    const sc = .6, W = Math.round(CW * sc), H = Math.round(CH * sc), fps = 15, n = Math.round((IG.dur || IG_DUR) * fps);
     const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const grab = k => igPaint(c, sc, IG_DUR * k / n).getImageData(0, 0, W, H).data;
+    const grab = k => igPaint(c, sc, (IG.dur || IG_DUR) * k / n).getImageData(0, 0, W, H).data;
     const smp = [n >> 1, n].map(grab), all = new Uint8ClampedArray(smp[0].length * 2); smp.forEach((d, i) => all.set(d, i * d.length));
     const palette = quantize(all, 256), enc = GIFEncoder();
     for (let k = 0; k <= n; k++){
