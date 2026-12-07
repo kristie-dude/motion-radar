@@ -92,27 +92,40 @@ button,input,select{font:inherit;color:inherit}
 /* reward tiers */
 .ti-warn{margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,194,61,.4);background:rgba(255,194,61,.09);color:#ffd77a;font-size:14px;line-height:1.5;max-width:none}
 .ti-warn b{color:#ffc23d}
-.ti-t td,.ti-t th{padding:10px;text-align:right;border-top:1px solid var(--line)}
-.ti-t thead th{border-top:0}
-.ti-t .c0{text-align:left}
-.ti-t td b{font-size:16px}
-.ti-t .pz small{display:block;color:var(--fog);font-size:12px;font-weight:500}
-.ti-t tr.you td{background:rgba(0,216,244,.07)}
-.ti-t tr.you td:first-child b::after{content:'your lineup';margin-left:8px;font-size:11px;font-weight:700;color:#00d8f4;letter-spacing:.02em}
-.ti-t td:first-child small{display:block;color:var(--fog);font-size:12.5px;font-weight:500;margin-top:2px}
-.ti-t td,.ti-t th{white-space:normal}
-@media(max-width:600px){.ti-t td,.ti-t th{padding:9px 6px}.ti-t th{font-size:11.5px}.ti-t td b{font-size:15px}.ti-t td:first-child small{font-size:11.5px}.ti-t tr.you td:first-child b::after{display:block;margin:2px 0 0}.ti-t td:first-child small span{display:block}.ti-t .any{white-space:normal}}
-.ti-t td:first-child small span{white-space:nowrap}
-.ti-t .ti-s{display:none}
-@media(max-width:600px){.ti-t .ti-l{display:none}.ti-t .ti-s{display:inline}}
-.ti-me{display:grid;gap:10px;margin:0 0 14px}
-.ti-m{border:1px solid var(--line);border-left:3px solid #00d8f4;border-radius:14px;padding:12px 16px;background:rgba(11,16,41,.6);font-size:14.5px;line-height:1.55;color:var(--fog)}
-.ti-m.best{border-left-color:#ff3d8b}
-.ti-m b{color:var(--text);font-weight:750}
-.ti-m .big{font-size:20px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;margin-right:6px}
-.ti-m .nx{display:block;margin-top:3px}
-.ti-m .nx b{color:#ffc23d}
-.ti-warn{font-size:13.5px}
+.ti-warn{font-size:13px;margin:14px 0 0;padding:9px 14px}
+.pl-mes{display:grid;gap:12px;margin:0 0 18px}
+.pl-me{display:grid;grid-template-columns:minmax(170px,auto) minmax(170px,auto) 1fr;align-items:center;gap:22px;padding:16px 20px;border-radius:18px;border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--tc) 16%,transparent),transparent 60%),rgba(11,16,41,.7)}
+.pl-me.best{opacity:.92}
+.pl-mv small,.pl-c small{display:block;color:var(--fog);font-size:12px;font-weight:600}
+.pl-mv b{display:block;font-size:34px;line-height:1.05;font-weight:850;font-stretch:115%;font-variant-numeric:tabular-nums;color:var(--text)}
+.pl-mv span{font-size:13px;color:var(--fog)}
+.pl-mt{display:flex;flex-direction:column;gap:4px}
+.pl-pos{font-size:28px;font-weight:850;font-stretch:115%;color:var(--tc);font-variant-numeric:tabular-nums}
+.pl-pos small{font-size:13px;color:var(--fog);font-weight:600;font-stretch:100%}
+.pl-tier{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:750;color:var(--ink);background:var(--tc)}
+.pl-mg{display:grid;gap:8px;font-size:13.5px;color:var(--fog)}
+.pl-mg b{color:#ffc23d;font-weight:800}
+.pl-bar{height:10px;border-radius:99px;background:#151d42;overflow:hidden}
+.pl-bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--tc),#ffc23d)}
+.pl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pl-c{position:relative;padding:16px 18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 10%,transparent),rgba(11,16,41,.55) 55%);overflow:hidden}
+.pl-c::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--tc)}
+.pl-c.pod{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 18%,transparent),rgba(11,16,41,.55) 65%)}
+.pl-c.you{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 12px 40px -12px color-mix(in srgb,var(--tc) 60%,transparent)}
+.pl-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pl-n{font-size:22px;font-weight:850;font-stretch:115%;color:var(--tc)}
+.pl-p{font-size:12px;color:var(--fog);font-weight:600}
+.pl-you{margin-left:auto;padding:2px 9px;border-radius:999px;background:var(--tc);color:var(--ink);font-size:11.5px;font-weight:800;text-transform:none}
+.pl-z{display:flex;align-items:baseline;gap:6px}
+.pl-z b{font-size:28px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums;color:var(--text)}
+.pl-z small{display:inline;font-size:12.5px}
+.pl-bl{font-size:14px;font-weight:750;color:#ff7aa6;margin:2px 0 14px}
+.pl-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid rgba(38,48,94,.8)}
+.pl-f b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+@media(max-width:900px){.pl-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-me{grid-template-columns:1fr 1fr}.pl-mg{grid-column:1/-1}}
+@media(max-width:600px){.pl-g{grid-template-columns:1fr;gap:10px}.pl-c{display:grid;grid-template-columns:1fr auto;column-gap:14px;padding:13px 16px}.pl-h{grid-column:1/-1;margin-bottom:6px}.pl-z,.pl-bl{grid-column:1}.pl-bl{margin:0}.pl-z b{font-size:24px}.pl-n{font-size:20px}
+  .pl-f{grid-column:2;grid-row:2/4;border-top:0;padding-top:0;grid-template-columns:auto;gap:6px;text-align:right;align-content:center}.pl-f b{font-size:18px}
+  .pl-me{gap:12px 16px;padding:14px 16px}.pl-mv b{font-size:28px}.pl-pos{font-size:24px}.pl-tier{white-space:normal}}
 .an-lo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;color:#ffc23d;background:rgba(255,194,61,.14);border:1px solid rgba(255,194,61,.35);vertical-align:middle;white-space:nowrap;cursor:help}
 /* a row of choices never pushes the page sideways on a phone: it scrolls inside itself instead */
 .panel .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.panel .seg::-webkit-scrollbar{display:none}.panel .seg button{flex:none;white-space:nowrap}.head>*,.tools>*{min-width:0;max-width:100%}
@@ -890,6 +903,13 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 .blank .sgs .btn:hover{border-color:#00d8f4;color:#fff}
 .panel{transition:border-color .2s}
 .panel:hover{border-color:rgba(46,58,112,.9)}
+details.how{margin-top:14px}
+details.how summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fog);font-size:13px;font-weight:650;list-style:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:'i';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--raise);color:#00d8f4;font-size:10px;font-weight:800;font-style:italic}
+details.how summary:hover{color:var(--text);border-color:#2e3a70}
+details.how[open] summary{color:var(--text)}
+details.how .note{margin-top:10px}
 /* paste-wallet card on the Lineup tab */
 .vown.big{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:18px;border:1px solid rgba(0,216,244,.3);background:linear-gradient(135deg,rgba(0,216,244,.08),rgba(255,56,119,.05));border-radius:18px}
 .vown.big label{grid-column:1/-1;font-size:17px;font-weight:750}
@@ -946,7 +966,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day, so pick by Motion Score on the Lineup tab.</p>
+      <details class="how"><summary>How this works</summary><p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day, so pick by Motion Score on the Lineup tab.</p></details>
     </article>
 </section>
 
@@ -972,7 +992,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div id="legend"></div>
     <div id="tv"></div>
     <div class="key" id="ikey"></div>
-    <p class="note" id="cnote"><span id="cmet">Rank #1 is at the top, so a rising line means climbing.</span> There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p>
+    <details class="how"><summary>How this works</summary><p class="note" id="cnote"><span id="cmet">Rank #1 is at the top, so a rising line means climbing.</span> There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p></details>
   </article>
 </section>
 
@@ -989,22 +1009,22 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     </form>
     <div class="vsum" id="vSum" hidden></div>
     <div id="vbest"></div>
-    <p class="note" id="vbNote"></p>
+    <details class="how"><summary>How this works</summary><p class="note" id="vbNote"></p></details>
   </article>
   <article class="panel" id="tiP" hidden>
-    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now, from every entered lineup.</p></div></div>
-    <div id="tiMe" class="ti-me"></div>
+    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button">Save image or video</button></div>
+    <div id="tiMe" class="pl-mes"></div>
+    <div id="tiLad" class="pl-g"></div>
     <p class="ti-warn" id="tiWarn"></p>
-    <div class="scroll"><table class="vt ti-t" id="tiTable"></table></div>
   </article>
   <article class="panel" id="anMeP" hidden>
-    <div class="head"><div><h2>Where your cards stand</h2><p class="sub">Your wallet against every wallet that holds Motion cards, read live from Fluent.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
+    <div class="head"><div><h2>Where your cards stand</h2><p class="sub">Your wallet against every wallet with Motion cards.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
     <div id="anMe"></div>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against the stars each creator costs. Under a 32-star cap, the creators high up and to the right give the most for their stars.</p></div></div>
+    <div class="head"><div><h2>Points per star</h2><p class="sub">Motion Score against star cost: top right gives the most per star.</p></div></div>
     <div id="vchart" class="vchart"></div>
-    <p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p>
+    <details class="how"><summary>How this works</summary><p class="note">Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p></details>
   </article>
 </section>
 
@@ -1014,7 +1034,7 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
       <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="now" class="on">Now</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
-    <p class="note" id="ctNote"></p>
+    <details class="how"><summary>How this works</summary><p class="note" id="ctNote"></p></details>
     </div>
     <div id="ctEvery" hidden>
     <div class="bar">
@@ -1025,14 +1045,14 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     </div>
     <div class="scroll matrix"><table id="matrix"></table></div>
     <div class="key"><span>Fell</span><span class="ramp" id="ramp"></span><span>Climbed</span></div>
-    <p class="note">One column per 4-hour update, newest first, in your local time. Cell color shows the move since the previous update. Switch to <b>Moves</b> to see the change itself. A dash means the creator wasn't on the leaderboard at that update. <b>New</b> lists creators who joined or came back in the last 24 hours. Use the pin next to a name to keep up to 3 creators at the top while you scroll.</p>
+    <details class="how"><summary>How this works</summary><p class="note">One column per 4-hour update, newest first, in your local time. Cell color shows the move since the previous update. Switch to <b>Moves</b> to see the change itself. A dash means the creator wasn't on the leaderboard at that update. <b>New</b> lists creators who joined or came back in the last 24 hours. Use the pin next to a name to keep up to 3 creators at the top while you scroll.</p></details>
     </div>
   </article>
 </section>
 
 <section id="v-players" role="tabpanel" hidden>
   <article class="panel">
-    <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, read live from Fluent.</p></div>
+    <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, from Fluent.</p></div>
       <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
     <div id="anKpi" class="an-kpi"></div>
     <div class="an-two">
@@ -1041,16 +1061,16 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     </div>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
+    <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Most-held creators, and top scorers few wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
     <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
-    <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
+    <details class="how"><summary>How this works</summary><p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p></details>
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
       <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Save top 3 image</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="entered" class="on">Entered lineup</button><button data-s="lineup">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
-    <p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, at most 32 stars, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p>
+    <details class="how"><summary>How this works</summary><p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, at most 32 stars, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p></details>
   </article>
 </section>
 
@@ -1630,7 +1650,7 @@ function creatorsTable(){
   $('ctable').classList.toggle('lite', !CMORE); $('ctable').classList.toggle('nomine', !hasMine() && !CMORE);
   $('cMore').textContent = CMORE ? 'Fewer columns' : 'More columns'; $('cMore').setAttribute('aria-pressed', CMORE);
   $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
-  $('ctSub').textContent = DATA.rows.length + ' creators on the board, from the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Select a row for the creator\'s chart.';
+  $('ctSub').textContent = DATA.rows.length + ' creators · ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update';
   $('ctNote').innerHTML = '<b>Score</b> is the Motion Score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
     '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; swingy creators tend to stay swingy, so they are the riskier picks. ' +
     '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing, which can cut the score sharply. ' +
@@ -2499,7 +2519,7 @@ function bestLineups(rows, play){
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
   vStick();
   const nOwn = mine.length;
-  $('vbSub').textContent = liveNote() + (own && !yours.length ? 'Your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ' on the board. A lineup needs 5 different creators within ' + STAR_CAP + ' stars, so this shows the best on the board. ' : '') + 'From the ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update. Save any lineup as an image to share.' + (own ? '' : ' Every card here counts as Common. Have Rare, Epic or Legendary cards? Paste your wallet below to see your own best lineup.');
+  $('vbSub').textContent = liveNote() + 'ranks ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + (own && !yours.length ? ' · your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ', not enough for 5' : own ? '' : ' · every card counted as Common');
   const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
     ? 'Built only from creators you hold a card of: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), following Motion\'s lineup rules: 5 different creators, at most ' + STAR_CAP + ' stars, and at most 3 Rare, 2 Epic and 1 Legendary card. When those limits stop you using your rarest card of a creator, a lower one you hold is used, or a different creator. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
@@ -2840,7 +2860,7 @@ function rwIntro(){
     '<ol class="rw-steps"><li><b class="n">1</b><div><b>See the board</b><span>at a past update. The date stays hidden until the round ends.</span></div></li>' +
     '<li><b class="n">2</b><div><b>Pick 5 within ' + STAR_CAP + ' stars</b><span>in ' + RW_SECS + ' seconds, like a Motion lineup. Stars run from 1 to 8, so you can\'t take everyone at the top.</span></div></li>' +
     '<li><b class="n">3</b><div><b>Watch the next 24 hours</b><span>race by. At every update #1 earns 1,000 points and lower ranks earn less. Your score is your picks\' average.</span></div></li></ol></div>' +
-    '<p class="note">Based on Motion\'s official rules: five different Creators, a star cap, #1 earns 1,000. Points are Motion\'s leaderboard score at each update, which covers the last 7 days, and the stars are Motion\'s own.</p>';
+    '<details class="how"><summary>How this works</summary><p class="note">Based on Motion\'s official rules: five different Creators, a star cap, #1 earns 1,000. Points are Motion\'s leaderboard score at each update, which covers the last 7 days, and the stars are Motion\'s own.</p></details>';
   $('rwDaily').onclick = () => rwStart(true);
   $('rwRand').onclick = () => rwStart(false);
 }
@@ -3454,7 +3474,7 @@ async function anOpen(force){
 function anRender(play){
   const A = AN; if (!A) return;
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', N = A.wallets.length, me = ANW ? A.byW[ANW.toLowerCase()] : null;
-  $('anSub').textContent = 'Read live from Fluent at block ' + nf(A.head) + ', ' + dayf(A.at) + ' ' + hhmm(A.at) + '. Cards still listed by Motion are left out.';
+  $('anSub').textContent = 'From Fluent at ' + dayf(A.at) + ' ' + hhmm(A.at) + ' · block ' + nf(A.head);
   let ki = 0; const K = (lab, v, fmt, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b data-cu="' + v + '" data-fmt="' + fmt + '">' + AN_FMT[fmt](v) + '</b><span>' + sub + '</span></div>';
   $('anKpi').innerHTML =
     K('Wallets with cards', N, 'int', 'hold at least one Motion card', true) +
@@ -3508,37 +3528,47 @@ function anMe(play){
 /* the current tournament: the end time most entered lineups carry, and its prize tiers */
 function curEnd(){ const ends = {}; for (const x of AN.wallets.concat(AN.noCards)) if (x.ent) ends[x.ent.end] = (ends[x.ent.end] || 0) + 1; return +Object.keys(ends).sort((a, b) => ends[b] - ends[a])[0]; }
 function curTiers(){ return AN ? TIERS[curEnd()] || null : null; }
-function tiersRender(){
-  const A = AN; if (!A) return;
-  const all = A.wallets.concat(A.noCards).filter(x => x.ent), mx = myX(), mine = mx && mx.ent ? mx : null;
-  const end = curEnd(), T = TIERS[end];
+/* the prize ladder, worked out once for the page and the share image: what each paid tier takes right now, and where your lineup lands */
+const TIER_COL = ['#ffc23d', '#c9d1e6', '#d0884e', '#00d8f4', '#a78bfa', '#7d8bb0'];
+const tierName = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1];
+function tiersData(){
+  if (!AN) return null;
+  const all = AN.wallets.concat(AN.noCards).filter(x => x.ent), mx = myX(), mine = mx && mx.ent ? mx : null;
+  const end = curEnd(), T = TIERS[end] || null;
   const others = all.filter(x => !mine || x.w !== mine.w).map(x => x.ent.v).sort((a, b) => b - a);
-  const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5, n = all.length;
-  $('tiSub').textContent = nf(n) + ' entered lineups, ranked by points at the current Motion Scores' + (LIVE ? ' (read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ')' : '') + '.';
-  $('tiWarn').innerHTML = '<b>Not a guarantee.</b> These are the lineups ahead of you right now. ' + (started ? 'Scores update every 4 hours until Friday, so the lines move all week.' : 'Scores update every 4 hours and restart from 0 when the tournament starts, so the lines move all week.') + (lk ? '' : ' Lineups can still change until the lock, Mon 7 AM ET.');
-  $('tiP').hidden = false;
-  if (!T){ $('tiTable').innerHTML = ''; $('tiMe').innerHTML = '<p class="sub">The Prize Table for this tournament isn\'t on the site yet.</p>'; return; }
-  const posOf = v => 1 + others.filter(o => o > v).length, tierOf = pos => T.find(t => pos >= t[0] && pos <= t[1]);
-  const myPos = mine ? posOf(mine.ent.v) : null, myT = myPos ? tierOf(myPos) : null;
   const cut = t => others.length >= t[1] ? others[t[1] - 1] : null;
-  $('tiTable').innerHTML = '<thead><tr><th class="c0"><span class="ti-l">Place and prize each</span><span class="ti-s">Place, prize</span></th><th><span class="ti-l">Points to beat now</span><span class="ti-s">To beat</span></th><th><span class="ti-l">Points per star needed<br><small>with all ' + STAR_CAP + ' stars</small></span><span class="ti-s">Per star<br><small>all ' + STAR_CAP + '★</small></span></th></tr></thead><tbody>' +
-    T.map(t => { const c = cut(t);
-      return '<tr' + (myT === t ? ' class="you"' : '') + '><td class="c0"><b>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</b><small><span>' + t[2] + ' USDnr</span> <span>+ ' + t[3] + ' BLEND</span></small></td>' +
-        '<td>' + (c == null ? '<span class="sub any">any entered lineup</span>' : '<b>' + nf(c) + '</b>') + '</td><td>' + (c == null ? '–' : '<b>' + Math.round(c / STAR_CAP) + '</b>') + '</td></tr>'; }).join('') + '</tbody>';
-  const tn = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1], pz = t => t[2] + ' USDnr + ' + t[3] + ' BLEND';
-  const card = (lab, v, st, cls, extra) => { const pos = posOf(v), t = tierOf(pos), i = t ? T.indexOf(t) : T.length, nt = i > 0 ? T[i - 1] : null, need = nt ? cut(nt) : null;
-    return '<div class="ti-m' + (cls ? ' ' + cls : '') + '"><span class="big">' + nf(v) + '</span><b>' + lab + '</b>, ★' + st + ', ' + Math.round(v / st) + ' per star used → <b>#' + pos + ' of ' + nf(others.length + 1) + '</b> right now' +
-      (t ? ', tier <b>' + tn(t) + '</b> (' + pz(t) + ').' : ', outside the paid places.') + (extra || '') +
-      (nt && need != null ? '<span class="nx">' + (t ? 'Next tier ' : 'The paid places ') + '<b>' + tn(nt) + '</b> needs more than ' + nf(need) + ': <b>+' + nf(Math.max(1, Math.ceil(need - v + 0.01))) + ' points</b>, about +' + Math.max(1, Math.ceil((need - v) / STAR_CAP)) + ' per star across all ' + STAR_CAP + '.</span>' : pos === 1 ? '<span class="nx">Top place right now.</span>' : '') + '</div>'; };
+  const posOf = v => 1 + others.filter(o => o > v).length, tierOf = pos => T ? T.find(t => pos >= t[0] && pos <= t[1]) || null : null;
+  const lineOf = (v, st, lab) => { const pos = posOf(v), t = tierOf(pos), i = t ? T.indexOf(t) : T ? T.length : 0, nt = T && i > 0 ? T[i - 1] : null, need = nt ? cut(nt) : null, floor = t ? cut(t) : null;
+    return {v, st, lab, pos, t, nt, need, gap: need != null ? Math.max(1, Math.ceil(need - v + 0.01)) : null, prog: need != null ? Math.max(0, Math.min(1, (v - (floor != null && floor < v ? floor : 0)) / Math.max(1, need - (floor != null && floor < v ? floor : 0)))) : 1}; };
+  const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5;
+  const me = [];
+  if (mx){
+    if (mine) me.push(lineOf(mine.ent.v, mine.ent.stars, lk ? 'My locked lineup' : 'My entered lineup'));
+    if (mx.lineup && !(mine && Math.abs(mx.lineup - mine.ent.v) < 0.5)) me.push(lineOf(mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), 'My best possible lineup'));
+  }
+  return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end};
+}
+function tiersRender(){
+  const D = tiersData(); if (!D) return;
+  $('tiSub').textContent = nf(D.n) + ' entered lineups · current Motion Scores' + (LIVE ? ' · live ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '');
+  $('tiWarn').innerHTML = '<b>Not a guarantee.</b> ' + (D.started ? 'Lines move every 4 hours until Friday.' : 'Scores restart from 0 at the start and move every 4 hours.') + (D.lk ? '' : ' Lineups can change until the lock.');
+  $('tiP').hidden = false; $('tiSave').disabled = !D.T;
+  if (!D.T){ $('tiLad').innerHTML = ''; $('tiMe').innerHTML = '<p class="sub" style="margin:0">The Prize Table for this tournament isn\'t on the site yet.</p>'; return; }
+  const myT = D.me.length ? D.me[0].t : null;
+  $('tiLad').innerHTML = D.T.map((t, i) => { const c = D.cut(t), places = t[1] - t[0] + 1, you = myT === t;
+    return '<div class="pl-c' + (i < 3 ? ' pod' : '') + (you ? ' you' : '') + '" style="--tc:' + TIER_COL[i] + ';--i:' + i + '">' +
+      '<div class="pl-h"><span class="pl-n">' + tierName(t) + '</span><span class="pl-p">' + (places > 1 ? places + ' places' : i === 0 ? 'winner' : 'podium') + '</span>' + (you ? '<span class="pl-you">you #' + D.me[0].pos + '</span>' : '') + '</div>' +
+      '<div class="pl-z"><b>' + t[2] + '</b><small>USDnr' + (places > 1 ? ' each' : '') + '</small></div><div class="pl-bl">+ ' + t[3] + ' BLEND</div>' +
+      '<div class="pl-f"><div><small>Points to beat</small><b>' + (c == null ? 'any' : nf(c)) + '</b></div><div><small>Per star, all ' + STAR_CAP + '</small><b>' + (c == null ? '–' : Math.round(c / STAR_CAP)) + '</b></div></div></div>'; }).join('');
   let h = '';
   if (!myW()) h = '<p class="sub" style="margin:0">Add your wallet above to see where your lineup lands.</p>';
-  else if (!mx) h = '<p class="sub">No Motion cards or lineup found for your wallet.</p>';
-  else {
-    if (mine) h += card((lk ? 'your locked lineup' : 'your entered lineup'), mine.ent.v, mine.ent.stars, '');
-    if (mx.lineup && !(mine && Math.abs(mx.lineup - mine.ent.v) < 0.5)) h += card('your best possible lineup', mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), 'best');
-    else if (mine && mx.lineup) h += '<p class="sub" style="margin:0">Your entered lineup is also the best your cards can make right now.</p>';
-    if (!mine && !mx.lineup) h = '<p class="sub">Your wallet has no lineup entered and not enough cards for five creators.</p>';
-  }
+  else if (!D.mx) h = '<p class="sub" style="margin:0">No Motion cards or lineup found for your wallet.</p>';
+  else if (!D.me.length) h = '<p class="sub" style="margin:0">Your wallet has no lineup entered and not enough cards for five creators.</p>';
+  else h = D.me.map((L, k) => '<div class="pl-me' + (k ? ' best' : '') + '" style="--tc:' + (L.t ? TIER_COL[D.T.indexOf(L.t)] : '#7d8bb0') + '">' +
+      '<div class="pl-mv"><small>' + L.lab + '</small><b>' + nf(L.v) + '</b><span>★' + L.st + ' · ' + Math.round(L.v / L.st) + ' per star</span></div>' +
+      '<div class="pl-mt"><span class="pl-pos">#' + L.pos + '<small> of ' + nf(D.others.length + 1) + '</small></span><span class="pl-tier">' + (L.t ? tierName(L.t) + ' · ' + L.t[2] + ' USDnr' : 'outside the paid places') + '</span></div>' +
+      '<div class="pl-mg">' + (L.nt && L.need != null ? '<div class="pl-bar"><i style="--w:' + (L.prog * 100).toFixed(1) + '%"></i></div><span><b>+' + nf(L.gap) + '</b> to ' + (L.t ? '' : 'reach ') + tierName(L.nt) + ' · about +' + Math.max(1, Math.ceil(L.gap / STAR_CAP)) + ' per star</span>' : L.pos === 1 ? '<span><b>Top place</b> right now</span>' : '') + '</div></div>').join('') +
+    (D.mine && D.mx.lineup && Math.abs(D.mx.lineup - D.mine.ent.v) < 0.5 ? '<p class="sub" style="margin:2px 0 0">Your entered lineup is also the best your cards can make right now.</p>' : '');
   $('tiMe').innerHTML = h;
 }
 /* only where the entered lineup beats the best one its cards can make today: a small tag on that best, with the reason */
@@ -3572,8 +3602,8 @@ function anTable(){
   $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px');
   const nE = pool.filter(x => x.ent).length;
   $('anTSub').textContent = ANSORT === 'entered'
-    ? (ANALL ? 'All ' + nf(L.length) + ' wallets, the ' + nf(nE) + ' entered lineups first' : 'The top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups') + ', by points at the current Motion Scores' + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.'
-    : (ANALL ? 'All ' + nf(L.length) + ' wallets' : 'The top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets') + ' by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT] + (mi >= top ? ', plus your wallet' : '') + '. Select a row to see its cards.';
+    ? (ANALL ? 'All ' + nf(L.length) + ' wallets, entered lineups first' : 'Top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups') + ', at current Motion Scores'
+    : (ANALL ? 'All ' + nf(L.length) + ' wallets' : 'Top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets') + ' by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT];
   $('anAll').hidden = L.length <= 20; $('anAll').textContent = ANALL ? 'Show the top 20' : 'Show all ' + nf(L.length) + ' wallets';
 }
 /* one wallet opened: its entered lineup card by card, and every card it holds */
@@ -3609,6 +3639,7 @@ $('anTable').addEventListener('click', e => { const ig = e.target.closest('[data
 $('anTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
 $('anRe').onclick = () => anOpen(true);
 $('anSaveM').onclick = () => igOpen('market');
+$('tiSave').onclick = () => igOpen('tiers');
 $('anSaveT').onclick = () => igOpen('top3');
 document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { document.querySelectorAll('#anSort button').forEach(x => x.classList.toggle('on', x === b)); ANSORT = b.dataset.s; if (AN) anTable(); });
 $('anSaveC').onclick = () => igOpen('crowd');
@@ -3629,7 +3660,7 @@ function applyLive(){
     r.cheap = !r.young && r.stars <= 4; r.pps = r.score != null && r.stars ? r.score / r.stars : null;
   }
 }
-function liveNote(){ return LIVE ? 'Stars and Motion Scores read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + '. ' : ''; }
+function liveNote(){ return LIVE ? 'Live stars ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ' · ' : ''; }
 function liveLabel(busy){
   const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
   b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh'; b.setAttribute('aria-label', busy ? 'Refreshing' : 'Refresh stars, scores and cards');
@@ -4064,7 +4095,57 @@ function igCrowd(g, t){
   col({x: PAD + hw + 24, y: 250, w: hw, h: 560}, 'Top ' + AN_GAPTOP + ' scores, fewest holders', 'scoring well, still rare in wallets', C.gap, (it, w) => nf(it.w * w), it => it.w / mxG, PINK, .5);
   g.textBaseline = 'alphabetic'; igFoot(g);
 }
-const IG_KINDS = {market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
+/* the prize ladder: six tier cards, and my lineup's place beside them when asked for */
+let IGME = true;
+function igTiers(g, t){
+  const D = tiersData(); if (!D || !D.T) return;
+  const withMe = IGME && D.me.length, L = withMe ? D.me[0] : null;
+  igHead(g, 'Motion prize tiers right now', 'points to beat for each paid place, ' + nf(D.n) + ' lineups entered');
+  const gx = PAD, gy = 238, gw = withMe ? 1040 : CW - PAD * 2, gap = 18, cw = (gw - gap * 2) / 3, ch = 268;
+  D.T.forEach((tr, i) => {
+    const x = gx + (i % 3) * (cw + gap), y = gy + Math.floor(i / 3) * (ch + gap), col = TIER_COL[i], q = igW(t, .1 + i * .1, .5), cnt = igW(t, .35 + i * .1, 1.1);
+    const c = D.cut(tr), places = tr[1] - tr[0] + 1, you = L && L.t === tr;
+    g.save(); g.globalAlpha = q; g.translate(0, (1 - q) * 22);
+    rr(g, x, y, cw, ch, 22); const grd = g.createLinearGradient(0, y, 0, y + ch); grd.addColorStop(0, col + (i < 3 ? '38' : '24')); grd.addColorStop(.6, 'rgba(11,16,41,.92)'); g.fillStyle = 'rgba(11,16,41,.92)'; g.fill(); g.fillStyle = grd; g.fill();
+    g.strokeStyle = you ? col : col + '55'; g.lineWidth = you ? 3 : 1.5; g.stroke();
+    g.save(); rr(g, x, y, cw, ch, 22); g.clip(); g.fillStyle = col; g.fillRect(x, y, cw, 6); g.restore();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    fnt(g, 850, 34, null, 'expanded'); g.fillStyle = col; g.fillText(tierName(tr), x + 26, y + 60); const nw = g.measureText(tierName(tr)).width;
+    if (!you){ fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(places > 1 ? places + ' places' : i === 0 ? 'winner' : 'podium', x + 38 + nw, y + 58); }
+    if (you){ const tx = 'ME #' + L.pos; fnt(g, 850, 16); const tw = g.measureText(tx).width + 24; rr(g, x + cw - 24 - tw, y + 36, tw, 30, 15); g.fillStyle = col; g.fill(); g.fillStyle = INK; g.textAlign = 'center'; g.fillText(tx, x + cw - 24 - tw / 2, y + 57); g.textAlign = 'left'; }
+    fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(tr[2], x + 26, y + 116); const pw = g.measureText(tr[2]).width;
+    fnt(g, 700, 16); g.fillStyle = FOG; g.fillText('USDnr' + (places > 1 ? ' each' : ''), x + 34 + pw, y + 116);
+    fnt(g, 800, 20, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText('+ ' + tr[3] + ' BLEND', x + 26, y + 150);
+    g.strokeStyle = 'rgba(38,48,94,.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 26, y + 176.5); g.lineTo(x + cw - 26, y + 176.5); g.stroke();
+    fnt(g, 600, 15); g.fillStyle = FOG; g.fillText('Points to beat', x + 26, y + 206); g.fillText('Per star, all ' + STAR_CAP, x + cw / 2 + 6, y + 206);
+    fnt(g, 850, 32, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(c == null ? 'any' : nf(c * cnt), x + 26, y + 246); g.fillText(c == null ? '–' : String(Math.round(c / STAR_CAP * cnt)), x + cw / 2 + 6, y + 246);
+    g.restore();
+  });
+  if (withMe){
+    const px = gx + gw + 24, pw = CW - PAD - px, py = gy, ph = ch * 2 + gap, col = L.t ? TIER_COL[D.T.indexOf(L.t)] : '#7d8bb0', q = igW(t, .75, .6), cnt = igW(t, .9, 1.1);
+    g.save(); g.globalAlpha = q; g.translate((1 - q) * 30, 0);
+    rr(g, px, py, pw, ph, 22); g.fillStyle = 'rgba(11,16,41,.92)'; g.fill(); const rg = g.createRadialGradient(px, py, 10, px, py, 520); rg.addColorStop(0, col + '33'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fill(); g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    fnt(g, 700, 20); g.fillStyle = FOG; g.fillText(L.lab, px + 30, py + 54);
+    fnt(g, 850, 76, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(L.v * cnt), px + 28, py + 136);
+    fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('points, ★' + L.st + ', ' + Math.round(L.v / L.st) + ' per star', px + 30, py + 170);
+    fnt(g, 850, 64, null, 'expanded'); g.fillStyle = col; g.fillText('#' + L.pos, px + 28, py + 262); const ww = g.measureText('#' + L.pos).width;
+    fnt(g, 600, 20); g.fillStyle = FOG; g.fillText('of ' + nf(D.others.length + 1) + ' right now', px + 40 + ww, py + 258);
+    if (L.t){ const tx = tierName(L.t) + ' · ' + L.t[2] + ' USDnr'; fnt(g, 800, 18); const tw = g.measureText(tx).width + 28; rr(g, px + 30, py + 288, tw, 36, 18); g.fillStyle = col; g.fill(); g.fillStyle = INK; g.fillText(tx, px + 44, py + 312); }
+    else { fnt(g, 700, 18); g.fillStyle = FOG; g.fillText('outside the paid places', px + 30, py + 312); }
+    if (L.nt && L.need != null){
+      fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('to ' + tierName(L.nt), px + 30, py + 404);
+      fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = '#ffc23d'; g.fillText('+' + nf(L.gap), px + 30, py + 452);
+      fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('points, about +' + Math.max(1, Math.ceil(L.gap / STAR_CAP)) + ' per star', px + 30, py + 480);
+      igBar(g, px + 30, py + 500, pw - 60, 14, L.prog * igW(t, 1, 1.2), col);
+    } else if (L.pos === 1){ fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = '#ffc23d'; g.fillText('Top place', px + 30, py + 452); }
+    g.restore();
+  }
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 16); g.fillStyle = '#ffc23d';
+  g.fillText('Not a guarantee: ' + (D.started ? 'lines move every 4 hours until Friday.' : 'scores restart from 0 at the start and move every 4 hours.'), PAD, gy + ch * 2 + gap + 44);
+  igFoot(g);
+}
+const IG_KINDS = {tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
 function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
 async function igOpen(kind, w){
   if (!AN) return;
@@ -4072,7 +4153,9 @@ async function igOpen(kind, w){
   if (kind === 'lineup'){ const x = AN.byW[w]; if (!x || !(x.ent || x.picks.length === SIM_PICKS)) return; }
   await cardFonts();
   IG = {kind, w, t0: performance.now(), raf: 0};
-  $('igWw').hidden = kind !== 'wallet'; $('igWallet').checked = IGWALLET; $('igM').textContent = '';
+  const tierMe = kind === 'tiers' && (tiersData() || {me: []}).me.length;
+  $('igWw').hidden = !(kind === 'wallet' || tierMe); $('igWallet').checked = kind === 'tiers' ? IGME : IGWALLET; $('igM').textContent = '';
+  $('igWw').lastChild.textContent = kind === 'tiers' ? ' Include my lineup' : ' Show my wallet';
   $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
   $('ig').showModal(); igLoop();
 }
@@ -4082,13 +4165,13 @@ function igLoop(){
   igPaint($('igC'), 1, Math.min(t, IG_DUR));
   if (t < IG_DUR) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ return 'motion-radar-' + IG.kind + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
+function igName(ext){ return 'motion-radar-' + IG.kind + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
 $('igX').onclick = () => $('ig').close();
 $('ig').addEventListener('click', e => { if (e.target === $('ig')) $('ig').close(); });
 $('ig').addEventListener('close', () => { if (IG) cancelAnimationFrame(IG.raf); });
-$('igWallet').onchange = e => { IGWALLET = e.target.checked; if (IG){ cancelAnimationFrame(IG.raf); igPaint($('igC'), 1, IG_DUR); } };
+$('igWallet').onchange = e => { if (IG && IG.kind === 'tiers') IGME = e.target.checked; else IGWALLET = e.target.checked; if (IG){ cancelAnimationFrame(IG.raf); igPaint($('igC'), 1, IG_DUR); } };
 $('igP').onclick = async () => {
   if (!IG) return;
   const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS; igPaint(c, CS, IG_DUR);
