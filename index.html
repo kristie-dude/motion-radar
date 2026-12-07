@@ -1060,10 +1060,14 @@ details.how .note{margin-top:10px}
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2>Creators</h2><p class="sub" id="ctSub"></p></div>
-      <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="now" class="on">Now</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
+      <div class="tools"><div class="seg sm" id="cview" aria-label="Creators view"><button data-c="tour" hidden>Tournament</button><button data-c="now" class="on">7-day</button><button data-c="every">Every update</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="ctNote"></p></details>
+    </div>
+    <div id="ctTour" hidden>
+    <div class="scroll cts"><table class="vt ct tt" id="ttable"></table></div>
+    <details class="how"><summary>How this works</summary><p class="note" id="ttNote"></p></details>
     </div>
     <div id="ctEvery" hidden>
     <div class="bar">
@@ -1678,7 +1682,7 @@ function crExtra(r){
 const CCOLS = [['rank', '#'], ['name', 'Creator'], ['score', 'Score'], ['yp', 'Your pts'], ['stars', 'Stars'], ['pps', 'Per star'], ['d24', '24h'], ['swing', 'Steadiness'], ['cov', 'Platforms'], ['picks', 'In lineups'], ['hold', 'Holders'], ['mine', 'Your card'], ['trend', 'Last 3 days']];
 function creatorsTable(){
   if (!DATA) return;
-  const rows = DATA.rows, n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('cq').value || '').trim().toLowerCase();
+  const rows = DATA.rows.map(r => r.score7 !== undefined ? Object.assign({}, r, {score: r.score7, pps: r.score7 != null && r.stars ? r.score7 / r.stars : null}) : r), n = CHN && CHN.lineups ? CHN.lineups.n : 0, q = ($('cq').value || '').trim().toLowerCase();
   const X = new Map(rows.map(r => [r.id, crExtra(r)]));
   const sw = rows.map(r => X.get(r.id).swing).filter(v => v != null).sort((a, b) => a - b), cut1 = sw[Math.floor(sw.length / 3)], cut2 = sw[Math.floor(sw.length * 2 / 3)];
   const steady = v => v == null ? null : v <= cut1 ? 0 : v <= cut2 ? 1 : 2;
@@ -1704,7 +1708,7 @@ function creatorsTable(){
   $('ctable').classList.toggle('lite', !CMORE); $('ctable').classList.toggle('nomine', !hasMine() && !CMORE);
   $('cMore').textContent = CMORE ? 'Fewer columns' : 'More columns'; $('cMore').setAttribute('aria-pressed', CMORE);
   $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
-  $('ctSub').textContent = DATA.rows.length + ' creators · ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update';
+  $('ctSub').textContent = 'Motion\'s 7-day leaderboard · ' + DATA.rows.length + ' creators · ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update';
   $('ctNote').innerHTML = '<b>Score</b> is the Motion Score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
     '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; swingy creators tend to stay swingy, so they are the riskier picks. ' +
     '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing, which can cut the score sharply. ' +
@@ -1797,13 +1801,42 @@ function matrix(){
 }
 $('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
 
-let CVIEW = 'now';
+let CVIEW = 'now', CPICKED = false;
 function creatorsView(){
+  const tb = document.querySelector('#cview [data-c="tour"]'); tb.hidden = !TSC; tb.textContent = TSC ? TSC.name : 'Tournament';
+  if (!TSC && CVIEW === 'tour') CVIEW = 'now';
+  if (TSC && !CPICKED) CVIEW = 'tour';   // while a tournament runs, its creator leaderboard comes first, as in the game
   document.querySelectorAll('#cview button').forEach(b => b.classList.toggle('on', b.dataset.c === CVIEW));
-  $('ctNow').hidden = CVIEW !== 'now'; $('ctEvery').hidden = CVIEW !== 'every'; $('cMore').hidden = CVIEW !== 'now';
-  if (CVIEW === 'now') creatorsTable(); else { HQ = $('cq').value; matrix(); }
+  $('ctTour').hidden = CVIEW !== 'tour'; $('ctNow').hidden = CVIEW !== 'now'; $('ctEvery').hidden = CVIEW !== 'every'; $('cMore').hidden = CVIEW !== 'now';
+  if (CVIEW === 'tour') tourTable(); else if (CVIEW === 'now') creatorsTable(); else { HQ = $('cq').value; matrix(); }
 }
-document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; creatorsView(); });
+document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; CPICKED = true; creatorsView(); });
+/* the tournament's own creator leaderboard: Motion's tournament scores, every creator from 0 at the start */
+function tourTable(){
+  if (!TSC || !DATA) return;
+  const q = ($('cq').value || '').trim().toLowerCase(), byId = new Map(DATA.rows.map(r => [r.id, r])), n = CHN && CHN.lineups ? CHN.lineups.n : 0;
+  const nm = r => DATA.names[r.talentId] || (typeof r.talentName === 'string' ? r.talentName : 'Unknown creator');
+  const all = TSC.rows.slice().sort((a, b) => (numOr(a.rank) || 999) - (numOr(b.rank) || 999));
+  const L = all.filter(r => !q || nm(r).toLowerCase().includes(q));
+  const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
+  const pl = v => numOr(v) == null ? '<span class="na">–</span>' : nf(numOr(v));
+  const maxPick = Math.max(1, ...all.map(r => chPicks(r.talentId) || 0));
+  $('ttable').innerHTML = '<thead><tr><th>#</th><th>Move</th><th class="c0">Creator</th><th>Score</th><th>Stars</th><th>Per star</th><th>Your pts</th><th>X</th><th>Instagram</th><th>TikTok</th><th>YouTube</th><th>In lineups</th><th>7-day rank</th></tr></thead><tbody>' +
+    L.map(r => { const d = byId.get(r.talentId), sc = numOr(r.talentBaseScore), st = d ? d.stars : null, pk = chPicks(r.talentId), j = MINE[r.talentId];
+      return '<tr data-open="' + r.talentId + '" tabindex="0"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
+        '<td><b>' + pl(sc) + '</b></td><td>' + (st ? '<span class="tc-st">★' + st + '</span>' : '<span class="na">–</span>') + '</td><td>' + (sc != null && st ? nf(sc / st) : '<span class="na">–</span>') + '</td>' +
+        '<td>' + (j == null || sc == null ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[j] + '">' + nf(sc * RARITY[j][1]) + '</b><small class="ypm">×' + RARITY[j][1] + '</small>') + '</td>' +
+        '<td>' + pl(r.xScore) + '</td><td>' + pl(r.instagramScore) + '</td><td>' + pl(r.tiktokScore) + '</td><td>' + pl(r.youtubeScore) + '</td>' +
+        '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
+        '<td>' + (d ? '#' + d.rank : '<span class="na">–</span>') + '</td></tr>'; }).join('') +
+    (L.length ? '' : '<tr><td colspan="13" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
+  $('ctSub').textContent = TSC.name + ' creator leaderboard · ' + all.length + ' creators · ' + dayf(TSC.at) + ', ' + hhmm(TSC.at) + ' update' + (TSC.prov ? ' · provisional' : '');
+  $('ttNote').innerHTML = '<b>Score</b> is Motion\'s tournament score: every creator started from 0 when ' + esc(TSC.name) + ' began, and only posts from the tournament count. It is the score your lineup earns, times each card\'s boost. ' +
+    '<b>X, Instagram, TikTok, YouTube</b> are the parts of the score from each platform, as Motion reports them. <b>Move</b> is the change in place since Motion\'s previous update. ' +
+    '<b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison: the two lists rank creators very differently. The site saves these scores about 15 minutes after each Motion update.';
+}
+$('ttable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+$('ttable').onmouseleave = hideTip;
 /* ---------- charts view ---------- */
 let SEL = [], TV = null, MAIN = [], LASTSEL = '';
 const IND = {trend: false, jumps: false};
@@ -2596,7 +2629,7 @@ function bestCard(L){
     fnt(g, 600, 22); g.fillStyle = '#e0a92e'; g.fillText('★'.repeat(p.stars), x + tw / 2, top + 210);
     fnt(g, 750, 17); g.fillStyle = RCOL[p.bi]; g.fillText(RARITY[p.bi][0] + ' ' + RARITY[p.bi][1] + '×', x + tw / 2, top + 240);
     fnt(g, 850, 58, null, 'semi-expanded'); g.fillStyle = SCORE_COL; g.fillText(nf(p.pts), x + tw / 2, top + 304);
-    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(fit(g, L.mine ? 'Motion Score ' + nf(p.score) + ' × ' + RARITY[p.bi][1] : 'Motion Score, #' + p.rank + ' on the board', tw - 24), x + tw / 2, top + 330);
+    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(fit(g, L.mine ? 'Motion Score ' + nf(p.score) + ' × ' + RARITY[p.bi][1] : (TSC ? 'Tournament score, #' + (TSC.rk.get(p.id) || p.rank) : 'Motion Score, #' + p.rank + ' on the board'), tw - 24), x + tw / 2, top + 330);
     const bw = tw - 64; rr(g, x + 32, top + 352, bw, 8, 4); g.fillStyle = '#1c2550'; g.fill();
     rr(g, x + 32, top + 352, Math.max(8, bw * Math.min(1, p.pts / (L.mine ? 2500 : 1000))), 8, 4); g.fillStyle = col; g.fill();
   });
@@ -3551,7 +3584,7 @@ function anRender(play){
 function anCrowdUI(){
   const C = anCrowd(AN), mx = Math.max(1, ...C.held.map(x => x.w), ...C.gap.map(x => x.w));
   const row = (x, i) => '<div class="an-cr-r" data-open="' + x.r.id + '" role="button" tabindex="0" style="--j:' + i + '">' + avatar(x.r.name, 30) +
-    '<div><b>' + esc(x.r.name) + '</b><small><span class="tc-st">★' + x.r.stars + '</span> Motion Score ' + nf(x.r.score) + ', rank #' + x.r.rank + '</small></div>' +
+    '<div><b>' + esc(x.r.name) + '</b><small><span class="tc-st">★' + x.r.stars + '</span> ' + scW() + ' ' + nf(x.r.score) + ', rank #' + trank(x.r) + '</small></div>' +
     '<em><i style="--w:' + (x.w / mx * 100).toFixed(1) + '%"></i></em><span><b data-cu="' + x.w + '">' + nf(x.w) + '</b><small>' + (x.w === 1 ? 'wallet' : 'wallets') + '</small></span></div>';
   $('anHeld').innerHTML = C.held.map(row).join('');
   $('anGapL').innerHTML = C.gap.map(row).join(''); $('anGapL').classList.add('gap');
@@ -3728,19 +3761,21 @@ async function tourScores(force){
     const at = Date.parse(s.asOf || s.at); if (TSC && TSC.at === at && TSC.tid === t.tournamentId) return;
     const m = new Map(); for (const r of s.talents){ const v = r ? numOr(r.talentBaseScore ?? r.score) : null; if (r && isId(r.talentId) && v != null) m.set(r.talentId, v); }
     if (!m.size) return;
-    TSC = {at, tid: t.tournamentId, name: tourName(t), m, prov: s.talentStatus === 'provisional'};
+    TSC = {at, tid: t.tournamentId, name: tourName(t), m, rk: new Map(s.talents.filter(r => r && isId(r.talentId) && numOr(r.rank) != null).map(r => [r.talentId, numOr(r.rank)])), rows: s.talents.filter(r => r && isId(r.talentId)), prov: s.talentStatus === 'provisional'};
     rescore();
   } catch(e) {}
 }
 function applyTour(){
   if (!TSC || !DATA) return;
-  for (const r of DATA.rows){ const v = TSC.m.get(r.id); r.score = v == null ? 0 : v; r.pps = r.stars ? r.score / r.stars : null; }
+  for (const r of DATA.rows){ const v = TSC.m.get(r.id); r.score7 = r.score; r.score = v == null ? 0 : v; r.pps = r.stars ? r.score / r.stars : null; }
 }
 function rescore(){
   if (!DATA) return;
   render();
   try { if (ANRAW){ AN = anCompute(ANRAW); syncMine(); if (DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(false); if (VIEW === 'tour') tourRender(); } } catch(e) {}
 }
+/* while a tournament runs, a creator's score and place are the tournament's own */
+const scW = () => TSC ? 'Tournament score' : 'Motion Score', trank = r => TSC && TSC.rk.has(r.id) ? TSC.rk.get(r.id) : r.rank;
 const scoreWord = () => TSC ? TSC.name + ' scores at ' + hhmm(TSC.at) : 'current Motion Scores';
 (function tscWake(){ if (!DATA) return setTimeout(tscWake, 700); tourScores(false); })();
 setInterval(() => { if (!document.hidden) tourScores(true); }, 5 * 60e3);
@@ -4167,7 +4202,7 @@ function igCrowd(g, t){
       if (i){ g.strokeStyle = '#151d42'; g.lineWidth = 1; g.beginPath(); g.moveTo(P.x + 32, y + .5); g.lineTo(P.x + P.w - 32, y + .5); g.stroke(); }
       cardAvatar(g, it.r.name, P.x + 60, cy, 26);
       g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 700, 23); g.fillStyle = TXT; g.fillText(fit(g, it.r.name, 250), P.x + 108, cy - 13);
-      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('★' + it.r.stars + '   Motion Score ' + nf(it.r.score) + ', rank #' + it.r.rank, P.x + 108, cy + 15);
+      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('★' + it.r.stars + '   ' + scW() + ' ' + nf(it.r.score) + ', rank #' + trank(it.r), P.x + 108, cy + 15);
       igBar(g, P.x + 400, cy - 7, P.w - 400 - 150, 14, barFn(it) * w, colr);
       g.textAlign = 'right'; fnt(g, 850, 28, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(valFn(it, w), P.x + P.w - 32, cy - 6);
       fnt(g, 500, 14); g.fillStyle = FOG; g.fillText(it.w === 1 ? 'wallet' : 'wallets', P.x + P.w - 32, cy + 18);
