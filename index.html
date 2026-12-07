@@ -1112,6 +1112,7 @@ details.how .note{margin-top:10px}
     <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt tv-t" id="tvTable"></table></div>
+    <div class="an-more"><button class="btn sm" id="tvAll" type="button" hidden>Show all lineups</button></div>
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
   </article>
   <article class="panel">
@@ -4233,7 +4234,7 @@ const IG_KINDS = {tiers: [igTiers, 'Motion prize tiers right now'], market: [igM
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
    scored at each saved leaderboard update since the start. */
-const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}};
+const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false};
 const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
 const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
 async function tourLoad(){
@@ -4319,7 +4320,7 @@ function tourRender(){
   $('tvRaceL').title = $('tvRaceC').title = fr.length < 2 ? 'Needs at least 2 updates' : '';
   $('tvNote').innerHTML = F.src === 'official' ? 'Standings are Motion\'s own, saved by the site at every update since the start.' : 'Motion hasn\'t published tournament scores yet, so these standings are an <b>estimate</b>: every entered lineup read from Fluent, scored with the public leaderboard\'s Motion Scores at each update since the start. Motion\'s own standings replace them as soon as they appear.';
   $('tvStSub').textContent = !last ? (now < start ? 'Scores start after ' + dayf(start) + ', ' + hhmm(start) + '.' : 'Waiting for the first update.') : (F.src === 'official' ? 'Motion\'s standings' : 'Estimate') + ' · ' + dayf(last.t) + ', ' + hhmm(last.t) + ' · ' + nf(last.L.length) + ' lineups';
-  if (!last){ $('tvTable').innerHTML = ''; $('tvMovers').innerHTML = ''; $('tvBump').innerHTML = '<div class="blank">The chart fills in after the first two updates.</div>'; return; }
+  if (!last){ $('tvAll').hidden = true; $('tvTable').innerHTML = ''; $('tvMovers').innerHTML = ''; $('tvBump').innerHTML = '<div class="blank">The chart fills in after the first two updates.</div>'; return; }
   const R = tourRank(last.L), P = prev ? tourRank(prev.L) : null, me = myW();
   const rows = last.L.slice().sort((a, b) => b.v - a.v);
   const mvOf = w => P && P.has(w) ? P.get(w) - R.get(w) : null;
@@ -4328,7 +4329,8 @@ function tourRender(){
   const row = x => { const pos = R.get(x.w), d = mvOf(x.w), E = tourPicks(x, Cm);
     return '<tr' + (x.w === me ? ' class="you"' : '') + '><td class="rkc">' + pos + '</td><td>' + (d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>') + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td><td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td><b>' + nf(x.v) + '</b></td></tr>'; };
   const mi = rows.findIndex(x => x.w === me);
-  $('tvTable').innerHTML = '<thead><tr><th>#</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Points</th></tr></thead><tbody>' + rows.slice(0, 25).map(row).join('') + (mi >= 25 ? '<tr class="gap"><td colspan="5">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
+  $('tvTable').innerHTML = '<thead><tr><th>#</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Points</th></tr></thead><tbody>' + rows.slice(0, TOUR.all ? rows.length : 25).map(row).join('') + (!TOUR.all && mi >= 25 ? '<tr class="gap"><td colspan="5">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
+  $('tvAll').hidden = rows.length <= 25; $('tvAll').textContent = TOUR.all ? 'Show the top 25' : 'Show all ' + nf(rows.length) + ' lineups';
   if (P){
     const mv = rows.map(x => ({w: x.w, d: mvOf(x.w)})).filter(x => x.d);
     const up = mv.slice().sort((a, b) => b.d - a.d).slice(0, 3).filter(x => x.d > 0), dn = mv.slice().sort((a, b) => a.d - b.d).slice(0, 3).filter(x => x.d < 0);
@@ -4356,6 +4358,7 @@ function tourBump(fr, ws, me){
   });
   return s + '</svg>';
 }
+$('tvAll').onclick = () => { TOUR.all = !TOUR.all; tourRender(); };
 $('tvPick').onchange = async e => { TOUR.sel = e.target.value; await tourDoc(TOUR.sel); tourRender(); };
 setInterval(() => { if (VIEW === 'tour' && !document.hidden) tourRender(); }, 60e3);
 /* the race videos: bars that overtake each other from update to update, like the leaderboard race videos */
