@@ -1128,9 +1128,9 @@ details.how .note{margin-top:10px}
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div></div></div>
+    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button><button data-k="M">My lineup</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div></div></div>
     <div id="tvBump" class="tv-bump"></div>
-    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Your lineup (or, under Creators, the creators in your lineup) is drawn in cyan. Hover a line for its values.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Under Lineups and Creators, yours are drawn in cyan. <b>My lineup</b> shows only your five creators, each in its own colour: under Points, what each one has earned for your lineup (its tournament score times your card's boost, so the five add up to your lineup's score); under Place, its place among all creators. Hover a line for its values.</p></details>
   </article>
 </section>
 
@@ -4425,18 +4425,27 @@ function tourChart(){
   const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel), el = $('tvBump'); if (!t || !el) return;
   document.querySelectorAll('#tvChK button').forEach(b => b.classList.toggle('on', b.dataset.k === TOUR.ck));
   document.querySelectorAll('#tvChM button').forEach(b => b.classList.toggle('on', b.dataset.m === TOUR.cm));
-  const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}), lin = TOUR.ck === 'L', pts = TOUR.cm === 'pts', me = myW(), start = Date.parse(t.startsAt);
+  const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}), lin = TOUR.ck === 'L', my = TOUR.ck === 'M', pts = TOUR.cm === 'pts', me = myW(), start = Date.parse(t.startsAt);
+  // My lineup: the five creators in your entered lineup, each with the points it earns you (tournament score × the card's boost)
+  let myP = null;
+  if (my){
+    const lf = F.frames[F.frames.length - 1], xr = lf && me ? lf.L.find(x => x.w === me) : null;
+    myP = xr ? tourPicks(xr, new Map(lf.C.map(q => [q.id, q.v]))) : me && AN && AN.byW[me] && AN.byW[me].ent ? AN.byW[me].ent.picks : null;
+    if (!myP){ $('tvChSub').textContent = 'The five creators in your lineup'; el.innerHTML = '<div class="blank">' + (me ? 'This wallet has no lineup in this tournament.' : 'Add your wallet (top right) to see the creators in your lineup.') + '</div>'; return; }
+  }
+  const boost = new Map(myP ? myP.map(p => [p.id, RARITY[p.j][1]]) : []), rarOf = new Map(myP ? myP.map(p => [p.id, p.j]) : []);
   let fr = F.frames.map(f => ({t: f.t, list: lin ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(x => ({k: x.id, v: x.v}))})).filter(f => f.list.length);
   if (pts && fr.length && fr[0].t > start) fr.unshift({t: start, list: fr[0].list.map(x => ({k: x.k, v: 0}))});   // every creator starts the tournament from 0
   const nameOfK = k => lin ? anShort(k) : DATA.names[k] || TOUR.names[k] || 'Unknown creator';
-  const sub = (lin ? 'The current top 10 lineups' + (me ? ' and yours' : '') : 'The current top 10 creators' + (me ? ' and the ones in your lineup' : '')) + (pts ? ', points from 0 at the start' : ', place') + ' at every update';
+  const sub = my ? 'The creators in your lineup: ' + (pts ? 'points each earns you (tournament score × card boost), from 0 at the start' : 'place on the tournament creator board') + ', at every update'
+    : (lin ? 'The current top 10 lineups' + (me ? ' and yours' : '') : 'The current top 10 creators' + (me ? ' and the ones in your lineup' : '')) + (pts ? ', points from 0 at the start' : ', place') + ' at every update';
   $('tvChSub').textContent = F.src === 'official' ? sub : sub + ' (estimate)';
   if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; return; }
-  const lastF = fr[fr.length - 1], ord = lastF.list.slice().sort((a, b) => b.v - a.v), keys = ord.slice(0, 10).map(x => x.k);
+  const lastF = fr[fr.length - 1], ord = lastF.list.slice().sort((a, b) => b.v - a.v), keys = my ? myP.map(p => p.id) : ord.slice(0, 10).map(x => x.k);
   const mine = new Set();
-  if (me){ if (lin) mine.add(me); else { const x = AN && AN.byW[me]; if (x && x.ent) x.ent.picks.forEach(p => mine.add(p.id)); } }
+  if (me && !my){ if (lin) mine.add(me); else { const x = AN && AN.byW[me]; if (x && x.ent) x.ent.picks.forEach(p => mine.add(p.id)); } }
   mine.forEach(k => { if (!keys.includes(k) && lastF.list.some(x => x.k === k)) keys.push(k); });
-  const ranks = fr.map(f => { const m = new Map(); f.list.slice().sort((a, b) => b.v - a.v).forEach((x, i) => m.set(x.k, i + 1)); return m; }), vals = fr.map(f => new Map(f.list.map(x => [x.k, x.v])));
+  const ranks = fr.map(f => { const m = new Map(); f.list.slice().sort((a, b) => b.v - a.v).forEach((x, i) => m.set(x.k, i + 1)); return m; }), vals = fr.map(f => new Map(f.list.map(x => [x.k, x.v * (my ? boost.get(x.k) || 1 : 1)])));
   const W = 1100, H = 380, l = 52, r = 150, tp = 16, bt = 34, t0 = fr[0].t, t1 = lastF.t;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
   let lo, hi, Y, ticks;
@@ -4452,7 +4461,7 @@ function tourChart(){
     const P = fr.map((f, j) => { const v = pts ? vals[j].get(k) : ranks[j].get(k); return v == null ? null : [X(f.t), Y(v), v, f.t]; }).filter(Boolean);
     if (!P.length) return;
     const nm = nameOfK(k);
-    s += '<g class="tv-ln' + (hl ? ' me' : '') + '"><title>' + esc(nm) + (hl ? (lin ? ' (you)' : ' (in your lineup)') : '') + ': ' + P.map(p => hhmm(p[3]) + ' ' + (pts ? nf(p[2]) : '#' + p[2])).join(', ') + '</title>' +
+    s += '<g class="tv-ln' + (hl ? ' me' : '') + '"><title>' + esc(nm) + (my ? ', ' + RARITY[rarOf.get(k)][0] + ' ' + RARITY[rarOf.get(k)][1] + '×' : hl ? (lin ? ' (you)' : ' (in your lineup)') : '') + ': ' + P.map(p => hhmm(p[3]) + ' ' + (pts ? nf(p[2]) : '#' + p[2])).join(', ') + '</title>' +
       '<polyline fill="none" stroke="' + col + '" stroke-width="' + (hl ? 3.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' +
       P.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 4 : 3) + '" fill="' + col + '"/>').join('') + '</g>';
     const e = P[P.length - 1]; ends.push({y: e[1], x: e[0], col, txt: nm + ' ' + (pts ? nf(e[2]) : '#' + e[2]), hl});
