@@ -89,6 +89,8 @@ button,input,select{font:inherit;color:inherit}
 .seg button:hover{color:var(--text)}
 .seg button[aria-selected=true],.seg button.on{background:var(--text);color:var(--ink)}
 .seg.sm button{padding:5px 12px;font-size:13px}
+/* a row of choices never pushes the page sideways on a phone: it scrolls inside itself instead */
+.panel .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.panel .seg::-webkit-scrollbar{display:none}.panel .seg button{flex:none;white-space:nowrap}.head>*,.tools>*{min-width:0;max-width:100%}
 main{margin-top:22px}
 
 /* panels */
@@ -981,6 +983,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
    end up as markup on the page. */
 const isId = s => typeof s === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 const isAddr = s => typeof s === 'string' && /^0x[0-9a-fA-F]{40}$/.test(s);
+/* a pasted wallet: spaces, line breaks and invisible characters are dropped, and the address is picked out of any text around it */
+const addrFrom = v => { const s = String(v == null ? '' : v).replace(/[\s\u00a0\u200b-\u200f\u2028-\u202f\u2060\ufeff]/g, ''), m = s.match(/0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/); return m ? m[0] : ''; };
+const addrWhy = v => { const s = String(v == null ? '' : v).replace(/[\s\u00a0\u200b-\u200f\u2028-\u202f\u2060\ufeff]/g, ''), h = (s.match(/0x([0-9a-fA-F]*)/) || [])[1];
+  if (!s) return 'Paste your wallet address first.';
+  if (h == null) return 'A wallet address starts with 0x. Copy it again and paste it here.';
+  if (/[.…]/.test(s)) return 'That address is shortened (it has … in it). Copy the full address and paste it here.';
+  return 'That has ' + h.length + ' characters after 0x; a wallet address has 40. Copy it again and paste it here.'; };
 const numOr = (v, d = null) => v == null || v === '' ? d : Number.isFinite(+v) ? +v : d;
 const nameOf = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80);
 const keepIds = o => { const r = {}; if (o && typeof o === 'object') for (const k in o) if (isId(k)) r[k] = o[k]; return r; };
@@ -1801,20 +1810,22 @@ function sticker(g, l1, l2){
   fnt(g, 600, 15); g.fillText(l2, -sw / 2 + 20, -sh / 2 + 62); g.restore();
   return sw;
 }
-function cardHead(g, title, sub, t){
+let CARDLIVE = false;   // the image's stars and Motion Scores were read live from Motion, not from the 4-hourly update
+function cardHead(g, title, sub, t, live){
+  CARDLIVE = !!live;
   g.save(); g.translate(PAD, 50); g.scale(44 / 34, 44 / 34); g.lineWidth = 2; g.strokeStyle = '#1c2550';
   g.beginPath(); g.arc(17, 17, 15.5, 0, 7); g.stroke(); g.beginPath(); g.arc(17, 17, 9, 0, 7); g.stroke();
   g.globalAlpha = .9; g.fillStyle = PINK; g.beginPath(); g.moveTo(17, 17); g.lineTo(17, 1.5); g.arc(17, 17, 15.5, -Math.PI / 2, 0); g.closePath(); g.fill();
   g.globalAlpha = 1; g.fillStyle = '#00d8f4'; g.beginPath(); g.arc(25, 10, 2.6, 0, 7); g.fill(); g.restore();
   g.textBaseline = 'middle'; g.fillStyle = TXT; fnt(g, 850, 30, null, 'expanded'); g.fillText('Motion Radar', PAD + 58, 73);
   // the cyan sticker carries the time of the update, in UTC so it reads the same everywhere
-  const sw = t == null ? 300 : sticker(g, uDay(t), uHM(t) + ' UTC update');
+  const sw = t == null ? 300 : sticker(g, uDay(t), uHM(t) + (live ? ' UTC, live from Motion' : ' UTC update'));
   g.textBaseline = 'alphabetic'; g.fillStyle = TXT; fnt(g, 750, 46, null, 'semi-expanded'); g.fillText(fit(g, title, CW - PAD * 2 - sw - 40), PAD, 178);
   fnt(g, 700, 32, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText(sub, PAD + 2, 216);
 }
 function cardFoot(g){
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
-  fnt(g, 500, 15); g.fillStyle = '#5d6a8c'; g.textAlign = 'right'; g.fillText('Unofficial. Data from the public Motion leaderboard, saved every 4 hours.', CW - PAD, CH - 40); g.textAlign = 'left';
+  fnt(g, 500, 15); g.fillStyle = '#5d6a8c'; g.textAlign = 'right'; g.fillText(CARDLIVE ? 'Unofficial. Stars and Motion Scores read live from the public Motion leaderboard.' : 'Unofficial. Data from the public Motion leaderboard, saved every 4 hours.', CW - PAD, CH - 40); g.textAlign = 'left';
 }
 function cardPanel(g, x, y, w, h){ rr(g, x, y, w, h, 22); g.fillStyle = 'rgba(11,16,41,.9)'; g.fill(); g.strokeStyle = 'rgba(38,48,94,.85)'; g.lineWidth = 1; g.stroke(); }
 const mvTxt = d => d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '0';
@@ -2268,7 +2279,8 @@ function setWallet(v){ MINEW = ANW = v; try { if (v) localStorage.setItem('mr-an
 function walletMsg(t, bad){ $('vwMsg').textContent = t; $('vwMsg').className = bad ? 'bad' : ''; }
 async function walletLoad(addr, src){
   if (!addr){ walletClear(); return; }
-  if (!/^0x[0-9a-fA-F]{40}$/.test(addr)){ walletMsg('That is not a wallet address. It starts with 0x and is 42 characters long.', true); return; }
+  const raw = addr; addr = addrFrom(addr);
+  if (!isAddr(addr)){ walletMsg(addrWhy(raw), true); return; }
   if (!DATA) return;
   walletMsg('Reading your cards from Fluent…'); $('vwGo').disabled = true;
   setWallet(addr); $('vw').value = addr;
@@ -2277,7 +2289,7 @@ async function walletLoad(addr, src){
   $('vwGo').disabled = false;
   if (!AN || AN.at === was){ walletMsg('Could not read cards from Fluent just now. Try again in a minute.', true); return; }
   const x = AN.byW[addr.toLowerCase()];
-  MINE = x ? Object.assign({}, x.best) : {}; MINEHAND = false; saveMine();
+  MINE = mineFrom(x); MINEHAND = false; saveMine();
   const n = x ? x.n : 0, nc = x ? x.creators : 0, unk = x ? x.unknown : 0;
   const t = n || unk ? 'Found ' + nf(n + unk) + (n + unk === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '.' +
     (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' not identified yet; press Refresh in a minute to try again.' : '') : 'No Motion cards found in that wallet.';
@@ -2319,7 +2331,8 @@ function lineupsFrom(pool, opts){
 /* the rarities you can play for a creator: every one your wallet holds, else the one set by hand in the table */
 function myOpts(id){
   const x = typeof AN !== 'undefined' && AN && !MINEHAND && MINEW ? AN.byW[MINEW.toLowerCase()] : null;
-  if (x && x.own[id]) return heldRarities(x.own[id]);
+  const own = x && (x.pool || x.own);
+  if (own && own[id]) return heldRarities(own[id]);
   return MINE[id] != null ? [MINE[id]] : [];
 }
 const myLineups = () => DATA && hasMine() ? lineupsFrom(valueRows().filter(r => MINE[r.id] != null), myOpts) : [];
@@ -2348,7 +2361,7 @@ function bestLineups(rows, play){
 /* a share image of one of the best lineups: five creator tiles, the total, and the stars used */
 function bestCard(L){
   const [c, g] = cardBase(), st = L.picks.reduce((a, p) => a + p.stars, 0);
-  cardHead(g, L.mine ? (L.title === 'Best from your cards' ? 'My best Motion lineup right now' : 'My runner-up Motion lineup') : L.title === 'Best lineup, every card Common' ? 'Best Motion lineup right now' : L.title + ', Motion lineup', '5 creators, ' + st + ' of ' + STAR_CAP + ' stars, ' + (L.mine ? 'Motion Score × card Score Boost' : 'every card counted as Common (1×)'), DATA.tNow);
+  cardHead(g, L.mine ? (L.title === 'Best from your cards' ? 'My best Motion lineup right now' : 'My runner-up Motion lineup') : L.title === 'Best lineup, every card Common' ? 'Best Motion lineup right now' : L.title + ', Motion lineup', '5 creators, ' + st + ' of ' + STAR_CAP + ' stars, ' + (L.mine ? 'Motion Score × card Score Boost' : 'every card counted as Common (1×)'), LIVE ? LIVE.checked || Date.parse(LIVE.at) : DATA.tNow, !!LIVE);
   const top = 262, gap = 20, tw = (CW - PAD * 2 - gap * 4) / 5, th = 400;
   L.picks.forEach((p, i) => {
     const x = PAD + i * (tw + gap), col = SERIES[i];
@@ -3177,15 +3190,17 @@ async function anNewCards(cards){
 function syncMine(){
   if (!AN || MINEHAND || !MINEW) return;
   const x = AN.byW[MINEW.toLowerCase()];
-  MINE = x ? Object.assign({}, x.best) : {}; saveMine();
+  MINE = mineFrom(x); saveMine();
 }
+/* your creators and your rarest card of each: the cards you hold plus the ones in your entered lineup */
+function mineFrom(x){ const o = {}, P = x ? x.pool || x.own : {}; for (const id in P){ const h = heldRarities(P[id]); if (h.length) o[id] = h[h.length - 1]; } return o; }
 function cardSet(x){ const o = {}; if (x) for (const id in x.own) x.own[id].forEach((c, j) => { if (c) o[id + ':' + j] = c; }); return o; }
 /* balances from every transfer, then each wallet's cards, rarity and best lineup */
 function anCompute(raw){
   const W = d => { const h = d.slice(2), o = []; for (let i = 0; i < h.length; i += 64) o.push(BigInt('0x' + h.slice(i, i + 64))); return o; };
-  const bal = {}; let minted = 0, burned = 0;
+  const bal = {}, moves = {}; let minted = 0, burned = 0;
   for (const x of raw.cards){
-    const from = '0x' + x.topics[2].slice(26), to = '0x' + x.topics[3].slice(26), w = W(x.data); let pairs;
+    const from = '0x' + x.topics[2].slice(26), to = '0x' + x.topics[3].slice(26), w = W(x.data), blk = parseInt(x.blockNumber, 16); let pairs;
     if (x.topics[0] === AN_SINGLE) pairs = [[w[0], w[1]]];
     else { const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32, n = Number(w[o1]); pairs = []; for (let i = 0; i < n; i++) pairs.push([w[o1 + 1 + i], w[o2 + 1 + i]]); }
     for (const [tok, v] of pairs){
@@ -3193,6 +3208,7 @@ function anCompute(raw){
       if (from === AN_ZERO) minted += n; if (to === AN_ZERO) burned += n;
       const b = bal[to] || (bal[to] = {}); b[k] = (b[k] || 0) + n;
       const c = bal[from] || (bal[from] = {}); c[k] = (c[k] || 0) - n;
+      (moves[to] || (moves[to] = [])).push([blk, k, n]); (moves[from] || (moves[from] = [])).push([blk, k, -n]);
     }
   }
   // the current tournament is the one with the newest lineup; each wallet has one lineup in it
@@ -3214,6 +3230,23 @@ function anCompute(raw){
     E.picks.push({id, j, st: Number(d[2]), r, name: r ? r.name : (DATA.names[id] || 'Unknown creator'), pts}); E.v += pts; E.stars += Number(d[2]);
   }
   for (const w in ent) ent[w].picks.sort((a, b) => b.pts - a.pts);
+  // which picked cards the wallet held when it entered, and which it holds now: a check that each pick is read right
+  // (creator and rarity), and the reason an entered lineup can beat the best one the wallet could enter today
+  const heldOf = (w, upto) => { const o = {}; for (const [b, k, n] of moves[w] || []) if (upto == null || b <= upto) o[k] = (o[k] || 0) + n;
+    const h = new Set(); for (const k in o){ const m = raw.meta[k]; if (o[k] > 0 && m){ const id = nameId[m[0]]; if (id) h.add(id + ':' + rarIdx(m[1])); } } return h; };
+  const pickCheck = {picks: 0, heldAtEntry: 0, heldNow: 0};
+  for (const w in ent){
+    const then = heldOf(w, ent[w].at), now = heldOf(w);
+    for (const p of ent[w].picks){ p.heldAt = then.has(p.id + ':' + p.j); p.held = now.has(p.id + ':' + p.j); pickCheck.picks++; if (p.heldAt) pickCheck.heldAtEntry++; if (p.held) pickCheck.heldNow++; }
+  }
+  // best possible: from every card the wallet has, the ones it holds and the ones in its entered lineup
+  const bestOf = (own, E) => {
+    const pool = {}; for (const id in own) pool[id] = own[id].slice();
+    if (E) for (const p of E.picks) if (byId[p.id] && !(pool[p.id] && pool[p.id][p.j] > 0)) (pool[p.id] || (pool[p.id] = [0, 0, 0, 0]))[p.j] += 1;
+    const items = []; for (const id in pool){ const r = byId[id]; if (r && r.stars && r.score != null) for (const j of heldRarities(pool[id])) items.push({id, st: r.stars, j, v: r.score * RARITY[j][1]}); }
+    const pick = bestPick(items, SIM_PICKS), ok = pick.ids.length === SIM_PICKS;
+    return {pool, v: ok ? pick.v : 0, picks: ok ? pick.ids.map(id => ({id, j: pick.js[id], r: byId[id]})) : []};
+  };
   const wallets = [], rar = [0, 0, 0, 0], crowd = {}; let motionHeld = 0;
   for (const w in bal){
     if (w === AN_ZERO) continue;
@@ -3227,19 +3260,17 @@ function anCompute(raw){
     if (w === AN_MOTION){ motionHeld = n; continue; }
     mix.forEach((c, j) => rar[j] += c);
     for (const id in per){ const q = crowd[id] || (crowd[id] = {w: 0, c: 0}); q.w++; q.c += per[id]; }
-    const items = []; for (const id in own){ const r = byId[id]; if (r && r.stars && r.score != null) for (const j of heldRarities(own[id])) items.push({id, st: r.stars, j, v: r.score * RARITY[j][1]}); }
-    const pick = bestPick(items, SIM_PICKS);
-    wallets.push({w, n, power, mix, best, unknown, creators: Object.keys(best).length, lineup: pick.ids.length === SIM_PICKS ? pick.v : 0,
-      picks: pick.ids.length === SIM_PICKS ? pick.ids.map(id => ({id, j: pick.js[id], r: byId[id]})) : [], own, ent: ent[w] || null, entered: entrants.has(w)});
+    const P = bestOf(own, ent[w]);
+    wallets.push({w, n, power, mix, best, unknown, creators: Object.keys(best).length, lineup: P.v, picks: P.picks, pool: P.pool, own, ent: ent[w] || null, entered: entrants.has(w)});
   }
   // wallets that entered a lineup but hold no cards now still show in the table
-  const seen = new Set(wallets.map(x => x.w)), noCards = [...entrants].filter(w => !seen.has(w) && w !== AN_MOTION).map(w => ({w, n: 0, power: 0, mix: [0, 0, 0, 0], best: {}, own: {}, unknown: 0, creators: 0, lineup: 0, picks: [], ent: ent[w] || null, entered: true}));
+  const seen = new Set(wallets.map(x => x.w)), noCards = [...entrants].filter(w => !seen.has(w) && w !== AN_MOTION).map(w => { const P = bestOf({}, ent[w]); return {w, n: 0, power: 0, mix: [0, 0, 0, 0], best: {}, own: {}, unknown: 0, creators: 0, lineup: P.v, picks: P.picks, pool: P.pool, ent: ent[w] || null, entered: true}; });
   const held = wallets.reduce((a, x) => a + x.n, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
   return {head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
-    tour, entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
+    tour, entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, pickCheck, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
 }
 const AN_KEYS = {entered: x => x.ent ? x.ent.v : -1, lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
 function anRank(A, x, key){
@@ -3349,6 +3380,18 @@ function anTable(){
   $('anAll').hidden = L.length <= 20; $('anAll').textContent = ANALL ? 'Show the top 20' : 'Show all ' + nf(L.length) + ' wallets';
 }
 /* one wallet opened: its entered lineup card by card, and every card it holds */
+/* an entered lineup can score more than the best lineup the wallet can make now: say which of the two reasons applies */
+function entWhy(x){
+  const E = x.ent, gone = E.picks.filter(p => p.held === false || (p.held == null && !(x.own[p.id] && x.own[p.id][p.j] > 0))).map(p => p.name + ' ' + RARITY[p.j][0]);
+  const up = E.picks.filter(p => p.r && p.r.stars > p.st), now = E.picks.reduce((a, p) => a + (p.r ? p.r.stars : p.st), 0);
+  const why = [];
+
+  if (up.length && now > STAR_CAP) why.push('stars went up since it was entered (' + up.map(p => p.name + ' ★' + p.st + '→★' + p.r.stars).join(', ') + '), so the same five would now come to ★' + now + ', over the ★' + STAR_CAP + ' cap');
+  const over = [1, 2, 3].filter(j => E.picks.filter(p => p.j === j).length > BOOST_CAP[j]).map(j => RARITY[j][0]);
+  if (over.length) why.push('it has more ' + over.join(' and ') + ' cards than the current limits allow');
+  const note = gone.length ? ' Best possible counts the lineup\'s cards too, including ' + gone.join(', ') + ', which this wallet no longer holds.' : '';
+  return 'This lineup scores more than the best one its cards can make with today\'s stars (' + (x.lineup ? nf(x.lineup) : 'none') + ')' + (why.length ? ', because ' + why.join('; and ') + '.' : '.') + note;
+}
 function anDetail(x){
   const E = x.ent;
   let lu;
@@ -3356,7 +3399,7 @@ function anDetail(x){
     lu = '<table class="an-lt"><thead><tr><th class="c0">Creator</th><th class="c0 hide-s">Card</th><th>Stars</th><th class="hide-s">Motion Score</th><th class="hide-s">Boost</th><th>Points</th></tr></thead><tbody>' +
       E.picks.map(p => '<tr><td class="c0"><span class="who" data-open="' + p.id + '">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">★' + p.st + '</td><td class="hide-s">' + (p.r && p.r.score != null ? nf(p.r.score) : '–') + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + nf(p.pts) + '</b></td></tr>').join('') +
       '</tbody><tfoot><tr><td class="c0">Total</td><td class="hide-s"></td><td class="tc-st">★' + E.stars + '<small> of ' + STAR_CAP + '</small></td><td class="hide-s"></td><td class="hide-s"></td><td><b>' + nf(E.v) + '</b></td></tr></tfoot></table>' +
-      '<p class="sub">' + (x.lineup > E.v + 0.5 ? 'With the same cards, the best lineup right now would score ' + nf(x.lineup) + ', ' + nf(x.lineup - E.v) + ' more. ' : x.lineup ? 'This is the best lineup its cards can make right now. ' : '') + 'Entered at block ' + nf(E.at) + '; a wallet can change its lineup until the lock.</p>';
+      '<p class="sub">' + (x.lineup > E.v + 0.5 ? 'With the same cards, the best lineup right now would score ' + nf(x.lineup) + ', ' + nf(x.lineup - E.v) + ' more. ' : E.v > x.lineup + 0.5 ? esc(entWhy(x)) + ' ' : x.lineup ? 'This is the best lineup its cards can make right now. ' : '') + 'Entered at block ' + nf(E.at) + '; a wallet can change its lineup until the lock.</p>';
   } else lu = '<p class="an-none">' + (x.entered ? 'This wallet entered, but its picks could not be read.' : 'No lineup in the current tournament.' + (x.lineup ? ' The image shows its best possible lineup instead.' : '')) + '</p>';
   const can = E || x.picks.length === SIM_PICKS;
   const ids = Object.keys(x.own), nm = id => DATA.names[id] || 'Unknown creator', inLu = new Set(E ? E.picks.map(p => p.id) : []);
@@ -3472,8 +3515,9 @@ function mwRender(){
       '<p class="mw-msg" id="mwMsg" role="status"></p><p class="mw-n">Your cards are read from Fluent. The address is kept only in this browser, so you enter it once' + (w ? '' : ' and then use this button for your lineups and stats') + '.</p>' +
       (w ? '<div class="mw-ft"><button type="button" data-mw="back">Back</button></div>' : '');
     $('mwf').onsubmit = async e => {
-      e.preventDefault(); const v = $('mwi').value.trim();
-      if (!isAddr(v)){ $('mwMsg').textContent = 'That is not a wallet address. It starts with 0x and is 42 characters long.'; $('mwMsg').className = 'mw-msg bad'; return; }
+      e.preventDefault(); const raw = $('mwi').value, v = addrFrom(raw);
+      if (!isAddr(v)){ $('mwMsg').textContent = addrWhy(raw); $('mwMsg').className = 'mw-msg bad'; return; }
+      $('mwi').value = v;
       $('mwMsg').textContent = 'Reading your cards from Fluent…'; $('mwMsg').className = 'mw-msg';
       await walletLoad(v, 'header');
       MWEDIT = false; mwLabel(); mwRender(); if ($('mwMsg')) $('mwMsg').textContent = $('vwMsg').textContent;
