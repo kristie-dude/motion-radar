@@ -1156,7 +1156,7 @@ const HASHOF = {value: 'lineup', creators: 'creators', players: 'players', radar
 const H = 3600e3;
 const SERIES = ['#0aa5c2', '#ff3877', '#c98500', '#9085e9', '#2b9f66', '#e06a2c', '#5a7cf0', '#a39514', '#b95ad0', '#7fa33a'], MAXSEL = 10;
 const UP = '#3fd68f', DOWN = '#ff7849', PINK = '#ff3877', FOG = '#8e9bb8';
-let SNAPS = [], DATA = null, WIN = 24, SORT = {k: 'rank', d: 1}, TQ = '', HQ = '', HSORT = 'rank', HMODE = 'rank', FIRSTPAINT = true;
+let TSC = null, SNAPS = [], DATA = null, WIN = 24, SORT = {k: 'rank', d: 1}, TQ = '', HQ = '', HSORT = 'rank', HMODE = 'rank', FIRSTPAINT = true;
 
 const $ = id => document.getElementById(id);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
@@ -1219,6 +1219,13 @@ function addSnaps(list){
     if (k < 0) SNAPS.push(s); else if (SNAPS[k].live && !s.live) SNAPS[k] = s;
   }
   SNAPS.sort((a, b) => a.asOf < b.asOf ? -1 : 1);
+  // an update saved from the older feed has ranks only: carry each creator's stars and coverage over from the update before,
+  // so stars stay Motion's own (live stars replace them as soon as /api/live answers)
+  for (let i = 1; i < SNAPS.length; i++){
+    const s = SNAPS[i]; if (!s.rows.length || s.rows.some(r => r[6] != null)) continue;
+    const prev = new Map(SNAPS[i - 1].rows.map(r => [r[0], r])); s.carried = true;
+    s.rows = s.rows.map(r => { const q = prev.get(r[0]); return q ? [r[0], r[1], r[2], r[3], r[4], r[5], q[6], q[7]] : r; });
+  }
 }
 async function loadMonths(keys){
   const todo = keys.filter(k => !LOADED.has(k));
@@ -1463,7 +1470,7 @@ function tick(){
   $('status').className = 'sticker' + (fresh ? '' : ' stale');
   $('stTitle').textContent = fresh ? 'Live' : 'Paused';
   const stT = typeof LIVE !== 'undefined' && LIVE ? hhmm(LIVE.checked || Date.parse(LIVE.at)) : null;
-  $('statusText').innerHTML = fresh ? '<span class="stR">ranks ' + hhmm(tNow) + (stT ? ' · ' : '') + '</span>' + (stT ? 'stars ' + stT : '') + '<span class="stN"> · next ranks ' + (left > 60e3 ? 'in ' + until(left) : 'any minute') + '</span>'
+  $('statusText').innerHTML = fresh ? '<span class="stR">ranks ' + hhmm(tNow) + (stT ? ' · ' : '') + '</span>' + (stT ? 'stars ' + stT : '') + (typeof TSC !== 'undefined' && TSC ? '<span class="stR"> · scores ' + hhmm(TSC.at) + '</span>' : '') + '<span class="stN"> · next ranks ' + (left > 60e3 ? 'in ' + until(left) : 'any minute') + '</span>'
     : 'last update ' + dayf(tNow) + ', ' + hhmm(tNow);
   if (VIEW === 'sim' && SIMRK) document.querySelectorAll('.nxt').forEach(e => e.textContent = nextTxt());
   $('status').title = (fresh ? 'Ranks from the ' + dayf(tNow) + ', ' + hhmm(tNow) + ' update' + (stT ? ', stars and Motion Scores read live from Motion at ' + stT : '') + '. Next rank update ' + (left > 60e3 ? 'in ' + until(left) : 'any minute') + '. ' : '') + times.length + ' updates tracked since ' + dayf(DATA.first) + ' ' + hhmm(DATA.first) + '.';
@@ -1484,7 +1491,7 @@ setInterval(tick, 30e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
 function render(){
-  DATA = build(); applyLive();
+  DATA = build(); applyLive(); applyTour();
   const {rows, N} = DATA, L = SNAPS.length - 1, prev = [];
   DATA.trails = true;
   if (REPLAY) stopReplay();
@@ -2565,8 +2572,8 @@ function bestLineups(rows, play){
   $('vbest').querySelectorAll('.vsave').forEach(b => b.onclick = e => { e.stopPropagation(); shareImage('best', +b.dataset.k); });
   vStick();
   const nOwn = mine.length;
-  $('vbSub').textContent = liveNote() + 'ranks ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + (own && !yours.length ? ' · your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ', not enough for 5' : own ? '' : ' · every card counted as Common');
-  const tail = ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
+  $('vbSub').textContent = (typeof TSC !== 'undefined' && TSC ? TSC.name + ' scores ' + hhmm(TSC.at) + ' · ' : '') + liveNote() + 'ranks ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + (own && !yours.length ? ' · your cards cover ' + nOwn + (nOwn === 1 ? ' creator' : ' creators') + ', not enough for 5' : own ? '' : ' · every card counted as Common');
+  const tail = typeof TSC !== 'undefined' && TSC ? ' While ' + TSC.name + ' runs, "Motion Score" here means each creator\'s tournament score so far (everyone started from 0 at the start), the same scores the game uses for lineups.' : ' Motion Score covers the last 7 days, while a tournament counts only posts from its own week, so this shows where things stand today, not a forecast.';
   $('vbNote').textContent = yours.length
     ? 'Built only from creators you hold a card of: Motion Score × Score Boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), following Motion\'s lineup rules: 5 different creators, at most ' + STAR_CAP + ' stars, and at most 3 Rare, 2 Epic and 1 Legendary card. When those limits stop you using your rarest card of a creator, a lower one you hold is used, or a different creator. Your address goes only to Fluent\'s public network to read your cards, and is remembered in this browser. A card of a brand-new design counts after the next update, within 4 hours.' + tail
     : 'The 5 creators with the highest Motion Score added together, within ' + STAR_CAP + ' stars, with every card counted as Common (1×). Paste your wallet above, or set a rarity per creator in the table, to use your cards\' Score Boost: Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×. The runner-ups are the best lineups without one of those five.' + tail;
@@ -3649,7 +3656,7 @@ function anTable(){
   $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px');
   const nE = pool.filter(x => x.ent).length;
   $('anTSub').textContent = ANSORT === 'entered'
-    ? (ANALL ? 'All ' + nf(L.length) + ' wallets, entered lineups first' : 'Top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups') + ', at current Motion Scores'
+    ? (ANALL ? 'All ' + nf(L.length) + ' wallets, entered lineups first' : 'Top ' + Math.min(top, nE) + ' of ' + nf(nE) + ' entered lineups') + ', at ' + scoreWord()
     : (ANALL ? 'All ' + nf(L.length) + ' wallets' : 'Top ' + Math.min(top, L.length) + ' of ' + nf(L.length) + ' wallets') + ' by ' + {lineup: 'best possible lineup', cards: 'number of cards', power: 'rarity'}[ANSORT];
   $('anAll').hidden = L.length <= 20; $('anAll').textContent = ANALL ? 'Show the top 20' : 'Show all ' + nf(L.length) + ' wallets';
 }
@@ -3707,6 +3714,35 @@ function applyLive(){
     r.cheap = !r.young && r.stars <= 4; r.pps = r.score != null && r.stars ? r.score / r.stars : null;
   }
 }
+/* ---------- tournament scores (TSC is declared at the top): while a tournament runs, the game scores lineups with each creator's tournament score
+   (every creator starts from 0 at the start), not the 7-day Motion Score. The recorder saves those scores at every update. */
+async function tourScores(force){
+  try {
+    await tourLoad();
+    const now = Date.now(), t = (TOUR.list || []).find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5);
+    if (!t){ if (TSC){ TSC = null; rescore(); } return; }
+    if (force) delete TOUR.docs[t.tournamentId];
+    const d = await tourDoc(t.tournamentId), snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
+    const s = snaps[snaps.length - 1]; if (!s) return;
+    const at = Date.parse(s.asOf || s.at); if (TSC && TSC.at === at && TSC.tid === t.tournamentId) return;
+    const m = new Map(); for (const r of s.talents){ const v = r ? numOr(r.talentBaseScore ?? r.score) : null; if (r && isId(r.talentId) && v != null) m.set(r.talentId, v); }
+    if (!m.size) return;
+    TSC = {at, tid: t.tournamentId, name: tourName(t), m, prov: s.talentStatus === 'provisional'};
+    rescore();
+  } catch(e) {}
+}
+function applyTour(){
+  if (!TSC || !DATA) return;
+  for (const r of DATA.rows){ const v = TSC.m.get(r.id); r.score = v == null ? 0 : v; r.pps = r.stars ? r.score / r.stars : null; }
+}
+function rescore(){
+  if (!DATA) return;
+  render();
+  try { if (ANRAW){ AN = anCompute(ANRAW); syncMine(); if (DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(false); if (VIEW === 'tour') tourRender(); } } catch(e) {}
+}
+const scoreWord = () => TSC ? TSC.name + ' scores at ' + hhmm(TSC.at) : 'current Motion Scores';
+(function tscWake(){ if (!DATA) return setTimeout(tscWake, 700); tourScores(false); })();
+setInterval(() => { if (!document.hidden) tourScores(true); }, 5 * 60e3);
 function liveNote(){ return LIVE ? 'Live stars ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ' · ' : ''; }
 function liveLabel(busy){
   const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
