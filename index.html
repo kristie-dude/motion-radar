@@ -105,12 +105,14 @@ button,input,select{font:inherit;color:inherit}
 .ti-t td:first-child small span{white-space:nowrap}
 .ti-t .ti-s{display:none}
 @media(max-width:600px){.ti-t .ti-l{display:none}.ti-t .ti-s{display:inline}}
-.ti-me{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
-.ti-m{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(11,16,41,.6)}
-.ti-m small{display:block;color:var(--fog);font-size:12.5px;font-weight:600}
-.ti-m b{display:block;font-size:26px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.ti-m span{color:var(--fog);font-size:13.5px;line-height:1.45}
-.ti-m span em{font-style:normal;color:var(--text);font-weight:650}
+.ti-me{display:grid;gap:10px;margin:0 0 14px}
+.ti-m{border:1px solid var(--line);border-left:3px solid #00d8f4;border-radius:14px;padding:12px 16px;background:rgba(11,16,41,.6);font-size:14.5px;line-height:1.55;color:var(--fog)}
+.ti-m.best{border-left-color:#ff3d8b}
+.ti-m b{color:var(--text);font-weight:750}
+.ti-m .big{font-size:20px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;margin-right:6px}
+.ti-m .nx{display:block;margin-top:3px}
+.ti-m .nx b{color:#ffc23d}
+.ti-warn{font-size:13.5px}
 .an-lo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;color:#ffc23d;background:rgba(255,194,61,.14);border:1px solid rgba(255,194,61,.35);vertical-align:middle;white-space:nowrap;cursor:help}
 /* a row of choices never pushes the page sideways on a phone: it scrolls inside itself instead */
 .panel .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.panel .seg::-webkit-scrollbar{display:none}.panel .seg button{flex:none;white-space:nowrap}.head>*,.tools>*{min-width:0;max-width:100%}
@@ -485,6 +487,9 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .an-t tr.you td{background:rgba(255,56,119,.1)}
 .an-t tr.you .w:after{content:'you';font-family:Caveat,cursive;font-size:17px;font-weight:700;color:var(--pink);margin-left:8px;letter-spacing:0}
 .an-t tr.gap td{color:var(--dim);text-align:center;padding:4px;border-top:1px dashed var(--line)}
+.an-t tr.an-cut td{padding:0;border-top:0;text-align:left;position:sticky;left:0}
+.an-t tr.an-cut td span{display:flex;align-items:center;gap:10px;padding:7px 10px;color:#ffc23d;font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.an-t tr.an-cut td span::after{content:'';flex:1;border-top:1px dashed rgba(255,194,61,.45)}
 .an-t th.on{color:var(--text)}
 .an-mix{display:inline-flex;gap:10px;justify-content:flex-end}
 .an-mix span{width:22px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
@@ -901,6 +906,12 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div id="vbest"></div>
     <p class="note" id="vbNote"></p>
   </article>
+  <article class="panel" id="tiP" hidden>
+    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now, from every entered lineup.</p></div></div>
+    <div id="tiMe" class="ti-me"></div>
+    <p class="ti-warn" id="tiWarn"></p>
+    <div class="scroll"><table class="vt ti-t" id="tiTable"></table></div>
+  </article>
   <article class="panel" id="anMeP" hidden>
     <div class="head"><div><h2>Where your cards stand</h2><p class="sub">Your wallet against every wallet that holds Motion cards, read live from Fluent.</p></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
     <div id="anMe"></div>
@@ -948,12 +959,6 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Creators held by the most wallets, against the top scorers that the fewest wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
     <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
     <p class="note">The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p>
-  </article>
-  <article class="panel" id="tiP">
-    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now, from every entered lineup.</p></div></div>
-    <p class="ti-warn" id="tiWarn"></p>
-    <div class="scroll"><table class="vt ti-t" id="tiTable"></table></div>
-    <div id="tiMe" class="ti-me"></div>
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
@@ -3386,15 +3391,18 @@ function anMe(play){
     '</div>';
 }
 /* reward tiers: for each paid tier, the points of the lineup you have to beat right now, and what that takes per star */
+/* the current tournament: the end time most entered lineups carry, and its prize tiers */
+function curEnd(){ const ends = {}; for (const x of AN.wallets.concat(AN.noCards)) if (x.ent) ends[x.ent.end] = (ends[x.ent.end] || 0) + 1; return +Object.keys(ends).sort((a, b) => ends[b] - ends[a])[0]; }
+function curTiers(){ return AN ? TIERS[curEnd()] || null : null; }
 function tiersRender(){
   const A = AN; if (!A) return;
   const all = A.wallets.concat(A.noCards).filter(x => x.ent), mx = myX(), mine = mx && mx.ent ? mx : null;
-  const ends = {}; for (const x of all) ends[x.ent.end] = (ends[x.ent.end] || 0) + 1;
-  const end = +Object.keys(ends).sort((a, b) => ends[b] - ends[a])[0], T = TIERS[end];
+  const end = curEnd(), T = TIERS[end];
   const others = all.filter(x => !mine || x.w !== mine.w).map(x => x.ent.v).sort((a, b) => b - a);
   const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5, n = all.length;
   $('tiSub').textContent = nf(n) + ' entered lineups, ranked by points at the current Motion Scores' + (LIVE ? ' (read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ')' : '') + '.';
-  $('tiWarn').innerHTML = '<b>Not a guarantee.</b> These are the points of the lineups ahead of you right now. ' + (started ? 'Motion Scores update every 4 hours until the tournament ends on Friday, and they count only posts published during the tournament, so the lines will move all week.' : 'Motion Scores update every 4 hours, and when the tournament starts every creator\'s Motion Score starts again from 0 and counts only posts published during the tournament, so the lines will move all week.') + (lk ? '' : ' Lineups can also still change until the lock, Mon 7 AM ET.');
+  $('tiWarn').innerHTML = '<b>Not a guarantee.</b> These are the lineups ahead of you right now. ' + (started ? 'Scores update every 4 hours until Friday, so the lines move all week.' : 'Scores update every 4 hours and restart from 0 when the tournament starts, so the lines move all week.') + (lk ? '' : ' Lineups can still change until the lock, Mon 7 AM ET.');
+  $('tiP').hidden = false;
   if (!T){ $('tiTable').innerHTML = ''; $('tiMe').innerHTML = '<p class="sub">The Prize Table for this tournament isn\'t on the site yet.</p>'; return; }
   const posOf = v => 1 + others.filter(o => o > v).length, tierOf = pos => T.find(t => pos >= t[0] && pos <= t[1]);
   const myPos = mine ? posOf(mine.ent.v) : null, myT = myPos ? tierOf(myPos) : null;
@@ -3403,15 +3411,18 @@ function tiersRender(){
     T.map(t => { const c = cut(t);
       return '<tr' + (myT === t ? ' class="you"' : '') + '><td class="c0"><b>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</b><small><span>' + t[2] + ' USDnr</span> <span>+ ' + t[3] + ' BLEND</span></small></td>' +
         '<td>' + (c == null ? '<span class="sub any">any entered lineup</span>' : '<b>' + nf(c) + '</b>') + '</td><td>' + (c == null ? '–' : '<b>' + Math.round(c / STAR_CAP) + '</b>') + '</td></tr>'; }).join('') + '</tbody>';
-  const card = (lab, v, st, extra) => { const pos = posOf(v), t = tierOf(pos);
-    return '<div class="ti-m"><small>' + lab + '</small><b>' + nf(v) + ' points</b><span>★' + st + ' used, <em>' + Math.round(v / st) + ' points per star used</em>' + (st < STAR_CAP ? ' (' + Math.round(v / STAR_CAP) + ' per star across all ' + STAR_CAP + ', to compare with the table)' : '') + '. ' +
-      'That would be <em>#' + pos + ' of ' + nf(others.length + 1) + '</em> right now, ' + (t ? 'in the <em>' + (t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1]) + '</em> tier (' + t[2] + ' USDnr + ' + t[3] + ' BLEND).' : 'outside the paid places; the last paid place needs more than ' + nf(cut(T[T.length - 1]) || 0) + '.') + (extra || '') + '</span></div>'; };
+  const tn = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1], pz = t => t[2] + ' USDnr + ' + t[3] + ' BLEND';
+  const card = (lab, v, st, cls, extra) => { const pos = posOf(v), t = tierOf(pos), i = t ? T.indexOf(t) : T.length, nt = i > 0 ? T[i - 1] : null, need = nt ? cut(nt) : null;
+    return '<div class="ti-m' + (cls ? ' ' + cls : '') + '"><span class="big">' + nf(v) + '</span><b>' + lab + '</b>, ★' + st + ', ' + Math.round(v / st) + ' per star used → <b>#' + pos + ' of ' + nf(others.length + 1) + '</b> right now' +
+      (t ? ', tier <b>' + tn(t) + '</b> (' + pz(t) + ').' : ', outside the paid places.') + (extra || '') +
+      (nt && need != null ? '<span class="nx">' + (t ? 'Next tier ' : 'The paid places ') + '<b>' + tn(nt) + '</b> needs more than ' + nf(need) + ': <b>+' + nf(Math.max(1, Math.ceil(need - v + 0.01))) + ' points</b>, about +' + Math.max(1, Math.ceil((need - v) / STAR_CAP)) + ' per star across all ' + STAR_CAP + '.</span>' : pos === 1 ? '<span class="nx">Top place right now.</span>' : '') + '</div>'; };
   let h = '';
-  if (!myW()) h = '<p class="sub">Add your wallet at the top of the page to see where your lineup lands.</p>';
+  if (!myW()) h = '<p class="sub" style="margin:0">Add your wallet above to see where your lineup lands.</p>';
   else if (!mx) h = '<p class="sub">No Motion cards or lineup found for your wallet.</p>';
   else {
-    if (mine) h += card((lk ? 'Your locked lineup' : 'Your entered lineup'), mine.ent.v, mine.ent.stars);
-    if (mx.lineup) h += card('Your best possible lineup', mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), mine && Math.abs(mx.lineup - mine.ent.v) < 0.5 ? ' It scores the same as the lineup you entered.' : '');
+    if (mine) h += card((lk ? 'your locked lineup' : 'your entered lineup'), mine.ent.v, mine.ent.stars, '');
+    if (mx.lineup && !(mine && Math.abs(mx.lineup - mine.ent.v) < 0.5)) h += card('your best possible lineup', mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), 'best');
+    else if (mine && mx.lineup) h += '<p class="sub" style="margin:0">Your entered lineup is also the best your cards can make right now.</p>';
     if (!mine && !mx.lineup) h = '<p class="sub">Your wallet has no lineup entered and not enough cards for five creators.</p>';
   }
   $('tiMe').innerHTML = h;
@@ -3437,7 +3448,10 @@ function anTable(){
     '<td>' + (x.lineup ? nf(x.lineup) : '–') + loTag(x) + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? anDetail(x) : ''); };
   const head = ['#', 'Wallet', 'Cards', 'Common, Rare, Epic, Legendary', 'Entered lineup', 'Its 5 picks', 'Best possible', ''];
   const on = {cards: 2, entered: 4, lineup: 6}[ANSORT];
-  let body = L.slice(0, top).map(row).join('');
+  // prize cut lines between entered lineups: after #3, #10, #25 and #50, with what the places below pay
+  const T = curTiers(), cutAt = {};
+  if (ANSORT === 'entered' && T) T.forEach((t, i) => { if (t[1] >= 3){ const nt = T[i + 1]; cutAt[t[1]] = nt ? (nt[0] === nt[1] ? '#' + nt[0] : '#' + nt[0] + '–' + nt[1]) + ' below: ' + nt[2] + ' USDnr + ' + nt[3] + ' BLEND each' : 'No prize below #' + t[1]; } });
+  let body = L.slice(0, top).map((x, i) => row(x) + (x.ent && cutAt[i + 1] && i + 1 < L.filter(y => y.ent).length ? '<tr class="an-cut"><td colspan="8"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('');
   const mi = L.findIndex(x => x.w === me);
   if (mi >= top) body += '<tr class="gap"><td colspan="8">⋯</td></tr>' + row(L[mi]);
   $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
