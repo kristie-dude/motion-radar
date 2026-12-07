@@ -1,21 +1,31 @@
 name: tournament
 on:
   schedule:
-    - cron: "12,42 * * * *"
+    - cron: "12 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: tournament
   cancel-in-progress: false
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to the exact commit
-      - name: Save the standings of every running Motion tournament
+      - name: Save the standings of every running Motion tournament, every 15 minutes
         run: |
           git config user.name "motion-radar-bot"
           git config user.email "actions@users.noreply.github.com"
-          PYTHONUNBUFFERED=1 python3 scripts/tour.py
+          end=$((SECONDS + 330 * 60))
+          while [ $SECONDS -lt $end ]; do
+            PYTHONUNBUFFERED=1 python3 scripts/tour.py || echo "tour.py failed, trying again in 15 minutes"
+            sleep 900
+          done
+      - name: Hand over to the next recorder
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tournament.yml --ref main
