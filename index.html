@@ -829,6 +829,68 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 @media(max-width:600px){#v-sim .bar .grp{min-width:0;max-width:100%;flex-wrap:nowrap}#rwf,#sfilt{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}#rwf::-webkit-scrollbar,#sfilt::-webkit-scrollbar{display:none}}
 .rw-res-g b.sc,.rw-big b.sc,.rw-sc b.sc{color:var(--cyan)}
 @media(max-width:600px){.rw-slots{grid-template-columns:1fr}.rw-slots .slot,#slots .slot{min-height:0}.rw-slots .slot.none,#slots .slot.none{min-height:52px}#slots{grid-template-columns:1fr}#slots .slot{flex-direction:row;text-align:left;padding:12px 44px 12px 12px;gap:12px;flex-wrap:wrap}.smeter i{max-width:none}}
+
+/* ---------- app bar: logo, tabs, live status, wallet in one quiet bar that stays on top ---------- */
+.top{position:sticky;top:0;z-index:30;flex-wrap:nowrap;gap:18px;margin:-28px -24px 0;padding:12px 24px;background:rgba(5,8,18,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft)}
+.top .brand svg{width:28px;height:28px}
+.top .wordmark{font-size:20px}
+.top .tabs{position:static;margin:0;width:auto;flex:none}
+.top .tabs .seg{background:transparent;box-shadow:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:2px}
+.top .tabs .seg button{padding:7px 13px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.top .tabs .seg button[aria-selected=true]{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.top .tabs .tic{display:none}
+.top .hdr-r{gap:10px;flex-wrap:nowrap;margin-left:auto}
+.top .sticker{transform:none;box-shadow:none;flex-direction:row;align-items:center;gap:8px;background:rgba(0,216,244,.08);border:1px solid rgba(0,216,244,.28);color:var(--fog);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:550;max-width:none;white-space:nowrap}
+.top .sticker b{font-family:inherit;font-size:12.5px;font-weight:750;letter-spacing:0;color:#00d8f4;gap:7px}
+.top .sticker b i{width:7px;height:7px;background:#00d8f4;box-shadow:0 0 0 0 rgba(0,216,244,.6);animation:livep 2.4s ease-out infinite}
+.top .sticker.stale{background:rgba(142,155,184,.08);border-color:var(--line)}
+.top .sticker.stale b{color:var(--fog)}
+.top .sticker.stale b i{background:var(--fog);animation:none}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(0,216,244,.55)}70%{box-shadow:0 0 0 7px rgba(0,216,244,0)}100%{box-shadow:0 0 0 0 rgba(0,216,244,0)}}
+.top .liveb{width:34px;height:34px;padding:0;justify-content:center;flex:none}
+.top .liveb span,.top .liveb small{display:none}
+.top .mwb.pri{background:#00d8f4;border-color:#00d8f4;color:var(--ink)}
+.top .mwb.pri:hover{background:#5ae6f8}
+.lede{margin-top:26px}
+.stN{color:var(--dim)}
+@media(max-width:1100px){.top .stN{display:none}.top .wordmark{display:none}}
+@media(max-width:900px){.top .stR{display:none}}
+/* phones: the tabs become a bar at the bottom of the screen, with icons */
+@media(max-width:760px){
+  .top{margin:-20px -16px 0;padding:10px 16px;gap:10px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,8,18,.97)}
+  .top .wordmark{display:inline;font-size:18px}
+  .top .sticker{padding:6px 10px}
+  .top .sticker #statusText{display:none}
+  .top .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;max-width:none;z-index:40;background:rgba(5,8,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .top .tabs .seg{display:flex;width:100%;justify-content:space-around;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .top .tabs .seg button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;font-weight:650;border-radius:12px;color:var(--dim)}
+  .top .tabs .seg button[aria-selected=true]{background:transparent;box-shadow:none;color:#00d8f4}
+  .top .tabs .tic{display:block}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .mwm{position:fixed;left:12px;right:12px;top:58px;width:auto}
+  .top .mwb .mwt{display:none}
+}
+@media(max-width:440px){.top .wordmark{display:none!important}.top .hdr-r{gap:8px}.top .mwb{padding:7px 11px}}
+/* paste-wallet card on the Lineup tab */
+.vown.big{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:18px;border:1px solid rgba(0,216,244,.3);background:linear-gradient(135deg,rgba(0,216,244,.08),rgba(255,56,119,.05));border-radius:18px}
+.vown.big label{grid-column:1/-1;font-size:17px;font-weight:750}
+.vown.big .search{max-width:none!important;font-size:15px;padding:12px 16px}
+.vown.big #vwGo{background:#00d8f4;border-color:#00d8f4;color:var(--ink);font-size:15px;padding:10px 18px}
+.vown.big #vwClear{display:none}
+.vown.big #vwMsg{grid-column:1/-1}
+.vown.big .vhint{grid-column:1/-1;font-size:13px;color:var(--fog)}
+.vown .vhint{display:none}
+.vown.big .vhint{display:block}
+@media(max-width:600px){.vown.big{grid-template-columns:1fr}.vown.big #vwGo{width:100%}}
+.vown[hidden],.vsum[hidden]{display:none!important}
+.vsum{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:14px;color:var(--fog);padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(11,16,41,.5)}
+.vsum>span{flex:1;min-width:0}
+.vsum .dot{flex:none}
+.vsum b{color:var(--text);font-variant-numeric:tabular-nums}
+.vsum .dot{width:8px;height:8px;border-radius:50%;background:var(--up)}
+.vsum .dot.off{background:var(--pink)}
+.vsum button{background:none;border:0;color:#00d8f4;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;padding:4px 6px;border-radius:8px}
+.vsum button:hover{background:var(--raise)}
 </style>
 </head>
 <body>
@@ -838,21 +900,22 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
     <span class="wordmark">Motion Radar</span>
   </a>
+  <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
+  <button role="tab" data-v="value" aria-selected="true"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M7 4h10"/></svg><span>Lineup</span></button>
+  <button role="tab" data-v="creators" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>Creators</span></button>
+  <button role="tab" data-v="players" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M15 15c2.6 0 4.6 1.3 5.5 4"/></svg><span>Players</span></button>
+  <button role="tab" data-v="radar" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l5-5"/></svg><span>Radar</span></button>
+  <button role="tab" data-v="charts" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span>Charts</span></button>
+</div></nav>
   <div class="hdr-r">
-  <button class="btn liveb" id="liveB" type="button" title="Read the current stars and Motion Scores from Motion, and the cards in your wallet from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
-  <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
+  <button class="btn liveb" id="liveB" type="button" title="Refresh: read the current stars and Motion Scores from Motion, and your cards from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
+  <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   </div>
 </header>
 <p class="lede">Build your best Motion lineup from your <span class="hl">own cards</span>: live scores, stars, and what other players hold.</p>
 
-<nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
-  <button role="tab" data-v="value" aria-selected="true">Lineup</button>
-  <button role="tab" data-v="creators" aria-selected="false">Creators</button>
-  <button role="tab" data-v="players" aria-selected="false">Players</button>
-  <button role="tab" data-v="radar" aria-selected="false">Radar</button>
-  <button role="tab" data-v="charts" aria-selected="false">Charts</button>
-</div></nav>
+
 
 <main>
 <section id="v-radar" role="tabpanel" hidden>
@@ -898,11 +961,13 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
     <div class="head"><div><h2>Your best lineup</h2><p class="sub" id="vbSub"></p></div></div>
     <form class="vown" id="vown" autocomplete="off">
       <label for="vw">Your cards</label>
-      <input class="search" id="vw" placeholder="Paste your Fluent wallet, 0x…" spellcheck="false" inputmode="text">
+      <input class="search" id="vw" placeholder="Paste your wallet address, 0x…" spellcheck="false" inputmode="text">
       <button class="btn sm" type="submit" id="vwGo">Load my cards</button>
       <button class="btn sm" type="button" id="vwClear" hidden>Clear my cards</button>
       <span id="vwMsg" role="status"></span>
+      <span class="vhint">Your cards are read from Fluent, the chain Motion runs on. Nothing to connect or sign: the address is kept only in this browser.</span>
     </form>
+    <div class="vsum" id="vSum" hidden></div>
     <div id="vbest"></div>
     <p class="note" id="vbNote"></p>
   </article>
@@ -1311,10 +1376,11 @@ function tick(){
   const {tNow, live, times} = DATA, fresh = Date.now() - tNow < 5 * H, left = tNow + 4 * H - Date.now();
   $('status').className = 'sticker' + (fresh ? '' : ' stale');
   $('stTitle').textContent = fresh ? 'Live' : 'Paused';
-  $('statusText').textContent = fresh ? 'Ranks ' + dayf(tNow) + ', ' + hhmm(tNow) + (typeof LIVE !== 'undefined' && LIVE ? ', stars ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '') + '. ' + (left > 60e3 ? 'Next ranks in ' + until(left) + '.' : 'Next ranks any minute.')
-    : 'Last update ' + dayf(tNow) + ', ' + hhmm(tNow) + '.';
+  const stT = typeof LIVE !== 'undefined' && LIVE ? hhmm(LIVE.checked || Date.parse(LIVE.at)) : null;
+  $('statusText').innerHTML = fresh ? '<span class="stR">ranks ' + hhmm(tNow) + (stT ? ' · ' : '') + '</span>' + (stT ? 'stars ' + stT : '') + '<span class="stN"> · next ranks ' + (left > 60e3 ? 'in ' + until(left) : 'any minute') + '</span>'
+    : 'last update ' + dayf(tNow) + ', ' + hhmm(tNow);
   if (VIEW === 'sim' && SIMRK) document.querySelectorAll('.nxt').forEach(e => e.textContent = nextTxt());
-  $('status').title = times.length + ' updates tracked since ' + dayf(DATA.first) + ' ' + hhmm(DATA.first) + (live ? '. Latest one read live from Motion.' : '');
+  $('status').title = (fresh ? 'Ranks from the ' + dayf(tNow) + ', ' + hhmm(tNow) + ' update' + (stT ? ', stars and Motion Scores read live from Motion at ' + stT : '') + '. Next rank update ' + (left > 60e3 ? 'in ' + until(left) : 'any minute') + '. ' : '') + times.length + ' updates tracked since ' + dayf(DATA.first) + ' ' + hhmm(DATA.first) + '.';
   if (left < -5 * 60e3 && !REPLAY && Date.now() - (tick.tried || 0) > 5 * 60e3) refreshLive();
 }
 async function refreshLive(){
@@ -2323,7 +2389,7 @@ async function walletLoad(addr, src){
   $('vwGo').disabled = false;
   if (!AN || AN.at === was){ walletMsg('Could not read cards from Fluent just now. Try again in a minute.', true); return; }
   const x = AN.byW[addr.toLowerCase()];
-  MINE = mineFrom(x); MINEHAND = false; saveMine();
+  MINE = mineFrom(x); MINEHAND = false; saveMine(); VFORM = false;
   const n = x ? x.n : 0, nc = x ? x.creators : 0, unk = x ? x.unknown : 0;
   const t = n || unk ? 'Found ' + nf(n + unk) + (n + unk === 1 ? ' card' : ' cards') + ' for ' + nc + (nc === 1 ? ' creator' : ' creators') + '.' +
     (unk ? ' ' + unk + (unk === 1 ? ' card is' : ' cards are') + ' not identified yet; press Refresh in a minute to try again.' : '') : 'No Motion cards found in that wallet.';
@@ -3518,7 +3584,7 @@ function applyLive(){
 function liveNote(){ return LIVE ? 'Stars and Motion Scores read live from Motion at ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + '. ' : ''; }
 function liveLabel(busy){
   const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
-  b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh';
+  b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh'; b.setAttribute('aria-label', busy ? 'Refreshing' : 'Refresh stars, scores and cards');
   $('liveAt').textContent = !busy && LIVE ? hhmm(LIVE.checked || Date.parse(LIVE.at)) : '';
 }
 async function liveRefresh(manual){
@@ -3585,9 +3651,23 @@ var ICO_WAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 var MWEDIT = false;
 function myW(){ return (ANW || MINEW || '').toLowerCase(); }
 function myX(){ return AN && myW() ? AN.byW[myW()] || null : null; }
+/* the Lineup tab's wallet line: a large paste card until a wallet is saved, then one line with a Change button */
+let VFORM = false;
+function vSum(){
+  const w = myW(), f = $('vown'), sm = $('vSum'); if (!f || !sm) return;
+  const showForm = !w || VFORM;
+  f.hidden = !showForm; f.classList.toggle('big', !w); sm.hidden = showForm;
+  $('vown').querySelector('label').textContent = w ? 'Your cards' : 'Paste your wallet address to see your best lineup';
+  $('vwGo').textContent = w ? 'Load my cards' : 'Show my lineup';
+  if (showForm) return;
+  const x = myX(), E = x && x.ent;
+  sm.innerHTML = '<i class="dot' + (E ? '' : ' off') + '" aria-hidden="true"></i><span>Your cards: <b>' + anShort(w) + '</b>' + (x ? ', ' + nf(x.n) + (x.n === 1 ? ' card, ' : ' cards, ') + nf(x.creators) + (x.creators === 1 ? ' creator' : ' creators') + ', ' + (E ? (isLocked(E) ? 'lineup locked' : 'lineup entered') : 'no lineup entered') : AN ? ', no Motion cards found' : ', reading your cards…') + '</span><button type="button" id="vChange">Change</button>';
+  $('vChange').onclick = () => { VFORM = true; vSum(); $('vw').focus(); $('vw').select(); };
+}
 function mwLabel(){
   const w = myW(), b = $('mwb'); if (!ICO_WAL) return;
-  b.innerHTML = w ? ICO_WAL + '<span>My wallet</span><small>' + anShort(w) + '</small><i class="dot' + (myX() && myX().ent ? '' : ' off') + '" aria-hidden="true"></i>' : ICO_WAL + '<span>Add my wallet</span>';
+  b.innerHTML = w ? ICO_WAL + '<span class="mwt">My wallet</span><small>' + anShort(w) + '</small><i class="dot' + (myX() && myX().ent ? '' : ' off') + '" aria-hidden="true"></i>' : ICO_WAL + '<span>Add wallet</span>';
+  b.classList.toggle('pri', !w); vSum();
   b.setAttribute('aria-label', w ? 'My wallet ' + w + (myX() ? (myX().ent ? ', lineup entered' : ', no lineup entered') : '') : 'Add my wallet');
   if (!$('mwm').hidden) mwRender();
 }
