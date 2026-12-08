@@ -1014,14 +1014,14 @@ details.how .note{margin-top:10px}
 .tv-cw{position:relative;min-width:720px}
 .tv-cw svg{touch-action:pan-y}
 .tv-bump .tv-ln{transition:opacity .15s}.tv-bump .tv-ln.dim{opacity:.18}
-.tv-pan{position:absolute;top:4px;right:6px;width:290px;max-width:calc(100% - 12px);background:rgba(13,20,51,.97);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:12px 14px;font-size:13px;pointer-events:none;z-index:5}
+.tv-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.tv-lay.solo{grid-template-columns:minmax(0,1fr)}.tv-lay.solo .tv-side{display:none}
+.tv-side{background:rgba(13,20,51,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;transition:border-color .15s}
+.tv-side.live{border-color:rgba(142,155,184,.6)}
+.tvs-n{margin:10px 0 0;color:var(--fog);font-size:11.5px;line-height:1.4}.tvs-n:empty{display:none}
+#tvChips .chip.tv-pin{box-shadow:inset 0 0 0 1px var(--text)}
+@media(max-width:1180px){.tv-lay{grid-template-columns:minmax(0,1fr)}}
 .tvp-t{color:var(--fog);font-size:11.5px;margin-bottom:6px}
-.tv-pan.left{right:auto;left:60px}
-.tv-chp{position:fixed;top:0;left:0;right:auto;z-index:60;width:min(640px,94vw);background:#0d1433}
-.tv-chp .tvp-g{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-chp .tvp-g>div:nth-child(odd){padding-right:0}.tv-chp .tvp-g>div{padding-right:8px}
-.tv-chp .tvp-l{grid-template-columns:1fr 1fr;column-gap:18px}
-.tv-chp .tvp-p{grid-template-columns:repeat(4,1fr)}.tv-chp .tvp-p small{grid-column:1/5}.tv-chp .tvp-p>div{flex-direction:column}
-@media(max-width:600px){.tv-chp .tvp-g{grid-template-columns:1fr 1fr}.tv-chp .tvp-l{grid-template-columns:1fr}}
 #tvChips .chip{cursor:pointer}
 .tvp-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.tvp-h b{font-size:16px}
 .tvp-w{font-weight:800;font-size:16px}
@@ -1214,8 +1214,7 @@ details.how .note{margin-top:10px}
     <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
     <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
-    <div class="tv-pan tv-chp" id="tvChipPan" hidden></div>
-    <div id="tvBump" class="tv-bump"></div>
+    <div class="tv-lay solo" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" aria-live="polite"></aside></div>
     <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
 </section>
@@ -3980,19 +3979,20 @@ function igTChart(g, t){
     ends.push({k, x: ex, y: ey, v: ev, col, hl});
   });
   // labels to the right of the chart, nudged apart, each with a thin leader to its line
-  const L = ends.slice().sort((a, b) => a.y - b.y), gap = 30;
-  L.forEach((e, i) => { e.ly = Math.max(e.y, i ? L[i - 1].ly + gap : y0 - 10); });
-  for (let i = L.length - 2; i >= 0; i--) if (L[i + 1].ly > y1 + 10 && L[i].ly > L[i + 1].ly - gap) L[i].ly = L[i + 1].ly - gap;
+  const L = ends.slice().sort((a, b) => a.y - b.y), need = (a, b) => (a.hl || b.hl) ? 40 : 28;
+  L.forEach((e, i) => { e.ly = Math.max(e.y, i ? L[i - 1].ly + need(L[i - 1], e) : y0 - 10); });
+  const lim = y1 + 14; if (L.length && L[L.length - 1].ly > lim){ L[L.length - 1].ly = lim; for (let i = L.length - 2; i >= 0; i--) L[i].ly = Math.min(L[i].ly, L[i + 1].ly - need(L[i], L[i + 1])); }
   const lx = x1 + 34;
   L.forEach(e => {
     g.strokeStyle = e.col; g.globalAlpha = .5; g.lineWidth = 1.5; g.beginPath(); g.moveTo(e.x + 8, e.y); g.lineTo(lx - 8, e.ly); g.stroke(); g.globalAlpha = 1;
     const name = lin ? anShort(e.k) : (DATA.names[e.k] || TOUR.names[e.k] || 'Unknown'), val2 = pts ? nf(e.v) : '#' + e.v;
     g.textAlign = 'left'; g.textBaseline = 'middle';
     if (e.hl){
-      fnt(g, 800, 17); const lab = (lin ? 'YOU ' : '★ ') + fit(g, name, 150), tw = g.measureText(lab).width + g.measureText(val2).width + 40, pc = lin ? '#00d8f4' : e.col;
-      rr(g, lx - 6, e.ly - 16, tw, 32, 16); g.fillStyle = 'rgba(10,15,40,.9)'; g.fill(); g.globalAlpha = .18; g.fillStyle = pc; g.fill(); g.globalAlpha = 1; g.strokeStyle = pc; g.lineWidth = 2; g.stroke();
-      g.fillStyle = pc; g.fillText(lab, lx + 6, e.ly + 1);
-      g.fillStyle = TXT; g.textAlign = 'right'; g.fillText(val2, lx - 6 + tw - 12, e.ly + 1);
+      // every pill the same width, its value in the same column as the other lines' values
+      fnt(g, 800, 17); const pre = lin ? 'YOU ' : '★ ', vw = g.measureText(val2).width, lab = pre + fit(g, name, CW - PAD - vw - 22 - lx - g.measureText(pre).width), pc = lin ? '#00d8f4' : e.col, px = lx - 14;
+      rr(g, px, e.ly - 17, CW - PAD + 16 - px, 34, 17); g.fillStyle = 'rgba(10,15,40,.9)'; g.fill(); g.globalAlpha = .18; g.fillStyle = pc; g.fill(); g.globalAlpha = 1; g.strokeStyle = pc; g.lineWidth = 2; g.stroke();
+      g.fillStyle = pc; g.fillText(lab, lx, e.ly + 1);
+      g.fillStyle = TXT; g.textAlign = 'right'; g.fillText(val2, CW - PAD, e.ly + 1);
     } else {
       fnt(g, 700, 16); g.fillStyle = e.col; g.fillText(fit(g, name, 170), lx, e.ly + 1);
       fnt(g, 800, 16); g.fillStyle = TXT; g.textAlign = 'right'; g.fillText(val2, CW - PAD, e.ly + 1);
@@ -4791,9 +4791,11 @@ function tourChart(){
   $('tvQ').placeholder = S.lin ? 'Add a lineup: wallet, #place or creator' : 'Add a creator';
   const pts = TOUR.cm === 'pts', lin = S.lin, sel = S.last ? tvSel(S) : [], mine = new Set(S.mine);
   const oth = sel.filter(k => !(lin && mine.has(k))), colOf = k => mine.has(k) && lin ? '#00d8f4' : TVCOL[oth.indexOf(k) % TVCOL.length];
-  $('tvChips').innerHTML = sel.map(k => '<span class="chip' + (mine.has(k) ? ' mine' : '') + '" data-tk="' + esc(k) + '"><i style="background:' + colOf(k) + '"></i>' + (lin ? '' : '') + esc(tvName(S, k)) + ' <b class="tv-cr">#' + S.last.rk.get(k) + '</b><button data-trm="' + esc(k) + '" aria-label="Remove ' + esc(tvName(S, k)) + '">×</button></span>').join('');
+  if (!sel.includes(TOUR.pin)) TOUR.pin = null;
+  $('tvLay').classList.add('solo');
+  $('tvChips').innerHTML = sel.map(k => '<span class="chip' + (mine.has(k) ? ' mine' : '') + (TOUR.pin === k ? ' tv-pin' : '') + '" data-tk="' + esc(k) + '"><i style="background:' + colOf(k) + '"></i>' + (lin ? '' : '') + esc(tvName(S, k)) + ' <b class="tv-cr">#' + S.last.rk.get(k) + '</b><button data-trm="' + esc(k) + '" aria-label="Remove ' + esc(tvName(S, k)) + '">×</button></span>').join('');
   $('tvChips').querySelectorAll('[data-trm]').forEach(b => b.onclick = () => tvSet(S, sel.filter(x => x !== b.dataset.trm)));
-  $('tvChips').querySelectorAll('.chip').forEach(c => { c.onmouseenter = () => { tvHi(c.dataset.tk); tvChipShow(c); }; c.onmouseleave = () => { tvHi(null); tvChipHide(); }; c.onclick = e => { if (!e.target.closest('[data-trm]')){ if ($('tvChipPan').hidden){ tvHi(c.dataset.tk); tvChipShow(c); } else { tvHi(null); tvChipHide(); } } }; });
+  $('tvChips').querySelectorAll('.chip').forEach(c => { c.onmouseenter = () => { tvHi(c.dataset.tk); tvSide(c.dataset.tk); }; c.onmouseleave = () => { tvHi(null); tvSide(); }; c.onclick = e => { if (e.target.closest('[data-trm]')) return; TOUR.pin = TOUR.pin === c.dataset.tk ? null : c.dataset.tk; $('tvChips').querySelectorAll('.chip').forEach(x => x.classList.toggle('tv-pin', x.dataset.tk === TOUR.pin)); tvSide(); }; });
   $('tvSave').disabled = !sel.length || S.fr.length < 1;
   $('tvChSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · ' + (pts ? 'points from 0 at the start' : 'place, #1 at the top') + ' · ' + nf(S.fr.length) + (S.fr.length === 1 ? ' update' : ' updates') + (S.F.src === 'official' ? '' : ' (estimate)');
   let fr = S.fr.slice();
@@ -4801,7 +4803,9 @@ function tourChart(){
   if (!sel.length){ el.innerHTML = '<div class="blank">Pick lineups or creators with Quick picks or the search box.</div>'; return; }
   if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; return; }
   const val = (f, k) => f.zero ? 0 : pts ? (f.by.get(k) || {}).v : f.rk.get(k);
-  const W = 1100, H = 430, l = 52, r = 150, tp = 16, bt = 34, t0 = fr[0].t, t1 = fr[fr.length - 1].t;
+  $('tvLay').classList.remove('solo');
+  // drawn at the width it is shown at, so the text stays its real size beside the side panel
+  const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = fr[0].t, t1 = fr[fr.length - 1].t;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
   let Y, ticks = [];
   if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
@@ -4817,11 +4821,15 @@ function tourChart(){
     s += '<g class="tv-ln' + (hl ? ' me' : '') + '" data-k="' + esc(k) + '"' + (hl ? ' filter="url(#tvGlow)"' : '') + '><polyline fill="none" stroke="' + col + '" stroke-width="' + (hl ? 4.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + pp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' + pp.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 5 : 3) + '" fill="' + col + '"' + (hl ? ' stroke="#fff" stroke-width="1.8"' : '') + '/>').join('') + '</g>';
     const e = pp[pp.length - 1]; ends.push({y: e[1], x: e[0], col, txt: (hl ? (lin ? 'You · ' : '★ ') : '') + tvName(S, k), hl});
   });
-  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
-  ends.forEach(e => s += (e.hl ? '<rect x="' + (e.x + 6).toFixed(1) + '" y="' + (e.y - 9).toFixed(1) + '" width="' + (Math.min(e.txt.length, 22) * 7 + 12) + '" height="18" rx="9" fill="rgba(0,216,244,.16)" stroke="#00d8f4" stroke-width="1.2"/>' : '') + '<text x="' + (e.x + (e.hl ? 12 : 10)).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + (e.hl ? '#00d8f4' : e.col) + '" stroke="#0a0f28" stroke-width="3" paint-order="stroke" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(e.txt.length > 22 ? e.txt.slice(0, 21) + '…' : e.txt) + '</text>');
+  const gapL = (a, b) => (a.hl || b.hl) ? 21 : 14;
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gapL(ends[i - 1], ends[i]));
+  if (ends.length && ends[ends.length - 1].y > H - bt){ ends[ends.length - 1].y = H - bt; for (let i = ends.length - 2; i >= 0; i--) ends[i].y = Math.min(ends[i].y, ends[i + 1].y - gapL(ends[i], ends[i + 1])); }
+  ends.forEach(e => { const pc = e.hl && lin ? '#00d8f4' : e.col, t = e.txt.length > 19 ? e.txt.slice(0, 18) + '…' : e.txt; s += (e.hl ? '<rect x="' + (e.x + 6).toFixed(1) + '" y="' + (e.y - 9.5).toFixed(1) + '" width="' + (W - e.x - 10).toFixed(1) + '" height="19" rx="9.5" fill="' + pc + '" fill-opacity=".16" stroke="' + pc + '" stroke-width="1.2"/>' : '') + '<text x="' + (e.x + (e.hl ? 13 : 10)).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + pc + '" stroke="#0a0f28" stroke-width="3" paint-order="stroke" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(t) + '</text>'; });
   s += '<line class="tv-xh" x1="0" x2="0" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#8e9bb8" stroke-dasharray="3 4" visibility="hidden"/><circle class="tv-xd" r="6" fill="none" stroke="#fff" stroke-width="2" visibility="hidden"/>';
-  el.innerHTML = '<div class="tv-cw">' + s + '</svg><div class="tv-pan" id="tvPan" hidden></div></div>';
+  el.innerHTML = '<div class="tv-cw">' + s + '</svg></div>';
   TOUR.cv = {S, fr, sel, P, X, W, H, pts, colOf};
+  tvSide();
+  TOUR.cw = el.clientWidth;
   const svg = el.querySelector('svg');
   const move = ev => {
     const b = svg.getBoundingClientRect(), mx = (ev.clientX - b.left) / b.width * W, my = (ev.clientY - b.top) / b.height * H;
@@ -4831,17 +4839,23 @@ function tourChart(){
     const xh = svg.querySelector('.tv-xh'), xd = svg.querySelector('.tv-xd');
     xh.setAttribute('x1', X(fr[j].t)); xh.setAttribute('x2', X(fr[j].t)); xh.setAttribute('visibility', 'visible');
     xd.setAttribute('cx', best[1][0]); xd.setAttribute('cy', best[1][1]); xd.setAttribute('stroke', colOf(best[0])); xd.setAttribute('visibility', 'visible');
-    tvHi(best[0]); tvPanel(best[0], j, (ev.clientX - b.left) > b.width / 2);
+    tvHi(best[0]); tvSide(best[0], j);
   };
   svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
-  el.querySelector('.tv-cw').addEventListener('pointerleave', tvHide);
+  el.querySelector('.tv-cw').addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') tvHide(); });   // on touch, a tapped line stays in the side panel
 }
 function tvHi(k){ document.querySelectorAll('#tvBump .tv-ln').forEach(g => g.classList.toggle('dim', !!k && g.dataset.k !== k)); document.querySelectorAll('#tvChips .chip').forEach(c => c.classList.toggle('tv-on', c.dataset.tk === k)); }
-function tvHide(){ const p = $('tvPan'); if (p) p.hidden = true; document.querySelectorAll('#tvBump .tv-xh, #tvBump .tv-xd').forEach(e => e.setAttribute('visibility', 'hidden')); tvHi(null); }
-/* the info panel: everything about one line at the update under the pointer */
-function tvPanel(k, j, left){
-  const p = $('tvPan'), h = tvPanelHtml(k, j); if (!p || !h) return;
-  p.innerHTML = h; p.hidden = false; p.classList.toggle('left', left);
+function tvHide(){ document.querySelectorAll('#tvBump .tv-xh, #tvBump .tv-xd').forEach(e => e.setAttribute('visibility', 'hidden')); tvHi(null); tvSide(); }
+/* the side panel, always in the same place beside the chart: the line under the pointer or the name hovered;
+   otherwise the pinned line, your line, or the first one */
+function tvSide(k, j){
+  const C = TOUR.cv, el = $('tvSide'); if (!C || !el) return;
+  const live = k != null, mine = new Set(C.S.mine);
+  if (!live) k = C.sel.includes(TOUR.pin) ? TOUR.pin : (C.sel.find(x => mine.has(x)) || C.sel[0]);
+  if (k == null) return;
+  const h = tvPanelHtml(k, j == null ? C.fr.length - 1 : j); if (!h) return;
+  el.innerHTML = h + '<p class="tvs-n">' + (live ? '' : TOUR.pin === k ? 'Pinned. Click its name again to unpin.' : 'Point at a line or a name to see it here. Click a name to keep it here.') + '</p>';
+  el.classList.toggle('live', live);
 }
 function tvPanelHtml(k, j){
   const C = TOUR.cv; if (!C) return ''; const {S, fr} = C, f = fr[j];
@@ -4862,18 +4876,7 @@ function tvPanelHtml(k, j){
   }
   return h;
 }
-/* a chip's detail frame: the line at the latest update, opened above the chips so the chart stays clear */
-function tvChipShow(chip){
-  const C = TOUR.cv, k = chip && chip.dataset.tk; if (!C || !k) return;
-  const pan = $('tvChipPan'), h = tvPanelHtml(k, C.fr.length - 1); if (!h) return;
-  pan.innerHTML = h; pan.hidden = false;
-  // above the chip, over the controls and the heading, never down over the chart
-  const cr = chip.getBoundingClientRect(), ph = pan.offsetHeight, pw = pan.offsetWidth;
-  const top = Math.max(8, cr.top - ph - 10), left = Math.min(Math.max(12, cr.left + cr.width / 2 - pw / 2), document.documentElement.clientWidth - pw - 12);
-  pan.style.top = top + 'px'; pan.style.left = left + 'px';
-}
-function tvChipHide(){ const p = $('tvChipPan'); if (p) p.hidden = true; }
-window.addEventListener('scroll', tvChipHide, {passive: true});
+let tvRz = 0; window.addEventListener('resize', () => { clearTimeout(tvRz); tvRz = setTimeout(() => { const el = $('tvBump'); if (TOUR.cv && el && el.offsetParent && Math.abs(el.clientWidth - (TOUR.cw || 0)) > 40) tourChart(); }, 250); });
 document.querySelectorAll('#tvChK button').forEach(b => b.onclick = () => { TOUR.ck = b.dataset.k; tvCloseSug(); tourChart(); });
 document.querySelectorAll('#tvChM button').forEach(b => b.onclick = () => { TOUR.cm = b.dataset.m; tourChart(); });
 $('tvQpb').onclick = e => { e.stopPropagation(); const S = tvState(); if (S) tvQp(S, $('tvQpm').hidden); };
