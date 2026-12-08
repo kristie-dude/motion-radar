@@ -193,11 +193,27 @@ def alerts(lates):
             print("closed issue:", title)
 
 
+def rebasing():
+    return os.path.isdir(".git/rebase-merge") or os.path.isdir(".git/rebase-apply")
+
+
+def sync():
+    """Start every pass from GitHub's latest copy. A run waits in the queue with the commit it was queued at, so its
+    copy can miss updates another run saved meanwhile; recording on top of that copy saves them twice and the push
+    then conflicts. Anything not pushed yet is read again from Motion, which still serves the current update."""
+    if not PUSH:
+        return
+    if rebasing():
+        subprocess.run(["git", "rebase", "--abort"])
+    subprocess.run(["git", "fetch", "-q", "origin"])
+    up = subprocess.run(["git", "rev-parse", "--abbrev-ref", "@{u}"], capture_output=True, text=True).stdout.strip() or "origin/main"
+    subprocess.run(["git", "reset", "-q", "--hard", up], check=True)
+
+
 def push(message):
     if not PUSH:
         return
     git = lambda *a: subprocess.run(["git", *a], check=True)
-    rebasing = lambda: os.path.isdir(".git/rebase-merge") or os.path.isdir(".git/rebase-apply")
     if rebasing():   # a rebase left half-done by an earlier failed push would block every later commit
         subprocess.run(["git", "rebase", "--abort"])
     git("add", "-A", DATA)
@@ -214,12 +230,15 @@ def push(message):
             git("push", "-q")
             return
         except subprocess.CalledProcessError:
-            if rebasing():
+            if rebasing():   # the same file changed on GitHub: drop this copy, the next pass starts from GitHub's
                 subprocess.run(["git", "rebase", "--abort"])
+                sync()
+                raise SystemExit("push conflicted; the next pass reads the update again")
             time.sleep(15)
     raise SystemExit("push failed")
 
 def main():
+    sync()
     os.makedirs(DATA, exist_ok=True)
     allt = get("/tournaments/all")
     if not isinstance(allt, list):
