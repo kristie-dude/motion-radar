@@ -2,8 +2,12 @@
 
 Each run reads Motion's public tournament endpoints and, while a tournament is locked, live or just finished, saves its
 lineup standings and its creators' tournament Motion Scores whenever they change, to data/tournaments/<id>.json.
-That history is what the Tournaments tab and the end-of-week race videos are drawn from. Run every 30 minutes by
+That history is what the Tournaments tab and the end-of-week race videos are drawn from. Run every 15 minutes by
 .github/workflows/tournament.yml, separately from the leaderboard watcher in snap.py.
+
+It keeps reading for two days after a tournament ends, and saves the standings again when Motion marks them final,
+even if no number changed. If no new update has been saved for 4 h 15 min while a tournament runs, it opens a GitHub
+issue (which notifies the repo owner) and closes it again once updates come back.
 """
 import datetime as dt
 import gzip
@@ -22,6 +26,9 @@ INDEX = os.path.join(DATA, "index.json")
 PUSH = os.environ.get("PUSH", "1") == "1"
 TID = re.compile(r"^0x[0-9a-f]{64}$")
 UA = "motion-radar (github.com/kristie-dude/motion-radar)"
+STEP = dt.timedelta(hours=4)          # Motion updates tournament scores every 4 hours from the start
+LATE = dt.timedelta(minutes=255)      # 4 h 15 min without a new update counts as missed
+ALERT = "Tournament update missing"   # title prefix of the GitHub issue the recorder opens
 
 
 def now():
@@ -124,7 +131,9 @@ def record(t):
     key = digest(snap)
     last = doc["snaps"][-1] if doc["snaps"] else None
     doc["status"] = {"users": uh.get("calculationStatus"), "talents": th.get("calculationStatus"), "reason": th.get("pendingReason")}
-    if not users and not talents or last and last.get("key") == key:
+    # standings Motion marks final are saved again even when no number changed
+    same = last and last.get("key") == key and last.get("userStatus") == uh.get("calculationStatus") and last.get("talentStatus") == th.get("calculationStatus")
+    if not users and not talents or same:
         write(path, doc)   # meta, status and entrant count; git only commits it if one of them changed
         return None
     snap.update({"key": key, "at": iso(now()), "asOf": th.get("asOf") or uh.get("asOf"), "mode": th.get("calculationMode"),
@@ -132,6 +141,56 @@ def record(t):
     doc["snaps"].append(snap)
     write(path, doc)
     return "%s %s" % (t.get("label") or tid[:10], snap["asOf"] or snap["at"])
+
+
+def late(t, t0):
+    """A message when a running tournament has had no new update saved for too long, else None."""
+    start, end = when(t.get("startsAt")), when(t.get("endsAt"))
+    if not start or not end or not (start + LATE <= t0 <= end + dt.timedelta(hours=1)):
+        return None
+    doc = read(os.path.join(DATA, t["tournamentId"].lower() + ".json"), {})
+    times = [when(s.get("asOf") or s.get("at")) for s in doc.get("snaps") or []]
+    times = [x for x in times if x]
+    lastu = max(times) if times else start
+    if t0 - lastu < LATE:
+        return None
+    return "%s: %s. The last saved update is %s; Motion updates every 4 hours, so at least one update was not saved. " \
+           "Check the tournament workflow's runs, and whether Motion's tournament endpoints answer." % (
+               ALERT, t.get("label") or t["tournamentId"][:10], iso(lastu) if times else "none since the start (" + iso(start) + ")")
+
+
+def gh(*a):
+    """GitHub CLI, if it and a token are there (in the workflow); quiet no-op otherwise."""
+    if not os.environ.get("GH_TOKEN"):
+        return None
+    try:
+        return subprocess.run(["gh", *a], check=True, capture_output=True, text=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("gh", a[:2], "failed:", getattr(e, "stderr", e))
+        return None
+
+
+def alerts(lates):
+    """One open issue per late tournament; close the ones whose tournament is on time again."""
+    out = gh("issue", "list", "--state", "open", "--search", ALERT + " in:title", "--json", "number,title")
+    if out is None:
+        for m in lates:
+            print("ALERT", m)
+        return
+    try:
+        open_ = json.loads(out)
+    except ValueError:
+        open_ = []
+    titles = {i["title"]: i["number"] for i in open_ if i.get("title", "").startswith(ALERT)}
+    want = {m.split(". ")[0]: m for m in lates}
+    for title, body in want.items():
+        if title not in titles:
+            gh("issue", "create", "--title", title, "--body", body)
+            print("opened issue:", title)
+    for title, num in titles.items():
+        if title not in want:
+            gh("issue", "close", str(num), "--comment", "Updates are being saved again.")
+            print("closed issue:", title)
 
 
 def push(message):
@@ -157,7 +216,7 @@ def main():
     allt = get("/tournaments/all")
     if not isinstance(allt, list):
         raise SystemExit("no tournament list")
-    t0, saved, index = now(), [], []
+    t0, saved, index, lates = now(), [], [], []
     for t in allt:
         if not isinstance(t, dict) or not TID.match(str(t.get("tournamentId", "")).lower()):
             continue
@@ -172,7 +231,11 @@ def main():
                 continue
             if got:
                 saved.append(got)
+            m = late(t, t0)
+            if m:
+                lates.append(m)
     write(INDEX, {"v": 1, "tournaments": index})
+    alerts(lates)
     push("tournament " + "; ".join(saved) if saved else "tournament details")   # commits only when a file changed
 
 
