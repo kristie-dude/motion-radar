@@ -365,49 +365,23 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .ta-one{background:var(--raise);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:#b9c2d8;margin:0 0 14px}
 .ta-dot circle{transition:r .12s}
 @media(max-width:760px){.ta-ls{grid-template-columns:minmax(0,1fr)}}
-#tiP.stc{display:none}
 .td-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:4px 2px 14px}
 .td-h h2{margin:0;font-size:30px;font-stretch:115%;font-weight:850;letter-spacing:-.02em}
 .td-h .sub{margin:4px 0 0}
-.tdeck{display:grid;gap:12px}
-.tlay.grid .tdeck{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.tlay.grid .tmain{display:none}
-.td-c{appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);min-height:150px;min-width:0;transition:border-color .15s,transform .15s,background .15s}
-.td-c:hover{border-color:#3a4a8c;transform:translateY(-2px)}
-.td-c:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.td-t{font-size:13px;font-weight:700;color:var(--fog)}
-.td-v{font-size:32px;font-weight:850;font-stretch:115%;line-height:1.05;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.td-v small{font-size:14px;font-weight:650;color:var(--fog);font-stretch:100%;letter-spacing:0}
-.td-s{font-size:13px;color:#b9c2d8;line-height:1.35;margin-top:auto}
-.td-sp{width:100%;max-width:220px;height:40px;display:block}
-.tlay.focus{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
-.tlay.focus .tdeck{position:sticky;top:78px;grid-template-columns:minmax(0,1fr);gap:8px}
-.tlay.focus .td-c{min-height:0;padding:10px 12px 11px;border-radius:14px;gap:2px}
-.tlay.focus .td-c:hover{transform:none}
-.tlay.focus .td-v{font-size:19px}
-.tlay.focus .td-v small{font-size:12px}
-.tlay.focus .td-s{font-size:12px}
-.tlay.focus .td-sp{height:26px;max-width:160px}
-.tlay.focus .td-c[aria-current="true"]{border-color:var(--cyan);background:#0f1a44;box-shadow:inset 3px 0 0 var(--cyan)}
-.td-all{min-height:0!important;padding:8px 12px!important;flex-direction:row!important;align-items:center;background:transparent!important}
-.td-all .td-t::before{content:'\2190  '}
+.tsub{margin:0 0 16px}
+select.cboard{max-width:260px}
+#cview[hidden],#cq[hidden],#cMore[hidden]{display:none}
+.my-act tr.an-x>td{background:transparent}
+.my-act .an-xd{padding:4px 0 0}
+.tsub button small{margin-left:7px;font-size:12px;font-weight:700;color:var(--fog);font-variant-numeric:tabular-nums}
+.tsub button.on small{color:#4a5378}
 .tmain>section>article:first-of-type{margin-top:0}
 .csub{margin:4px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .csub::-webkit-scrollbar{display:none}
 .cs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 12px}
 .cs-top .sub{margin:0}
 .an-go{margin:12px 0 0}
-@media(max-width:900px){
-.tlay.focus{grid-template-columns:minmax(0,1fr);gap:12px}
-.tlay.focus .tdeck{position:static;display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
-.tlay.focus .td-c{flex:0 0 auto;width:158px;scroll-snap-align:start}
-.tlay.focus .td-all{width:auto}
-.tlay.grid .tdeck{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.td-c{min-height:128px;padding:14px}
-.td-v{font-size:24px}
-.td-h h2{font-size:24px}
-}
-@media(prefers-reduced-motion:reduce){.td-c{transition:none}.td-c:hover{transform:none}}
+@media(max-width:900px){.td-h h2{font-size:24px}}
 .vchart{width:100%}
 #vchart:empty{min-height:440px}
 #scatter:empty{min-height:460px}
@@ -1022,12 +996,13 @@ details.how .note{margin-top:10px}
 .tv-cd{color:var(--fog);font-size:14px}.tv-cd b{color:var(--text);font-variant-numeric:tabular-nums}
 .tv-hero .an-k b{font-size:30px;margin:0 0 4px}.tv-hero .tv-k b small{display:inline;font-size:14px;font-weight:650;color:var(--fog);margin-left:2px}.tv-k span{font-size:13px}
 @media(max-width:700px){.tv-hero .an-k b{font-size:21px}.tv-hero .tv-k b small{font-size:12px}}
-.tv-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.tv-rules{display:flex;flex-wrap:wrap;gap:12px 36px}
+.tv-rules .tv-pills{flex-wrap:nowrap}
 .tv-rules .lbl{display:block;margin:0 0 9px;font-size:13px;font-weight:600;color:var(--fog)}
 .tv-tl{margin-top:10px}
 .tv-pills{display:flex;flex-wrap:wrap;gap:8px}
 .tv-pill{display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 22%,transparent),inset 0 0 8px color-mix(in srgb,var(--c) 10%,transparent);white-space:nowrap}
-@media(max-width:700px){.tv-rules{grid-template-columns:1fr}}
+@media(max-width:700px){.tv-rules .tv-pills{flex-wrap:wrap}}
 .tv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
 .tv-tl:before{content:'';position:absolute;left:12.5%;right:12.5%;top:7px;border-top:2px solid var(--line)}
 .tv-tl li{position:relative;text-align:center;padding-top:22px}
@@ -1147,16 +1122,16 @@ details.how .note{margin-top:10px}
 <main>
 <div class="grp" id="gTour">
   <div class="td-h"><div><h2 id="tvTitle">Tournament</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><select class="btn" id="tvPick" aria-label="Tournament"></select></div>
-  <div class="tlay grid" id="tlay">
-    <nav class="tdeck" id="tdeck" aria-label="Tournament sections"></nav>
+  <div class="tlay" id="tlay">
+    <div class="seg csub tsub" id="tdeck" role="tablist" aria-label="Tournament sections"></div>
     <div class="tmain">
 <section id="v-tour" role="tabpanel">
   <article class="panel" data-sec="overview">
     <div class="head"><div><h2>Overview</h2><p class="sub">Rules, schedule and what's at stake.</p></div></div>
     <div id="tvHero" class="tv-hero"></div>
   </article>
-  <article class="panel" id="tiP" data-sec="standings" hidden>
-    <div class="head"><div><h2>Reward tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button">Save image or video</button></div>
+  <article class="panel" id="tiP" data-sec="overview" hidden>
+    <div class="head"><div><h2>Prize tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button">Save image or video</button></div>
     <div id="tiMe" class="pl-mes"></div>
     <div id="tiLad" class="pl-g"></div>
     <p class="ti-warn" id="tiWarn"></p>
@@ -1189,6 +1164,10 @@ details.how .note{margin-top:10px}
   </article>
 </section>
 <section id="v-value" role="tabpanel" hidden>
+  <article class="panel" id="myAct">
+    <div class="head"><div><h2>Your lineup in the tournament</h2><p class="sub" id="myActSub"></p></div></div>
+    <div id="myActBody"></div>
+  </article>
   <article class="panel">
     <div class="head"><div><h2>Your best lineup</h2><p class="sub" id="vbSub"></p></div></div>
     <form class="vown" id="vown" autocomplete="off">
@@ -1216,10 +1195,14 @@ details.how .note{margin-top:10px}
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2>Creators</h2><p class="sub" id="ctSub"></p></div>
-      <div class="tools"><div class="seg sm" id="cview" aria-label="Columns"><button data-c="now" class="on">Performance</button><button data-c="cards">Cards</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
+      <div class="tools"><select class="btn sm cboard" id="cBoard" aria-label="Which leaderboard"><option value="">Motion leaderboard, 7 days</option></select><div class="seg sm" id="cview" aria-label="Columns"><button data-c="now" class="on">Performance</button><button data-c="cards">Cards</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="ctNote"></p></details>
+    </div>
+    <div id="ctTourC" hidden>
+    <div class="scroll cts"><table class="vt ct" id="cbTable"></table></div>
+    <details class="how"><summary>How this works</summary><p class="note" id="cbNote"></p></details>
     </div>
     <div id="ctCards" hidden>
     <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Save image</button></div>
@@ -1328,17 +1311,17 @@ let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
 const HASHOF = {value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
 const GRP = v => v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
-function hashOf(v){ return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' ? '/' + TSEC : '') : HASHOF[v]; }
+function hashOf(v){ return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
 /* which group, section and panel show: used before the data loads and on every switch */
 function layout(v){
   const id = k => document.getElementById(k), g = GRP(v);
   id('gTour').hidden = g !== 'tour'; id('gCrea').hidden = g !== 'crea';
   ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim'].forEach(k => id('v-' + k).hidden = k !== v);
-  const tl = id('tlay'); tl.classList.toggle('grid', !TSEC); tl.classList.toggle('focus', !!TSEC);
   if (g === 'tour'){
-    id('v-tour').hidden = !TSEC || TSEC === 'lineup'; id('v-value').hidden = TSEC !== 'lineup';
+    if (!TSEC) TSEC = 'overview';
+    id('v-tour').hidden = TSEC === 'lineup'; id('v-value').hidden = TSEC !== 'lineup';
     document.querySelectorAll('#v-tour > article[data-sec]').forEach(a => a.classList.toggle('secoff', a.dataset.sec !== TSEC));
-    document.querySelectorAll('#tdeck [data-sec]').forEach(b => b.setAttribute('aria-current', String((b.dataset.sec || null) === TSEC && !!TSEC)));
+    document.querySelectorAll('#tdeck [data-sec]').forEach(b => { b.classList.toggle('on', b.dataset.sec === TSEC); b.setAttribute('aria-selected', String(b.dataset.sec === TSEC)); });
   }
   document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(GRP(b.dataset.v) === g)));
   document.querySelectorAll('#csub button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-selected', String(b.dataset.v === v)); });
@@ -1957,7 +1940,7 @@ function crProfile(r){
 function crToggle(id){ CPROF = CPROF === id ? null : id; creatorsTable(); if (CPROF && !AN) anOpen().then(() => VIEW === 'creators' && creatorsTable()); }
 $('ctable').addEventListener('click', e => { if (e.target.closest('select, button, a, input, th')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
 $('ctable').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('select, button, a, input')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable,#cbTable')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
 var CMORE = false; try { CMORE = localStorage.getItem('mr-cmore') === '1'; } catch(e) {}
 $('cMore').onclick = () => { CMORE = !CMORE; try { localStorage.setItem('mr-cmore', CMORE ? '1' : '0'); } catch(e) {} creatorsTable(); };
 $('cq').oninput = () => creatorsView();
@@ -2044,10 +2027,31 @@ function matrix(){
 }
 $('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
 
-let CVIEW = 'now', CPICKED = false;
+let CVIEW = 'now', CPICKED = false, CBOARD = '';
+/* the board picker: Motion's 7-day leaderboard, or any tournament's own leaderboard */
+async function cboardFill(){
+  try { await tourLoad(); } catch(e) { return; }
+  const el = $('cBoard'), L = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)), now = Date.now();
+  const h = '<option value="">Motion leaderboard, 7 days</option>' + L.map(t => '<option value="' + esc(t.tournamentId) + '">' + esc(tourName(t)) + (now < Date.parse(t.startsAt) ? ', upcoming' : now <= Date.parse(t.endsAt) ? ', live' : ', final') + '</option>').join('');
+  if (el.innerHTML !== h){ el.innerHTML = h; }
+  if (CBOARD && !L.some(t => t.tournamentId === CBOARD)) CBOARD = '';
+  el.value = CBOARD;
+}
+$('cBoard').onchange = async e => { CBOARD = e.target.value; if (CBOARD) await tourDoc(CBOARD); creatorsView(); };
 /* the Creators leaderboard is Motion's 7-day one: performance columns, or the card columns (supply, holders, market) */
 function creatorsView(){
   if (CVIEW !== 'cards') CVIEW = 'now';
+  cboardFill();
+  if (CBOARD){
+    const t = (TOUR.list || []).find(x => x.tournamentId === CBOARD);
+    if (t && TOUR.docs[CBOARD]){
+      $('cview').hidden = true; $('cMore').hidden = true; $('cq').hidden = false; $('ctNow').hidden = true; $('ctCards').hidden = true; $('ctEvery').hidden = true; $('ppsP').hidden = true; $('crowdP').hidden = true; $('ctTourC').hidden = false;
+      const r = tourTable($('cbTable'), CBOARD, $('cq').value, $('cbNote')); $('ctSub').textContent = r ? r.sub : '';
+      return;
+    }
+    tourDoc(CBOARD).then(() => VIEW === 'creators' && creatorsView()); return;
+  }
+  $('cview').hidden = false; $('ctTourC').hidden = true;
   const cards = CVIEW === 'cards';
   document.querySelectorAll('#cview button').forEach(b => b.classList.toggle('on', b.dataset.c === CVIEW));
   $('ctNow').hidden = cards; $('ctCards').hidden = !cards; $('ctEvery').hidden = true; $('cMore').hidden = cards; $('cq').hidden = cards;
@@ -2057,32 +2061,50 @@ function creatorsView(){
   else { creatorsTable(); renderPPS(); }
 }
 document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; CPICKED = true; creatorsView(); });
-/* the tournament's own creator leaderboard: Motion's tournament scores, every creator from 0 at the start */
-function tourTable(){
-  if (!TSC || !DATA) return;
-  const q = '', byId = new Map(DATA.rows.map(r => [r.id, r])), n = CHN && CHN.lineups ? CHN.lineups.n : 0;
-  const nm = r => DATA.names[r.talentId] || (typeof r.talentName === 'string' ? r.talentName : 'Unknown creator');
-  const all = TSC.rows.slice().sort((a, b) => (numOr(a.rank) || 999) - (numOr(b.rank) || 999));
+/* a tournament's own creator leaderboard: Motion's tournament scores from that tournament's last saved update, every creator from 0 at its start */
+function tourTable(el, tid, q, noteEl){
+  if (!el || !DATA || !tid) return null;
+  const t = (TOUR.list || []).find(x => x.tournamentId === tid); if (!t) return null;
+  const doc = TOUR.docs[tid] || {}, snaps = (Array.isArray(doc.snaps) ? doc.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
+  const s = snaps[snaps.length - 1], live = !!TSC && TSC.tid === tid;
+  q = (q || '').trim().toLowerCase();
+  if (!s){ el.innerHTML = '<tbody><tr><td class="na" style="padding:16px;text-align:left">No saved scores for ' + esc(tourName(t)) + ' yet. They show after Motion\'s first tournament update.</td></tr></tbody>'; if (noteEl) noteEl.textContent = ''; return {sub: tourName(t) + ' · no update yet'}; }
+  const at = Date.parse(s.asOf || s.at), byId = new Map(DATA.rows.map(r => [r.id, r]));
+  const F = tourFrames(t, doc), lf = F.frames[F.frames.length - 1], Lw = lf && lf.L.some(x => x.p) ? lf.L : null;
+  /* picks: from the lineups in Motion's standings of that update, else (live tournament only) from the lineups read on Fluent */
+  const PK = new Map(); let n = 0;
+  if (Lw){ n = Lw.length; Lw.forEach(x => (x.p || []).forEach(([id]) => PK.set(id, (PK.get(id) || 0) + 1))); }
+  else if (live && CHN && CHN.lineups){ n = CHN.lineups.n; }
+  const pickOf = id => Lw ? PK.get(id) || 0 : live ? chPicks(id) : null;
+  /* your points: live, with the best card you own; a finished tournament, the lineup you entered */
+  const w = myW(), mx = !live && Lw && w ? Lw.find(x => x.w === w) : null, myP = mx ? tourPicks(mx, new Map(lf.C.map(c => [c.id, c.v]))) : null;
+  const yp = (id, sc) => { if (sc == null) return null; if (live){ const j = MINE[id]; return j == null ? null : {j, v: sc * RARITY[j][1]}; } const p = myP && myP.find(x => x.id === id); return p ? {j: p.j, v: p.pts != null ? p.pts : sc * RARITY[p.j][1]} : null; };
+  const nm = r => DATA.names[r.talentId] || TOUR.names[r.talentId] || (typeof r.talentName === 'string' ? r.talentName.slice(0, 60) : 'Unknown creator');
+  const all = s.talents.filter(r => r && isId(r.talentId)).sort((a, b) => (numOr(a.rank) || 999) - (numOr(b.rank) || 999));
   const L = all.filter(r => !q || nm(r).toLowerCase().includes(q));
   const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
   const pl = v => numOr(v) == null ? '<span class="na">–</span>' : nf(numOr(v));
-  const maxPick = Math.max(1, ...all.map(r => chPicks(r.talentId) || 0));
-  $('ttable').innerHTML = '<thead><tr><th>Place</th><th>Move</th><th class="c0">Creator</th><th>Points</th><th>Stars</th><th>Per star</th><th>Your points</th><th>X</th><th>Instagram</th><th>TikTok</th><th>YouTube</th><th>In lineups</th><th>Rank, 7-day</th></tr></thead><tbody>' +
-    L.map(r => { const d = byId.get(r.talentId), sc = numOr(r.talentBaseScore), st = d ? d.stars : null, pk = chPicks(r.talentId), j = MINE[r.talentId];
-      return '<tr data-tvc="' + r.talentId + '" tabindex="0" title="Show on the tournament chart"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
+  const maxPick = Math.max(1, ...all.map(r => pickOf(r.talentId) || 0)), cols = live ? 13 : 12;
+  el.innerHTML = '<thead><tr><th>Place</th><th>Move</th><th class="c0">Creator</th><th>Points</th><th>Stars</th><th>Per star</th><th>' + (live ? 'Your points' : 'Your lineup') + '</th><th>X</th><th>Instagram</th><th>TikTok</th><th>YouTube</th><th>In lineups</th>' + (live ? '<th>Rank, 7-day</th>' : '') + '</tr></thead><tbody>' +
+    L.map(r => { const d = byId.get(r.talentId), sc = numOr(r.talentBaseScore ?? r.score), st = d ? d.stars : null, pk = pickOf(r.talentId), y = yp(r.talentId, sc);
+      return '<tr data-tvc="' + r.talentId + '" data-tid="' + esc(tid) + '" tabindex="0" title="Show on the tournament chart"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
         '<td><b>' + pl(sc) + '</b></td><td>' + (st ? '<span class="tc-st">★' + st + '</span>' : '<span class="na">–</span>') + '</td><td>' + (sc != null && st ? nf(sc / st) : '<span class="na">–</span>') + '</td>' +
-        '<td>' + (j == null || sc == null ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[j] + '">' + nf(sc * RARITY[j][1]) + '</b><small class="ypm">×' + RARITY[j][1] + '</small>') + '</td>' +
+        '<td>' + (!y ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[y.j] + '">' + nf(y.v) + '</b><small class="ypm">×' + RARITY[y.j][1] + '</small>') + '</td>' +
         '<td>' + pl(r.xScore) + '</td><td>' + pl(r.instagramScore) + '</td><td>' + pl(r.tiktokScore) + '</td><td>' + pl(r.youtubeScore) + '</td>' +
         '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
-        '<td>' + (d ? '#' + d.rank : '<span class="na">–</span>') + '</td></tr>'; }).join('') +
-    (L.length ? '' : '<tr><td colspan="13" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
-  TOUR.ctSub = 'Creators · Motion\'s ' + TSC.name + ' points · ' + all.length + ' creators · ' + dayf(TSC.at) + ', ' + hhmm(TSC.at) + ' update' + (TSC.prov ? ' · provisional' : '');
-  $('ttNote').innerHTML = '<b>Points</b> is Motion\'s tournament score: every creator started from 0 when ' + esc(TSC.name) + ' began, and only posts from the tournament count. It is the score your lineup earns, times each card\'s boost. ' +
+        (live ? '<td>' + (d ? '#' + d.rank : '<span class="na">–</span>') + '</td>' : '') + '</tr>'; }).join('') +
+    (L.length ? '' : '<tr><td colspan="' + cols + '" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
+  const fin = Date.now() > Date.parse(t.endsAt);
+  if (noteEl) noteEl.innerHTML = '<b>Points</b> is Motion\'s tournament score: every creator started from 0 when ' + esc(tourName(t)) + ' began, and only posts from the tournament count. It is the score a lineup earns, times each card\'s boost. ' +
     '<b>X, Instagram, TikTok, YouTube</b> are the parts of the score from each platform, as Motion reports them. <b>Move</b> is the change in place since Motion\'s previous update. ' +
-    '<b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison: the two lists rank creators very differently. The site saves these scores about 15 minutes after each Motion update.';
+    (live ? '<b>Your points</b> uses the best card you own of each creator. <b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison: the two lists rank creators very differently. ' : '<b>Your lineup</b> shows the points of the creators in the lineup your wallet entered. ') +
+    '<b>In lineups</b> counts the entered lineups that picked the creator. The site saves these scores about 15 minutes after each Motion update.';
+  return {sub: 'Creators · Motion\'s ' + tourName(t) + ' points · ' + all.length + ' creators · ' + (fin ? 'final ' : '') + dayf(at) + ', ' + hhmm(at) + ' update' + (s.talentStatus === 'provisional' ? ' · provisional' : '')};
 }
-$('ttable').onclick = e => { const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc); };
-$('ttable').onkeydown = e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc); } };
+for (const tb of ['ttable', 'cbTable']){
+  $(tb).onclick = e => { const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); };
+  $(tb).onkeydown = e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); } };
+}
 $('ttable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
 $('ttable').onmouseleave = hideTip;
 /* ---------- charts view ---------- */
@@ -3440,7 +3462,7 @@ function rewindCard(){
 let VIEW = 'value';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
-  if (v === 'value') TSEC = 'lineup'; else if (v === 'tour' && TSEC === 'lineup') TSEC = null;
+  if (v === 'value') TSEC = 'lineup'; else if (v === 'tour' && (!TSEC || TSEC === 'lineup')) TSEC = 'overview';
   if (GRP(v) === 'crea') LASTC = v;
   VIEW = v; layout(v);
   if (typeof vStickVis === 'function') vStickVis();
@@ -3456,7 +3478,7 @@ function show(v){
 /* switch to a view (and, in the Tournament tab, a section), keeping the address in step */
 function go(v){ if (v === 'charts') syncHash(); else history.replaceState(null, '', '#' + hashOf(v)); show(v); }
 function setSec(sec){
-  TSEC = TSECS.includes(sec) ? sec : null;
+  TSEC = TSECS.includes(sec) ? sec : 'overview';
   go(TSEC === 'lineup' ? 'value' : 'tour');
   const g = $('gTour').getBoundingClientRect(); if (g.top < 0) scrollTo({top: scrollY + g.top - 70});
 }
@@ -3484,11 +3506,11 @@ function route(){
 }
 // the Tournament tab opens on its cards (or on the section open before); a second click goes back to the cards
 document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => {
-  if (GRP(b.dataset.v) === 'tour'){ if (GRP(VIEW) === 'tour') TSEC = null; go(TSEC === 'lineup' ? 'value' : 'tour'); }
+  if (GRP(b.dataset.v) === 'tour') go(TSEC === 'lineup' ? 'value' : 'tour');
   else go(GRP(VIEW) === 'crea' ? VIEW : LASTC);
 });
 document.querySelectorAll('#csub button').forEach(b => b.onclick = () => go(b.dataset.v));
-$('tdeck').onclick = e => { const b = e.target.closest('[data-sec]'); if (!b) return; const k = b.dataset.sec || null; setSec(k === TSEC ? null : k); };
+$('tdeck').onclick = e => { const b = e.target.closest('[data-sec]'); if (b) setSec(b.dataset.sec); };
 document.addEventListener('click', e => { if (e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter'){ if (e.target.closest && e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest && e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); } });
 /* the Radar window and the Charts quick-pick window are the same setting, so they always match */
@@ -3906,9 +3928,6 @@ function tiersData(){
   const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5;
   const me = [];
   if (mine) me.push(lineOf(mine.ent.v, mine.ent.stars, lk ? 'My locked lineup' : 'My entered lineup', true));
-  if (mx){
-    if (mx.lineup && !(mine && Math.abs(mx.lineup - mine.ent.v) < 0.5)) me.push(lineOf(mx.lineup, mx.picks.reduce((a, p) => a + (p.r ? p.r.stars : 0), 0), 'My best possible lineup'));
-  }
   return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end};
 }
 function tiersRender(){
@@ -3926,12 +3945,12 @@ function tiersRender(){
   let h = '';
   if (!myW()) h = '<p class="sub" style="margin:0">Add your wallet in <a href="#tournaments/lineup">My lineup</a> to see where your lineup lands.</p>';
   else if (!D.mx && !D.mine) h = '<p class="sub" style="margin:0">No Motion cards or lineup found for your wallet.</p>';
-  else if (!D.me.length) h = '<p class="sub" style="margin:0">Your wallet has no lineup entered and not enough cards for five creators.</p>';
+  else if (!D.me.length) h = '<p class="sub" style="margin:0">Your wallet has no lineup entered in this tournament.</p>';
   else h = D.me.map((L, k) => '<div class="pl-me' + (k ? ' best' : '') + '" style="--tc:' + (L.t ? TIER_COL[D.T.indexOf(L.t)] : '#7d8bb0') + '">' +
       '<div class="pl-mv"><small>' + L.lab + '</small><b>' + nf(L.v) + '</b><span>' + (L.st ? '★' + L.st + ' · ' + Math.round(L.v / L.st) + ' per star' : 'points') + '</span></div>' +
       '<div class="pl-mt"><span class="pl-pos">#' + L.pos + '<small> of ' + nf(D.n + (D.mine ? 0 : 1)) + '</small></span><span class="pl-tier">' + (L.t ? tierName(L.t) + ' · ' + L.t[2] + ' USDnr' : 'outside the paid places') + '</span></div>' +
       '<div class="pl-mg">' + (L.nt && L.need != null ? '<div class="pl-bar"><i style="--w:' + (L.prog * 100).toFixed(1) + '%"></i></div><span><b>+' + nf(L.gap) + '</b> to ' + (L.t ? '' : 'reach ') + tierName(L.nt) + ' · about +' + Math.max(1, Math.ceil(L.gap / STAR_CAP)) + ' per star</span>' : L.pos === 1 ? '<span><b>Top place</b> right now</span>' : '') + '</div></div>').join('') +
-    (D.mine && D.mx && D.mx.lineup && Math.abs(D.mx.lineup - D.mine.ent.v) < 0.5 ? '<p class="sub" style="margin:2px 0 0">Your entered lineup is also the best your cards can make right now.</p>' : '');
+    '';
   $('tiMe').innerHTML = h;
 }
 /* only where the entered lineup beats the best one its cards can make today: a small tag on that best, with the reason */
@@ -4820,10 +4839,11 @@ function tourRender(){
   TOUR.info = null;
   try { tourRender0(); } finally {
     // standings: lineups or the tournament's creators
-    const stc = TOUR.stk === 'C' && !!TSC;
+    const stc = TOUR.stk === 'C';
     document.querySelectorAll('#tvStK button').forEach(b => b.classList.toggle('on', b.dataset.k === (stc ? 'C' : 'L')));
-    $('tvStK').hidden = !TSC; $('tvStL').hidden = stc; $('ctTour').hidden = !stc; $('tiP').classList.toggle('stc', stc);
-    if (stc){ tourTable(); if (TOUR.ctSub) $('tvStSub').textContent = TOUR.ctSub; }
+    $('tvStL').hidden = stc; $('ctTour').hidden = !stc;
+    if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
+    if (VIEW === 'value') myActive();
     try { if (AN) tiersRender(); } catch(e) {}
     deckRender();
     if (TSEC === 'analytics') anaRender();
@@ -5046,42 +5066,38 @@ async function anaRender(){
 }
 document.querySelectorAll('#taScope button').forEach(b => b.onclick = () => { TOUR.ascope = b.dataset.a; anaRender(); });
 $('taBody').onclick = e => { const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
-/* the Tournament tab's cards: one per section, each with its key number. Open one and the others line up on the side */
+/* the Tournament tab's sections, as sub-tabs like Creators & cards; each carries a small key number */
 function deckRender(){
   const el = $('tdeck'); if (!el) return;
-  const I = TOUR.info || {}, t = I.t, last = I.last, now = Date.now(), cards = [];
-  const C = (sec, title, v, sub) => cards.push('<button type="button" class="td-c" data-sec="' + sec + '" aria-current="' + (TSEC === sec) + '"><span class="td-t">' + title + '</span><b class="td-v">' + v + '</b><span class="td-s">' + sub + '</span></button>');
-  // Overview
-  C('overview', 'Overview', t ? esc(I.phase[0]) : '–', t ? (I.cd ? I.phase[1] + ' in ' + I.cd : I.phase[1] + ' ' + dayf(I.end)) + ' · ★' + I.cap + ' cap' : 'Rules and schedule');
-  // My lineup
-  const w = myW(), x = w && AN ? AN.byW[w] : null;
-  if (I.me) C('lineup', 'My lineup', '#' + I.me.pos + '<small> of ' + nf(I.N) + '</small>', I.me.gap ? '+' + nf(I.me.gap) + ' points to ' + tierName(I.me.nt) : I.me.pos === 1 ? 'Top place right now' : nf(I.me.v) + ' points');
-  else if (w && x && x.lineup) C('lineup', 'My lineup', nf(x.lineup) + '<small> pts</small>', 'the best your cards make · ' + (x.ent ? 'entered ' + nf(x.ent.v) : 'not entered'));
-  else C('lineup', 'My lineup', w ? 'Your cards' : 'Add wallet', w ? 'Best lineup from your cards' : 'Paste your wallet to see your best lineup');
-  // Standings
-  C('standings', 'Standings', last ? nf(I.N) + '<small> lineups</small>' : '–', last && I.rows && I.rows.length ? 'Leader ' + nf(I.rows[0].v) + ' points' + (I.up ? ' · biggest move ▲' + I.up : '') : 'After the first update');
-  // Chart: the leader and you, as a small line
-  let sp = '–';
-  if (I.fr && I.fr.length > 1 && I.rows && I.rows.length){
-    const lead = I.rows[0].w, ws = [lead].concat(I.me ? [w] : []), series = ws.map(k => I.fr.map(f => { const q = f.L.find(y => y.w === k); return q ? q.v : null; }));
-    const mx = Math.max(1, ...series.flat().filter(v => v != null)), n = I.fr.length;
-    sp = '<svg class="td-sp" viewBox="0 0 120 34" aria-hidden="true">' + series.map((S, i) => '<polyline fill="none" stroke="' + (i ? '#00d8f4' : '#ff3877') + '" stroke-width="' + (i ? 2.6 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round" points="' + [[0, 0]].concat(S.map((v, j) => [j + 1, v])).filter(q => q[1] != null).map(([j, v]) => (j / n * 118 + 1).toFixed(1) + ',' + (32 - v / mx * 30).toFixed(1)).join(' ') + '"/>').join('') + '</svg>';
-  }
-  const nxt = last && now < I.end ? Math.min(I.end, last.t + 4 * 36e5) : null;
-  C('chart', 'Chart', sp, I.fr ? nf(I.fr.length) + (I.fr.length === 1 ? ' update' : ' updates') + (nxt ? ' · next ' + hhmm(nxt) : '') : 'Lineups and creators, update by update');
-  // Analytics: the best value pick so far
-  let av = '–', as = 'Best picks, busts and the season';
-  if (last && last.C && last.C.length && DATA){
-    const st = new Map(DATA.rows.map(r => [r.id, r.stars])), best = last.C.filter(q => st.get(q.id)).map(q => ({id: q.id, pps: q.v / st.get(q.id)})).sort((a, b) => b.pps - a.pps)[0];
-    if (best){ av = esc(DATA.names[best.id] || TOUR.names[best.id] || '–'); as = nf(best.pps) + ' points per star, best value so far'; }
-  }
-  C('analytics', 'Analytics', av, as);
-  el.innerHTML = (TSEC ? '<button type="button" class="td-c td-all" data-sec=""><span class="td-t">All sections</span></button>' : '') + cards.join('');
-  // on a phone the open section's card scrolls into the strip
-  const a = el.querySelector('[aria-current="true"]'); if (a && el.scrollWidth > el.clientWidth + 4) el.scrollLeft = Math.max(0, a.offsetLeft - el.offsetLeft - 12);
+  const I = TOUR.info || {}, last = I.last, w = myW(), x = w && AN ? AN.byW[w] : null;
+  const B = (sec, title, badge) => '<button type="button" role="tab" data-sec="' + sec + '" class="' + (TSEC === sec ? 'on' : '') + '" aria-selected="' + (TSEC === sec) + '">' + title + (badge ? '<small>' + badge + '</small>' : '') + '</button>';
+  el.innerHTML = B('overview', 'Overview', I.t ? esc(I.phase[0]) : '') +
+    B('lineup', 'My lineup', I.me ? '#' + I.me.pos : x && x.lineup ? nf(x.lineup) : '') +
+    B('standings', 'Standings', last ? nf(I.N) : '') +
+    B('chart', 'Chart', I.fr && I.fr.length ? nf(I.fr.length) : '') +
+    B('analytics', 'Analytics', '');
+  const a = el.querySelector('.on'); if (a && el.scrollWidth > el.clientWidth + 4) el.scrollLeft = Math.max(0, a.offsetLeft - el.offsetLeft - 12);
 }
-function tvShowCreator(id){ TOUR.ck = 'C'; const S = tvState(); if (S){ const cur = tvSel(S); TOUR.pick.C = [...new Set([id].concat(cur))].slice(0, tvMax(S)); } setSec('chart'); }
+async function tvShowCreator(id, tid){
+  if (tid && tid !== TOUR.sel && (TOUR.list || []).some(x => x.tournamentId === tid)){ TOUR.sel = tid; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; await tourDoc(tid); if ($('tvPick')) $('tvPick').value = tid; }
+  TOUR.ck = 'C'; const S = tvState(); if (S){ const cur = tvSel(S); TOUR.pick.C = [...new Set([id].concat(cur))].slice(0, tvMax(S)); } setSec('chart'); }
 document.querySelectorAll('#tvStK button').forEach(b => b.onclick = () => { TOUR.stk = b.dataset.k; tourRender(); });
+/* My lineup, first: the lineup the wallet entered, from Motion's standings, with where it stands */
+function myActive(){
+  const box = $('myActBody'); if (!box) return;
+  const I = TOUR.info, w = myW();
+  if (!I || !I.t){ box.innerHTML = '<p class="an-none">No tournament on record yet.</p>'; $('myActSub').textContent = ''; return; }
+  const lk = Date.now() >= Date.parse(I.t.lineupLocksAt || I.t.startsAt);
+  $('myActSub').textContent = tourName(I.t) + (lk ? ' · locked' : ' · can change until the lock') + (I.last ? ' · ' + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update' : '');
+  if (!w){ box.innerHTML = '<p class="an-none">Add your wallet below to see the lineup you entered.</p>'; return; }
+  if (!I.last || !I.rows){ box.innerHTML = '<p class="an-none">' + (Date.now() < Date.parse(I.t.startsAt) ? 'Places show after Motion\'s first tournament update.' : 'Waiting for Motion\'s first update.') + '</p>'; return; }
+  const x = I.rows.find(y => y.w === w);
+  if (!x){ box.innerHTML = '<p class="an-none">Your wallet has no lineup in ' + esc(tourName(I.t)) + '. Your best lineup from your cards is below.</p>'; return; }
+  const Cm = new Map(I.last.C.map(q => [q.id, q.v])), E = tourPicks(x, Cm), st = E ? E.reduce((a, p) => a + (p.st || 0), 0) : null;
+  const R = tourRank(I.last.L), P = I.prev ? tourRank(I.prev.L) : null, pos = R.get(w), d = P && P.has(w) ? P.get(w) - pos : null;
+  box.innerHTML = '<div class="scroll"><table class="vt an-t tv-t my-act"><tbody>' + tourDetail(x, pos, E, st, I.rows, I.T, d) + '</tbody></table></div>';
+  box.querySelector('table').style.setProperty('--xw', box.clientWidth + 'px');
+}
 /* one lineup opened: its five cards, each creator's tournament score times the card's boost, and where the lineup stands */
 const usd2 = v => Number(String(v).replace(/,/g, '')).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 function tourDetail(x, pos, E, st, rows, T, d){
@@ -5276,7 +5292,20 @@ function tvPanelHtml(k, j){
 $('tvSide').addEventListener('click', e => { if (e.target.closest('[data-tvx]')) tvHide(); });
 document.addEventListener('pointerdown', e => { if (!$('tvSide').hidden && tvSheet() && !e.target.closest('#tvSide, #tvBump, #tvChips')) tvHide(); });
 let tvRz = 0; window.addEventListener('resize', () => { clearTimeout(tvRz); tvRz = setTimeout(() => { const el = $('tvBump'); if (TOUR.cv && el && el.offsetParent && Math.abs(el.clientWidth - (TOUR.cw || 0)) > 40) tourChart(); }, 250); });
-document.querySelectorAll('#tvChK button').forEach(b => b.onclick = () => { TOUR.ck = b.dataset.k; tvCloseSug(); tourChart(); });
+document.querySelectorAll('#tvChK button').forEach(b => b.onclick = () => {
+  const was = TOUR.ck; TOUR.ck = b.dataset.k; tvCloseSug();
+  if (was === 'L' && TOUR.ck === 'C'){ try { tvCrFromLineups(); } catch(e) {} }
+  tourChart(); });
+/* the creators in the lineups on the chart, yours first, then the most shared: they become the creators on the chart */
+function tvCrFromLineups(){
+  TOUR.ck = 'L'; const SL = tvState(); TOUR.ck = 'C'; if (!SL || !SL.last) return;
+  const ws = tvSel(SL), lf = SL.F.frames[SL.F.frames.length - 1], Cm = new Map(lf ? lf.C.map(c => [c.id, c.v]) : []), cnt = new Map();
+  ws.forEach(w => { const x = SL.last.by.get(w), P = x ? tourPicks(x.x, Cm) : null; (P || []).forEach(p => cnt.set(p.id, (cnt.get(p.id) || 0) + (w === SL.me ? 1000 : 1))); });
+  if (!cnt.size) return;
+  const SC = tvState(); if (!SC) return;
+  const ids = [...cnt].sort((a, b) => b[1] - a[1] || (SC.last && SC.last.by.has(b[0]) ? SC.last.by.get(b[0]).v : 0) - (SC.last && SC.last.by.has(a[0]) ? SC.last.by.get(a[0]).v : 0)).map(q => q[0]).filter(k => SC.last && SC.last.by.has(k));
+  if (ids.length){ TOUR.pick.C = ids.slice(0, tvMax(SC)); TOUR.qp.C = []; }
+}
 document.querySelectorAll('#tvChM button').forEach(b => b.onclick = () => { TOUR.cm = b.dataset.m; tourChart(); });
 $('tvQpb').onclick = e => { e.stopPropagation(); const S = tvState(); if (S) tvQp(S, $('tvQpm').hidden); };
 document.addEventListener('click', e => { if (!$('tvQpm').hidden && !e.target.closest('#tvQpd')) tvQp(null, false); });
