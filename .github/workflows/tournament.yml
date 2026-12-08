@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: tournament
   cancel-in-progress: false
@@ -16,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to the exact commit
       - name: Save the standings of every running Motion tournament, every 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "motion-radar-bot"
           git config user.email "actions@users.noreply.github.com"
