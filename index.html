@@ -1060,7 +1060,7 @@ details.how .note{margin-top:10px}
 .cs-mix{display:block;width:160px}.cs-mb{display:flex;height:12px;border-radius:4px;overflow:hidden;gap:1px;min-width:4px}.cs-mb i{display:block}
 .cs-t tr.cs-sub td{background:rgba(10,15,40,.55);font-size:13px}
 .cs-t tfoot td{font-weight:700;border-top:1px solid var(--line)}
-.cs-dot{cursor:pointer}.cs-dot:hover circle{fill-opacity:.9}
+.cs-dot{cursor:pointer}.cs-dot:hover circle{fill-opacity:.95;stroke:#fff;stroke-width:2.5px}
 @media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 #tvSug .op.gone .nm,#tvSug .op.gone .av{opacity:.55}
 #tvSug{position:absolute;left:0;width:max(100%,min(340px,calc(100vw - 40px)));top:calc(100% + 6px);background:#0d1433;border:1px solid var(--line);border-radius:var(--r-md);z-index:30;display:none;max-height:min(420px,60vh);overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
@@ -4127,13 +4127,26 @@ function csScatter(D){
   const labs = [];
   rows.slice().sort((a, b) => b.nh - a.nh).forEach(c => {
     const x = X(c.t.pl), y = Y(c.t.lu), rad = 4 + Math.sqrt(c.nh / hm) * 12, me = mine.has(c.id);
-    s += '<g class="cs-dot" data-open="' + esc(c.id) + '"><title>' + esc(c.name) + ': ' + nf(c.t.pl) + ' cards with players, ' + nf(c.t.lu) + ' lineup picks, ' + nf(c.nh) + ' holders' + (D.mkt ? ', ' + nf(c.t.ls) + ' for sale' : '') + '</title><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + (me ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (me ? .85 : .45) + '" stroke="' + (me ? '#00d8f4' : '#9fb0ff') + '" stroke-width="1.5"/></g>';
+    s += '<g class="cs-dot" data-open="' + esc(c.id) + '" data-cs="' + esc(c.id) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + (me ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (me ? .85 : .45) + '" stroke="' + (me ? '#00d8f4' : '#9fb0ff') + '" stroke-width="1.5"/></g>';
     if (far.includes(c.id) || me) labs.push({x: x + rad + 4, xl: x - rad - 4, y: y + 4, me, name: c.name});
   });
   // labels last, yours first, each only where it does not cover another
   labs.sort((a, b) => b.me - a.me).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.me ? '#00d8f4' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="' + (L.me ? 800 : 650) + '">' + esc(L.name) + '</text>'; });
   $('csScat').innerHTML = s + '</svg>';
 }
+/* hovering a dot: the creator's cards, picks and market, rarity by rarity */
+$('csScat').onmousemove = e => {
+  const g = e.target.closest('[data-cs]'), D = CD; if (!g || !D){ hideTip(); return; }
+  const c = D.rows.find(x => x.id === g.dataset.cs); if (!c){ hideTip(); return; }
+  const n = D.entrants, j = MINE[c.id], pk = n ? Math.round(c.t.lu / n * 100) : null;
+  const mix = c.r.map((q, i) => q.pl ? '<span style="color:' + RCOL[i] + '">' + nf(q.pl) + ' ' + RARITY[i][0] + '</span>' : '').filter(Boolean).join(' · ');
+  showTip(e, '<div class="tc-h">' + avatar(c.name, 36) + '<div style="min-width:0"><div class="tc-n">' + esc(c.name) + (c.stars ? ' <span class="tc-st">★' + c.stars + '</span>' : '') + '</div><div class="tc-s">' + (c.rank ? '#' + c.rank + ' on Motion\'s 7-day leaderboard' : 'Not on the leaderboard now') + (j != null ? ' · you hold ' + RARITY[j][0] : '') + '</div></div></div>' +
+    '<div class="tc-g"><div><small>Cards with players</small><b>' + nf(c.t.pl) + '</b></div><div><small>Holders</small><b>' + nf(c.nh) + '</b></div>' +
+    '<div><small>Picks in lineups</small><b>' + nf(c.t.lu) + (pk != null ? ' <span class="na">' + pk + '% of ' + nf(n) + '</span>' : '') + '</b></div><div><small>Picks per card</small><b>' + (c.t.pl ? (c.t.lu / c.t.pl).toFixed(2) : '–') + '</b></div>' +
+    (D.mkt ? '<div><small>For sale</small><b>' + nf(c.t.ls) + '</b></div><div><small>Cheapest</small><b>' + (c.t.fl == null ? '–' : nf(c.t.fl) + ' <span class="na">USDnr</span>') + '</b></div>' : '') + '</div>' +
+    (mix ? '<div class="tc-s" style="margin-top:8px">' + mix + '</div>' : '') + '<div class="tc-s" style="margin-top:4px">Click to open on Charts</div>');
+};
+$('csScat').onmouseleave = hideTip;
 const CS_COLS = [['name', 'Creator', 'c0'], ['sup', 'Cards now', ''], ['mix', 'Common, Rare, Epic, Legendary', 'c0 hide-s'], ['m', 'Minted', 'hide-s'], ['b', 'Burned', ''], ['pl', 'Players hold', ''], ['mo', 'Motion holds', 'hide-s'], ['ls', 'For sale', ''], ['fl', 'Cheapest', 'hide-s'], ['lu', 'In lineups', ''], ['nh', 'Holders', 'hide-s'], ['x', '', '']];
 function csTable(D){
   const q = ($('csQ').value || '').trim().toLowerCase(), v = (c, k) => k === 'name' ? c.name.toLowerCase() : k === 'nh' ? c.nh : k === 'fl' ? (c.t.fl == null ? null : c.t.fl) : c.t[k];
