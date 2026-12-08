@@ -3623,7 +3623,7 @@ function anRender(play){
   let ki = 0; const K = (lab, v, fmt, sub, hot) => '<div class="an-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><small>' + lab + '</small><b data-cu="' + v + '" data-fmt="' + fmt + '">' + AN_FMT[fmt](v) + '</b><span>' + sub + '</span></div>';
   $('anKpi').innerHTML =
     K('Wallets with cards', N, 'int', 'hold at least one Motion card', true) +
-    K('Cards with players', A.held, 'int', nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned, ' + nf(A.motionHeld) + ' still listed by Motion') +
+    K('Cards with players', A.held, 'int', nf(A.minted) + ' minted, ' + nf(A.burned) + ' burned, ' + nf(A.motionHeld) + ' still held by Motion') +
     K('Cards per wallet', N ? A.held / N : 0, 'dec', 'on average; the middle wallet holds ' + (A.median % 1 ? A.median.toFixed(1) : A.median) + ', the biggest ' + nf(A.max)) +
     K('Top 10 wallets', A.held ? A.top10 / A.held * 100 : 0, 'pct', 'of all cards with players') +
     K('In the tournament', A.entrants.size, 'int', (A.entrants.size === 1 ? 'wallet has' : 'wallets have') + ' a lineup in the current tournament, ' + pct(A.holdersIn, N) + ' of card holders');
@@ -3877,7 +3877,7 @@ function csScatter(D){
     if (far.includes(c.id) || me) labs.push({x: x + rad + 4, xl: x - rad - 4, y: y + 4, me, name: c.name});
   });
   // labels last, yours first, each only where it does not cover another
-  labs.sort((a, b) => b.me - a.me).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.me ? '#00d8f4' : '#c5cde3') + '" font-size="11.5" font-weight="' + (L.me ? 800 : 650) + '">' + esc(L.name) + '</text>'; });
+  labs.sort((a, b) => b.me - a.me).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.me ? '#00d8f4' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="' + (L.me ? 800 : 650) + '">' + esc(L.name) + '</text>'; });
   $('csScat').innerHTML = s + '</svg>';
 }
 const CS_COLS = [['name', 'Creator', 'c0'], ['sup', 'Cards now', ''], ['mix', 'Common, Rare, Epic, Legendary', 'c0 hide-s'], ['m', 'Minted', 'hide-s'], ['b', 'Burned', ''], ['pl', 'Players hold', ''], ['mo', 'Motion holds', 'hide-s'], ['ls', 'For sale', ''], ['fl', 'Cheapest', 'hide-s'], ['lu', 'In lineups', ''], ['nh', 'Holders', 'hide-s'], ['x', '', '']];
