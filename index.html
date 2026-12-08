@@ -970,6 +970,32 @@ details.how .note{margin-top:10px}
 .tv-bump .tv-ln{cursor:default}.tv-bump .tv-ln:hover polyline{stroke-width:4}
 .tv-head .tools{gap:8px}
 @media(max-width:700px){.tv-tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.tv-tl:before{display:none}}
+.cs-kpi{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cs-kpi .an-k b{font-size:26px;margin:0 0 4px}
+@media(max-width:1100px){.cs-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.cs-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-kpi .an-k b{font-size:21px}}
+.cs-h{font-size:15px;margin:26px 0 10px}
+.cs-hs{margin:-4px 0 10px}
+.cs-where{display:grid;gap:9px}
+.cs-leg{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--fog);margin-bottom:4px;padding-left:120px}
+.cs-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cs-leg .cs-lr{margin-left:auto}
+.cs-row{display:grid;grid-template-columns:110px minmax(0,1fr) 70px 230px;align-items:center;gap:10px;font-size:13.5px}
+.cs-rl{font-weight:750}
+.cs-bar{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#111836;gap:2px}
+.cs-bar i{display:block;min-width:2px}
+.cs-rn{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cs-rx{color:var(--fog);font-size:12.5px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.cs-leg{padding-left:0}.cs-row{grid-template-columns:80px minmax(0,1fr) 56px}.cs-rx{grid-column:2 / 4;margin-top:-4px}}
+.cs-th{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}.cs-th .cs-h{margin:0}
+.cs-t{width:100%}
+@media(max-width:700px){.cs-t td.hide-s,.cs-t th.hide-s{display:none}}
+.cs-t td small{color:var(--fog);font-size:11px;margin-left:3px}
+.cs-t th button{all:unset;cursor:pointer}.cs-t th button:focus-visible{outline:2px solid var(--pink)}
+.cs-mix{display:block;width:160px}.cs-mb{display:flex;height:12px;border-radius:4px;overflow:hidden;gap:1px;min-width:4px}.cs-mb i{display:block}
+.cs-t tr.cs-sub td{background:rgba(10,15,40,.55);font-size:13px}
+.cs-t tfoot td{font-weight:700;border-top:1px solid var(--line)}
+.cs-dot{cursor:pointer}.cs-dot:hover circle{fill-opacity:.9}
 @media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 </style>
 </head>
@@ -1105,6 +1131,20 @@ details.how .note{margin-top:10px}
       <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
       <div><h3>Cards per wallet</h3><div id="anDist"></div></div>
     </div>
+  </article>
+  <article class="panel">
+    <div class="head"><div><h2>Every card, creator by creator</h2><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p></div>
+      <div class="tools"><button class="btn sm" id="csSave" type="button">Save image</button></div></div>
+    <div id="csKpi" class="an-kpi cs-kpi"></div>
+    <h3 class="cs-h">Where every card is</h3>
+    <div id="csWhere" class="cs-where"></div>
+    <h3 class="cs-h">Supply against demand</h3>
+    <p class="sub cs-hs">One dot per creator: cards players hold, against how many entered lineups picked them. Bigger dots have more holders; yours are cyan.</p>
+    <div id="csScat" class="tv-bump"></div>
+    <div class="cs-th"><h3 class="cs-h">All creators</h3><input class="search" id="csQ" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
+    <div class="scroll"><table class="vt an-t cs-t" id="csTable"></table></div>
+    <div class="an-more"><button class="btn sm" id="csAll" type="button" hidden>Show all creators</button></div>
+    <details class="how"><summary>How this works</summary><p class="note"><b>Minted</b> and <b>burned</b> count every card Motion's card contract on Fluent has created or destroyed. <b>Cards now</b> is minted minus burned, split into what <b>players hold</b> and what Motion's own wallet still <b>holds</b>. <b>For sale</b> counts the cards in active listings on Motion's marketplace right now, including Motion's own, and <b>Cheapest</b> is the lowest asking price in USDnr. <b>In lineups</b> counts the picks in lineups entered for the current tournament; those cards stay in their owners' wallets. The numbers refresh every 3 minutes while the page is open, and every time it loads. Select a creator to see it rarity by rarity.</p></details>
   </article>
   <article class="panel">
     <div class="head"><div><h2>Who players hold, and who they miss</h2><p class="sub" id="anCrSub">Most-held creators, and top scorers few wallets hold.</p></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
@@ -3425,13 +3465,16 @@ async function anLogs(address, topics, from, head){
   return out;
 }
 async function anFetch(){
-  const head = parseInt(await anRpc('eth_blockNumber', []), 16);
-  const [cards, entries, picks, meta] = await Promise.all([
-    anLogs(CARDS_ADDR, [[AN_SINGLE, AN_BATCH]], AN_FROM_CARDS, head),
-    anLogs(AN_LINEUPS, [AN_ENTRY], AN_FROM_LINEUPS, head),
-    anLogs(AN_LINEUPS, [AN_PICK], AN_FROM_LINEUPS, head),
+  // after the first full read, only the blocks since the last read are asked for, so refreshing every few minutes stays light
+  const P = ANRAW && ANRAW.head && Array.isArray(ANRAW.cards) ? ANRAW : null;
+  const head = Math.max(parseInt(await anRpc('eth_blockNumber', []), 16), P ? P.head : 0);
+  const [cards0, entries0, picks0, meta] = await Promise.all([
+    anLogs(CARDS_ADDR, [[AN_SINGLE, AN_BATCH]], P ? P.head + 1 : AN_FROM_CARDS, head),
+    anLogs(AN_LINEUPS, [AN_ENTRY], P ? P.head + 1 : AN_FROM_LINEUPS, head),
+    anLogs(AN_LINEUPS, [AN_PICK], P ? P.head + 1 : AN_FROM_LINEUPS, head),
     CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
   if (meta !== CARDMETA){ const m = {}; for (const k in meta || {}){ const v = meta[k]; if (/^[0-9a-f]{1,64}$/i.test(k) && Array.isArray(v) && RARITY.some(r => r[0] === v[1])) m[k] = [nameOf(v[0]), v[1]]; } CARDMETA = m; }
+  const cards = P ? P.cards.concat(cards0) : cards0, entries = P ? P.entries.concat(entries0) : entries0, picks = P ? P.picks.concat(picks0) : picks0;
   await anNewCards(cards);
   return {head, cards, entries, picks, meta: CARDMETA, at: Date.now()};
 }
@@ -3567,7 +3610,7 @@ async function anOpen(force){
   if (!AN) anWait('Reading every Motion card and lineup from Fluent…');
   $('anRe').disabled = true;
   ANBUSY = (async () => {
-    try { ANRAW = await anFetch(); AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(true); if (VIEW === 'tour') tourRender(); }
+    try { ANRAW = (await Promise.all([anFetch(), mktLoad()]))[0]; AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'value' || VIEW === 'players') anRender(true); if (VIEW === 'tour') tourRender(); }
     catch(e){ if (!AN) anWait('Could not read Fluent just now. Try Refresh in a minute.', true); else toast('Could not refresh from Fluent'); }
     $('anRe').disabled = false; ANBUSY = null;
   })();
@@ -3591,7 +3634,7 @@ function anRender(play){
   const cnt = B.map(([a, b]) => A.wallets.filter(x => x.n >= a && x.n <= b).length), mx = Math.max(1, ...cnt);
   $('anDist').innerHTML = '<div class="an-hist" role="list">' + B.map(([a, b, lab], i) => '<div role="listitem"' + (me && me.n >= a && me.n <= b ? ' class="you"' : '') + ' style="--j:' + i + '"><span>' + lab + '</span><em><i style="--w:' + (cnt[i] / mx * 100).toFixed(1) + '%"></i></em><b data-cu="' + cnt[i] + '">' + cnt[i] + '</b></div>').join('') + '</div>' +
     '<p class="sub" style="margin-top:10px">Wallets by how many cards they hold.</p>';
-  anCrowdUI(); anMe(); tiersRender(); anTable();
+  anCrowdUI(); anMe(); tiersRender(); anTable(); try { cardsRender(); } catch(e) {}
   $('anSaveM').disabled = $('anSaveC').disabled = false; $('anSaveT').disabled = A.wallets.concat(A.noCards).filter(y => y.ent).length < 3;
   if (play) anPlay($('v-' + VIEW));
 }
@@ -3747,6 +3790,140 @@ document.querySelectorAll('#anSort button').forEach(b => b.onclick = () => { doc
 $('anSaveC').onclick = () => igOpen('crowd');
 $('anSaveW').onclick = () => igOpen('wallet');
 
+/* ---------- every card, creator by creator: minted, burned, who holds them, for sale, in lineups ----------
+   On-chain numbers come from every transfer of Motion's card contract on Fluent (the same read as the rest of this tab);
+   marketplace listings come from the site's /api/market, which reads Motion's marketplace. Both refresh every 3 minutes. */
+let MKT = null, CD = null, CSRT = {k: 'sup', d: -1}, CSALL = false, CSOPEN = new Set();
+async function mktLoad(){
+  try { const r = await fetch('/api/market', {cache: 'no-store'}); if (!r.ok) throw new Error('market ' + r.status); const j = await r.json();
+    if (j && j.tokens && typeof j.tokens === 'object' && !isNaN(Date.parse(j.at))) MKT = {at: Date.parse(j.at), tokens: j.tokens}; } catch(e) {}
+}
+function cardsData(){
+  if (!ANRAW || !DATA || !AN) return null;
+  const key = ANRAW.head + '|' + (MKT ? MKT.at : 0) + '|' + AN.at;
+  if (CD && CD.key === key) return CD;
+  const W = d => { const h = d.slice(2), o = []; for (let i = 0; i < h.length; i += 64) o.push(BigInt('0x' + h.slice(i, i + 64))); return o; };
+  const tok = {};
+  for (const x of ANRAW.cards){
+    const from = '0x' + x.topics[2].slice(26), to = '0x' + x.topics[3].slice(26), w = W(x.data); let pairs;
+    if (x.topics[0] === AN_SINGLE) pairs = [[w[0], w[1]]];
+    else { const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32, n = Number(w[o1]); pairs = []; for (let i = 0; i < n; i++) pairs.push([w[o1 + 1 + i], w[o2 + 1 + i]]); }
+    for (const [tk, v] of pairs){
+      const k = tk.toString(16).padStart(64, '0'), n = Number(v), t = tok[k] || (tok[k] = {m: 0, b: 0, bal: {}});
+      if (from === AN_ZERO) t.m += n; else t.bal[from] = (t.bal[from] || 0) - n;
+      if (to === AN_ZERO) t.b += n; else t.bal[to] = (t.bal[to] || 0) + n;
+    }
+  }
+  const nameId = {}; for (const id in DATA.names) nameId[DATA.names[id]] = id;
+  const blank = () => ({m: 0, b: 0, mo: 0, pl: 0, ls: 0, lsM: 0, fl: null, lu: 0});
+  const C = {}, unk = blank();
+  for (const k in tok){
+    const t = tok[k], meta = CARDMETA && CARDMETA[k];
+    if (!meta){ unk.m += t.m; unk.b += t.b; continue; }
+    const j = RARITY.findIndex(r => r[0] === meta[1]), id = nameId[meta[0]] || 'n:' + meta[0];
+    const c = C[id] || (C[id] = {id, name: meta[0], r: [blank(), blank(), blank(), blank()], hs: new Set()}), q = c.r[j];
+    q.m += t.m; q.b += t.b;
+    for (const w in t.bal){ const n = t.bal[w]; if (n <= 0) continue; if (w === AN_MOTION) q.mo += n; else { q.pl += n; c.hs.add(w); } }
+    const L = MKT && MKT.tokens[k];
+    if (Array.isArray(L)) for (const o of L){ const s = numOr(o[0]), p = numOr(o[1]); if (!(s > 0) || p == null) continue; q.ls += s; if (o[2]) q.lsM += s; if (q.fl == null || p < q.fl) q.fl = p; }
+  }
+  for (const x of AN.wallets.concat(AN.noCards)) if (x.ent) for (const p of x.ent.picks){ const c = C[p.id]; if (c) c.r[p.j].lu++; }
+  const add = (a, q) => { for (const f of ['m', 'b', 'mo', 'pl', 'ls', 'lsM', 'lu']) a[f] += q[f]; if (q.fl != null && (a.fl == null || q.fl < a.fl)) a.fl = q.fl; return a; };
+  const rows = Object.values(C).map(c => { const t = c.r.reduce(add, blank()); t.sup = t.m - t.b; c.r.forEach(q => q.sup = q.m - q.b); const d = DATA.rows.find(r => r.id === c.id); return Object.assign(c, {t, nh: c.hs.size, rank: d ? d.rank : null, score: d ? d.score : null, stars: d ? d.stars : null}); });
+  const byR = [0, 1, 2, 3].map(j => { const a = rows.reduce((s, c) => add(s, c.r[j]), blank()); a.sup = a.m - a.b; return a; });
+  const tot = byR.reduce(add, blank()); tot.sup = tot.m - tot.b;
+  const holders = new Set(); rows.forEach(c => c.hs.forEach(w => holders.add(w)));
+  CD = {key, rows, byR, tot, unk, holders: holders.size, at: ANRAW.at, mkt: MKT ? MKT.at : null, entrants: AN.wallets.concat(AN.noCards).filter(x => x.ent).length};
+  return CD;
+}
+function cardsRender(){
+  const D = cardsData(); if (!D || !$('csKpi')) return;
+  const T = D.tot, pc = (a, b) => b ? (a / b * 100).toFixed(a / b < .1 ? 1 : 0) + '%' : '–';
+  $('csSub').textContent = 'Fluent ' + hhmm(D.at) + (D.mkt ? ' · marketplace ' + hhmm(D.mkt) : ' · marketplace not reachable just now') + ' · updates every 3 minutes';
+  let ki = 0; const K = (v, lab) => '<div class="an-k tv-k" style="--i:' + (ki++) + '"><b>' + v + '</b><span>' + lab + '</span></div>';
+  $('csKpi').innerHTML = K(nf(T.m), 'Cards minted') + K(nf(T.b), 'Burned, ' + pc(T.b, T.m) + ' of minted') + K(nf(T.pl), 'Held by ' + nf(D.holders) + ' players') +
+    K(nf(T.mo), 'Still held by Motion') + K(D.mkt ? nf(T.ls) : '–', D.mkt ? 'For sale, ' + nf(T.lsM) + ' of them by Motion' : 'For sale (marketplace not reachable)') + K(nf(T.lu), 'In ' + nf(D.entrants) + ' entered lineups');
+  // where every card is: burned, still with Motion, with players, per rarity
+  const seg = [['b', 'Burned', '#3a4570'], ['mo', 'Held by Motion', '#ff3877'], ['pl', 'Held by players', '#00d8f4']];
+  const bar = (q, lab, col) => '<div class="cs-row"><span class="cs-rl" style="color:' + col + '">' + lab + '</span><div class="cs-bar" role="img" aria-label="' + esc(lab + ': ' + seg.map(s => nf(q[s[0]]) + ' ' + s[1].toLowerCase()).join(', ')) + '">' +
+    seg.map(s => q[s[0]] ? '<i style="flex:' + q[s[0]] + ';background:' + s[2] + '" title="' + s[1] + ': ' + nf(q[s[0]]) + ' (' + pc(q[s[0]], q.m) + ')"></i>' : '').join('') + '</div><span class="cs-rn">' + nf(q.m) + '</span>' +
+    '<span class="cs-rx">' + (D.mkt ? nf(q.ls) + ' for sale · ' : '') + nf(q.lu) + ' in lineups</span></div>';
+  $('csWhere').innerHTML = '<div class="cs-leg">' + seg.map(s => '<span><i style="background:' + s[2] + '"></i>' + s[1] + '</span>').join('') + '<span class="cs-lr">minted</span></div>' +
+    bar(T, 'All cards', TXT) + D.byR.map((q, j) => bar(q, RARITY[j][0], RCOL[j])).join('') +
+    (D.unk.m ? '<p class="sub">' + nf(D.unk.m - D.unk.b) + ' new cards are not identified yet and are left out; they are looked up at the next refresh.</p>' : '');
+  csScatter(D); csTable(D);
+}
+/* supply against demand: cards with players across, lineup picks up, holders as dot size */
+function csScatter(D){
+  const rows = D.rows.filter(c => c.t.pl > 0), mine = new Set(); const mx = myX(); if (mx && mx.ent) mx.ent.picks.forEach(p => mine.add(p.id));
+  if (!rows.length){ $('csScat').innerHTML = ''; return; }
+  const W = 1100, H = 430, l = 56, r = 24, tp = 18, bt = 46, xm = Math.max(...rows.map(c => c.t.pl)), ym = Math.max(1, ...rows.map(c => c.t.lu));
+  const xs = niceStep(xm, 6), ys = niceStep(ym, 5), xh = Math.ceil(xm / xs) * xs, yh = Math.ceil(ym / ys) * ys, hm = Math.max(1, ...rows.map(c => c.nh));
+  const X = v => l + v / xh * (W - l - r), Y = v => H - bt - v / yh * (H - tp - bt);
+  const med = a => { const s = a.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; }, mxv = med(rows.map(c => c.t.pl)), myv = med(rows.map(c => c.t.lu));
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cards with players against lineup picks, one dot per creator">';
+  for (let v = 0; v <= xh + 1e-9; v += xs) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  for (let v = 0; v <= yh + 1e-9; v += ys) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#121a3d"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  s += '<line x1="' + X(mxv) + '" x2="' + X(mxv) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#2a3566" stroke-dasharray="4 4"/><line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(myv) + '" y2="' + Y(myv) + '" stroke="#2a3566" stroke-dasharray="4 4"/>';
+  s += '<text x="' + (l + 8) + '" y="' + (tp + 14) + '" fill="#3fd68f" font-size="12" font-weight="700">Few cards, many picks</text><text x="' + (W - r - 8) + '" y="' + (H - bt - 10) + '" text-anchor="end" fill="#ff7849" font-size="12" font-weight="700">Many cards, few picks</text>';
+  s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#8e9bb8" font-size="12">Cards held by players</text><text transform="translate(14 ' + ((tp + H - bt) / 2) + ') rotate(-90)" text-anchor="middle" fill="#8e9bb8" font-size="12">Picks in entered lineups</text>';
+  // label the creators furthest from the middle, and yours
+  const far = rows.map(c => ({c, d: Math.abs(c.t.lu / ym - c.t.pl / xm)})).sort((a, b) => b.d - a.d).slice(0, 8).map(o => o.c.id);
+  const boxes = [], free = (x, y, w) => !boxes.some(b => x < b[0] + b[2] && x + w > b[0] && Math.abs(y - b[1]) < 13) && x + w < W - 4;
+  const labs = [];
+  rows.slice().sort((a, b) => b.nh - a.nh).forEach(c => {
+    const x = X(c.t.pl), y = Y(c.t.lu), rad = 4 + Math.sqrt(c.nh / hm) * 12, me = mine.has(c.id);
+    s += '<g class="cs-dot" data-open="' + esc(c.id) + '"><title>' + esc(c.name) + ': ' + nf(c.t.pl) + ' cards with players, ' + nf(c.t.lu) + ' lineup picks, ' + nf(c.nh) + ' holders' + (D.mkt ? ', ' + nf(c.t.ls) + ' for sale' : '') + '</title><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + (me ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (me ? .85 : .45) + '" stroke="' + (me ? '#00d8f4' : '#9fb0ff') + '" stroke-width="1.5"/></g>';
+    if (far.includes(c.id) || me) labs.push({x: x + rad + 4, xl: x - rad - 4, y: y + 4, me, name: c.name});
+  });
+  // labels last, yours first, each only where it does not cover another
+  labs.sort((a, b) => b.me - a.me).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.me ? '#00d8f4' : '#c5cde3') + '" font-size="11.5" font-weight="' + (L.me ? 800 : 650) + '">' + esc(L.name) + '</text>'; });
+  $('csScat').innerHTML = s + '</svg>';
+}
+const CS_COLS = [['name', 'Creator', 'c0'], ['sup', 'Cards now', ''], ['mix', 'Common, Rare, Epic, Legendary', 'c0 hide-s'], ['m', 'Minted', 'hide-s'], ['b', 'Burned', ''], ['pl', 'Players hold', ''], ['mo', 'Motion holds', 'hide-s'], ['ls', 'For sale', ''], ['fl', 'Cheapest', 'hide-s'], ['lu', 'In lineups', ''], ['nh', 'Holders', 'hide-s'], ['x', '', '']];
+function csTable(D){
+  const q = ($('csQ').value || '').trim().toLowerCase(), v = (c, k) => k === 'name' ? c.name.toLowerCase() : k === 'nh' ? c.nh : k === 'fl' ? (c.t.fl == null ? null : c.t.fl) : c.t[k];
+  const L = D.rows.filter(c => !q || c.name.toLowerCase().includes(q)).sort((a, b) => { const x = v(a, CSRT.k), y = v(b, CSRT.k); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * CSRT.d || b.t.sup - a.t.sup; });
+  const top = CSALL || q ? L.length : 25, mxs = Math.max(1, ...D.rows.map(c => c.t.sup));
+  const mix = (r, tot) => '<span class="cs-mix" aria-label="' + r.map((x, j) => x.sup + ' ' + RARITY[j][0]).join(', ') + '"><span class="cs-mb" style="width:' + (tot / mxs * 100).toFixed(1) + '%">' + r.map((x, j) => x.sup > 0 ? '<i style="flex:' + x.sup + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</span></span>';
+  const num = (x, k) => k === 'fl' ? (x.fl == null ? '<span class="na">–</span>' : usd2(x.fl)) : k === 'ls' && !D.mkt ? '<span class="na">–</span>' : x[k] ? nf(x[k]) : '<span class="na">0</span>';
+  const cell = (x, k) => k === 'b' && x.b ? nf(x.b) + '<small> ' + Math.round(x.b / x.m * 100) + '%</small>' : k === 'lu' && x.lu && D.entrants ? nf(x.lu) + '<small> ' + Math.round(x.lu / D.entrants * 100) + '%</small>' : num(x, k);
+  const row = c => { const open = CSOPEN.has(c.id);
+    return '<tr class="an-row' + (open ? ' open' : '') + '" data-c="' + esc(c.id) + '" tabindex="0" aria-expanded="' + open + '"><td class="c0"><span class="cw" data-open="' + esc(c.id) + '">' + avatar(c.name, 26) + '<span class="nm">' + esc(c.name) + '</span></span></td><td><b>' + nf(c.t.sup) + '</b></td><td class="c0 hide-s">' + mix(c.r, c.t.sup) + '</td>' +
+      ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu', 'nh'].map(k => '<td' + (['m', 'mo', 'fl', 'nh'].includes(k) ? ' class="hide-s"' : '') + '>' + (k === 'nh' ? nf(c.nh) : cell(c.t, k)) + '</td>').join('') + '<td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' +
+      (open ? c.r.map((x, j) => x.m ? '<tr class="cs-sub"><td class="c0"><span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span></td><td><b>' + nf(x.sup) + '</b></td><td class="hide-s"></td>' + ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu'].map(k => '<td' + (['m', 'mo', 'fl'].includes(k) ? ' class="hide-s"' : '') + '>' + cell(x, k) + '</td>').join('') + '<td class="hide-s"></td><td></td></tr>' : '').join('') : ''); };
+  $('csTable').innerHTML = '<thead><tr>' + CS_COLS.map(([k, t, cl]) => '<th class="' + cl + (CSRT.k === k ? ' on' : '') + '">' + (k === 'mix' || k === 'x' ? t : '<button data-cs="' + k + '">' + t + (CSRT.k === k ? (CSRT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
+    L.slice(0, top).map(row).join('') + (L.length ? '' : '<tr><td colspan="12" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>' +
+    '<tfoot><tr><td class="c0">All ' + nf(D.rows.length) + ' creators</td><td><b>' + nf(D.tot.sup) + '</b></td><td class="hide-s"></td>' + ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu'].map(k => '<td' + (['m', 'mo', 'fl'].includes(k) ? ' class="hide-s"' : '') + '>' + (k === 'lu' ? nf(D.tot.lu) : cell(D.tot, k)) + '</td>').join('') + '<td class="hide-s">' + nf(D.holders) + '</td><td></td></tr></tfoot>';
+  $('csAll').hidden = q || L.length <= 25; $('csAll').textContent = CSALL ? 'Show the top 25' : 'Show all ' + nf(L.length) + ' creators';
+}
+$('csTable').addEventListener('click', e => { const b = e.target.closest('[data-cs]'); if (b){ const k = b.dataset.cs; CSRT = CSRT.k === k ? {k, d: -CSRT.d} : {k, d: k === 'name' || k === 'fl' ? 1 : -1}; csTable(cardsData()); return; }
+  if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const id = tr.dataset.c; CSOPEN.has(id) ? CSOPEN.delete(id) : CSOPEN.add(id); csTable(cardsData()); });
+$('csTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
+$('csAll').onclick = () => { CSALL = !CSALL; csTable(cardsData()); };
+$('csQ').oninput = () => { const D = cardsData(); if (D) csTable(D); };
+$('csSave').onclick = () => igOpen('supply');
+/* the share image: headline numbers and where every card is, per rarity */
+function igSupply(g, t){
+  const D = cardsData(); if (!D) return;
+  igHead(g, 'Every Motion card right now', nf(D.tot.m) + ' minted, read from Motion\'s contracts on Fluent');
+  const T = D.tot, cnt = igW(t, .3, 1.1), K = [[T.m, 'minted', TXT], [T.b, 'burned', '#8e9bb8'], [T.pl, 'held by ' + nf(D.holders) + ' players', '#00d8f4'], [T.mo, 'still held by Motion', PINK]].concat(D.mkt ? [[T.ls, 'for sale now', '#ffc23d']] : []).concat([[T.lu, 'in lineups', '#3fd68f']]);
+  const kw = (CW - PAD * 2) / K.length;
+  K.forEach(([v, lab, col], i) => { const x = PAD + i * kw, q = igW(t, .1 + i * .06, .45); g.save(); g.globalAlpha = q; g.textAlign = 'left'; fnt(g, 850, 46, null, 'semi-expanded'); g.fillStyle = col; g.fillText(nf(Math.round(v * cnt)), x, 300); fnt(g, 600, 17); g.fillStyle = FOG; g.fillText(lab, x, 330); g.restore(); });
+  const seg = [['b', '#3a4570'], ['mo', '#ff3877'], ['pl', '#00d8f4']], bx = PAD + 170, bw = CW - PAD * 2 - 170 - 130;
+  [[T, 'All cards', TXT]].concat(D.byR.map((q, j) => [q, RARITY[j][0], RCOL[j]])).forEach(([q, lab, col], i) => {
+    const y = 400 + i * 74, p = igW(t, .5 + i * .1, .8);
+    g.textAlign = 'left'; fnt(g, 750, 22); g.fillStyle = col; g.fillText(lab, PAD, y + 26);
+    rr(g, bx, y, bw, 36, 10); g.fillStyle = '#111836'; g.fill();
+    g.save(); rr(g, bx, y, bw, 36, 10); g.clip(); let x = bx;
+    for (const [k, c] of seg){ const w = q.m ? q[k] / q.m * bw * p : 0; g.fillStyle = c; g.fillRect(x, y, w, 36); x += w; }
+    g.restore();
+    g.textAlign = 'right'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(nf(q.m), CW - PAD, y + 26);
+  });
+  g.textAlign = 'left'; fnt(g, 600, 16);
+  let lx = bx; [['Burned', '#3a4570'], ['Held by Motion', '#ff3877'], ['Held by players', '#00d8f4']].forEach(([lab, c]) => { g.fillStyle = c; rr(g, lx, 772, 14, 14, 4); g.fill(); g.fillStyle = FOG; g.fillText(lab, lx + 22, 784); lx += g.measureText(lab).width + 60; });
+  igFoot(g, 'Unofficial. Cards read from Motion\'s contracts on Fluent' + (D.mkt ? ', listings from Motion\'s marketplace.' : '.'));
+}
 /* ---------- live: current stars and scores from Motion, through the site's own /api/live ----------
    Motion recalculates stars about every 30 minutes, so the saved updates can be behind. This reads the current values
    (and this tournament's lineup rules) when the page opens, every 10 minutes while it is open, and on Refresh. */
@@ -3855,6 +4032,16 @@ async function liveRefresh(manual){
   return LIVEBUSY;
 }
 $('liveB').onclick = () => liveRefresh(true);
+/* every 3 minutes while the page is open: new card transfers and lineups from Fluent, and the marketplace */
+async function anQuiet(){
+  if (!AN || ANBUSY || document.hidden || REPLAY) return;
+  ANBUSY = (async () => {
+    try { ANRAW = (await Promise.all([anFetch(), mktLoad()]))[0]; AN = anCompute(ANRAW); syncMine(); if (DATA && DATA.off) ownChanged(); if (VIEW === 'players') anRender(false); if (VIEW === 'tour') tourRender(); } catch(e) {}
+    ANBUSY = null;
+  })();
+  return ANBUSY;
+}
+setInterval(anQuiet, 3 * 60e3);
 (function liveWake(){ if (!DATA || !DATA.off) return setTimeout(liveWake, 700); liveRefresh(false); })();
 setInterval(() => { if (!document.hidden) liveRefresh(false); }, 10 * 60e3);
 
@@ -4279,7 +4466,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
+const IG_KINDS = {supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
