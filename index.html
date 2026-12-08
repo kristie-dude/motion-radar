@@ -363,12 +363,22 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 .ta-t b.up{color:var(--up)}.ta-t b.down{color:var(--down)}
 .ta-live{font-size:10.5px;font-weight:700;color:#ffb648;border:1px solid rgba(255,182,72,.5);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 .ta-one{background:var(--raise);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:#b9c2d8;margin:0 0 14px}
-.ta-dot circle{transition:r .12s}
+.ta-dot{cursor:pointer}
+.ta-dot circle:not(.hit){transition:r .12s,stroke-width .12s}
+.ta-dot:hover circle:not(.hit){r:9px;stroke:#fff;stroke-width:2px;fill-opacity:1}
 @media(max-width:760px){.ta-ls{grid-template-columns:minmax(0,1fr)}}
 .td-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:4px 2px 14px}
 .td-h h2{margin:0;font-size:30px;font-stretch:115%;font-weight:850;letter-spacing:-.02em}
 .td-h .sub{margin:4px 0 0}
 .tsub{margin:0 0 16px}
+.tv-ev th.ev-gap,.tv-ev td.ev-gap{width:1%;min-width:74px}
+.tv-ev td.c0 .w{font-variant-numeric:tabular-nums;font-weight:650}
+.tv-ev td.c0 .nm{max-width:170px}
+.tv-ev tr.you td.c0{background:#0f1a44;box-shadow:inset 3px 0 0 var(--cyan)}
+.tv-ev td.ev-pts{padding:0 12px;text-align:right;min-width:72px}
+.tv-ev .ev-gap{color:var(--dim);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(142,155,184,.08) 5px 10px)}
+.tv-ev tr.gap td{text-align:center;color:var(--dim);padding:6px}
+.tv-ev-k{color:var(--fog)}
 select.cboard{max-width:260px}
 #cview[hidden],#cq[hidden],#cMore[hidden]{display:none}
 .my-act tr.an-x>td{background:transparent}
@@ -1137,12 +1147,17 @@ details.how .note{margin-top:10px}
     <p class="ti-warn" id="tiWarn"></p>
   </article>
   <article class="panel" data-sec="standings">
-    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt an-t tv-t" id="tvTable"></table></div>
     <div class="an-more"><button class="btn sm" id="tvAll" type="button" hidden>Show all lineups</button></div>
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
+    </div>
+    <div id="tvEv" hidden>
+    <div class="scroll matrix tv-ev"><table id="tvEvT"></table></div>
+    <div class="key"><span>Fell</span><span class="ramp" id="tvEvRamp"></span><span>Climbed</span><span class="tv-ev-k">Each cell is the place at that update, coloured by the move since the update before. Hover a cell for the points.</span></div>
+    <div class="an-more"><button class="btn sm" id="tvEvAll" type="button" hidden>Show all</button></div>
     </div>
     <div id="ctTour" hidden>
     <div class="scroll cts"><table class="vt ct tt" id="ttable"></table></div>
@@ -4245,8 +4260,7 @@ async function tourScores(force){
     await tourLoad();
     const now = Date.now(), t = (TOUR.list || []).find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5);
     if (!t){ if (TSC){ TSC = null; rescore(); } return; }
-    if (force) delete TOUR.docs[t.tournamentId];
-    const d = await tourDoc(t.tournamentId), snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
+    const d = await tourDoc(t.tournamentId, !!force), snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
     const s = snaps[snaps.length - 1]; if (!s) return;
     const at = Date.parse(s.asOf || s.at); if (TSC && TSC.at === at && TSC.tid === t.tournamentId) return;
     const m = new Map(); for (const r of s.talents){ const v = r ? numOr(r.talentBaseScore ?? r.score) : null; if (r && isId(r.talentId) && v != null) m.set(r.talentId, v); }
@@ -4786,10 +4800,12 @@ async function tourLoad(){
   const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
   TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
 }
-async function tourDoc(id){
+async function tourDoc(id, fresh){
   if (!id) return null;
-  if (TOUR.docs[id]) return TOUR.docs[id];
-  try { TOUR.docs[id] = await getJSON('data/tournaments/' + id + '.json'); } catch(e) { TOUR.docs[id] = {snaps: []}; }
+  if (TOUR.docs[id] && !fresh) return TOUR.docs[id];
+  /* a refresh swaps the copy only once the new one has arrived, and keeps the old one if the fetch fails */
+  try { const d = await getJSON('data/tournaments/' + id + '.json'); if (d && Array.isArray(d.snaps)) TOUR.docs[id] = d; else if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
+  catch(e) { if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
   return TOUR.docs[id];
 }
 /* a wallet, a score and a place from one row of Motion's lineup standings, whatever the field names turn out to be */
@@ -4841,8 +4857,11 @@ function tourRender(){
     // standings: lineups or the tournament's creators
     const stc = TOUR.stk === 'C';
     document.querySelectorAll('#tvStK button').forEach(b => b.classList.toggle('on', b.dataset.k === (stc ? 'C' : 'L')));
-    $('tvStL').hidden = stc; $('ctTour').hidden = !stc;
-    if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
+    const ev = TOUR.stv === 'all';
+    document.querySelectorAll('#tvStV button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'all') === ev));
+    $('tvStL').hidden = stc || ev; $('ctTour').hidden = !stc || ev; $('tvEv').hidden = !ev;
+    if (ev){ try { tvEvery(stc ? 'C' : 'L'); } catch(e) {} }
+    else if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
     if (VIEW === 'value') myActive();
     try { if (AN) tiersRender(); } catch(e) {}
     deckRender();
@@ -4919,7 +4938,7 @@ function tourRender0(){
 function anaScatter(o){
   const P = o.pts.filter(q => q.x != null && q.y != null); if (P.length < 3) return '<p class="an-none">Not enough data yet.</p>';
   const W = 1100, H = 400, l = 60, r = 24, tp = 18, bt = 46, xm = Math.max(1, ...P.map(q => q.x)), ym = Math.max(1, ...P.map(q => q.y));
-  const xs = niceStep(xm, 6), ys = niceStep(ym, 5), xh = Math.ceil(xm / xs) * xs, yh = Math.ceil(ym / ys) * ys;
+  const xs = o.xint ? Math.max(1, niceStep(xm, 6)) : niceStep(xm, 6), ys = niceStep(ym, 5), xh = Math.ceil(xm / xs) * xs, yh = Math.ceil(ym / ys) * ys;
   const X = v => l + v / xh * (W - l - r), Y = v => H - bt - v / yh * (H - tp - bt);
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.aria) + '">';
   for (let v = 0; v <= xh + 1e-9; v += xs) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
@@ -4929,7 +4948,7 @@ function anaScatter(o){
   const boxes = [], free = (x, y, w) => !boxes.some(b => x < b[0] + b[2] && x + w > b[0] && Math.abs(y - b[1]) < 13) && x + w < W - 4, labs = [];
   P.slice().sort((a, b) => (a.hl ? 1 : 0) - (b.hl ? 1 : 0)).forEach(q => {
     const x = X(q.x), y = Y(q.y);
-    s += '<g class="ta-dot"><title>' + esc(q.tip) + '</title><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (q.hl ? 7 : 5.5) + '" fill="' + (q.hl ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (q.hl ? .95 : .55) + '" stroke="' + (q.hl ? '#fff' : '#9aa8ee') + '" stroke-width="' + (q.hl ? 1.6 : .8) + '"/></g>';
+    s += '<g class="ta-dot" data-tip="' + esc(q.tip) + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="transparent"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (q.hl ? 7 : 5.5) + '" fill="' + (q.hl ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (q.hl ? .95 : .55) + '" stroke="' + (q.hl ? '#fff' : '#9aa8ee') + '" stroke-width="' + (q.hl ? 1.6 : .8) + '"/></g>';
     if (q.lab || q.hl) labs.push({x: x + 10, xl: x - 10, y: y + 4, hl: q.hl, name: q.name});
   });
   labs.sort((a, b) => b.hl - a.hl).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.hl ? '#00d8f4' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="12" font-weight="' + (L.hl ? 800 : 600) + '">' + esc(L.name) + '</text>'; });
@@ -4957,6 +4976,7 @@ function anaOne(){
   if (!last || !last.C || !last.C.length) return '<p class="an-none">Analytics start with Motion\'s first tournament update.</p>';
   const stars = new Map(DATA.rows.map(r => [r.id, r.stars])), nm = id => DATA.names[id] || TOUR.names[id] || 'Unknown creator';
   const N = last.L.length, picks = new Map(); for (const x of last.L) for (const [id] of (x.p || [])) picks.set(id, (picks.get(id) || 0) + 1);
+  if (!picks.size) return '<p class="an-none">Waiting for Motion\'s standings with the lineups in them. Analytics use Motion\'s own numbers only.</p>';
   const me = myW(), myL = me ? last.L.find(x => x.w === me) : null, mine = new Set(myL && myL.p ? myL.p.map(q => q[0]) : []);
   const place = tourRank(last.C.map(q => ({id: q.id, v: q.v})));
   const C = last.C.filter(q => stars.get(q.id)).map(q => ({id: q.id, name: nm(q.id), v: q.v, st: stars.get(q.id), pps: q.v / stars.get(q.id), pk: picks.get(q.id) || 0, pl: place.get(q.id), mine: mine.has(q.id)}));
@@ -4964,6 +4984,9 @@ function anaOne(){
   const top3 = C.slice().sort((a, b) => b.pps - a.pps), byPk = C.slice().sort((a, b) => b.pk - a.pk || b.v - a.v);
   const ppsCut = top3[Math.floor(top3.length / 3)] ? top3[Math.floor(top3.length / 3)].pps : 0, few = Math.max(1, Math.round(N * .05));
   const pkTxt = q => nf(q.pk) + '<small> of ' + nf(N) + '</small>';
+  const byV = C.slice().sort((a, b) => b.v - a.v), ptsCut = byV[Math.floor(byV.length / 3)] ? byV[Math.floor(byV.length / 3)].v : 0, medV = byV[Math.floor(byV.length / 2)] ? byV[Math.floor(byV.length / 2)].v : 0;
+  const bigPk = byPk[Math.min(9, byPk.length - 1)] ? byPk[Math.min(9, byPk.length - 1)].pk : 0, bestIds = new Set(top3.slice(0, 5).map(q => q.id));
+  const gems = C.filter(q => q.v >= ptsCut && q.pk <= few && !bestIds.has(q.id)).sort((a, b) => b.v - a.v).slice(0, 5);
   const colsV = [['points per star', q => nf(q.pps)], ['points', q => nf(q.v)]], colsP = [['lineups', pkTxt], ['points', q => nf(q.v)]];
   let h = '<div class="an-kpi ta-kpi">' +
     '<div class="an-k"><small>Lineups</small><b>' + nf(N) + '</b><span>at the ' + dayf(last.t) + ', ' + hhmm(last.t) + ' update</span></div>' +
@@ -4973,12 +4996,12 @@ function anaOne(){
   h += '<div class="ta-ls">' +
     anaList('Best value', 'Most points for each star, the number that decides a capped lineup.', top3.slice(0, 5), colsV) +
     anaList('Busts', 'Expensive creators (★6 and up) with the fewest points per star.', C.filter(q => q.st >= 6).sort((a, b) => a.pps - b.pps).slice(0, 5), colsV) +
-    anaList('Hidden gems', 'Top-third value that ' + nf(few) + ' or fewer lineups picked.', C.filter(q => q.pps >= ppsCut && q.pk <= few).sort((a, b) => b.pps - a.pps).slice(0, 5), [['points per star', q => nf(q.pps)], ['lineups', pkTxt]]) +
+    anaList('Hidden gems', 'Top-third points, yet ' + nf(few) + ' or fewer lineups picked them. Not repeated from Best value.', gems, [['points', q => nf(q.v)], ['lineups', pkTxt]]) +
     anaList('Crowd favourites', 'The most picked creators and how they are doing.', byPk.slice(0, 5), colsP) + '</div>';
   // crowd against result
   const lab = new Set(C.slice().sort((a, b) => b.v - a.v).slice(0, 5).concat(byPk.slice(0, 4)).map(q => q.id));
   h += '<h3 class="cs-h">Crowd against result</h3><p class="sub cs-hs">One dot per creator: how many lineups picked them, against their tournament points. Top left: few picked them and they scored. Bottom right: many picked them and they didn\'t.' + (mine.size ? ' Your picks are cyan.' : '') + '</p>' +
-    '<div class="tv-bump">' + anaScatter({aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: q.name + ': ' + nf(q.v) + ' points, picked by ' + nf(q.pk) + ' of ' + nf(N) + ' lineups'}))}) + '</div>';
+    '<div class="tv-bump">' + anaScatter({aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', xint: true, pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: JSON.stringify({n: q.name, st: q.st, s: '#' + q.pl + ' of ' + C.length + ' creators' + (q.mine ? ' · in your lineup' : ''), g: [['Tournament points', nf(q.v)], ['Picked by', nf(q.pk) + ' of ' + nf(N) + ' lineups'], ['Per star', nf(q.pps)], ['Share of lineups', Math.round(q.pk / Math.max(1, N) * 100) + '%']], f: q.pk <= few && q.v >= ptsCut ? 'Few picked them and they scored.' : q.pk >= bigPk && q.v < medV ? 'Many picked them and they scored below the middle creator.' : ''})}))}) + '</div>';
   // did the 7-day score predict the points?
   const at = score7At(I.lock);
   if (at){
@@ -4988,7 +5011,7 @@ function anaOne(){
     const lab2 = new Set(over.slice(0, 4).concat(over.slice(-4)).map(z => z.o.q.id));
     h += '<h3 class="cs-h">Did the 7-day Motion Score predict the points?</h3><p class="sub cs-hs">Before the lock, the 7-day Motion Score is all a player can go by. Each dot is a creator: their Motion Score at the ' + dayf(at.t) + ', ' + hhmm(at.t) + ' update, just before lineups locked, against their tournament points so far.' +
       (f ? ' The correlation is <b>' + f.r.toFixed(2) + '</b>: the 7-day score ' + word + ' predicted the tournament. Above the dashed line did better than their score suggested, below did worse.' : '') + '</p>' +
-      '<div class="tv-bump">' + anaScatter({aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: o.q.name + ': Motion Score ' + nf(o.x) + ' at the lock, ' + nf(o.y) + ' tournament points'}))}) + '</div>';
+      '<div class="tv-bump">' + anaScatter({aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: JSON.stringify({n: o.q.name, st: o.q.st, s: o.q.mine ? 'In your lineup' : '', g: [['Motion Score at the lock', nf(o.x)], ['Tournament points', nf(o.y)], ['Expected from the score', nf(Math.max(0, f ? f.a + f.b * o.x : 0))], ['Against expected', f ? (o.y - (f.a + f.b * o.x) >= 0 ? '+' : '') + nf(o.y - (f.a + f.b * o.x)) : '–']]})}))}) + '</div>';
   }
   // your picks against everyone's
   if (myL && myL.p){
@@ -5065,6 +5088,14 @@ async function anaRender(){
   if (TOUR.ascope === 'all' && TSEC === 'analytics') body.innerHTML = anaAll(TOUR.aall);
 }
 document.querySelectorAll('#taScope button').forEach(b => b.onclick = () => { TOUR.ascope = b.dataset.a; anaRender(); });
+/* the scatter dots: a hover card with the creator, their numbers, and what the dot means */
+$('taBody').onmousemove = e => {
+  const g = e.target.closest('.ta-dot'); if (!g){ hideTip(); return; }
+  let q; try { q = JSON.parse(g.dataset.tip); } catch(_) { hideTip(); return; }
+  showTip(e, '<div class="tc-h">' + avatar(q.n, 36) + '<div style="min-width:0"><div class="tc-n">' + esc(q.n) + (q.st ? ' <span class="tc-st">★' + q.st + '</span>' : '') + '</div><div class="tc-s">' + esc(q.s || '') + '</div></div></div>' +
+    '<div class="tc-g">' + q.g.map(c => '<div><small>' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></div>').join('') + '</div>' + (q.f ? '<div class="tc-s" style="margin-top:8px">' + esc(q.f) + '</div>' : ''));
+};
+$('taBody').onmouseleave = hideTip;
 $('taBody').onclick = e => { const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
 /* the Tournament tab's sections, as sub-tabs like Creators & cards; each carries a small key number */
 function deckRender(){
@@ -5082,6 +5113,40 @@ async function tvShowCreator(id, tid){
   if (tid && tid !== TOUR.sel && (TOUR.list || []).some(x => x.tournamentId === tid)){ TOUR.sel = tid; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; await tourDoc(tid); if ($('tvPick')) $('tvPick').value = tid; }
   TOUR.ck = 'C'; const S = tvState(); if (S){ const cur = tvSel(S); TOUR.pick.C = [...new Set([id].concat(cur))].slice(0, tvMax(S)); } setSec('chart'); }
 document.querySelectorAll('#tvStK button').forEach(b => b.onclick = () => { TOUR.stk = b.dataset.k; tourRender(); });
+document.querySelectorAll('#tvStV button').forEach(b => b.onclick = () => { TOUR.stv = b.dataset.v; tourRender(); });
+$('tvEvRamp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
+/* Standings, every update: one row per lineup (or creator), one column per Motion update, the place in each cell */
+function tvEvery(k){
+  const I = TOUR.info, el = $('tvEvT'); if (!el) return;
+  const fr = I && I.fr ? I.fr.filter(f => (k === 'L' ? f.L : f.C).length) : [];
+  if (!fr.length){ el.innerHTML = '<tbody><tr><td class="na" style="padding:16px">Places show after Motion\'s first tournament update.</td></tr></tbody>'; $('tvEvAll').hidden = true; return; }
+  const lin = k === 'L', me = myW(), list = f => lin ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(q => ({k: q.id, v: q.v}));
+  const R = fr.map(f => { const L = list(f), o = L.slice().sort((a, b) => b.v - a.v), rk = new Map(), v = new Map(); o.forEach((x, i) => { rk.set(x.k, i + 1); v.set(x.k, x.v); }); return {t: f.t, rk, v}; });
+  const lastR = R[R.length - 1], keys = [...lastR.rk.keys()].sort((a, b) => lastR.rk.get(a) - lastR.rk.get(b));
+  const mineSet = new Set(); if (me){ if (lin) mineSet.add(me); else { const x = I.last && I.last.L.find(y => y.w === me); (x && x.p || []).forEach(p => mineSet.add(p[0])); } }
+  const all = !!TOUR.evAll, top = all ? keys.length : 25, show = keys.slice(0, top).concat(keys.slice(top).filter(q => mineSet.has(q)));
+  const st = typeof I.start === 'number' ? I.start : Date.parse(I.t.startsAt), miss = new Set(tvMissing([{t: st}].concat(fr.map(f => ({t: f.t})))));
+  const cols = []; R.forEach((r, i) => { const from = i ? R[i - 1].t : st; for (const u of miss) if (u > from && u < r.t) cols.push({gap: u}); cols.push({i}); });
+  const name = q => lin ? anShort(q) : DATA.names[q] || TOUR.names[q] || 'Unknown creator';
+  const head = '<thead><tr><th class="c0">' + (lin ? 'Lineup' : 'Creator') + '</th>' + cols.map(c => c.gap ? '<th class="ev-gap" title="Motion published this update but the site did not save it">' + dayf(c.gap) + '<small>' + hhmm(c.gap) + ' · missing</small></th>' : '<th>' + dayf(R[c.i].t) + '<small>' + hhmm(R[c.i].t) + '</small></th>').join('') + '<th>Points</th></tr></thead>';
+  const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" title="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
+    cols.map(c => { if (c.gap) return '<td class="cell na ev-gap">·</td>'; const r = R[c.i], p = r.rk.get(q); if (p == null) return '<td class="cell na">–</td>'; const pr = c.i ? R[c.i - 1].rk.get(q) : null, d = pr == null ? 0 : pr - p;
+      return '<td class="cell" style="' + tint(d) + '" data-ek="' + esc(q) + '" data-ei="' + c.i + '">' + p + '</td>'; }).join('') +
+    '<td class="cell ev-pts"><b>' + nf(lastR.v.get(q)) + '</b></td></tr>';
+  el.innerHTML = head + '<tbody>' + keys.slice(0, top).map(row).join('') + (show.length > top ? '<tr class="gap"><td colspan="' + (cols.length + 2) + '">⋯</td></tr>' + show.slice(top).map(row).join('') : '') + '</tbody>';
+  TOUR.ev = {R, lin, name};
+  $('tvEvAll').hidden = keys.length <= 25; $('tvEvAll').textContent = all ? 'Show the top 25' : 'Show all ' + nf(keys.length) + (lin ? ' lineups' : ' creators');
+  $('tvStSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · place at every Motion update · ' + R.length + ' updates' + (miss.size ? ' · ' + miss.size + ' not saved' : '');
+  const sc = el.parentElement; requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+}
+$('tvEvAll').onclick = () => { TOUR.evAll = !TOUR.evAll; tvEvery(TOUR.stk === 'C' ? 'C' : 'L'); };
+$('tvEvT').onmousemove = e => {
+  const c = e.target.closest('td[data-ek]'), E = TOUR.ev; if (!c || !E){ hideTip(); return; }
+  const q = c.dataset.ek, i = +c.dataset.ei, r = E.R[i], pr = i ? E.R[i - 1] : null, p = r.rk.get(q), d = pr && pr.rk.has(q) ? pr.rk.get(q) - p : null, dv = pr && pr.v.has(q) ? r.v.get(q) - pr.v.get(q) : null;
+  showTip(e, '<div class="tc-h">' + (E.lin ? '' : avatar(E.name(q), 36)) + '<div style="min-width:0"><div class="tc-n">' + esc(E.name(q)) + '</div><div class="tc-s">' + dayf(r.t) + ', ' + hhmm(r.t) + ' update</div></div><div class="tc-r"><b>#' + p + '</b><small>of ' + r.rk.size + '</small></div></div>' +
+    '<div class="tc-g"><div><small>Points</small><b>' + nf(r.v.get(q)) + (dv ? ' <span class="na">' + (dv > 0 ? '+' : '') + nf(dv) + '</span>' : '') + '</b></div><div><small>Since the update before</small>' + (d == null ? '<b style="color:#8e9bb8">First update</b>' : moveTxt(d)) + '</div></div>');
+};
+$('tvEvT').onmouseleave = hideTip;
 /* My lineup, first: the lineup the wallet entered, from Motion's standings, with where it stands */
 function myActive(){
   const box = $('myActBody'); if (!box) return;
