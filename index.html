@@ -5020,6 +5020,11 @@ function anaOne(){
   if (!picks.size) return '<p class="an-none">Waiting for Motion\'s standings with the lineups in them. Analytics use Motion\'s own numbers only.</p>';
   const me = myW(), myL = me ? last.L.find(x => x.w === me) : null, mine = new Set(myL && myL.p ? myL.p.map(q => q[0]) : []);
   const place = tourRank(last.C.map(q => ({id: q.id, v: q.v})));
+  /* places at the first saved update and the one before the latest: the moves are worked out again at every update */
+  const frs = (I.fr || []).filter(f => f.C && f.C.length), f0 = frs[0], fp = frs.length > 1 ? frs[frs.length - 2] : null;
+  const P0 = f0 && f0 !== last ? tourRank(f0.C.map(q => ({id: q.id, v: q.v}))) : null, PP = fp ? tourRank(fp.C.map(q => ({id: q.id, v: q.v}))) : null;
+  const mvG = (lab, R, id, at) => { if (!R || !R.has(id)) return [lab, '–']; const d = R.get(id) - place.get(id); return [lab + ' (' + dayf(at) + ', ' + hhmm(at) + ')', d > 0 ? '▲' + d + ' from #' + R.get(id) : d < 0 ? '▼' + (-d) + ' from #' + R.get(id) : 'No move, #' + R.get(id), d > 0 ? 'up' : d < 0 ? 'down' : '']; };
+  const moves = id => [P0 ? mvG('Since the first update', P0, id, f0.t) : null, PP ? mvG('Since the update before', PP, id, fp.t) : null].filter(Boolean);
   const C = last.C.filter(q => stars.get(q.id)).map(q => ({id: q.id, name: nm(q.id), v: q.v, st: stars.get(q.id), pps: q.v / stars.get(q.id), pk: picks.get(q.id) || 0, pl: place.get(q.id), mine: mine.has(q.id)}));
   const vals = last.L.map(x => x.v).sort((a, b) => b - a), avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length), med = vals[Math.floor(vals.length / 2)];
   const top3 = C.slice().sort((a, b) => b.pps - a.pps), byPk = C.slice().sort((a, b) => b.pk - a.pk || b.v - a.v);
@@ -5042,7 +5047,7 @@ function anaOne(){
   // crowd against result
   const lab = new Set(C.slice().sort((a, b) => b.v - a.v).slice(0, 5).concat(byPk.slice(0, 4)).map(q => q.id));
   h += '<h3 class="cs-h">Crowd against result' + ibtn('Crowd against result', 'One dot per creator: how many lineups picked them, against their tournament points. Top left: few picked them and they scored. Bottom right: many picked them and they didn\'t.' + (mine.size ? ' Your picks are cyan.' : '') + '\nHover a dot for the numbers.') + '</h3>' +
-    '<div class="tv-bump">' + anaScatter({aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', xint: true, pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: JSON.stringify({n: q.name, st: q.st, s: '#' + q.pl + ' of ' + C.length + ' creators' + (q.mine ? ' · in your lineup' : ''), g: [['Tournament points', nf(q.v)], ['Picked by', nf(q.pk) + ' of ' + nf(N) + ' lineups'], ['Per star', nf(q.pps)], ['Share of lineups', Math.round(q.pk / Math.max(1, N) * 100) + '%']], f: q.pk <= few && q.v >= ptsCut ? 'Few picked them and they scored.' : q.pk >= bigPk && q.v < medV ? 'Many picked them and they scored below the middle creator.' : ''})}))}) + '</div>';
+    '<div class="tv-bump">' + anaScatter({aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', xint: true, pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: JSON.stringify({n: q.name, st: q.st, s: '#' + q.pl + ' of ' + C.length + ' creators' + (q.mine ? ' · in your lineup' : ''), g: [['Tournament points', nf(q.v)], ['Picked by', nf(q.pk) + ' of ' + nf(N) + ' lineups'], ['Per star', nf(q.pps)], ['Share of lineups', Math.round(q.pk / Math.max(1, N) * 100) + '%']].concat(moves(q.id)), f: q.pk <= few && q.v >= ptsCut ? 'Few picked them and they scored.' : q.pk >= bigPk && q.v < medV ? 'Many picked them and they scored below the middle creator.' : ''})}))}) + '</div>';
   // did the 7-day score predict the points?
   const at = score7At(I.lock);
   if (at){
@@ -5052,7 +5057,7 @@ function anaOne(){
     const lab2 = new Set(over.slice(0, 4).concat(over.slice(-4)).map(z => z.o.q.id));
     h += '<h3 class="cs-h">Did the 7-day Motion Score predict the points?' + ibtn('7-day score against points', 'Before the lock, the 7-day Motion Score is all a player can go by. Each dot is a creator: their Motion Score at the ' + dayf(at.t) + ', ' + hhmm(at.t) + ' update, just before lineups locked, against their tournament points so far.\nThe correlation runs from 0 (no link) to 1 (a perfect line). Above the dashed line did better than their score suggested, below did worse.') + '</h3>' +
       (f ? '<p class="sub cs-hs">Correlation <b>' + f.r.toFixed(2) + '</b>: the 7-day score ' + word + ' predicted the tournament.</p>' : '') +
-      '<div class="tv-bump">' + anaScatter({aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: JSON.stringify({n: o.q.name, st: o.q.st, s: o.q.mine ? 'In your lineup' : '', g: [['Motion Score at the lock', nf(o.x)], ['Tournament points', nf(o.y)], ['Expected from the score', nf(Math.max(0, f ? f.a + f.b * o.x : 0))], ['Against expected', f ? (o.y - (f.a + f.b * o.x) >= 0 ? '+' : '') + nf(o.y - (f.a + f.b * o.x)) : '–']]})}))}) + '</div>';
+      '<div class="tv-bump">' + anaScatter({aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: JSON.stringify({n: o.q.name, st: o.q.st, s: o.q.mine ? 'In your lineup' : '', g: [['Motion Score at the lock', nf(o.x)], ['Tournament points', nf(o.y)], ['Expected from the score', nf(Math.max(0, f ? f.a + f.b * o.x : 0))], ['Against expected', f ? (o.y - (f.a + f.b * o.x) >= 0 ? '+' : '') + nf(o.y - (f.a + f.b * o.x)) : '–']].concat(moves(o.q.id))})}))}) + '</div>';
   }
   // your picks against everyone's
   if (myL && myL.p){
@@ -5134,7 +5139,7 @@ $('taBody').onmousemove = e => {
   const g = e.target.closest('.ta-dot'); if (!g){ hideTip(); return; }
   let q; try { q = JSON.parse(g.dataset.tip); } catch(_) { hideTip(); return; }
   showTip(e, '<div class="tc-h">' + avatar(q.n, 36) + '<div style="min-width:0"><div class="tc-n">' + esc(q.n) + (q.st ? ' <span class="tc-st">★' + q.st + '</span>' : '') + '</div><div class="tc-s">' + esc(q.s || '') + '</div></div></div>' +
-    '<div class="tc-g">' + q.g.map(c => '<div><small>' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></div>').join('') + '</div>' + (q.f ? '<div class="tc-s" style="margin-top:8px">' + esc(q.f) + '</div>' : ''));
+    '<div class="tc-g">' + q.g.map(c => '<div><small>' + esc(c[0]) + '</small><b' + (c[2] ? ' class="mv ' + c[2] + '"' : '') + '>' + esc(c[1]) + '</b></div>').join('') + '</div>' + (q.f ? '<div class="tc-s" style="margin-top:8px">' + esc(q.f) + '</div>' : ''));
 };
 $('taBody').onmouseleave = hideTip;
 $('taBody').onclick = e => { const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
