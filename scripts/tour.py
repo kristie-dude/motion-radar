@@ -197,19 +197,27 @@ def push(message):
     if not PUSH:
         return
     git = lambda *a: subprocess.run(["git", *a], check=True)
+    rebasing = lambda: os.path.isdir(".git/rebase-merge") or os.path.isdir(".git/rebase-apply")
+    if rebasing():   # a rebase left half-done by an earlier failed push would block every later commit
+        subprocess.run(["git", "rebase", "--abort"])
     git("add", "-A", DATA)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
+        git("commit", "-q", "-m", message)
+    # push whenever this copy is ahead of GitHub: also a commit an earlier, failed push left behind
+    subprocess.run(["git", "fetch", "-q", "origin"])
+    r = subprocess.run(["git", "rev-list", "--count", "@{u}..HEAD"], capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip() == "0":
         return
-    git("commit", "-q", "-m", message)
     for attempt in range(4):
         try:
             git("pull", "--rebase", "-q")
             git("push", "-q")
             return
         except subprocess.CalledProcessError:
+            if rebasing():
+                subprocess.run(["git", "rebase", "--abort"])
             time.sleep(15)
     raise SystemExit("push failed")
-
 
 def main():
     os.makedirs(DATA, exist_ok=True)
