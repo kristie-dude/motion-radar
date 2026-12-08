@@ -502,7 +502,7 @@ select.cboard{max-width:260px}
 #v-value .vown .search{max-width:420px}
 #vwMsg{color:var(--fog);font-size:13px;flex-basis:100%}
 #vwMsg.bad{color:#ff8fae}
-.rch{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.3px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.rch{display:inline-block;box-sizing:border-box;min-width:9.6em;text-align:center;font-size:10px;font-weight:750;letter-spacing:.3px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor;white-space:nowrap}
 .vc .rch{display:table;margin:5px 0 0;line-height:1.35}
 .rch0{color:#9aa6c4}.rch1{color:#4da3ff}.rch2{color:#c084ff}.rch3{color:#ffc23d}
 /* analytics */
@@ -1012,12 +1012,15 @@ details.how .note{margin-top:10px}
 .tv-hero .an-k b{font-size:30px;margin:0 0 4px}.tv-hero .tv-k b small{display:inline;font-size:14px;font-weight:650;color:var(--fog);margin-left:2px}.tv-k span{font-size:13px}
 @media(max-width:700px){.tv-hero .an-k b{font-size:21px}.tv-hero .tv-k b small{font-size:12px}}
 .tv-rules{display:flex;flex-wrap:wrap;gap:12px 36px}
-.tv-rules .tv-pills{flex-wrap:nowrap}
+.tv-rules .tv-pills{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tv-rules .tv-pill,td .tv-pill{justify-content:center;text-align:center;white-space:nowrap}
+.tv-rules .tv-pill{padding:5px 11px}
+td .tv-pill{min-width:122px;box-sizing:border-box}
 .tv-rules .lbl{display:block;margin:0 0 9px;font-size:13px;font-weight:600;color:var(--fog)}
 .tv-tl{margin-top:10px}
 .tv-pills{display:flex;flex-wrap:wrap;gap:8px}
 .tv-pill{display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 22%,transparent),inset 0 0 8px color-mix(in srgb,var(--c) 10%,transparent);white-space:nowrap}
-@media(max-width:700px){.tv-rules .tv-pills{flex-wrap:wrap}}
+@media(max-width:700px){.tv-rules .tv-pills{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
 .tv-tl:before{content:'';position:absolute;left:12.5%;right:12.5%;top:7px;border-top:2px solid var(--line)}
 .tv-tl li{position:relative;text-align:center;padding-top:22px}
@@ -1178,7 +1181,7 @@ details.how .note{margin-top:10px}
   </article>
   <article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
-      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on">This tournament</button><button data-a="all">All tournaments</button></div></div></div>
+      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on">This tournament</button><button data-a="all">All tournaments</button></div><button class="btn sm" id="taSave" type="button" hidden>Save image or video</button></div></div>
     <div id="taBody"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="taNote"></p></details>
   </article>
@@ -4655,11 +4658,18 @@ function lineupOf(x){
   return {picks, v: x.lineup, stars: picks.reduce((a, p) => a + p.st, 0), mode: 'best'};
 }
 function igLineup(g, t){
-  const A = AN, x = A.byW[IG.w], L = lineupOf(x), mine = ANW && ANW.toLowerCase() === x.w;
-  const ents = A.wallets.concat(A.noCards).filter(y => y.ent).map(y => y.ent.v), place = ents.filter(v => v > L.v).length + 1;
+  const A = AN, x = A.byW[IG.w], mine = ANW && ANW.toLowerCase() === x.w;
+  let L = lineupOf(x), ents = A.wallets.concat(A.noCards).filter(y => y.ent).map(y => y.ent.v), place = ents.filter(v => v > L.v).length + 1, nOf = ents.length + (L.mode === 'best' ? 1 : 0), when = 'at the current Motion Scores', unit = scW();
+  /* entered in the tournament running now: Motion's own standings, place and points */
+  const I = TOUR.info, O = I && I.src === 'official' && I.last && I.rows ? I.rows.find(y => y.w === x.w) : null, OP = O ? tourPicks(O, new Map(I.last.C.map(c => [c.id, c.v]))) : null;
+  if (O && OP){
+    L = {picks: OP.map(p => ({name: p.name, j: p.j, st: p.st, score: p.base, pts: p.pts || 0})).sort((a, b) => b.pts - a.pts), v: O.v, stars: OP.reduce((a, p) => a + (p.st || 0), 0), mode: L.mode === 'best' ? 'locked' : L.mode, E: L.E};
+    place = tourRank(I.last.L).get(x.w); nOf = I.last.L.length; when = 'Motion\'s ' + uDayS(I.last.t) + ', ' + uHM(I.last.t) + ' UTC update'; unit = 'Points';
+  }
   const lockTxt = new Date(lockOf(L.E)).toLocaleString('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit'}) + ' ET';
   const ST = {entered: ['Entered', UP, 'can still change until ' + lockTxt], locked: ['Locked', UP, 'locked in for the tournament'], best: ['Not entered', '#ff8fb0', 'best possible lineup from its cards']}[L.mode];
-  igHead(g, (mine ? 'My Motion lineup' : 'Motion lineup of ' + anShort(x.w)), L.mode === 'best' ? 'not entered yet: the best 5 its ' + nf(x.n) + ' cards can make right now' : (L.mode === 'locked' ? 'the lineup it locked in' : 'the lineup it entered') + ', Motion Score times card boost');
+  const hd = (mine ? 'My Motion lineup' : 'Motion lineup of ' + anShort(x.w)) + (O && OP ? ' in ' + tourName(I.t) : ''), hs = L.mode === 'best' ? 'not entered yet: the best 5 its ' + nf(x.n) + ' cards can make right now' : (L.mode === 'locked' ? 'the lineup it locked in' : 'the lineup it entered') + (O && OP ? ', tournament points times card boost' : ', Motion Score times card boost');
+  if (O && OP) cardHead(g, hd, hs, I.last.t); else igHead(g, hd, hs);
   // five cards
   const n = L.picks.length, gap = 20, tw = (CW - PAD * 2 - gap * (n - 1)) / n, ty = 248, th = 404;
   L.picks.forEach((p, i) => {
@@ -4676,7 +4686,7 @@ function igLineup(g, t){
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; fnt(g, 750, 25); g.fillStyle = TXT; g.fillText(fit(g, p.name, tw - 36), cx, ty + 236);
     // score, boost, points
     const row = (lab, val, y, vc) => { g.textAlign = 'left'; fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(lab, x0 + 24, y); g.textAlign = 'right'; fnt(g, 750, 21); g.fillStyle = vc || TXT; g.fillText(val, x0 + tw - 24, y); };
-    row('Motion Score', p.score == null ? '–' : nf(p.score), ty + 284);
+    row(unit === 'Points' ? 'Base points' : unit, p.score == null ? '–' : nf(p.score), ty + 284);
     row('Boost', '×' + RARITY[p.j][1], ty + 316, col);
     g.strokeStyle = '#1c2550'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + 24, ty + 336.5); g.lineTo(x0 + tw - 24, ty + 336.5); g.stroke();
     g.textAlign = 'left'; fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('Points', x0 + 24, ty + 378);
@@ -4695,10 +4705,10 @@ function igLineup(g, t){
   lab('Status', 2); fnt(g, 850, 46, null, 'semi-expanded'); g.fillStyle = ST[1]; g.fillText(ST[0], PAD + 34 + cw * 2, sy + 106);
   fnt(g, 500, 16); g.fillStyle = FOG; g.fillText(fit(g, ST[2], cw - 60), PAD + 36 + cw * 2, sy + 132);
   lab(L.mode === 'best' ? 'If it entered' : 'Among entered lineups', 3); fnt(g, 850, 52, null, 'semi-expanded'); g.fillStyle = TXT; const s3 = '#' + place; g.fillText(s3, PAD + 34 + cw * 3, sy + 112); const sw3 = g.measureText(s3).width;
-  fnt(g, 600, 22); g.fillStyle = FOG; g.fillText('of ' + nf(ents.length + (L.mode === 'best' ? 1 : 0)), PAD + 46 + cw * 3 + sw3, sy + 110);
-  fnt(g, 500, 16); g.fillText('at the current Motion Scores', PAD + 36 + cw * 3, sy + 132);
+  fnt(g, 600, 22); g.fillStyle = FOG; g.fillText('of ' + nf(nOf), PAD + 46 + cw * 3 + sw3, sy + 110);
+  fnt(g, 500, 16); g.fillText(fit(g, when, cw - 60), PAD + 36 + cw * 3, sy + 132);
   g.restore();
-  g.textBaseline = 'alphabetic'; igFoot(g);
+  g.textBaseline = 'alphabetic'; igFoot(g, O && OP ? 'Unofficial. Points and place from Motion\'s own tournament standings.' : null);
 }
 /* the three best entered lineups, card by card, with the prize each place pays */
 function igTop3(g, t){
@@ -4822,7 +4832,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -4936,7 +4946,7 @@ function tourRender0(){
       K('★' + cap, 'Star cap for 5 creators') +
     '</div>' +
     '<div class="tv-rules"><div><span class="lbl">Score boost</span><div class="tv-pills">' + [0, 1, 2, 3].map(j => '<span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>').join('') + '</div></div>' +
-      '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4">5 different creators</span>' + [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
+      '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4" title="5 different creators">5 creators</span>' + [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
     '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>';
   // standings
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
@@ -5039,9 +5049,15 @@ function anaOne(){
     '<div class="an-k"><small>Average lineup</small><b>' + nf(avg) + '</b><span>points; the middle lineup has ' + nf(med) + '</span></div>' +
     '<div class="an-k"><small>Top lineup</small><b>' + nf(vals[0]) + '</b><span>points, ' + nf(vals[0] - avg) + ' above average</span></div>' +
     '<div class="an-k"><small>Most picked</small><b>' + esc(byPk[0] ? byPk[0].name : '–') + '</b><span>' + (byPk[0] ? 'in ' + nf(byPk[0].pk) + ' of ' + nf(N) + ' lineups' : '') + '</span></div></div>';
+  const bustL = C.filter(q => q.st >= 6).sort((a, b) => a.pps - b.pps).slice(0, 5);
+  TOUR.anaD = {name: tourName(I.t), t: last.t, N, L: [
+    ['Best value', 'most points per star', top3.slice(0, 5), q => [nf(q.pps), 'per star'], q => '★' + q.st + ' · ' + nf(q.v) + ' points', '#3fd68f'],
+    ['Busts', '★6 and up, fewest per star', bustL, q => [nf(q.pps), 'per star'], q => '★' + q.st + ' · ' + nf(q.v) + ' points', '#ff7849'],
+    ['Hidden gems', 'top-third points, few picks', gems, q => [nf(q.v), 'points'], q => '★' + q.st + ' · in ' + nf(q.pk) + ' of ' + nf(N) + ' lineups', '#00d8f4'],
+    ['Crowd favourites', 'the most picked', byPk.slice(0, 5), q => [nf(q.pk), 'of ' + nf(N) + ' lineups'], q => '★' + q.st + ' · ' + nf(q.v) + ' points', PINK]]};
   h += '<div class="ta-ls">' +
     anaList('Best value', 'Most points for each star, the number that decides a capped lineup.', top3.slice(0, 5), colsV) +
-    anaList('Busts', 'Expensive creators (★6 and up) with the fewest points per star.', C.filter(q => q.st >= 6).sort((a, b) => a.pps - b.pps).slice(0, 5), colsV) +
+    anaList('Busts', 'Expensive creators (★6 and up) with the fewest points per star.', bustL, colsV) +
     anaList('Hidden gems', 'Top-third points, yet ' + nf(few) + ' or fewer lineups picked them. Not repeated from Best value.', gems, [['points', q => nf(q.v)], ['lineups', pkTxt]]) +
     anaList('Crowd favourites', 'The most picked creators and how they are doing.', byPk.slice(0, 5), colsP) + '</div>';
   // crowd against result
@@ -5128,12 +5144,41 @@ async function anaRender(){
   $('taSub').textContent = all ? 'Every tournament the site has saved' : I && I.t ? tourName(I.t) + (I.last ? ', ' + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update' : '') : '';
   $('taNote').innerHTML = all ? 'Each tournament counts at its last saved update: final once Motion marks it so, <b>live</b> or <b>provisional</b> before that. Places and points are Motion\'s own standings, saved by the site at every update.'
     : 'Points are Motion\'s tournament points so far, from Motion\'s own standings. <b>Per star</b> divides them by the creator\'s stars now. <b>Picked</b> counts the entered lineups with that creator. The 7-day Motion Score comes from the leaderboard update saved just before the lock.';
-  if (!all){ body.innerHTML = anaOne(); return; }
+  TOUR.anaD = null;
+  if (!all){ body.innerHTML = anaOne(); $('taSave').hidden = !TOUR.anaD || !AN; return; }
+  $('taSave').hidden = true;
   if (!TOUR.aall) body.innerHTML = '<div class="an-wait"><i></i>Reading every saved tournament…</div>';
   try { TOUR.aall = await anaAllData(); } catch(e) { body.innerHTML = '<p class="an-none">Could not read the saved tournaments.</p>'; return; }
   if (TOUR.ascope === 'all' && TSEC === 'analytics') body.innerHTML = anaAll(TOUR.aall);
 }
 document.querySelectorAll('#taScope button').forEach(b => b.onclick = () => { TOUR.ascope = b.dataset.a; anaRender(); });
+$('taSave').onclick = () => { if (TOUR.anaD) igOpen('ana'); };
+/* the Analytics picture: four lists side by side, five creators each */
+function igAna(g, t){
+  const D = TOUR.anaD, me = new Set(); const I = TOUR.info, w = myW(), x = w && I && I.last ? I.last.L.find(y => y.w === w) : null; (x && x.p || []).forEach(p => me.add(p[0]));
+  cardHead(g, 'Motion ' + D.name + ': who is beating the stars', 'value, busts, hidden gems and the crowd, from Motion\'s standings', D.t);
+  const gap = 20, cw = (CW - PAD * 2 - gap * 3) / 4, y0 = 250, h = 560;
+  D.L.forEach(([title, sub, list, val, line, col], k) => {
+    const x0 = PAD + k * (cw + gap), a = igW(t, .1 + k * .12, .5);
+    g.save(); g.globalAlpha = a; cardPanel(g, x0, y0, cw, h);
+    g.save(); rr(g, x0, y0, cw, h, 22); g.clip(); g.fillStyle = col; g.fillRect(x0, y0, cw, 5); g.restore();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 750, 25, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(title, x0 + 26, y0 + 50);
+    fnt(g, 700, 23, 'Caveat, cursive'); g.fillStyle = col; g.fillText(fit(g, sub, cw - 52), x0 + 27, y0 + 80);
+    g.restore();
+    list.forEach((q, i) => {
+      const y = y0 + 106 + i * 90, cy = y + 45, b = igW(t, .3 + k * .12 + i * .09, .45), mine = me.has(q.id);
+      g.save(); g.globalAlpha = b; g.translate((1 - b) * 14, 0);
+      if (i){ g.strokeStyle = '#151d42'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + 24, y + .5); g.lineTo(x0 + cw - 24, y + .5); g.stroke(); }
+      cardAvatar(g, q.name, x0 + 48, cy, 21, mine ? '#00d8f4' : null);
+      const [v, unit] = val(q); g.textAlign = 'right'; g.textBaseline = 'middle'; fnt(g, 850, 27, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(v, x0 + cw - 24, cy - 9);
+      const vw = Math.max(g.measureText(v).width, 60); fnt(g, 500, 13); g.fillStyle = FOG; g.fillText(unit, x0 + cw - 24, cy + 16);
+      g.textAlign = 'left'; fnt(g, 700, 19); g.fillStyle = mine ? '#00d8f4' : TXT; g.fillText(fit(g, q.name, cw - 110 - vw), x0 + 80, cy - 10);
+      fnt(g, 500, 13.5); g.fillStyle = FOG; g.fillText(fit(g, line(q), cw - 110 - vw), x0 + 80, cy + 14);
+      g.restore();
+    });
+  });
+  g.textBaseline = 'alphabetic'; igFoot(g, 'Unofficial. Tournament points from Motion\'s own standings; per star uses stars now.' + (me.size ? ' Cyan: in my lineup.' : ''));
+}
 /* the scatter dots: a hover card with the creator, their numbers, and what the dot means */
 $('taBody').onmousemove = e => {
   const g = e.target.closest('.ta-dot'); if (!g){ hideTip(); return; }
@@ -5226,7 +5271,7 @@ function tourDetail(x, pos, E, st, rows, T, d){
     S('Per star', st ? nf(x.v / st) : '–', st ? 'points for each of its ★' + st : '') +
     S(nt ? 'To ' + tierName(nt) : 'Next place', gap ? '+' + nf(gap) : pos === 1 ? 'Top' : '–', gap ? 'points, about +' + nf(Math.ceil(gap / STAR_CAP)) + ' per star' : pos === 1 ? 'leading right now' : '') +
     '</div>';
-  return '<tr class="an-x"><td colspan="9"><div class="an-xd"><div><div class="an-xh"><h3>Lineup <span class="sub">' + anShort(x.w) + '</span></h3></div>' + lu + '</div><div><h3>Where it stands' + ibtn('Where it stands', 'Place, prize and gap at Motion\'s latest update. Not a guarantee: places can change at every update until the finish.') + '</h3>' + side + '</div></div></td></tr>';
+  return '<tr class="an-x"><td colspan="9"><div class="an-xd"><div><div class="an-xh"><h3>Lineup <span class="sub">' + anShort(x.w) + '</span></h3>' + (AN && AN.byW[x.w] && AN.byW[x.w].ent ? '<button class="btn sm" type="button" data-igw="' + esc(x.w) + '">Save image or video</button>' : '') + '</div>' + lu + '</div><div><h3>Where it stands' + ibtn('Where it stands', 'Place, prize and gap at Motion\'s latest update. Not a guarantee: places can change at every update until the finish.') + '</h3>' + side + '</div></div></td></tr>';
 }
 /* the tournament chart, built like the Charts tab: quick picks, a chip for every line, search to add more,
    and an info panel for the line under the pointer. Lineups or creators; points (from 0 at the start, as Motion scores
@@ -5431,6 +5476,7 @@ $('tvQ').onkeydown = e => {
   if (e.key === 'Escape'){ tvCloseSug(); e.target.blur(); }
 };
 $('tvSave').onclick = () => { if (TOUR.cv) igOpen('tchart'); };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-igw]'); if (b){ e.stopPropagation(); igOpen('lineup', b.dataset.igw); } }, true);
 $('tvClr').onclick = () => { const S = tvState(); if (S){ TOUR.qp[S.lin ? 'L' : 'C'] = []; tvSet(S, []); } };
 $('tvTable').addEventListener('click', e => { if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; TOUR.open.has(w) ? TOUR.open.delete(w) : TOUR.open.add(w); tourRender(); });
 $('tvTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
