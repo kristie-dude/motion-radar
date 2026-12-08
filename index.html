@@ -1017,6 +1017,12 @@ details.how .note{margin-top:10px}
 .tv-pan{position:absolute;top:4px;right:6px;width:290px;max-width:calc(100% - 12px);background:rgba(13,20,51,.97);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:12px 14px;font-size:13px;pointer-events:none;z-index:5}
 .tvp-t{color:var(--fog);font-size:11.5px;margin-bottom:6px}
 .tv-pan.left{right:auto;left:60px}
+.tv-chp{position:fixed;top:0;left:0;right:auto;z-index:60;width:min(640px,94vw);background:#0d1433}
+.tv-chp .tvp-g{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-chp .tvp-g>div:nth-child(odd){padding-right:0}.tv-chp .tvp-g>div{padding-right:8px}
+.tv-chp .tvp-l{grid-template-columns:1fr 1fr;column-gap:18px}
+.tv-chp .tvp-p{grid-template-columns:repeat(4,1fr)}.tv-chp .tvp-p small{grid-column:1/5}.tv-chp .tvp-p>div{flex-direction:column}
+@media(max-width:600px){.tv-chp .tvp-g{grid-template-columns:1fr 1fr}.tv-chp .tvp-l{grid-template-columns:1fr}}
+#tvChips .chip{cursor:pointer}
 .tvp-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.tvp-h b{font-size:16px}
 .tvp-w{font-weight:800;font-size:16px}
 .tvp-r{margin-left:auto;font-size:22px;font-weight:850;text-align:right;line-height:1}.tvp-r small{display:block;font-size:11px;color:var(--fog);font-weight:600}
@@ -1205,9 +1211,10 @@ details.how .note{margin-top:10px}
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
   </article>
   <article class="panel">
-    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div></div></div>
+    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
     <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
+    <div class="tv-pan tv-chp" id="tvChipPan" hidden></div>
     <div id="tvBump" class="tv-bump"></div>
     <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
@@ -3937,6 +3944,63 @@ $('csTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.
 $('csAll').onclick = () => { CSALL = !CSALL; csTable(cardsData()); };
 $('csQ').oninput = () => { const D = cardsData(); if (D) csTable(D); };
 $('csSave').onclick = () => igOpen('supply');
+/* the tournament chart as a share image: the lines draw themselves from the start to the latest update, yours glowing */
+function igTChart(g, t){
+  const C = TOUR.cv; if (!C) return;
+  const {S, fr, sel, pts, colOf} = C, mine = new Set(S.mine), lin = S.lin;
+  igHead(g, 'Motion ' + tourName(S.t) + ': ' + (lin ? 'lineups' : 'creators'), (pts ? 'points from 0 at the start' : 'place at every update') + ', ' + (fr.length - (fr[0].zero ? 1 : 0)) + ' updates from Motion');
+  const x0 = PAD + 78, x1 = CW - PAD - 300, y0 = 250, y1 = 790, t0 = fr[0].t, t1 = fr[fr.length - 1].t;
+  const val = (f, k) => f.zero ? 0 : pts ? (f.by.get(k) || {}).v : f.rk.get(k);
+  const X = tt => x0 + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (x1 - x0);
+  let Y, ticks = [];
+  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => y1 - v / hi * (y1 - y0); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
+  else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...fr.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => y0 + (v - a) / Math.max(1, hi - a) * (y1 - y0); const st = Math.max(1, Math.round((hi - a) / 6)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
+  g.textBaseline = 'middle';
+  ticks.forEach(([v, lab]) => { g.strokeStyle = 'rgba(80,100,170,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); g.textAlign = 'right'; fnt(g, 600, 15); g.fillStyle = '#6c7a9e'; g.fillText(lab, x0 - 14, Y(v)); });
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const step = Math.max(1, Math.ceil(fr.length / 6));
+  fr.forEach((f, i) => { if ((i % step === 0 && fr.length - 1 - i >= step * .6) || i === fr.length - 1){ g.textAlign = i === 0 ? 'left' : i === fr.length - 1 ? 'right' : 'center'; fnt(g, 600, 15); g.fillStyle = '#6c7a9e'; g.fillText(f.zero ? 'Start' : uDay(f.t) + ' ' + uHM(f.t) + ' UTC', X(f.t), y1 + 34); } });
+  const p = igW(t, .12, 1.7), xc = x0 + (x1 - x0) * p;
+  const order = sel.slice().sort((a, b) => (mine.has(a) ? 1 : 0) - (mine.has(b) ? 1 : 0));   // yours drawn last, on top
+  const ends = [];
+  order.forEach(k => {
+    const col = colOf(k), hl = mine.has(k), P = fr.map(f => { const v = val(f, k); return v == null ? null : [X(f.t), Y(v), v]; }).filter(Boolean);
+    if (P.length < 1) return;
+    g.save(); g.beginPath(); g.rect(0, 0, xc + 1, CH); g.clip();
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    if (hl){ g.shadowColor = col; g.shadowBlur = 22; }
+    g.strokeStyle = col; g.globalAlpha = hl ? 1 : .85; g.lineWidth = hl ? 7 : 3.4;
+    g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+    g.shadowBlur = 0; g.globalAlpha = 1;
+    P.forEach(q => { g.beginPath(); g.arc(q[0], q[1], hl ? 7 : 4.5, 0, 7); g.fillStyle = col; g.fill(); if (hl){ g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); } });
+    g.restore();
+    // where the line has got to, for its label
+    let ex = P[0][0], ey = P[0][1], ev = P[0][2];
+    for (let i = 1; i < P.length; i++){ const a = P[i - 1], b = P[i]; if (b[0] <= xc){ ex = b[0]; ey = b[1]; ev = b[2]; } else if (a[0] < xc){ const u = (xc - a[0]) / (b[0] - a[0]); ex = xc; ey = a[1] + (b[1] - a[1]) * u; ev = pts ? a[2] + (b[2] - a[2]) * u : (u < .5 ? a[2] : b[2]); break; } }
+    ends.push({k, x: ex, y: ey, v: ev, col, hl});
+  });
+  // labels to the right of the chart, nudged apart, each with a thin leader to its line
+  const L = ends.slice().sort((a, b) => a.y - b.y), gap = 30;
+  L.forEach((e, i) => { e.ly = Math.max(e.y, i ? L[i - 1].ly + gap : y0 - 10); });
+  for (let i = L.length - 2; i >= 0; i--) if (L[i + 1].ly > y1 + 10 && L[i].ly > L[i + 1].ly - gap) L[i].ly = L[i + 1].ly - gap;
+  const lx = x1 + 34;
+  L.forEach(e => {
+    g.strokeStyle = e.col; g.globalAlpha = .5; g.lineWidth = 1.5; g.beginPath(); g.moveTo(e.x + 8, e.y); g.lineTo(lx - 8, e.ly); g.stroke(); g.globalAlpha = 1;
+    const name = lin ? anShort(e.k) : (DATA.names[e.k] || TOUR.names[e.k] || 'Unknown'), val2 = pts ? nf(e.v) : '#' + e.v;
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    if (e.hl){
+      fnt(g, 800, 17); const lab = (lin ? 'YOU ' : '★ ') + fit(g, name, 150), tw = g.measureText(lab).width + g.measureText(val2).width + 40, pc = lin ? '#00d8f4' : e.col;
+      rr(g, lx - 6, e.ly - 16, tw, 32, 16); g.fillStyle = 'rgba(10,15,40,.9)'; g.fill(); g.globalAlpha = .18; g.fillStyle = pc; g.fill(); g.globalAlpha = 1; g.strokeStyle = pc; g.lineWidth = 2; g.stroke();
+      g.fillStyle = pc; g.fillText(lab, lx + 6, e.ly + 1);
+      g.fillStyle = TXT; g.textAlign = 'right'; g.fillText(val2, lx - 6 + tw - 12, e.ly + 1);
+    } else {
+      fnt(g, 700, 16); g.fillStyle = e.col; g.fillText(fit(g, name, 170), lx, e.ly + 1);
+      fnt(g, 800, 16); g.fillStyle = TXT; g.textAlign = 'right'; g.fillText(val2, CW - PAD, e.ly + 1);
+    }
+  });
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  igFoot(g, 'Unofficial. Tournament scores from Motion\'s standings, saved by Motion Radar at every update.');
+}
 /* the share image: headline numbers and where every card is, per rarity */
 function igSupply(g, t){
   const D = cardsData(); if (!D) return;
@@ -4500,7 +4564,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -4652,6 +4716,7 @@ function tourDetail(x, pos, E, st, rows, T, d){
    and an info panel for the line under the pointer. Lineups or creators; points (from 0 at the start, as Motion scores
    every creator) or place, at every update */
 const tvMax = S => S && S.lin ? 11 : 10;
+const TVCOL = ['#ff3877', '#c98500', '#9085e9', '#2b9f66', '#e06a2c', '#5a7cf0', '#a39514', '#b95ad0', '#7fa33a', '#c9cfe0'];
 function tvState(){
   const t = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel); if (!t) return null;
   const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}), lin = TOUR.ck === 'L', start = Date.parse(t.startsAt);
@@ -4725,10 +4790,11 @@ function tourChart(){
   document.querySelectorAll('#tvChM button').forEach(b => b.classList.toggle('on', b.dataset.m === TOUR.cm));
   $('tvQ').placeholder = S.lin ? 'Add a lineup: wallet, #place or creator' : 'Add a creator';
   const pts = TOUR.cm === 'pts', lin = S.lin, sel = S.last ? tvSel(S) : [], mine = new Set(S.mine);
-  const oth = sel.filter(k => !(lin && mine.has(k))), colOf = k => mine.has(k) && lin ? '#00d8f4' : SERIES[oth.indexOf(k) % SERIES.length];
+  const oth = sel.filter(k => !(lin && mine.has(k))), colOf = k => mine.has(k) && lin ? '#00d8f4' : TVCOL[oth.indexOf(k) % TVCOL.length];
   $('tvChips').innerHTML = sel.map(k => '<span class="chip' + (mine.has(k) ? ' mine' : '') + '" data-tk="' + esc(k) + '"><i style="background:' + colOf(k) + '"></i>' + (lin ? '' : '') + esc(tvName(S, k)) + ' <b class="tv-cr">#' + S.last.rk.get(k) + '</b><button data-trm="' + esc(k) + '" aria-label="Remove ' + esc(tvName(S, k)) + '">×</button></span>').join('');
   $('tvChips').querySelectorAll('[data-trm]').forEach(b => b.onclick = () => tvSet(S, sel.filter(x => x !== b.dataset.trm)));
-  $('tvChips').querySelectorAll('.chip').forEach(c => { c.onmouseenter = () => tvHi(c.dataset.tk); c.onmouseleave = () => tvHi(null); });
+  $('tvChips').querySelectorAll('.chip').forEach(c => { c.onmouseenter = () => { tvHi(c.dataset.tk); tvChipShow(c); }; c.onmouseleave = () => { tvHi(null); tvChipHide(); }; c.onclick = e => { if (!e.target.closest('[data-trm]')){ if ($('tvChipPan').hidden){ tvHi(c.dataset.tk); tvChipShow(c); } else { tvHi(null); tvChipHide(); } } }; });
+  $('tvSave').disabled = !sel.length || S.fr.length < 1;
   $('tvChSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · ' + (pts ? 'points from 0 at the start' : 'place, #1 at the top') + ' · ' + nf(S.fr.length) + (S.fr.length === 1 ? ' update' : ' updates') + (S.F.src === 'official' ? '' : ' (estimate)');
   let fr = S.fr.slice();
   if (pts && fr.length && fr[0].t > S.start) fr = [{t: S.start, list: [], rk: new Map(), by: new Map(), zero: true}].concat(fr);   // every creator starts the tournament from 0
@@ -4740,19 +4806,19 @@ function tourChart(){
   let Y, ticks = [];
   if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
   else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...fr.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '">';
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '"><defs><filter id="tvGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
   const n = fr.length, step = Math.max(1, Math.ceil(n / 7));
   fr.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + X(f.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="#6c7a9e" font-size="11">' + esc((f.zero ? 'Start ' : '') + dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
   const ends = [], P = {};
-  sel.forEach(k => {
+  sel.slice().sort((a, b) => (mine.has(a) ? 1 : 0) - (mine.has(b) ? 1 : 0)).forEach(k => {
     const col = colOf(k), hl = mine.has(k), pp = fr.map((f, j) => { const v = val(f, k); return v == null ? null : [X(f.t), Y(v), j]; }).filter(Boolean);
     P[k] = pp; if (!pp.length) return;
-    s += '<g class="tv-ln" data-k="' + esc(k) + '"><polyline fill="none" stroke="' + col + '" stroke-width="' + (hl ? 3.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + pp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' + pp.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 4 : 3) + '" fill="' + col + '"/>').join('') + '</g>';
-    const e = pp[pp.length - 1]; ends.push({y: e[1], x: e[0], col, txt: tvName(S, k), hl});
+    s += '<g class="tv-ln' + (hl ? ' me' : '') + '" data-k="' + esc(k) + '"' + (hl ? ' filter="url(#tvGlow)"' : '') + '><polyline fill="none" stroke="' + col + '" stroke-width="' + (hl ? 4.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + pp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' + pp.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 5 : 3) + '" fill="' + col + '"' + (hl ? ' stroke="#fff" stroke-width="1.8"' : '') + '/>').join('') + '</g>';
+    const e = pp[pp.length - 1]; ends.push({y: e[1], x: e[0], col, txt: (hl ? (lin ? 'You · ' : '★ ') : '') + tvName(S, k), hl});
   });
   ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
-  ends.forEach(e => s += '<text x="' + (e.x + 10).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + e.col + '" stroke="#0a0f28" stroke-width="3" paint-order="stroke" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(e.txt.length > 20 ? e.txt.slice(0, 19) + '…' : e.txt) + '</text>');
+  ends.forEach(e => s += (e.hl ? '<rect x="' + (e.x + 6).toFixed(1) + '" y="' + (e.y - 9).toFixed(1) + '" width="' + (Math.min(e.txt.length, 22) * 7 + 12) + '" height="18" rx="9" fill="rgba(0,216,244,.16)" stroke="#00d8f4" stroke-width="1.2"/>' : '') + '<text x="' + (e.x + (e.hl ? 12 : 10)).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + (e.hl ? '#00d8f4' : e.col) + '" stroke="#0a0f28" stroke-width="3" paint-order="stroke" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(e.txt.length > 22 ? e.txt.slice(0, 21) + '…' : e.txt) + '</text>');
   s += '<line class="tv-xh" x1="0" x2="0" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#8e9bb8" stroke-dasharray="3 4" visibility="hidden"/><circle class="tv-xd" r="6" fill="none" stroke="#fff" stroke-width="2" visibility="hidden"/>';
   el.innerHTML = '<div class="tv-cw">' + s + '</svg><div class="tv-pan" id="tvPan" hidden></div></div>';
   TOUR.cv = {S, fr, sel, P, X, W, H, pts, colOf};
@@ -4774,7 +4840,11 @@ function tvHi(k){ document.querySelectorAll('#tvBump .tv-ln').forEach(g => g.cla
 function tvHide(){ const p = $('tvPan'); if (p) p.hidden = true; document.querySelectorAll('#tvBump .tv-xh, #tvBump .tv-xd').forEach(e => e.setAttribute('visibility', 'hidden')); tvHi(null); }
 /* the info panel: everything about one line at the update under the pointer */
 function tvPanel(k, j, left){
-  const C = TOUR.cv; if (!C) return; const {S, fr} = C, f = fr[j], p = $('tvPan'); if (!p) return;
+  const p = $('tvPan'), h = tvPanelHtml(k, j); if (!p || !h) return;
+  p.innerHTML = h; p.hidden = false; p.classList.toggle('left', left);
+}
+function tvPanelHtml(k, j){
+  const C = TOUR.cv; if (!C) return ''; const {S, fr} = C, f = fr[j];
   const pf = fr.slice(0, j).reverse().find(q => !q.zero && q.by.has(k)) || null, cur = f.zero ? null : f.by.get(k);
   const nm = tvName(S, k), N = f.zero ? 0 : f.list.length, rk = f.zero ? null : f.rk.get(k), mv = pf && rk ? pf.rk.get(k) - rk : null, gain = cur && pf ? cur.v - pf.by.get(k).v : null;
   const cell = (lab, v, cls) => '<div><small>' + lab + '</small><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b></div>';
@@ -4790,8 +4860,20 @@ function tvPanel(k, j, left){
     h += cell('Stars', d ? '★' + d.stars : '–') + cell('Points per star', cur && d && d.stars ? nf(cur.v / d.stars) : '–') + cell('In lineups', pk == null ? '–' : pk + (AN ? ' of ' + AN.wallets.concat(AN.noCards).filter(x => x.ent).length : '')) + cell('Cards with players', cr ? nf(cr.t.pl) : '–') + '</div>';
     if (r) h += '<div class="tvp-p"><small>Score by platform</small>' + [['X', r.xScore], ['Instagram', r.instagramScore], ['TikTok', r.tiktokScore], ['YouTube', r.youtubeScore]].map(([a, v]) => '<div><span>' + a + '</span><b>' + (numOr(v) == null ? '–' : nf(numOr(v))) + '</b></div>').join('') + '</div>';
   }
-  p.innerHTML = h; p.hidden = false; p.classList.toggle('left', left);
+  return h;
 }
+/* a chip's detail frame: the line at the latest update, opened above the chips so the chart stays clear */
+function tvChipShow(chip){
+  const C = TOUR.cv, k = chip && chip.dataset.tk; if (!C || !k) return;
+  const pan = $('tvChipPan'), h = tvPanelHtml(k, C.fr.length - 1); if (!h) return;
+  pan.innerHTML = h; pan.hidden = false;
+  // above the chip, over the controls and the heading, never down over the chart
+  const cr = chip.getBoundingClientRect(), ph = pan.offsetHeight, pw = pan.offsetWidth;
+  const top = Math.max(8, cr.top - ph - 10), left = Math.min(Math.max(12, cr.left + cr.width / 2 - pw / 2), document.documentElement.clientWidth - pw - 12);
+  pan.style.top = top + 'px'; pan.style.left = left + 'px';
+}
+function tvChipHide(){ const p = $('tvChipPan'); if (p) p.hidden = true; }
+window.addEventListener('scroll', tvChipHide, {passive: true});
 document.querySelectorAll('#tvChK button').forEach(b => b.onclick = () => { TOUR.ck = b.dataset.k; tvCloseSug(); tourChart(); });
 document.querySelectorAll('#tvChM button').forEach(b => b.onclick = () => { TOUR.cm = b.dataset.m; tourChart(); });
 $('tvQpb').onclick = e => { e.stopPropagation(); const S = tvState(); if (S) tvQp(S, $('tvQpm').hidden); };
@@ -4806,6 +4888,7 @@ $('tvQ').onkeydown = e => {
   if (e.key === 'Enter' && cur >= 0){ e.preventDefault(); tvAdd(ops[cur].dataset.tadd); }
   if (e.key === 'Escape'){ tvCloseSug(); e.target.blur(); }
 };
+$('tvSave').onclick = () => { if (TOUR.cv) igOpen('tchart'); };
 $('tvClr').onclick = () => { const S = tvState(); if (S){ TOUR.qp[S.lin ? 'L' : 'C'] = []; tvSet(S, []); } };
 $('tvTable').addEventListener('click', e => { if (e.target.closest('[data-open]')) return; const tr = e.target.closest('tr.an-row'); if (!tr) return; const w = tr.dataset.w; TOUR.open.has(w) ? TOUR.open.delete(w) : TOUR.open.add(w); tourRender(); });
 $('tvTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.an-row'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tr.click(); } });
