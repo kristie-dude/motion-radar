@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
 .brand svg{flex:none}
-.wordmark{font-stretch:125%;font-weight:850;font-size:26px;letter-spacing:-.02em;line-height:1}
+.wordmark{font-stretch:125%;font-weight:850;font-size:26px;letter-spacing:-.02em;line-height:1;margin:0}
 .hdr-r{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}
 .mw{position:relative}
 .liveb{display:inline-flex;align-items:center;gap:8px}
@@ -1149,7 +1149,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 <header class="top">
   <a class="brand" href="#lineup" aria-label="Motion Radar home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
-    <span class="wordmark">Motion Radar</span>
+    <h1 class="wordmark">Motion Radar</h1>
   </a>
   <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
   <button role="tab" data-v="tour" aria-selected="true"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Tournament</span></button>
@@ -1162,11 +1162,12 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
   </div>
 </header>
 <div class="vstick" id="vStick" aria-live="polite"></div>
-<p class="lede">Motion tournaments, creators and cards: live standings, <span class="hl">your lineup</span>, and what other players hold.</p>
+
 
 
 
 <main>
+<p class="lede">Motion tournaments, creators and cards: live standings, <span class="hl">your lineup</span>, and what other players hold.</p>
 <div class="grp" id="gTour">
   <div class="td-h"><div><h2 id="tvTitle">Tournament</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><select class="btn" id="tvPick" aria-label="Tournament"></select></div>
   <div class="tlay" id="tlay">
@@ -1187,7 +1188,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
-    <div class="scroll"><table class="vt an-t tv-t" id="tvTable"></table></div>
+    <div class="scroll"><table class="vt an-t tv-t" id="tvTable" role="treegrid" aria-label="Standings"></table></div>
     <div class="an-more"><button class="btn sm" id="tvAll" type="button" hidden>Show all lineups</button></div>
     <details class="how"><summary>How this works</summary><p class="note" id="tvNote"></p></details>
     </div>
@@ -1203,7 +1204,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
   </article>
   <article class="panel" data-sec="chart">
     <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
-    <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
+    <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" role="combobox" aria-autocomplete="list" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
     <div class="tv-lay" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" hidden aria-live="polite"></aside></div>
     <div class="zrg" id="tvRng" hidden></div>
@@ -1244,13 +1245,13 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
   </div>
 </div>
 <div class="grp" id="gCrea" hidden>
-  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button data-v="creators">Leaderboard</button><button data-v="cards">Cards</button><button data-v="charts">Charts</button><button data-v="radar">Radar</button><button data-v="players">Wallets</button></div>
+  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar">Radar</button><button role="tab" data-v="players">Wallets</button></div>
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2><span id="ctH">Leaderboard</span></h2><p class="sub" id="ctSub"></p></div>
       <div class="tools"><select class="btn sm cboard" id="cBoard" aria-label="Which leaderboard"><option value="">Motion leaderboard, 7 days</option></select><div class="seg sm" id="cview" aria-label="Columns" hidden><button data-c="now" class="on">Performance</button><button data-c="cards">Cards</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
-    <div class="scroll cts"><table class="vt ct" id="ctable"></table></div>
+    <div class="scroll cts"><table class="vt ct" id="ctable" role="treegrid" aria-label="Creators leaderboard"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="ctNote"></p></details>
     </div>
     <div id="ctTourC" hidden>
@@ -1265,7 +1266,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <h3 class="cs-h">Supply against demand <button class="info h-i" type="button" aria-label="What is this?" data-ix="One dot per creator: cards players hold, against how many entered lineups picked them. Bigger dots have more holders; yours are cyan."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3>
     <div id="csScat" class="tv-bump"></div>
     <div class="cs-th"><h3 class="cs-h">All creators</h3><input class="search" id="csQ" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
-    <div class="scroll"><table class="vt an-t cs-t" id="csTable"></table></div>
+    <div class="scroll"><table class="vt an-t cs-t" id="csTable" role="treegrid" aria-label="Cards by creator"></table></div>
     <div class="an-more"><button class="btn sm" id="csAll" type="button" hidden>Show all creators</button></div>
     <details class="how"><summary>How this works</summary><p class="note"><b>Minted</b> and <b>burned</b> count every card Motion's card contract on Fluent has created or destroyed. <b>Cards now</b> is minted minus burned, split into what <b>players hold</b> and what Motion's own wallet still <b>holds</b>. <b>For sale</b> counts the cards in active listings on Motion's marketplace right now, including Motion's own, and <b>Cheapest</b> is the lowest asking price in USDnr. <b>In lineups</b> counts the picks in lineups entered for the current tournament; those cards stay in their owners' wallets. The numbers refresh every 3 minutes while the page is open, and every time it loads. Select a creator to see it rarity by rarity.</p></details>
     </div>
@@ -1300,7 +1301,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
           <label><input type="checkbox" id="optLine"> Dotted line at the current rank</label>
           <label><input type="checkbox" id="optDots"> Dot at each update</label>
         </div></div></div>
-    <div class="qp"><div class="qpd"><button class="btn" id="qpb" aria-expanded="false" aria-controls="qpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="qpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpd myd"><button class="btn" id="myb" type="button" aria-expanded="false" aria-controls="mym" aria-haspopup="true">My cards<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm mym" id="mym" hidden role="group" aria-label="Put your cards on the chart"></div></div><div class="qpr"><div class="pick"><input class="search" id="q" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
+    <div class="qp"><div class="qpd"><button class="btn" id="qpb" aria-expanded="false" aria-controls="qpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="qpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpd myd"><button class="btn" id="myb" type="button" aria-expanded="false" aria-controls="mym" aria-haspopup="true">My cards<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm mym" id="mym" hidden role="group" aria-label="Put your cards on the chart"></div></div><div class="qpr"><div class="pick"><input class="search" id="q" role="combobox" aria-autocomplete="list" placeholder="Pick or search a creator" autocomplete="off" aria-label="Pick or search a creator to add" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox"></div></div><button class="btn" id="clr">Clear</button></div></div>
     <div class="chips" id="chips"></div>
     <div class="bar">
       <div class="grp"><span class="lbl">On the lines</span>
@@ -1343,7 +1344,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
       <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Save top 3 image</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
-    <div class="scroll"><table class="vt an-t" id="anTable"></table></div>
+    <div class="scroll"><table class="vt an-t" id="anTable" role="treegrid" aria-label="Top wallets"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="sub an-go">Entered lineups, with their places and points, are in <a href="#tournaments/standings" data-go="tournaments/standings">Tournament, Standings</a>.</p>
     <details class="how"><summary>How this works</summary><p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, at most 32 stars, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p></details>
@@ -1887,7 +1888,7 @@ function scatter(rows, N, fixedY, trails){
   const y = v => m.t + (d3 - v) / (d3 - d2) * ih;
   SC = {x, y, ymax, small};
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
-  let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Scatter of creators: stars against places moved">';
+  let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="group" aria-label="Scatter of creators: stars against places moved">';
   s += '<defs><linearGradient id="wedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d8f4" stop-opacity="0"/><stop offset="1" stop-color="#00d8f4" stop-opacity=".22"/></linearGradient>' +
        '<clipPath id="pc"><rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '"/></clipPath></defs>';
   // grid and ticks
@@ -2083,7 +2084,7 @@ function creatorsTable(){
   const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
   $('ctable').innerHTML = '<thead><tr>' + CCOLS.map(([k, t]) => '<th class="' + (k === 'name' ? 'c0' : '') + (k === 'trend' ? ' ns' : '') + '" aria-sort="' + (CSORT.k === k ? (CSORT.d > 0 ? 'ascending' : 'descending') : 'none') + '">' + (k === 'trend' ? t : '<button data-cs="' + k + '">' + t + (CSORT.k === k ? (CSORT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
     L.map(r => { const x = X.get(r.id), st = steady(x.swing), c = covOf(r), pk = chPicks(r.id), cd = chCards(r.id);
-      return '<tr data-prof="' + r.id + '" tabindex="0" aria-expanded="' + (CPROF === r.id) + '"' + (CPROF === r.id ? ' class="open"' : '') + '><td class="rk">' + r.rank + '</td><td class="c0"><span class="cw">' + avatar(r.name, 26, x.d24) + '<span class="nm">' + esc(r.name) + '</span>' + badge(r) + '</span></td>' +
+      return '<tr data-prof="' + r.id + '" tabindex="0" aria-level="1" aria-expanded="' + (CPROF === r.id) + '"' + (CPROF === r.id ? ' class="open"' : '') + '><td class="rk">' + r.rank + '</td><td class="c0"><span class="cw">' + avatar(r.name, 26, x.d24) + '<span class="nm">' + esc(r.name) + '</span>' + badge(r) + '</span></td>' +
         '<td><b>' + (r.score == null ? '–' : nf(r.score)) + '</b></td><td>' + (MINE[r.id] == null || r.score == null ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[MINE[r.id]] + '">' + nf(r.score * RARITY[MINE[r.id]][1]) + '</b><small class="ypm">×' + RARITY[MINE[r.id]][1] + '</small>') + '</td><td class="tc-st">★' + r.stars + '</td><td>' + (r.pps == null ? '–' : nf(r.pps)) + '</td><td>' + mv(x.d24) + '</td>' +
         '<td>' + (st == null ? '<span class="na">–</span>' : '<span class="stdy s' + st + '"><i></i><i></i><i></i>' + SW[st] + '</span>') + '</td>' +
         '<td>' + (c ? (c[0] < c[1] ? '<span class="cov low" title="Motion counts ' + c[0] + ' of this creator\'s ' + c[1] + ' platforms">' + c[0] + ' of ' + c[1] + '</span>' : '<span class="cov">' + c[0] + ' of ' + c[1] + '</span>') : '<span class="na">–</span>') + '</td>' +
@@ -2965,7 +2966,7 @@ function valueChart(rows){
   for (const st in byStar){ const L = byStar[st].sort((a, b) => b.score - a.score); L.forEach((r, i) => pos[r.id] = colX(+st) + colW * (.18 + .64 * (L.length > 1 ? i / (L.length - 1) : .5))); }
   const ranked = rows.slice().sort((a, b) => b.pps - a.pps), named = new Set(ranked.slice(0, 6).map(r => r.id));
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
-  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Motion Score against stars for every creator"><defs>' + zClip('pps', m.l, m.t - 8, iw, ih + 16) + '</defs>';
+  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Motion Score against stars for every creator"><defs>' + zClip('pps', m.l, m.t - 8, iw, ih + 16) + '</defs>';
   for (let st = 8; st >= 1; st--) if (st % 2) g += '<rect clip-path="url(#zc-pps)" x="' + colX(st) + '" y="' + m.t + '" width="' + colW + '" height="' + ih + '" fill="rgba(255,255,255,.025)"/>';
   for (const v of zTicks(v0, v1, 6)){ g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1c2550"/>' + T(m.l - 8, y(v) + 4, nf(v), ' text-anchor="end" font-size="12" fill="#5d6a8c"'); }
   for (let st = 8; st >= 1; st--) if (colX(st) + colW / 2 >= m.l - 1 && colX(st) + colW / 2 <= W - m.r + 1) g += T(colX(st) + colW / 2, H - 22, '★' + st, ' text-anchor="middle" font-size="13" font-weight="600" fill="' + (st <= 4 ? PINK : '#8e9bb8') + '"');
@@ -3197,22 +3198,38 @@ const strHash = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^
    can play: {id, st, v, j} with j its rarity; a creator may have several items (one per rarity held) and at most one is used.
    Exact search by dynamic programming over (cards, stars, Rare, Epic, Legendary). */
 const BOOST_CAP = [Infinity, 3, 2, 1];
+const BPD = new Map();
+function bpDecode(S, C, NR, NE, NL){
+  const k = S + '|' + C + '|' + NR + '|' + NE + '|' + NL; if (BPD.has(k)) return BPD.get(k);
+  const s = new Int16Array(S), r = new Int8Array(S), e = new Int8Array(S), l = new Int8Array(S);
+  for (let x = 0; x < S; x++){ let t = x; l[x] = t % NL; t = (t - l[x]) / NL; e[x] = t % NE; t = (t - e[x]) / NE; r[x] = t % NR; t = (t - r[x]) / NR; s[x] = t % (C + 1); }
+  const o = {s, r, e, l}; BPD.set(k, o); return o;
+}
 function bestPick(items, n){
   const C = STAR_CAP, NR = Math.min(n, BOOST_CAP[1]) + 1, NE = Math.min(n, BOOST_CAP[2]) + 1, NL = Math.min(n, BOOST_CAP[3]) + 1;
   const S = (n + 1) * (C + 1) * NR * NE * NL, at = (c, s, r, e, l) => (((c * (C + 1) + s) * NR + r) * NE + e) * NL + l;
-  const groups = new Map(); for (const it of items){ if (!(it.st >= 1 && it.st <= C) || !isFinite(it.v)) continue; const g = groups.get(it.id) || []; g.push(it); groups.set(it.id, g); }
+  /* only the n best cards of each star cost and rarity can be needed: any other one could be swapped for one of those
+     n, at least one of which belongs to a creator the lineup is not already using */
+  const cls = new Map(); for (const it of items){ if (!(it.st >= 1 && it.st <= C) || !isFinite(it.v)) continue; const k = it.st * 4 + (it.j || 0), L = cls.get(k) || []; L.push(it); cls.set(k, L); }
+  const groups = new Map(); for (const L of cls.values()){ L.sort((a, b) => b.v - a.v); for (const it of L.slice(0, n)){ const g = groups.get(it.id) || []; g.push(it); groups.set(it.id, g); } }
   const G = [...groups.values()];
   let dp = new Float64Array(S).fill(-Infinity); dp[at(0, 0, 0, 0, 0)] = 0;
   const choice = [];
+  /* the same search over a flat array: each state's parts are decoded once, and a card moves a state by fixed strides */
+  const sE = NL, sR = NE * NL, sS = NR * NE * NL, sC = (C + 1) * sS, lim = n * sC;
+  const D = bpDecode(S, C, NR, NE, NL), Ds = D.s, Dr = D.r, De = D.e, Dl = D.l;
   for (const opts of G){
-    const nd = dp.slice(), ch = new Int8Array(S).fill(-1);
-    for (let c = 0; c < n; c++) for (let s = 0; s <= C; s++) for (let r = 0; r < NR; r++) for (let e = 0; e < NE; e++) for (let l = 0; l < NL; l++){
-      const v0 = dp[at(c, s, r, e, l)]; if (v0 === -Infinity) continue;
-      opts.forEach((o, k) => {
-        const s2 = s + o.st, j = o.j || 0, r2 = r + (j === 1), e2 = e + (j === 2), l2 = l + (j === 3);
-        if (s2 > C || r2 >= NR || e2 >= NE || l2 >= NL) return;
-        const x = at(c + 1, s2, r2, e2, l2), v = v0 + o.v; if (v > nd[x]){ nd[x] = v; ch[x] = k; }
-      });
+    const nd = dp.slice(), ch = new Int8Array(S).fill(-1), K = opts.length;
+    const ost = opts.map(o => o.st), oj = opts.map(o => o.j || 0), ov = opts.map(o => o.v);
+    for (let x = 0; x < lim; x++){
+      const v0 = dp[x]; if (v0 === -Infinity) continue;
+      const s0 = Ds[x];
+      for (let k = 0; k < K; k++){
+        const st = ost[k]; if (s0 + st > C) continue;
+        const j = oj[k]; let y = x + sC + st * sS;
+        if (j === 1){ if (Dr[x] + 1 >= NR) continue; y += sR; } else if (j === 2){ if (De[x] + 1 >= NE) continue; y += sE; } else if (j === 3){ if (Dl[x] + 1 >= NL) continue; y += 1; }
+        const v = v0 + ov[k]; if (v > nd[y]){ nd[y] = v; ch[y] = k; }
+      }
     }
     choice.push(ch); dp = nd;
   }
@@ -4200,7 +4217,7 @@ function anTable(){
   const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
   const row = x => { const E = x.ent, open = ANOPEN.has(x.w);
-    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-expanded="' + open + '"><td class="rkc">' + (ANSORT === 'entered' && !E ? '–' : rankOf(x)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + (ANSORT === 'entered' && !E ? '–' : rankOf(x)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
     '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
     '<td>' + (E ? '<b>' + nf(E.v) + '</b>' : '<span class="an-out">' + (x.entered ? 'Entered' : 'Not entered') + '</span>') + '</td>' +
     '<td class="c0 hide-s"><span class="an-av" title="' + (E ? esc(E.picks.map(p => p.name + ' ' + RARITY[p.j][0]).join(', ')) : '') + '">' + (E ? E.picks.map(p => ring(p.name, p.j)).join('') : '') + '</span></td>' +
@@ -4213,7 +4230,7 @@ function anTable(){
   let body = L.slice(0, top).map((x, i) => row(x) + (x.ent && cutAt[i + 1] && i + 1 < L.filter(y => y.ent).length ? '<tr class="an-cut"><td colspan="8"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('');
   const mi = L.findIndex(x => x.w === me);
   if (mi >= top) body += '<tr class="gap"><td colspan="8">⋯</td></tr>' + row(L[mi]);
-  $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
+  $('anTable').innerHTML = '<thead><tr>' + head.map((h, i) => '<th class="' + (i === 1 || i === 5 ? 'c0' : '') + (i === 3 || i === 5 ? ' hide-s' : '') + (i === on || (ANSORT === 'power' && i === 3) ? ' on' : '') + '">' + (h || '<span class="sr">Details</span>') + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody>';
   $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px');
   const nE = pool.filter(x => x.ent).length;
   $('anTSub').textContent = ANSORT === 'entered'
@@ -4371,14 +4388,14 @@ function csTable(D){
   const q = ($('csQ').value || '').trim().toLowerCase(), v = (c, k) => k === 'name' ? c.name.toLowerCase() : k === 'nh' ? c.nh : k === 'fl' ? (c.t.fl == null ? null : c.t.fl) : c.t[k];
   const L = D.rows.filter(c => !q || c.name.toLowerCase().includes(q)).sort((a, b) => { const x = v(a, CSRT.k), y = v(b, CSRT.k); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * CSRT.d || b.t.sup - a.t.sup; });
   const top = CSALL || q ? L.length : 25, mxs = Math.max(1, ...D.rows.map(c => c.t.sup));
-  const mix = (r, tot) => '<span class="cs-mix" aria-label="' + r.map((x, j) => x.sup + ' ' + RARITY[j][0]).join(', ') + '"><span class="cs-mb" style="width:' + (tot / mxs * 100).toFixed(1) + '%">' + r.map((x, j) => x.sup > 0 ? '<i style="flex:' + x.sup + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</span></span>';
+  const mix = (r, tot) => '<span class="cs-mix" role="img" aria-label="' + r.map((x, j) => x.sup + ' ' + RARITY[j][0]).join(', ') + '"><span class="cs-mb" style="width:' + (tot / mxs * 100).toFixed(1) + '%">' + r.map((x, j) => x.sup > 0 ? '<i style="flex:' + x.sup + ';background:' + RCOL[j] + '"></i>' : '').join('') + '</span></span>';
   const num = (x, k) => k === 'fl' ? (x.fl == null ? '<span class="na">–</span>' : usd2(x.fl)) : k === 'ls' && !D.mkt ? '<span class="na">–</span>' : x[k] ? nf(x[k]) : '<span class="na">0</span>';
   const cell = (x, k) => k === 'b' && x.b ? nf(x.b) + '<small> ' + Math.round(x.b / x.m * 100) + '%</small>' : k === 'lu' && x.lu && D.entrants ? nf(x.lu) + '<small> ' + Math.round(x.lu / D.entrants * 100) + '%</small>' : num(x, k);
   const row = c => { const open = CSOPEN.has(c.id);
-    return '<tr class="an-row' + (open ? ' open' : '') + '" data-c="' + esc(c.id) + '" tabindex="0" aria-expanded="' + open + '"><td class="c0"><span class="cw" data-open="' + esc(c.id) + '">' + avatar(c.name, 26) + '<span class="nm">' + esc(c.name) + '</span></span></td><td><b>' + nf(c.t.sup) + '</b></td><td class="c0 hide-s">' + mix(c.r, c.t.sup) + '</td>' +
+    return '<tr class="an-row' + (open ? ' open' : '') + '" data-c="' + esc(c.id) + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="c0"><span class="cw" data-open="' + esc(c.id) + '">' + avatar(c.name, 26) + '<span class="nm">' + esc(c.name) + '</span></span></td><td><b>' + nf(c.t.sup) + '</b></td><td class="c0 hide-s">' + mix(c.r, c.t.sup) + '</td>' +
       ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu', 'nh'].map(k => '<td' + (['m', 'mo', 'fl', 'nh'].includes(k) ? ' class="hide-s"' : '') + '>' + (k === 'nh' ? nf(c.nh) : cell(c.t, k)) + '</td>').join('') + '<td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' +
       (open ? c.r.map((x, j) => x.m ? '<tr class="cs-sub"><td class="c0"><span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span></td><td><b>' + nf(x.sup) + '</b></td><td class="hide-s"></td>' + ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu'].map(k => '<td' + (['m', 'mo', 'fl'].includes(k) ? ' class="hide-s"' : '') + '>' + cell(x, k) + '</td>').join('') + '<td class="hide-s"></td><td></td></tr>' : '').join('') : ''); };
-  $('csTable').innerHTML = '<thead><tr>' + CS_COLS.map(([k, t, cl]) => '<th class="' + cl + (CSRT.k === k ? ' on' : '') + '">' + (k === 'mix' || k === 'x' ? t : '<button data-cs="' + k + '">' + t + (CSRT.k === k ? (CSRT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
+  $('csTable').innerHTML = '<thead><tr>' + CS_COLS.map(([k, t, cl]) => '<th class="' + cl + (CSRT.k === k ? ' on' : '') + '">' + (k === 'mix' || k === 'x' ? (t || '<span class="sr">Details</span>') : '<button data-cs="' + k + '">' + t + (CSRT.k === k ? (CSRT.d > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>').join('') + '</tr></thead><tbody>' +
     L.slice(0, top).map(row).join('') + (L.length ? '' : '<tr><td colspan="12" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>' +
     '<tfoot><tr><td class="c0">All ' + nf(D.rows.length) + ' creators</td><td><b>' + nf(D.tot.sup) + '</b></td><td class="hide-s"></td>' + ['m', 'b', 'pl', 'mo', 'ls', 'fl', 'lu'].map(k => '<td' + (['m', 'mo', 'fl'].includes(k) ? ' class="hide-s"' : '') + '>' + (k === 'lu' ? nf(D.tot.lu) : cell(D.tot, k)) + '</td>').join('') + '<td class="hide-s">' + nf(D.holders) + '</td><td></td></tr></tfoot>';
   $('csAll').hidden = q || L.length <= 25; $('csAll').textContent = CSALL ? 'Show the top 25' : 'Show all ' + nf(L.length) + ' creators';
@@ -4616,7 +4633,7 @@ function mwLabel(){
   const w = myW(), b = $('mwb'); if (!ICO_WAL) return;
   b.innerHTML = w ? ICO_WAL + '<span class="mwt">My wallet</span><small>' + anShort(w) + '</small><i class="dot' + (myX() && myX().ent ? '' : ' off') + '" aria-hidden="true"></i>' : ICO_WAL + '<span>Add wallet</span>';
   b.classList.toggle('pri', !w); vSum();
-  b.setAttribute('aria-label', w ? 'My wallet ' + w + (myX() ? (myX().ent ? ', lineup entered' : ', no lineup entered') : '') : 'Add my wallet');
+  b.removeAttribute('aria-label'); if (w && myX()) b.insertAdjacentHTML('beforeend', '<span class="sr">' + (myX().ent ? ', lineup entered' : ', no lineup entered') + '</span>');
   if (!$('mwm').hidden) mwRender();
 }
 function mwRender(){
@@ -5156,13 +5173,13 @@ function tourRender0(){
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
   const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
   const row = x => { const pos = R.get(x.w), E = tourPicks(x, Cm), tr = tierOf(pos), open = TOUR.open.has(x.w), st = E ? E.reduce((a, p) => a + (p.st || 0), 0) : null;
-    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-expanded="' + open + '"><td class="rkc">' + pos + '</td><td>' + mv(mvOf(x.w)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + pos + '</td><td>' + mv(mvOf(x.w)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
       '<td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td class="tc-st">' + (st ? '★' + st : '–') + '</td><td><b>' + nf(x.v) + '</b></td><td class="hide-s">' + (st ? nf(x.v / st) : '–') + '</td>' +
       '<td class="tv-pz">' + (tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '<span class="na">–</span>') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? tourDetail(x, pos, E, st, rows, T, mvOf(x.w)) : ''); };
   const cutAt = {};
   if (T) T.forEach((q, i) => { if (q[1] >= 3){ const nt = T[i + 1]; cutAt[q[1]] = nt ? tierName(nt) + ' below: ' + nt[2] + ' USDnr + ' + nt[3] + ' BLEND each' : 'No prize below #' + q[1]; } });
   const top = TOUR.all ? rows.length : 25, mi = rows.findIndex(x => x.w === me);
-  $('tvTable').innerHTML = '<colgroup><col class="c-rk"><col class="c-mv"><col class="c-w"><col class="c-lu"><col class="c-st"><col class="c-pt"><col class="c-ps"><col class="c-pz"><col class="c-ch"></colgroup><thead><tr><th>Place</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Stars</th><th>Points</th><th class="hide-s">Per star</th><th>Prize now</th><th></th></tr></thead><tbody>' +
+  $('tvTable').innerHTML = '<colgroup><col class="c-rk"><col class="c-mv"><col class="c-w"><col class="c-lu"><col class="c-st"><col class="c-pt"><col class="c-ps"><col class="c-pz"><col class="c-ch"></colgroup><thead><tr><th>Place</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Stars</th><th>Points</th><th class="hide-s">Per star</th><th>Prize now</th><th><span class="sr">Details</span></th></tr></thead><tbody>' +
     rows.slice(0, top).map((x, i) => row(x) + (cutAt[i + 1] && i + 1 < rows.length ? '<tr class="an-cut"><td colspan="9"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('') +
     (mi >= top ? '<tr class="gap"><td colspan="9">⋯</td></tr>' + row(rows[mi]) : '') + '</tbody>';
   $('tvTable').style.setProperty('--xw', $('tvTable').parentElement.clientWidth + 'px');
