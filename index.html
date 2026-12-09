@@ -1082,6 +1082,33 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .cs-hs{margin:-4px 0 10px}
 @media (max-width:480px){#taScope .ta-xl{display:none}}
 .ta-ls .ta-n .lab-sw{width:9px;height:9px;margin-right:5px}
+.sc-how{margin:6px 0 22px;background:linear-gradient(180deg,rgba(18,26,61,.9),rgba(11,16,41,.9));border:1px solid var(--line);border-radius:18px;padding:0}
+.sc-how>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 18px 14px 44px;position:relative;border-radius:18px}
+.sc-how>summary::-webkit-details-marker{display:none}
+.sc-how>summary::before{content:'';position:absolute;left:18px;top:19px;width:8px;height:8px;border-right:2px solid var(--fog);border-bottom:2px solid var(--fog);transform:rotate(-45deg);transition:transform .15s}
+.sc-how[open]>summary::before{transform:rotate(45deg);top:16px}
+.sc-how>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.how-t{font-weight:800;font-size:16px}.how-sub{color:var(--fog);font-size:13px}
+.how-flow{list-style:none;counter-reset:hs;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:4px 18px 16px}
+.how-flow>li{counter-increment:hs;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column}
+.how-flow>li::before{content:counter(hs);font-weight:850;font-size:20px;color:var(--cyan);font-stretch:112%;line-height:1;margin-bottom:8px}
+.how-flow>li:not(:last-child)::after{content:'';position:absolute;right:-11px;top:50%;width:8px;height:8px;border-top:2px solid #3a4677;border-right:2px solid #3a4677;transform:translateY(-50%) rotate(45deg)}
+.how-flow h4{margin:0 0 6px;font-size:14px}
+.how-flow p{margin:0 0 10px;color:#c5cde3;font-size:13px;line-height:1.45;flex:1}
+.how-srcs{display:flex;flex-wrap:wrap;gap:6px}
+.how-src{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}
+.how-src.d{background:rgba(255,56,119,.14);color:#ff9dbb}.how-src.m{background:rgba(0,216,244,.12);color:#7fe9f8}
+.how-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 18px 14px}
+.how-col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:3px solid var(--hc)}
+.how-col.ok{--hc:var(--up)}.how-col.no{--hc:var(--down)}.how-col.unk{--hc:#ffc23d}
+.how-col h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.how-ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:900;color:#050812;background:var(--hc)}
+.how-col ul{margin:0;padding:0 0 0 18px;color:#c5cde3;font-size:13px;line-height:1.45}
+.how-col li{margin:0 0 4px}.how-col li::marker{color:var(--hc)}
+.how-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 18px 16px}
+.how-foot p{margin:0;color:var(--fog);font-size:12.5px;max-width:760px}
+.how-foot a{color:var(--cyan)}
+@media (max-width:1000px){.how-flow{grid-template-columns:1fr}.how-flow>li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-11px;transform:translateX(-50%) rotate(135deg)}.how-cols{grid-template-columns:1fr}.sc-how>summary{padding-left:40px}}
 .lab-k .an-k{border-top:3px solid var(--pc)}
 .lab-sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:7px;vertical-align:0}
 .lab-k .an-k small .lab-sw{vertical-align:-1px}
@@ -5076,7 +5103,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings'], lab: [igLab, 'How Motion scores creators']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings'], lab: [igLab, 'How Motion scores creators'], rules: [igRules, 'How Motion scoring works']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -5501,6 +5528,7 @@ function labRender(){
     : '<p class="lab-warn">The pattern held at ' + D.checked + ' of ' + D.F.length + ' updates.' + (last.ok ? '' : ' At the latest one it did not, so Motion may have changed its scoring. Places and points below are Motion\'s own; the points per place are left out.') + '</p>';
   const xs = last.P[0];
   if (xs.step && xs.ok) h += '<p class="sub cs-hs lab-ex">A boosted card multiplies each place: one place on X is worth ' + RARITY.map((R, j) => '<b style="color:' + RCOL[j] + '">' + f2(xs.step * R[1]) + '</b> with ' + R[0]).join(', ') + '.' + (D.gap != null ? ' The last paid place, #' + D.cut + ', leads #' + (D.cut + 1) + ' by <b>' + f1(D.gap) + '</b> points.' : '') + '</p>';
+  h += howRender(D);
   h += '<h3 class="cs-h">The ladders' + ibtn('The ladders', 'Each mark is a creator who scores on that platform, placed by the points the platform gives them. The marks are evenly spaced: every place up is worth the same, however big the gap in views is. Wider spacing means a place is worth more.' + (D.mine.size ? '\nWhite marks: your lineup.' : '') + '\nHover a mark for the creator, their place and how it moved. Creators who are not ranked on a platform get 0 there.') + '</h3>' +
     '<p class="sub cs-hs">One mark per ranked creator. Wider spacing means a place is worth more' + (D.mine.size ? '; white marks are your lineup' : '') + '.</p>' +
     '<div class="tv-bump">' + labLadder(D) + '</div>';
@@ -5547,6 +5575,60 @@ function labRender(){
       '<p class="lab-c">Across all ' + nf(D.N) + ' lineups, more points from boosts ' + word(D.rBoost) + ' (correlation ' + (D.rBoost ? D.rBoost.r.toFixed(2) : '–') + '), and more popular picks ' + word(D.rPop) + ' (correlation ' + (D.rPop ? D.rPop.r.toFixed(2) : '–') + ').</p>';
   }
   return h;
+}
+/* ---------- How Motion scoring works: Motion's published rules next to what the site measures ----------
+   Rules read from docs.motion.game (Compete, Scoring and leaderboards) on 9 Dec 2026; the page carries no date.
+   The per-place values and the boosts are measured from Motion's own standings at every update. */
+const HOW_DOCS = 'https://docs.motion.game/docs/compete/scoring-and-leaderboards';
+function howSteps(D){
+  const P = D && D.last ? D.last.P : null, ok = P && P.every(p => !p.step || p.ok);
+  const per = ok ? LAB_P.map((p, i) => P[i].step ? p[1] + ' ' + f2(P[i].step) : null).filter(Boolean).join(', ') : null;
+  return [
+    ['Eligible posts', 'Only posts published during the tournament count. On X: original posts, thread starters and quote posts.', ['d']],
+    ['Ranked per platform', 'Creators are compared on X, Instagram, YouTube and TikTok separately. Views, likes, comments and shares count, with weights Motion doesn\'t publish.', ['d']],
+    ['Places become points', per ? 'Every place up is worth the same on a platform: ' + per + ' at the latest update.' : 'Every place up is worth the same on a platform.', ['m']],
+    ['Creator score', 'The four platform scores added up and scaled so the top creator has 1,000. No eligible post means 0.', ['d', 'm']],
+    ['Lineup score', 'Five creators, each times the card\'s boost: 1× Common, 1.5× Rare, 2× Epic, 2.5× Legendary. Stars don\'t multiply.', ['d', 'm']]
+  ];
+}
+const HOW_COLS = [
+  ['ok', 'Counts', ['X original posts, thread starters and quote posts', 'Instagram, TikTok and YouTube posts', 'Views, likes, comments, shares and other interactions on posts from the tournament week']],
+  ['no', 'Doesn\'t count', ['X replies and thread follow-ups', 'X reposts', 'X posts deleted within three hours', 'Anything posted before the tournament']],
+  ['unk', 'Not published', ['Which Instagram, TikTok and YouTube formats count: Reels, Stories, Shorts, long videos, lives', 'How views, likes, comments and shares are weighted']]
+];
+function howRender(D){
+  const src = s => s.map(k => k === 'd' ? '<span class="how-src d">Motion\'s docs</span>' : '<span class="how-src m">Measured</span>').join('');
+  let open = innerWidth >= 700; try { const k = localStorage.getItem('mr-how'); if (k) open = k === '1'; } catch(e) {}   // open on wide screens until the reader closes it
+  return '<details class="sc-how" id="labHow"' + (open ? ' open' : '') + '><summary><span class="how-t">How a lineup\'s points are built</span><span class="how-sub">Motion\'s published rules, with what the site measures</span></summary>' +
+    '<ol class="how-flow">' + howSteps(D).map(([t, x, s]) => '<li><h4>' + t + '</h4><p>' + esc(x) + '</p><div class="how-srcs">' + src(s) + '</div></li>').join('') + '</ol>' +
+    '<div class="how-cols">' + HOW_COLS.map(([k, t, L]) => '<div class="how-col ' + k + '"><h4><span class="how-ic" aria-hidden="true">' + (k === 'ok' ? '✓' : k === 'no' ? '✕' : '?') + '</span>' + t + '</h4><ul>' + L.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>').join('') + '</div>' +
+    '<div class="how-foot"><p>Rules from Motion\'s docs, <a href="' + HOW_DOCS + '" target="_blank" rel="noopener">Scoring and leaderboards</a>, read 9 Dec 2026; the page has no date. Measured: worked out from Motion\'s tournament standings and checked at every update.</p><button class="btn sm" type="button" id="howSave">Save as picture</button></div></details>';
+}
+/* the rules as a picture for X: the five steps, then what counts and what doesn't */
+function igLines(g, text, w){ const out = []; let line = ''; for (const word of text.split(' ')){ const t = line ? line + ' ' + word : word; if (g.measureText(t).width > w && line){ out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; }
+function igRules(g, t){
+  const D = TOUR.labD;
+  cardHead(g, 'How Motion scores creators', 'from Motion\'s docs and its own standings', D && D.last ? D.last.t : null);
+  const S = howSteps(D), gap = 16, sw = (CW - PAD * 2 - gap * 4) / 5, sy = 246, sh = 300;
+  S.forEach(([ti, x, s], i) => {
+    const a = igW(t, .1 + i * .14, .5), x0 = PAD + i * (sw + gap); g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 18);
+    cardPanel(g, x0, sy, sw, sh); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = '#00d8f4'; g.fillText(String(i + 1), x0 + 22, sy + 48);
+    fnt(g, 800, 20); g.fillStyle = TXT; g.fillText(ti, x0 + 22, sy + 84);
+    fnt(g, 500, 16.5); g.fillStyle = '#c5cde3'; igLines(g, x, sw - 44).slice(0, 7).forEach((l, k) => g.fillText(l, x0 + 22, sy + 118 + k * 23));
+    let cx = x0 + 22; fnt(g, 700, 13); s.forEach(k => { const lab = k === 'd' ? 'Motion\'s docs' : 'Measured', w = g.measureText(lab).width + 20; rr(g, cx, sy + sh - 40, w, 24, 12); g.fillStyle = k === 'd' ? 'rgba(255,56,119,.16)' : 'rgba(0,216,244,.14)'; g.fill(); g.fillStyle = k === 'd' ? '#ff8db0' : '#7fe9f8'; g.fillText(lab, cx + 10, sy + sh - 23); cx += w + 8; });
+    if (i < 4){ g.fillStyle = '#3a4677'; g.beginPath(); const ax = x0 + sw + gap / 2, ay = sy + sh / 2; g.moveTo(ax - 4, ay - 7); g.lineTo(ax + 4, ay); g.lineTo(ax - 4, ay + 7); g.fill(); }
+    g.restore();
+  });
+  const cy = sy + sh + 22, cw3 = (CW - PAD * 2 - gap * 2) / 3, ch = CH - cy - 96, C = {ok: '#3fd68f', no: '#ff7849', unk: '#ffc23d'};
+  HOW_COLS.forEach(([k, ti, L], i) => {
+    const a = igW(t, .9 + i * .15, .5), x0 = PAD + i * (cw3 + gap); g.save(); g.globalAlpha = a;
+    cardPanel(g, x0, cy, cw3, ch); fnt(g, 800, 20); g.fillStyle = C[k]; g.fillText((k === 'ok' ? '✓ ' : k === 'no' ? '✕ ' : '? ') + ti, x0 + 22, cy + 38);
+    fnt(g, 500, 17); g.fillStyle = '#c5cde3'; let y = cy + 72;
+    L.forEach(x => { igLines(g, x, cw3 - 60).forEach((l, j) => { if (y < cy + ch - 8){ if (!j){ g.fillStyle = C[k]; g.fillRect(x0 + 24, y - 6, 5, 5); g.fillStyle = '#c5cde3'; } g.fillText(l, x0 + 40, y); } y += 23; }); y += 7; });
+    g.restore();
+  });
+  igFoot(g, 'Unofficial. Rules from docs.motion.game, read 9 Dec 2026; per-place values measured from Motion\'s standings.');
 }
 /* the Score lab picture: points per place on each platform as ladders, and what the paid places did differently */
 function igLab(g, t){
@@ -5696,7 +5778,8 @@ $('taBody').onmousemove = e => {
 };
 $('taBody').onmouseleave = hideTip;
 $('taBody').addEventListener('click', e => { if (e.target.closest('.ta-dot')) $('taBody').onmousemove(e); });
-$('taBody').onclick = e => { const m = e.target.closest('[data-lm]'); if (m){ TOUR.labMv = m.dataset.lm; anaRender(); return; } const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
+$('taBody').addEventListener('toggle', e => { if (e.target.id === 'labHow') try { localStorage.setItem('mr-how', e.target.open ? '1' : '0'); } catch(x) {} }, true);
+$('taBody').onclick = e => { if (e.target.closest('#howSave')){ igOpen('rules'); return; } const m = e.target.closest('[data-lm]'); if (m){ TOUR.labMv = m.dataset.lm; anaRender(); return; } const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
 /* the Tournament tab's sections, as sub-tabs like Creators & cards; each carries a small key number */
 function deckRender(){
   const el = $('tdeck'); if (!el) return;
@@ -6079,8 +6162,8 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
-  if (kind === 'over' || kind === 'stand' || kind === 'lab'){
-    if (!TOUR.info || !TOUR.info.t || (kind === 'lab' && !TOUR.labD)) return;
+  if (kind === 'over' || kind === 'stand' || kind === 'lab' || kind === 'rules'){
+    if (!TOUR.info || !TOUR.info.t || ((kind === 'lab' || kind === 'rules') && !TOUR.labD)) return;
     await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
@@ -6103,7 +6186,7 @@ function igLoop(){
   igPaint($('igC'), 1, Math.min(t, D));
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'lab') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'lab' ? 'score-lab' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
+function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'lab' || IG.kind === 'rules') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'lab' ? 'score-lab' : IG.kind === 'rules' ? 'how-scoring-works' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
   return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
