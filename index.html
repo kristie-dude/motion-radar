@@ -1080,6 +1080,37 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 @media(max-width:700px){.cs-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-kpi .an-k b{font-size:21px}}
 .cs-h{font-size:15px;margin:26px 0 10px}
 .cs-hs{margin:-4px 0 10px}
+@media (max-width:480px){#taScope .ta-xl{display:none}}
+.ta-ls .ta-n .lab-sw{width:9px;height:9px;margin-right:5px}
+.lab-k .an-k{border-top:3px solid var(--pc)}
+.lab-sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:7px;vertical-align:0}
+.lab-k .an-k small .lab-sw{vertical-align:-1px}
+.lab-ok,.lab-warn{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;font-size:13.5px;line-height:1.45}
+.lab-ok{color:#9fe8c0}.lab-ok svg{flex:none;margin-top:2px;color:var(--up)}
+.lab-warn{color:#ffd58a;background:rgba(255,194,61,.08);border:1px solid rgba(255,194,61,.35);border-radius:12px;padding:10px 12px}
+.lab-ex b{font-variant-numeric:tabular-nums}
+.lab-mvh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab-mvh .cs-h{margin-bottom:6px}
+.lab-t th .lab-sw{margin-right:6px}
+.lab-t td.na{color:var(--dim)}
+.lab-t small.lab-pp{display:block;color:var(--fog);font-size:11.5px;font-weight:600}
+.lab-t small.mv{font-weight:750}.lab-t small.mv.up{color:var(--up)}.lab-t small.mv.down{color:var(--down)}
+.lab-t tr.mine td{background:rgba(0,216,244,.07)}.lab-t tr.mine td.rkc{box-shadow:inset 3px 0 0 #00d8f4}
+.lab-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lab-m{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lab-m h4{margin:0 0 12px;font-size:14px}
+.lab-row{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:10px;align-items:center;margin:0 0 10px}
+.lab-row>span:first-child{font-size:13px;font-weight:650;line-height:1.2}
+.lab-row>span:first-child small{display:block;color:var(--fog);font-size:11.5px;font-weight:500}
+.lab-row>b{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.lab-row>b small{color:var(--fog);font-weight:600}
+.lab-bar{height:10px;border-radius:99px;background:#151d42;overflow:hidden}.lab-bar i{display:block;height:100%;border-radius:99px;background:#5d6a8c}
+.lab-m h4+.lab-row .lab-bar i{background:#00d8f4}.lab-row.me .lab-bar i{background:#fff}
+.lab-stack{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:#151d42}.lab-stack i{display:block;height:100%}
+.lab-row.me>span:first-child{color:#fff}
+.lab-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--fog);margin-top:4px}
+.lab-c{color:#b9c2d8;font-size:13.5px;margin:12px 0 0}
+@media (max-width:900px){.lab-w{grid-template-columns:1fr}}
 .cs-where{display:grid;gap:9px}
 .cs-leg{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--fog);margin-bottom:4px;padding-left:120px}
 .cs-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -1214,7 +1245,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
   </article>
   <article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
-      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on">This tournament</button><button data-a="all">All tournaments</button></div><button class="btn sm" id="taSave" type="button" hidden>Save image or video</button></div></div>
+      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on"><span class="ta-xl">This </span>tournament</button><button data-a="lab">Score lab</button><button data-a="all">All<span class="ta-xl"> tournaments</span></button></div><button class="btn sm" id="taSave" type="button" hidden>Save image or video</button></div></div>
     <div id="taBody"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="taNote"></p></details>
   </article>
@@ -5045,7 +5076,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings'], lab: [igLab, 'How Motion scores creators']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -5353,15 +5384,203 @@ function anaAll(A){
     (creators.length > 25 ? '<div class="an-more"><button class="btn sm" type="button" data-taall="C">' + (allC ? 'Show the top 25' : 'Show all ' + nf(creators.length) + ' creators') + '</button></div>' : '');
   return h;
 }
+/* ---------- Score lab: how Motion turns places into points ----------
+   Worked out from Motion's own tournament standings and checked again at every update: on each platform the creators
+   who score are ranked, and every place is worth the same points (neighbours sit one constant step apart; a tie shares
+   the average of its places). A creator's tournament score is the sum of the four platform scores, and a lineup slot is
+   that score times the card's boost. When the pattern stops holding, the lab says so instead of showing per-place values. */
+const LAB_P = [['xScore', 'X', '#7484ea'], ['instagramScore', 'Instagram', '#e84d92'], ['youtubeScore', 'YouTube', '#c78010'], ['tiktokScore', 'TikTok', '#18a597']];
+const f2 = v => v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const f1 = v => v.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const pc1 = v => f1(v * 100) + '%';
+function labPlat(C, key){
+  const L = C.map(q => ({id: q.id, s: q.r ? numOr(q.r[key]) : null})).filter(q => q.s != null && q.s > 0).sort((a, b) => b.s - a.s);
+  const pts = new Map(L.map(q => [q.id, q.s])), place = new Map();
+  L.forEach((q, i) => place.set(q.id, i && Math.abs(L[i - 1].s - q.s) < 1e-6 ? place.get(L[i - 1].id) : i + 1));
+  if (L.length < 3) return {n: L.length, step: null, ok: true, bad: 0, place, pts};
+  const d = []; for (let i = 1; i < L.length; i++){ const x = L[i - 1].s - L[i].s; if (x > 1e-6) d.push(x); }
+  d.sort((a, b) => a - b);
+  const s0 = d[Math.floor(d.length / 2)], top = L[0].s, span = top - L[L.length - 1].s, step = span > 0 ? span / Math.max(.5, Math.round(span / s0 * 2) / 2) : s0;
+  let bad = 0; for (const q of L){ const u = (top - q.s) / step * 2; if (Math.abs(u - Math.round(u)) > .04) bad++; }
+  return {n: L.length, step, ok: !bad, bad, place, pts, top, low: L[L.length - 1].s};
+}
+function labData(){
+  const I = TOUR.info; if (!I || !I.fr || I.src !== 'official') return null;
+  const fr = I.fr.filter(f => f.C && f.C.some(q => q.r && LAB_P.some(p => numOr(q.r[p[0]]) != null)));
+  if (!fr.length) return null;
+  const F = fr.map(f => {
+    const P = LAB_P.map(p => labPlat(f.C, p[0]));
+    let off = 0; for (const q of f.C) if (q.r){ const sum = LAB_P.reduce((a, p) => a + (numOr(q.r[p[0]]) || 0), 0); if (Math.abs(sum - q.v) > .5) off++; }
+    return {t: f.t, f, P, off, ok: P.every(p => p.ok) && !off};
+  });
+  const last = F[F.length - 1], prev = F.length > 1 ? F[F.length - 2] : null, first = F.length > 1 ? F[0] : null;
+  const nm = id => DATA.names[id] || TOUR.names[id] || 'Unknown creator';
+  const mv = (X, i, id) => { if (!X) return null; const a = X.P[i].place.get(id), b = last.P[i].place.get(id); return b == null ? null : a == null ? 'new' : a - b; };
+  const rows = last.f.C.map(q => ({id: q.id, name: nm(q.id), v: q.v, p: LAB_P.map((_, i) => ({pl: last.P[i].place.get(q.id) ?? null, s: last.P[i].pts.get(q.id) || 0, dp: mv(prev, i, q.id), df: mv(first, i, q.id)}))})).sort((a, b) => b.v - a.v);
+  // what wins: the paid places against the rest, from the lineups in the standings
+  const L = (last.f.L || []).filter(x => x.p && x.p.length), N = L.length, base = new Map(last.f.C.map(q => [q.id, q])), pk = new Map();
+  for (const x of L) for (const [id] of x.p) pk.set(id, (pk.get(id) || 0) + 1);
+  const ord = L.slice().sort((a, b) => b.v - a.v), T = I.T, cut = Math.min(N, T && T.length ? T[T.length - 1][1] : Math.max(1, Math.round(N / 3)));
+  const one = x => { let pts = 0, boost = 0, pop = 0; const pl = [0, 0, 0, 0];
+    for (const [id, fin] of x.p){ const q = base.get(id), b = q ? q.v : 0; pts += fin; pop += (pk.get(id) || 0) / Math.max(1, N);
+      if (b > 0){ boost += fin - b; const k = fin / b; LAB_P.forEach((p, i) => { pl[i] += (q.r ? numOr(q.r[p[0]]) || 0 : 0) * k; }); } }
+    return {pts, boost, pop: pop / x.p.length, pl}; };
+  const per = new Map(L.map(x => [x.w, one(x)]));
+  const grp = list => { if (!list.length) return null; const s = {pts: 0, boost: 0, pop: 0, pl: [0, 0, 0, 0], n: list.length};
+    for (const x of list){ const o = per.get(x.w); s.pts += o.pts; s.boost += o.boost; s.pop += o.pop; o.pl.forEach((v, i) => s.pl[i] += v); }
+    const pt = s.pl.reduce((a, b) => a + b, 0) || 1; return {n: s.n, boost: s.boost / (s.pts || 1), pop: s.pop / s.n, mix: s.pl.map(v => v / pt), avg: s.pts / s.n}; };
+  const me = myW(), myL = me ? L.find(x => x.w === me) : null;
+  const G = {top: grp(ord.slice(0, cut)), rest: grp(ord.slice(cut)), me: myL ? grp([myL]) : null};
+  const rPop = anaFit(L.map(x => ({x: per.get(x.w).pop, y: x.v}))), rBoost = anaFit(L.map(x => { const o = per.get(x.w); return {x: o.pts ? o.boost / o.pts : 0, y: x.v}; }));
+  const gap = N > cut ? ord[cut - 1].v - ord[cut].v : null;
+  const myP = myL ? myL.p.map(([id, fin]) => { const q = base.get(id), k = q && q.v > 0 ? fin / q.v : null; return {id, fin, k, j: k == null ? null : RARITY.findIndex(R => Math.abs(R[1] - k) < .01)}; }) : [];
+  return {F, last, prev, first, rows, N, cut, G, rPop, rBoost, gap, myP, mine: new Set(myL ? myL.p.map(q => q[0]) : []), checked: F.filter(x => x.ok).length, myRank: myL ? tourRank(L).get(me) : null};
+}
+/* the ladders: one row per platform, one rung per ranked creator, on one points scale, so the rung spacing is the points per place */
+function labLadder(D){
+  const nar = innerWidth < 700, W = nar ? 720 : 1100, rh = 78, tp = 40, bt = 44, l = nar ? 118 : 168, r = nar ? 14 : 24, H = tp + rh * 4 + bt, last = D.last;
+  const xm = Math.max(1, ...last.P.map(p => p.top || 0)), mn = Math.min(...last.P.filter(p => p.n).map(p => p.low)), xs = niceStep(xm - mn, 6), full = [Math.max(0, Math.floor((mn - xs * .5) / xs) * xs), Math.ceil((xm + xs * .2) / xs) * xs, 0, 1], [x0, x1] = zView('lab1', full);
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), byId = new Map(D.rows.map(q => [q.id, q]));
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Points by place on X, Instagram, YouTube and TikTok, one mark per ranked creator"><defs>' + zClip('lab1', l - 6, tp - 4, W - l - r + 12, rh * 4 + 8) + '</defs>';
+  for (const v of zTicks(x0, x1, 6)) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#8e9bb8" font-size="12">Points from the platform, before the card boost</text>';
+  LAB_P.forEach(([key, name, col], i) => {
+    const P = last.P[i], y = tp + i * rh + rh / 2;
+    s += '<text x="' + (l - 16) + '" y="' + (y - 4) + '" text-anchor="end" fill="' + col + '" font-size="15" font-weight="800">' + name + '</text><text x="' + (l - 16) + '" y="' + (y + 14) + '" text-anchor="end" fill="#8e9bb8" font-size="12">' + (P.step && P.ok ? f2(P.step) + (nar ? '' : ' a place') + ', ' + P.n + ' ranked' : P.n + ' ranked') + '</text>';
+  });
+  s += '<g clip-path="url(#zc-lab1)">';
+  LAB_P.forEach(([key, name, col], i) => {
+    const P = last.P[i], y = tp + i * rh + rh / 2, L = [...P.pts].sort((a, b) => b[1] - a[1]);
+    s += '<line x1="' + X(P.low || 0) + '" x2="' + X(P.top || 0) + '" y1="' + y + '" y2="' + y + '" stroke="' + col + '" stroke-opacity=".35" stroke-width="2"/>';
+    const xsP = L.map(q => X(q[1]));
+    L.forEach(([id, v], j) => {
+      const q = byId.get(id), mine = D.mine.has(id), x = xsP[j], hw = Math.max(3, Math.min(14, (j ? xsP[j - 1] - x : 14) / 2, (j < L.length - 1 ? x - xsP[j + 1] : 14) / 2));
+      const pl = P.place.get(id), d = q ? q.p[i].dp : null, df = q ? q.p[i].df : null, mvS = z => z == null ? '–' : z === 'new' ? 'Newly ranked' : z > 0 ? '▲' + z : z < 0 ? '▼' + (-z) : 'No move', mvC = z => typeof z === 'number' ? (z > 0 ? 'up' : z < 0 ? 'down' : '') : '';
+      const tip = {n: q ? q.name : 'Unknown creator', s: name + ', #' + pl + ' of ' + P.n + (mine ? ', in your lineup' : ''), g: [['Points from ' + name, f2(v)], ['Tournament score', q ? nf(q.v) : '–'], ['Since the update before', mvS(d), mvC(d)], ['Since the first update', mvS(df), mvC(df)]]};
+      s += '<g class="ta-dot lab-r"' + (mine ? ' data-me="1"' : '') + ' data-tip="' + esc(JSON.stringify(tip)) + '"><rect class="hit" x="' + (x - hw).toFixed(1) + '" y="' + (y - 26) + '" width="' + (hw * 2).toFixed(1) + '" height="52" fill="transparent"/>' +
+        '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (y - (mine ? 22 : 15)) + '" y2="' + (y + (mine ? 22 : 15)) + '" stroke="' + (mine ? '#ffffff' : col) + '" stroke-width="' + (mine ? 3 : 2) + '" stroke-linecap="round"/></g>';
+    });
+    // label the leader and your creators
+    const lab = L.filter(([id], j) => j === 0 || D.mine.has(id)), lanes = [[], []];
+    lab.forEach(([id, v]) => { const x = X(v), q = byId.get(id); if (x < l - 2 || x > W - r + 2) return;
+      const t = (q ? q.name : '') + (D.mine.has(id) ? '' : ' #1'), w = t.length * 6.4 + 6, end = x + w / 2 > W - 4, a = end ? x - w : x - w / 2, b = a + w;
+      const k = lanes.findIndex(Ln => !Ln.some(z => a < z[1] + 6 && b > z[0] - 6)); if (k < 0) return; lanes[k].push([a, b]);
+      s += '<text x="' + x.toFixed(1) + '" y="' + (k ? y + 38 : y - 27) + '" text-anchor="' + (end ? 'end' : 'middle') + '" fill="' + (D.mine.has(id) ? '#fff' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" font-size="11.5" font-weight="700">' + esc(t) + '</text>'; });
+  });
+  s += '</g></svg>';
+  return zWrap('lab1', s, {W, H, l, r, t: 0, b: bt, full, dom: [x0, x1, 0, 1], ax: 'x', minX: 12, save: ['How Motion scores creators', 'every place on a platform is worth the same points', last.t], redraw: anaRender});
+}
+function labRender(){
+  const D = labData(); TOUR.labD = D;
+  if (!D) return '<p class="an-none">The Score lab starts with Motion\'s first tournament update that carries platform scores.</p>';
+  const I = TOUR.info, last = D.last, mvK = TOUR.labMv === 'first' && D.first ? 'df' : 'dp', vsT = mvK === 'df' ? D.first : D.prev;
+  const ok = D.checked === D.F.length;
+  let h = '<div class="an-kpi ta-kpi lab-k">' + LAB_P.map(([key, name, col], i) => { const P = last.P[i];
+    return '<div class="an-k" style="--pc:' + col + '"><small><i class="lab-sw"></i>' + name + '</small><b>' + (P.step && P.ok ? f2(P.step) : '–') + '</b><span>points a place, ' + P.n + ' creators ranked' + (D.first && D.first.P[i].n !== P.n ? ' (' + D.first.P[i].n + ' at the first update)' : '') + '</span></div>'; }).join('') + '</div>';
+  h += ok ? '<p class="lab-ok"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Checked at ' + (D.F.length === 1 ? 'the only update so far' : 'all ' + D.F.length + ' updates') + ': on every platform each place is worth the same, and every creator\'s score is the sum of their four platforms.</p>'
+    : '<p class="lab-warn">The pattern held at ' + D.checked + ' of ' + D.F.length + ' updates.' + (last.ok ? '' : ' At the latest one it did not, so Motion may have changed its scoring. Places and points below are Motion\'s own; the points per place are left out.') + '</p>';
+  const xs = last.P[0];
+  if (xs.step && xs.ok) h += '<p class="sub cs-hs lab-ex">A boosted card multiplies each place: one place on X is worth ' + RARITY.map((R, j) => '<b style="color:' + RCOL[j] + '">' + f2(xs.step * R[1]) + '</b> with ' + R[0]).join(', ') + '.' + (D.gap != null ? ' The last paid place, #' + D.cut + ', leads #' + (D.cut + 1) + ' by <b>' + f1(D.gap) + '</b> points.' : '') + '</p>';
+  h += '<h3 class="cs-h">The ladders' + ibtn('The ladders', 'Each mark is a creator who scores on that platform, placed by the points the platform gives them. The marks are evenly spaced: every place up is worth the same, however big the gap in views is. Wider spacing means a place is worth more.' + (D.mine.size ? '\nWhite marks: your lineup.' : '') + '\nHover a mark for the creator, their place and how it moved. Creators who are not ranked on a platform get 0 there.') + '</h3>' +
+    '<p class="sub cs-hs">One mark per ranked creator. Wider spacing means a place is worth more' + (D.mine.size ? '; white marks are your lineup' : '') + '.</p>' +
+    '<div class="tv-bump">' + labLadder(D) + '</div>';
+  // your lineup on the ladders: what one place is worth to you, with your card's boost
+  if (D.myP.length){
+    const byId = new Map(D.rows.map(q => [q.id, q]));
+    h += '<h3 class="cs-h">Your lineup on the ladders' + ibtn('Your lineup on the ladders', 'Each of your creators\' place on every platform, and what one place there is worth to your lineup right now: the points a place is worth on that platform times your card\'s boost. A dash means the creator is not ranked there.') + '</h3>' +
+      '<div class="scroll" tabindex="0" role="region" aria-label="Your lineup on the ladders"><table class="vt an-t ta-t lab-t lab-me"><thead><tr><th class="c0">Creator</th><th>Card</th><th>Points</th>' + LAB_P.map(p => '<th><i class="lab-sw" style="--pc:' + p[2] + '"></i>' + p[1] + '</th>').join('') + '</tr></thead><tbody>' +
+      D.myP.slice().sort((a, b) => b.fin - a.fin).map(m => { const q = byId.get(m.id), R = m.j != null && m.j >= 0 ? RARITY[m.j] : null;
+        return '<tr><td class="c0"><span class="cw">' + avatar(q ? q.name : '?', 24) + '<span class="nm">' + esc(q ? q.name : 'Unknown creator') + '</span></span></td><td>' + (R ? '<span class="tv-pill sm" style="--c:' + RCOL[m.j] + '">' + R[1] + '×</span>' : '–') + '</td><td><b>' + nf(m.fin) + '</b></td>' +
+          LAB_P.map((p, i) => { const c = q && q.p[i], P = last.P[i]; return c && c.pl != null ? '<td><b>#' + c.pl + '</b><small class="lab-pp">' + (P.step && P.ok && m.k ? '+' + f2(P.step * m.k) + ' a place' : '') + '</small></td>' : '<td class="na">–</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+  }
+  // biggest moves on a platform
+  if (vsT){
+    const M = []; for (const q of D.rows) q.p.forEach((p, i) => { if (typeof p[mvK] === 'number' && p[mvK]) M.push({q, i, d: p[mvK], pl: p.pl}); });
+    const li = (x, up) => '<li' + (D.mine.has(x.q.id) ? ' class="you"' : '') + '><span class="cw">' + avatar(x.q.name, 26) + '<span class="nm">' + esc(x.q.name) + '</span></span><span class="ta-n"><b><i class="lab-sw" style="--pc:' + LAB_P[x.i][2] + '"></i>' + LAB_P[x.i][1] + '</b><small>now #' + x.pl + '</small></span><span class="ta-n"><b class="' + (up ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + Math.abs(x.d) + '</b><small>' + (Math.abs(x.d) === 1 ? 'place' : 'places') + '</small></span></li>';
+    const ups = M.filter(x => x.d > 0).sort((a, b) => b.d - a.d || a.pl - b.pl).slice(0, 5), dns = M.filter(x => x.d < 0).sort((a, b) => a.d - b.d || a.pl - b.pl).slice(0, 5);
+    h += '<div class="lab-mvh"><h3 class="cs-h">Biggest moves on a platform' + ibtn('Biggest moves on a platform', 'Places gained or lost on one platform. Multiply by the points a place is worth on that platform, and by the card\'s boost, to get the lineup points it moved.') + '</h3>' +
+      (D.first && D.prev && D.first !== D.prev ? '<div class="seg sm" role="group" aria-label="Moves since"><button type="button" data-lm="prev" aria-pressed="' + (mvK === 'dp') + '"' + (mvK === 'dp' ? ' class="on"' : '') + '>Since last update</button><button type="button" data-lm="first" aria-pressed="' + (mvK === 'df') + '"' + (mvK === 'df' ? ' class="on"' : '') + '>Since first update</button></div>' : '') + '</div>' +
+      '<p class="sub cs-hs">' + (mvK === 'df' ? 'Since the first update, ' + dayf(vsT.t) + ', ' + hhmm(vsT.t) : 'Since the update before, ' + dayf(vsT.t) + ', ' + hhmm(vsT.t)) + '.</p>' +
+      '<div class="ta-ls"><div class="ta-l"><h3>Climbed</h3>' + (ups.length ? '<ol>' + ups.map(x => li(x, true)).join('') + '</ol>' : '<p class="an-none">No climbs.</p>') + '</div><div class="ta-l"><h3>Fell</h3>' + (dns.length ? '<ol>' + dns.map(x => li(x, false)).join('') + '</ol>' : '<p class="an-none">No falls.</p>') + '</div></div>';
+  }
+  // every creator's places
+  const all = TOUR.aallL, R = all ? D.rows : D.rows.slice(0, 25);
+  const cell = (p, i) => { if (p.pl == null) return '<td class="na" title="Not ranked on ' + LAB_P[i][1] + ', 0 points">–</td>'; const d = p[mvK];
+    return '<td title="' + f2(p.s) + ' points from ' + LAB_P[i][1] + '"><b>#' + p.pl + '</b>' + (typeof d === 'number' && d ? ' <small class="mv ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '▲' + d : '▼' + (-d)) + '</small>' : d === 'new' ? ' <small class="mv up">new</small>' : '') + '</td>'; };
+  h += '<h3 class="cs-h">Every creator\'s places' + ibtn('Every creator\'s places', 'Each creator\'s place on every platform at the latest update, with the move ' + (mvK === 'df' ? 'since the first update' : 'since the update before') + '. Hover a place for the points it gives. A dash means the creator is not ranked there and gets 0 from it.') + '</h3>' +
+    '<div class="scroll" tabindex="0" role="region" aria-label="Every creator\'s places"><table class="vt an-t ta-t lab-t"><thead><tr><th>#</th><th class="c0">Creator</th><th>Score</th>' + LAB_P.map(p => '<th><i class="lab-sw" style="--pc:' + p[2] + '"></i>' + p[1] + '</th>').join('') + '<th class="hide-s">Ranked on</th></tr></thead><tbody>' +
+    R.map((q, k) => '<tr' + (D.mine.has(q.id) ? ' class="mine"' : '') + '><td class="rkc">' + (k + 1) + '</td><td class="c0"><span class="cw">' + avatar(q.name, 24) + '<span class="nm">' + esc(q.name) + '</span></span></td><td><b>' + nf(q.v) + '</b></td>' + q.p.map(cell).join('') + '<td class="hide-s">' + q.p.filter(p => p.pl != null).length + ' of 4</td></tr>').join('') + '</tbody></table></div>' +
+    (D.rows.length > 25 ? '<div class="an-more"><button class="btn sm" type="button" data-taall="L">' + (all ? 'Show the top 25' : 'Show all ' + nf(D.rows.length) + ' creators') + '</button></div>' : '');
+  // what wins
+  const G = D.G;
+  if (G.top && G.rest){
+    const rows = [['Paid places', 'Top ' + D.cut, G.top], ['The rest', nf(G.rest.n) + ' lineups', G.rest]].concat(G.me ? [['Your lineup', '#' + D.myRank, G.me]] : []);
+    const bars = (f, fmt) => { const mx = Math.max(...rows.map(r => f(r[2]))) || 1; return rows.map(r => '<div class="lab-row' + (r[0] === 'Your lineup' ? ' me' : '') + '"><span>' + r[0] + '<small>' + r[1] + '</small></span><span class="lab-bar"><i style="width:' + (f(r[2]) / mx * 100).toFixed(1) + '%"></i></span><b>' + fmt(f(r[2])) + '</b></div>').join(''); };
+    const mix = rows.map(r => '<div class="lab-row' + (r[0] === 'Your lineup' ? ' me' : '') + '"><span>' + r[0] + '<small>' + r[1] + '</small></span><span class="lab-stack">' + r[2].mix.map((v, i) => '<i style="width:' + (v * 100).toFixed(2) + '%;background:' + LAB_P[i][2] + '" title="' + LAB_P[i][1] + ' ' + pc1(v) + '"></i>').join('') + '</span><b>' + pc1(r[2].mix[0]) + '<small> X</small></b></div>').join('');
+    const word = f => !f ? '' : f.r >= .4 ? 'went with more points' : f.r <= -.4 ? 'went with fewer points' : 'made little difference';
+    h += '<h3 class="cs-h">What wins this tournament so far' + ibtn('What wins this tournament so far', 'The lineups in the paid places against the rest, at the latest update.\nPoints from card boosts: the share of all their points that came from Rare, Epic and Legendary boosts.\nPopularity of picks: on average, the share of all lineups that picked the same creators.\nPlatform mix: where their points came from.\nOne tournament so far, so these are links, not proof. Boosts add points by design, so part of the link between boosts and points is built in.') + '</h3>' +
+      '<p class="sub cs-hs">' + nf(D.N) + ' lineups at the ' + dayf(last.t) + ', ' + hhmm(last.t) + ' update.</p>' +
+      '<div class="lab-w"><div class="lab-m"><h4>Points from card boosts</h4>' + bars(g => g.boost, pc1) + '</div>' +
+      '<div class="lab-m"><h4>Popularity of picks</h4>' + bars(g => g.pop, pc1) + '</div>' +
+      '<div class="lab-m"><h4>Platform mix</h4>' + mix + '<div class="lab-lg">' + LAB_P.map(p => '<span><i class="lab-sw" style="--pc:' + p[2] + '"></i>' + p[1] + '</span>').join('') + '</div></div></div>' +
+      '<p class="lab-c">Across all ' + nf(D.N) + ' lineups, more points from boosts ' + word(D.rBoost) + ' (correlation ' + (D.rBoost ? D.rBoost.r.toFixed(2) : '–') + '), and more popular picks ' + word(D.rPop) + ' (correlation ' + (D.rPop ? D.rPop.r.toFixed(2) : '–') + ').</p>';
+  }
+  return h;
+}
+/* the Score lab picture: points per place on each platform as ladders, and what the paid places did differently */
+function igLab(g, t){
+  const D = TOUR.labD, I = TOUR.info, last = D.last;
+  cardHead(g, 'How Motion scores creators', tourName(I.t) + ': every place on a platform is worth the same', last.t);
+  const lx = PAD, lw = 860, top = 250, rowH = 128, xm = Math.max(...last.P.map(p => p.top || 0));
+  LAB_P.forEach(([key, name, col], i) => {
+    const P = last.P[i], y = top + i * rowH, a = igW(t, .1 + i * .12, .5); g.save(); g.globalAlpha = a; g.translate((1 - a) * -20, 0);
+    cardPanel(g, lx, y, lw, rowH - 14);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 800, 24); g.fillStyle = col; g.fillText(name, lx + 26, y + 44);
+    fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(P.step && P.ok ? f2(P.step) : '–', lx + 26, y + 92);
+    fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('a place, ' + P.n + ' ranked', lx + 140, y + 90);
+    // the rungs, on one points scale for all four rows
+    const rx = lx + 300, rw = lw - 330, ry = y + (rowH - 14) / 2, n = [...P.pts.values()];
+    g.strokeStyle = col; g.globalAlpha = a * .35; g.lineWidth = 2; g.beginPath(); g.moveTo(rx + rw * (P.low || 0) / xm, ry); g.lineTo(rx + rw * (P.top || 0) / xm, ry); g.stroke(); g.globalAlpha = a;
+    const shown = Math.round(n.length * igW(t, .3 + i * .12, 1.1));
+    n.slice(0, shown).forEach(v => { const x = rx + rw * v / xm; g.beginPath(); g.moveTo(x, ry - 24); g.lineTo(x, ry + 24); g.lineWidth = 2.5; g.strokeStyle = col; g.stroke(); });
+    g.restore();
+  });
+  // right: what the paid places did differently
+  const G = D.G, rx = lx + lw + 28, rw = CW - PAD - rx, a2 = igW(t, .9, .6);
+  if (G.top && G.rest){
+    g.save(); g.globalAlpha = a2; cardPanel(g, rx, top, rw, rowH * 4 - 14);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 800, 24); g.fillStyle = TXT; g.fillText('What the top ' + D.cut + ' did', rx + 26, top + 46);
+    fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('Points from card boosts', rx + 26, top + 90);
+    const bw = rw - 52, R = [['Top ' + D.cut, G.top, '#00d8f4'], ['The rest', G.rest, '#5d6a8c']];
+    const mx = Math.max(G.top.boost, G.rest.boost) || 1;
+    R.forEach(([lab, q, col], j) => { const y = top + 110 + j * 58, p = igW(t, 1 + j * .15, .8);
+      fnt(g, 700, 17); g.fillStyle = TXT; g.fillText(lab, rx + 26, y + 16); fnt(g, 850, 24, null, 'semi-expanded'); g.textAlign = 'right'; g.fillText(pc1(q.boost * p), rx + rw - 26, y + 18); g.textAlign = 'left';
+      igBar(g, rx + 26, y + 28, bw, 12, q.boost / mx * p, col); });
+    fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('Platform mix', rx + 26, top + 246);
+    R.forEach(([lab, q], j) => { const y = top + 262 + j * 54; fnt(g, 700, 17); g.fillStyle = TXT; g.fillText(lab, rx + 26, y + 16);
+      let x = rx + 26; q.mix.forEach((v, i) => { const w = bw * v * igW(t, 1.3 + j * .15, .8); g.fillStyle = LAB_P[i][2]; g.fillRect(x, y + 28, Math.max(0, w - 2), 14); x += w; }); });
+    let x = rx + 26; fnt(g, 600, 15); LAB_P.forEach(p => { g.fillStyle = p[2]; g.fillRect(x, top + 376, 12, 12); g.fillStyle = FOG; g.fillText(p[1], x + 18, top + 387); x += g.measureText(p[1]).width + 40; });
+    const xs = last.P[0];
+    if (xs.step && xs.ok){ fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('One place on X, by card', rx + 26, top + 426); const cw4 = (rw - 52) / 4;
+      RARITY.forEach((R, j) => { const a3 = igW(t, 1.6 + j * .12, .5); g.save(); g.globalAlpha = a2 * a3; fnt(g, 850, 26, null, 'semi-expanded'); g.fillStyle = RCOL[j]; g.fillText(f2(xs.step * R[1]), rx + 26 + j * cw4, top + 460); fnt(g, 600, 15); g.fillStyle = FOG; g.fillText(R[0], rx + 26 + j * cw4, top + 482); g.restore(); }); }
+    g.restore();
+  }
+  igFoot(g, 'Unofficial. Worked out from Motion\'s own tournament standings, checked at every update.');
+}
 async function anaRender(){
   const body = $('taBody'); if (!body || !DATA) return;
-  const all = TOUR.ascope === 'all';
-  document.querySelectorAll('#taScope button').forEach(b => b.classList.toggle('on', (b.dataset.a === 'all') === all));
+  const all = TOUR.ascope === 'all', lab = TOUR.ascope === 'lab';
+  document.querySelectorAll('#taScope button').forEach(b => b.classList.toggle('on', b.dataset.a === (all ? 'all' : lab ? 'lab' : 'one')));
   const I = TOUR.info;
-  $('taSub').textContent = all ? 'Every tournament the site has saved' : I && I.t ? tourName(I.t) + (I.last ? ', ' + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update' : '') : '';
+  $('taSub').textContent = all ? 'Every tournament the site has saved' : lab ? (I && I.t ? tourName(I.t) + ': how places on each platform become points' : '') : I && I.t ? tourName(I.t) + (I.last ? ', ' + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update' : '') : '';
   $('taNote').innerHTML = all ? 'Each tournament counts at its last saved update: final once Motion marks it so, <b>live</b> or <b>provisional</b> before that. Places and points are Motion\'s own standings, saved by the site at every update.'
     : 'Points are Motion\'s tournament points so far, from Motion\'s own standings. <b>Per star</b> divides them by the creator\'s stars now. <b>Picked</b> counts the entered lineups with that creator. The 7-day Motion Score comes from the leaderboard update saved just before the lock.';
   TOUR.anaD = null;
+  if (lab){
+    $('taNote').innerHTML = 'Worked out from Motion\'s own tournament standings, which give every creator\'s points from X, Instagram, YouTube and TikTok at each update. On each platform the creators who score are ranked, and neighbours sit one constant step apart, so every place is worth the same. A tie shares the average of its places. A creator\'s score is the sum of the four, and a lineup slot is that score times the card\'s boost (1×, 1.5×, 2×, 2.5×). The site checks all of this again at every update and says so if it stops holding. <b>Paid places</b> are the places Motion\'s prize table pays.';
+    body.innerHTML = labRender(); $('taSave').hidden = !TOUR.labD; return;
+  }
   if (!all){ body.innerHTML = anaOne(); $('taSave').hidden = !TOUR.anaD || !AN; return; }
   $('taSave').hidden = true;
   if (!TOUR.aall) body.innerHTML = '<div class="an-wait"><i></i>Reading every saved tournament…</div>';
@@ -5369,7 +5588,7 @@ async function anaRender(){
   if (TOUR.ascope === 'all' && TSEC === 'analytics') body.innerHTML = anaAll(TOUR.aall);
 }
 document.querySelectorAll('#taScope button').forEach(b => b.onclick = () => { TOUR.ascope = b.dataset.a; anaRender(); });
-$('taSave').onclick = () => { if (TOUR.anaD) igOpen('ana'); };
+$('taSave').onclick = () => { if (TOUR.ascope === 'lab'){ if (TOUR.labD) igOpen('lab'); } else if (TOUR.anaD) igOpen('ana'); };
 $('ovSave').onclick = () => igOpen('over');
 $('tvTop').onclick = () => igOpen('stand');
 /* the Overview picture: phase and countdown, the prize pool, the rules and the schedule */
@@ -5456,7 +5675,8 @@ $('taBody').onmousemove = e => {
     '<div class="tc-g">' + q.g.map(c => '<div><small>' + esc(c[0]) + '</small><b' + (c[2] ? ' class="mv ' + c[2] + '"' : '') + '>' + esc(c[1]) + '</b></div>').join('') + '</div>' + (q.f ? '<div class="tc-s" style="margin-top:8px">' + esc(q.f) + '</div>' : ''));
 };
 $('taBody').onmouseleave = hideTip;
-$('taBody').onclick = e => { const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
+$('taBody').addEventListener('click', e => { if (e.target.closest('.ta-dot')) $('taBody').onmousemove(e); });
+$('taBody').onclick = e => { const m = e.target.closest('[data-lm]'); if (m){ TOUR.labMv = m.dataset.lm; anaRender(); return; } const b = e.target.closest('[data-taall]'); if (!b) return; const k = 'aall' + b.dataset.taall; TOUR[k] = !TOUR[k]; anaRender(); };
 /* the Tournament tab's sections, as sub-tabs like Creators & cards; each carries a small key number */
 function deckRender(){
   const el = $('tdeck'); if (!el) return;
@@ -5839,8 +6059,8 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
-  if (kind === 'over' || kind === 'stand'){
-    if (!TOUR.info || !TOUR.info.t) return;
+  if (kind === 'over' || kind === 'stand' || kind === 'lab'){
+    if (!TOUR.info || !TOUR.info.t || (kind === 'lab' && !TOUR.labD)) return;
     await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
@@ -5863,7 +6083,7 @@ function igLoop(){
   igPaint($('igC'), 1, Math.min(t, D));
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
+function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'lab') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'lab' ? 'score-lab' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
   return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
