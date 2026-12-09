@@ -5095,11 +5095,31 @@ async function tourLoad(){
   const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
   TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
 }
+/* Motion's latest standings, read through the site's own server (api/motion.js) while a tournament runs, so a new update
+   shows within minutes even when the recorder that saves the history is behind. Added as one more update when it is newer
+   than the last saved one; never saved, and dropped again once the recorder has saved that update. */
+async function tourLive(id, doc){
+  const m = doc.meta || (TOUR.list || []).find(x => x.tournamentId === id) || {}, start = Date.parse(m.startsAt), end = Date.parse(m.endsAt), now = Date.now();
+  if (!(now >= start && now <= end + 2 * 864e5)) return;
+  const all = async p => { let head = null, off = 0; const rows = [];
+    for (let i = 0; i < 20; i++){
+      const r = await fetch('api/motion?path=' + encodeURIComponent(p + '?limit=200&offset=' + off)); if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); head = head || j; const got = Array.isArray(j.results) ? j.results : []; rows.push(...got);
+      const nx = j.nextOffset ?? (j.pagination || {}).nextOffset; if (nx == null || !got.length || nx <= off) break; off = nx;
+    }
+    return [head, rows]; };
+  try {
+    const [[th, talents], [uh, users]] = await Promise.all([all('/analytics/tournaments/' + id + '/talent-leaderboard'), all('/tournaments/' + id + '/user-leaderboard')]);
+    const asOf = th && th.asOf, last = doc.snaps[doc.snaps.length - 1], lt = last ? Date.parse(last.asOf || last.at) : 0;
+    if (!asOf || !(Date.parse(asOf) > lt) || !talents.length) return;
+    doc.snaps = doc.snaps.concat([{users, talents, at: new Date().toISOString(), asOf, mode: th.calculationMode, userStatus: uh && uh.calculationStatus, talentStatus: th.calculationStatus, live: true}]);
+  } catch(e) { /* the saved history still shows */ }
+}
 async function tourDoc(id, fresh){
   if (!id) return null;
   if (TOUR.docs[id] && !fresh) return TOUR.docs[id];
   /* a refresh swaps the copy only once the new one has arrived, and keeps the old one if the fetch fails */
-  try { const d = await getJSON('data/tournaments/' + id + '.json'); if (d && Array.isArray(d.snaps)) TOUR.docs[id] = d; else if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
+  try { const d = await getJSON('data/tournaments/' + id + '.json'); if (d && Array.isArray(d.snaps)){ await tourLive(id, d); TOUR.docs[id] = d; } else if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
   catch(e) { if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
   return TOUR.docs[id];
 }
