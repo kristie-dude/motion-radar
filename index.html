@@ -718,6 +718,33 @@ dialog#shot::backdrop{background:rgba(5,8,18,.78);backdrop-filter:blur(4px);-web
 .info,.tog .info{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,216,244,.6);background:rgba(0,216,244,.14);color:var(--cyan);display:inline-grid;place-items:center;cursor:help;padding:0;margin-left:2px;flex:none;transition:color .12s,border-color .12s,background .12s}
 .info:hover,.info:focus-visible,.info[aria-expanded=true],.tog .info:hover,.tog .info:focus-visible,.tog .info[aria-expanded=true]{color:var(--ink);background:var(--cyan);border-color:var(--cyan)}
 .has-i details.how{display:none}
+.zw{position:relative}
+.zw svg{touch-action:pan-y;display:block}
+.zw.zd svg{cursor:grab}.zw.zg svg{cursor:grabbing}
+.zb{position:absolute;display:flex;flex-direction:row-reverse;gap:4px;z-index:3;opacity:.55;transition:opacity .15s}
+.zw:hover .zb,.zb:focus-within{opacity:1}
+.zb button{width:28px;height:28px;border-radius:999px;border:1px solid var(--line);background:#0d1433;color:var(--text);font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.zb button:hover{border-color:#3a4a8c;background:#141d4a}
+.zb button.zr0{width:auto;padding:0 11px;font-size:12px;font-weight:650;display:none}
+.zw.zd .zb button.zr0{display:grid}
+.zh{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4}
+.zh span{background:#0d1433;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:650;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.zh.on{opacity:1}
+.zw.zq *{animation:none!important;transition:none!important}
+.zr1 input{flex:1;accent-color:var(--cyan);min-width:0}
+.zrg{display:flex;align-items:center;gap:12px;margin:8px 0 2px;font-size:12.5px;color:var(--fog)}
+.zrg .lbl{flex:none}
+.zrg .zrv{flex:none;min-width:170px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+.zrs{position:relative;flex:1;height:28px}
+.zrs::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:999px;background:#151d42}
+.zrs i{position:absolute;top:12px;height:4px;border-radius:999px;background:var(--cyan);opacity:.75}
+.zrs input{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:transparent;pointer-events:none;-webkit-appearance:none;appearance:none}
+.zrs input::-webkit-slider-runnable-track{background:transparent;height:28px}
+.zrs input::-moz-range-track{background:transparent}
+.zrs input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:16px;height:16px;margin-top:6px;border-radius:50%;background:#fff;border:3px solid var(--cyan);cursor:pointer}
+.zrs input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--cyan);cursor:pointer}
+.zrg button{flex:none}
+@media(max-width:700px){.zrg .zrv{min-width:0}.zrg .lbl{display:none}}
 .h-i{width:20px;height:20px;vertical-align:3px;margin-left:8px}
 h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .lb7{display:inline-flex;align-items:center;gap:8px;margin-left:12px;vertical-align:4px;font-size:12.5px;font-weight:600;color:var(--fog);border:1px solid var(--line);border-radius:999px;padding:3px 11px;letter-spacing:0}
@@ -1014,7 +1041,9 @@ details.how .note{margin-top:10px}
 .tv-rules{display:flex;flex-wrap:wrap;gap:12px 36px}
 .tv-rules .tv-pills{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .tv-rules .tv-pill,td .tv-pill{justify-content:center;text-align:center;white-space:nowrap}
-.tv-rules .tv-pill{padding:5px 11px}
+.tv-rules .tv-pill{padding:5px 11px;min-width:132px;box-sizing:border-box}
+.tv-pill.sm{min-width:46px;justify-content:center;box-sizing:border-box}
+.tv-c{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-width:150px;box-sizing:border-box}
 td .tv-pill{min-width:122px;box-sizing:border-box}
 .tv-rules .lbl{display:block;margin:0 0 9px;font-size:13px;font-weight:600;color:var(--fog)}
 .tv-tl{margin-top:10px}
@@ -1177,6 +1206,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
     <div class="tv-lay" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" hidden aria-live="polite"></aside></div>
+    <div class="zrg" id="tvRng" hidden></div>
     <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
   <article class="panel" data-sec="analytics">
@@ -1283,6 +1313,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     </div>
     <div id="legend"></div>
     <div id="tv"></div>
+    <div class="zrg" id="tvRng2" hidden></div>
     <div class="key" id="ikey"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="cnote"><span id="cmet">Rank #1 is at the top, so a rising line means climbing.</span> There's one point every 4 hours. Every indicator is drawn for each creator in that creator's colour, so they work the same with one creator or four. The line breaks wherever a creator was off the leaderboard.</p></details>
   </article>
@@ -1293,6 +1324,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
         <div class="tools"><span class="tog" id="trailw"><button id="trails" aria-pressed="false" title="Show where each dot was over the last 12 hours">Trails</button></span><button class="btn sm" id="replay" title="Play the last 3 days, one update at a time">Replay 3 days</button><button class="btn sm" id="saveR" title="Make a picture of this chart to share">Save image</button>
         <div class="seg sm" id="win" aria-label="Time window"><button data-w="4">4h</button><button data-w="24" class="on">24h</button><button data-w="48">2 days</button><button data-w="72">3 days</button><button data-w="168">1 week</button><button data-w="0">All</button></div></div></div>
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
+      <div class="zrg zr1" id="radT" hidden><span class="lbl">Time</span><input type="range" id="radTs" min="0" max="1" value="1" step="1" aria-label="See the radar at an earlier update"><span class="zrv" id="radTv"></span><button class="btn sm" id="radTn" type="button" hidden>Back to now</button></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
       <details class="how"><summary>How this works</summary><p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day, so pick by Motion Score on the Lineup tab.</p></details>
@@ -1373,7 +1405,7 @@ function layout(v){
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
 <script>
-const H = 3600e3;
+const H = 3600e3, H1 = H;
 const SERIES = ['#0aa5c2', '#ff3877', '#c98500', '#9085e9', '#2b9f66', '#e06a2c', '#5a7cf0', '#a39514', '#b95ad0', '#7fa33a'], MAXSEL = 10;
 const UP = '#3fd68f', DOWN = '#ff7849', PINK = '#ff3877', FOG = '#8e9bb8';
 let TSC = null, SNAPS = [], DATA = null, WIN = 24, SORT = {k: 'rank', d: 1}, TQ = '', HQ = '', HSORT = 'rank', HMODE = 'rank', FIRSTPAINT = true;
@@ -1719,7 +1751,8 @@ function render(){
   DATA.trails = true;
   if (REPLAY) stopReplay();
   tick();
-  paintScatter(rows, N, null, null, DATA.trails);
+  RATC.clear(); if (RAT != null && RAT >= SNAPS.length - 1) RAT = null;
+  radarPaint(null);
   sLegend();
   if (VIEW === 'creators') creatorsView();
   if (VIEW === 'value') renderValue();
@@ -1728,6 +1761,120 @@ function render(){
 }
 
 function niceStep(span, n){ const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+/* ---- zoom and pan for the charts ----
+   Each chart keeps a window on its data (ZM[key], null = everything) and draws itself again for that window,
+   so dots and text keep their size. Ctrl or ⌘ with the scroll wheel, a pinch, a double click or the buttons zoom;
+   dragging moves a zoomed chart. */
+const ZM = {}, ZMETA = {}; let ZQUIET = false, ZDRAG = null, ZSUPPRESS = false, ZHINT = 0;
+function zView(key, full){
+  const z = ZM[key]; if (!z) return full.slice();
+  const c = (a, b, lo, hi) => { if (a == null) return [lo, hi]; let w = Math.min(b - a, hi - lo); if (a < lo) a = lo; if (a + w > hi) a = hi - w; return [a, a + w]; };
+  return c(z[0], z[1], full[0], full[1]).concat(c(z[2], z[3], full[2], full[3]));
+}
+function zTicks(a, b, n, int){ let st = niceStep(Math.max(b - a, 1e-9), n); if (int) st = Math.max(1, Math.round(st)); const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(8)); return out; }
+const zClip = (key, l, t, w, h) => '<clipPath id="zc-' + key + '"><rect x="' + l + '" y="' + t + '" width="' + w + '" height="' + h + '"/></clipPath>';
+/* wraps a drawn chart with its zoom buttons; meta: W H l r t b, full and dom [x0 x1 y0 y1], ax 'xy' or 'x', inv (higher values lower down), redraw */
+function zWrap(key, svg, meta){
+  ZMETA[key] = Object.assign(ZMETA[key] || {}, meta);
+  const zd = !!ZM[key], R = (meta.r / meta.W * 100).toFixed(2), T = (meta.t / meta.H * 100).toFixed(2);
+  return '<div class="zw' + (zd ? ' zd' : '') + (ZQUIET ? ' zq' : '') + '" data-zk="' + key + '">' + svg +
+    '<div class="zb" style="right:calc(' + R + '% + 8px);top:calc(' + T + '% + 6px)"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="zr0" data-z="reset" title="Show everything">Reset</button></div>' +
+    '<div class="zh"><span>' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + scroll or pinch to zoom</span></div></div>';
+}
+function zRedraw(key){
+  const M = ZMETA[key]; if (!M || M.raf) return;
+  M.raf = requestAnimationFrame(() => { M.raf = 0; ZQUIET = true; try { M.redraw(); } finally { ZQUIET = false; } });
+}
+function zSet(key, d){
+  const M = ZMETA[key]; if (!M) return;
+  const f = M.full, ax = M.ax || 'xy', minW = (f[1] - f[0]) / (M.minX || 40), minH = (f[3] - f[2]) / 40;
+  let [x0, x1, y0, y1] = d;
+  if (!ax.includes('x')){ x0 = f[0]; x1 = f[1]; } if (!ax.includes('y')){ y0 = f[2]; y1 = f[3]; }
+  const fixW = (a, b, mn, lo, hi) => { let w = Math.max(mn, Math.min(b - a, hi - lo)), c = (a + b) / 2; a = c - w / 2; if (a < lo) a = lo; if (a + w > hi) a = hi - w; return [a, a + w]; };
+  [x0, x1] = fixW(x0, x1, minW, f[0], f[1]); [y0, y1] = fixW(y0, y1, minH, f[2], f[3]);
+  const all = x1 - x0 >= f[1] - f[0] - 1e-9 && y1 - y0 >= f[3] - f[2] - 1e-9;
+  ZM[key] = all ? null : [x0, x1, y0, y1]; M.dom = all ? f.slice() : [x0, x1, y0, y1];
+  zRedraw(key);
+}
+/* zoom by k around a point given as fractions of the plot (0..1 from the left and from the top) */
+function zZoom(key, k, fx, fy){
+  const M = ZMETA[key]; if (!M) return;
+  const [x0, x1, y0, y1] = M.dom, ax = M.ax || 'xy', nx = (x1 - x0) / k, ny = (y1 - y0) / k;
+  const vy = M.inv ? fy : 1 - fy;
+  zSet(key, [ax.includes('x') ? x0 + fx * (x1 - x0 - nx) : x0, ax.includes('x') ? x0 + fx * (x1 - x0 - nx) + nx : x1, ax.includes('y') ? y0 + vy * (y1 - y0 - ny) : y0, ax.includes('y') ? y0 + vy * (y1 - y0 - ny) + ny : y1]);
+}
+function zFrac(key, cx, cy){
+  const M = ZMETA[key], svg = document.querySelector('.zw[data-zk="' + key + '"] svg'); if (!M || !svg) return null;
+  const R = svg.getBoundingClientRect(), px = (cx - R.left) / R.width * M.W, py = (cy - R.top) / R.height * M.H;
+  const cl = v => Math.max(0, Math.min(1, v));
+  return {fx: cl((px - M.l) / (M.W - M.l - M.r)), fy: cl((py - M.t) / (M.H - M.t - M.b)), pw: R.width / M.W * (M.W - M.l - M.r), ph: R.height / M.H * (M.H - M.t - M.b)};
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.zb [data-z]');
+  if (!b){ if (ZSUPPRESS){ ZSUPPRESS = false; if (e.target.closest && e.target.closest('.zw')){ e.preventDefault(); e.stopPropagation(); } } return; }
+  ZSUPPRESS = false;
+  e.preventDefault(); e.stopPropagation();
+  const key = b.closest('.zw').dataset.zk, z = b.dataset.z;
+  if (z === 'reset'){ ZM[key] = null; zRedraw(key); } else zZoom(key, z === 'in' ? 1.6 : 1 / 1.6, .5, .5);
+}, true);
+document.addEventListener('wheel', e => {
+  const w = e.target.closest && e.target.closest('.zw'); if (!w) return;
+  if (!(e.ctrlKey || e.metaKey)){ const h = w.querySelector('.zh'); if (h && Date.now() - ZHINT > 4000){ ZHINT = Date.now(); h.classList.add('on'); setTimeout(() => h.classList.remove('on'), 1400); } return; }
+  e.preventDefault();
+  const key = w.dataset.zk, F = zFrac(key, e.clientX, e.clientY); if (!F) return;
+  zZoom(key, Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .012), F.fx, F.fy);
+}, {passive: false});
+document.addEventListener('dblclick', e => {
+  const w = e.target.closest && e.target.closest('.zw'); if (!w || e.target.closest('.zb')) return;
+  const key = w.dataset.zk, F = zFrac(key, e.clientX, e.clientY); if (F){ e.preventDefault(); zZoom(key, 2, F.fx, F.fy); }
+});
+const ZPTR = new Map();
+document.addEventListener('pointerdown', e => {
+  const w = e.target.closest && e.target.closest('.zw'); if (!w || e.target.closest('.zb') || e.button > 0) return;
+  ZPTR.set(e.pointerId, [e.clientX, e.clientY]);
+  const key = w.dataset.zk, M = ZMETA[key]; if (!M) return;
+  if (ZPTR.size === 1) ZDRAG = {key, x: e.clientX, y: e.clientY, dom: M.dom.slice(), moved: false, pinch: null};
+  else if (ZPTR.size === 2 && ZDRAG){ const [a, b] = [...ZPTR.values()]; ZDRAG.pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dom: M.dom.slice(), cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2}; }
+});
+window.addEventListener('pointermove', e => {
+  if (!ZDRAG || !ZPTR.has(e.pointerId)) return;
+  ZPTR.set(e.pointerId, [e.clientX, e.clientY]);
+  const D = ZDRAG, M = ZMETA[D.key]; if (!M) return;
+  if (D.pinch && ZPTR.size >= 2){
+    const [a, b] = [...ZPTR.values()], k = (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1) / D.pinch.d, F = zFrac(D.key, D.pinch.cx, D.pinch.cy); if (!F) return;
+    M.dom = D.pinch.dom.slice(); zZoom(D.key, k, F.fx, F.fy); D.moved = true; return;
+  }
+  const dx = e.clientX - D.x, dy = e.clientY - D.y;
+  if (!D.moved && Math.hypot(dx, dy) < 5) return;
+  if (!ZM[D.key]) return;   // nothing to move when the whole chart shows
+  if (!D.moved && e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx) && !(M.ax || 'xy').includes('y')) { ZDRAG = null; return; }
+  D.moved = true; const F = zFrac(D.key, e.clientX, e.clientY); if (!F) return;
+  const ax = M.ax || 'xy', [x0, x1, y0, y1] = D.dom, sx = (x1 - x0) / F.pw, sy = (y1 - y0) / F.ph;
+  const ddx = ax.includes('x') ? -dx * sx : 0, ddy = ax.includes('y') ? (M.inv ? -dy : dy) * sy : 0;
+  const w = document.querySelector('.zw[data-zk="' + D.key + '"]'); if (w) w.classList.add('zg');
+  zSet(D.key, [x0 + ddx, x1 + ddx, y0 + ddy, y1 + ddy]);
+});
+const zUp = e => { ZPTR.delete(e.pointerId); if (!ZDRAG) return; if (ZPTR.size === 0){ if (ZDRAG.moved) ZSUPPRESS = true, setTimeout(() => { ZSUPPRESS = false; }, 400); document.querySelectorAll('.zw.zg').forEach(w => w.classList.remove('zg')); ZDRAG = null; } else if (ZDRAG.pinch) ZDRAG.pinch = null; };
+window.addEventListener('pointerup', zUp); window.addEventListener('pointercancel', zUp);
+/* a two-handle slider for a time window: el gets the slider; lo..hi the whole span; onInput(a, b) */
+function zRange(el, lo, hi, a, b, fmt, onInput, label){
+  if (!el) return;
+  if (!(hi > lo)){ el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  const N = 1000, toV = t => Math.round((t - lo) / (hi - lo) * N), toT = v => lo + v / N * (hi - lo);
+  if (!el.querySelector('.zrs')){
+    el.innerHTML = '<span class="lbl">' + (label || 'Time') + '</span><div class="zrs"><i></i><input type="range" min="0" max="' + N + '" step="1" aria-label="Window start"><input type="range" min="0" max="' + N + '" step="1" aria-label="Window end"></div><span class="zrv"></span>';
+    const [ia, ib] = el.querySelectorAll('input');
+    const go = src => { let va = +ia.value, vb = +ib.value; const gap = el._gap || 20; if (vb - va < gap){ if (src === ia) va = vb - gap; else vb = va + gap; if (va < 0){ va = 0; vb = gap; } if (vb > N){ vb = N; va = N - gap; } ia.value = va; ib.value = vb; } el._paint(va, vb); el._on(toT(va), toT(vb)); };
+    ia.oninput = () => go(ia); ib.oninput = () => go(ib);
+  }
+  const [ia, ib] = el.querySelectorAll('input');
+  el._on = onInput; el._gap = el._gapV || 20;
+  el._paint = (va, vb) => { const i = el.querySelector('.zrs i'); i.style.left = (va / N * 100) + '%'; i.style.width = ((vb - va) / N * 100) + '%'; el.querySelector('.zrv').textContent = fmt(toT(va)) + ' – ' + fmt(toT(vb)); };
+  if (document.activeElement !== ia && document.activeElement !== ib){ ia.value = toV(a); ib.value = toV(b); }
+  el._paint(+ia.value, +ib.value);
+}
+const zTimeFmt = t => dayf(t) + ', ' + hhmm(t);
 function scatter(rows, N, fixedY, trails){
   $('scatter').dataset.w = $('scatter').clientWidth;   // show() redraws if the radar was drawn while hidden or at another width
   const cw = $('scatter').clientWidth || 1140, W = Math.max(320, Math.min(1200, cw)), small = W < 560;
@@ -1735,30 +1882,32 @@ function scatter(rows, N, fixedY, trails){
   const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
   // keep a band at the top and bottom free so dots never sit on the corner labels
   const ymax = (fixedY || reach(rows) * 1.12) * ih / (ih - 2 * (small ? 26 : 32));
-  const x = v => m.l + (v - .5) / N * iw;
-  const y = v => m.t + ih / 2 - v / ymax * ih / 2;
+  const full = [.5, N + .5, -ymax, ymax], [d0, d1, d2, d3] = zView('radar', full);
+  const x = v => m.l + (v - d0) / (d1 - d0) * iw;
+  const y = v => m.t + (d3 - v) / (d3 - d2) * ih;
   SC = {x, y, ymax, small};
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
   let s = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Scatter of creators: stars against places moved">';
   s += '<defs><linearGradient id="wedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d8f4" stop-opacity="0"/><stop offset="1" stop-color="#00d8f4" stop-opacity=".22"/></linearGradient>' +
        '<clipPath id="pc"><rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '"/></clipPath></defs>';
   // grid and ticks
-  const ys = niceStep(ymax, small ? 2 : 3);
+  const ys = Math.max(1, niceStep((d3 - d2) / 2, small ? 2 : 3));
   s += '<g font-size="12" fill="#5d6a8c" font-variant-numeric="tabular-nums">';
-  for (let v = -Math.floor(ymax / ys) * ys; v <= ymax; v += ys){
+  for (let v = Math.ceil(d2 / ys) * ys; v <= d3 + 1e-9; v += ys){
     if (v) s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#141c42"/>';
     s += T(m.l - 8, y(v) + 4, v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0', ' text-anchor="end"');
   }
   // star bands: every other band slightly lighter, a star label under each
   for (const b of starBands(rows)){
-    if (b.s % 2) s += '<rect x="' + x(b.a) + '" y="' + m.t + '" width="' + (x(b.z) - x(b.a)) + '" height="' + ih + '" fill="#0f1738" fill-opacity=".55"/>';
-    s += T((x(b.a) + x(b.z)) / 2, m.t + ih + 19, '★' + b.s, ' text-anchor="middle" font-weight="700" fill="' + (b.s <= 4 ? '#c9628a' : '#6f7da3') + '"');
+    if (b.s % 2) s += '<rect clip-path="url(#pc)" x="' + x(b.a) + '" y="' + m.t + '" width="' + (x(b.z) - x(b.a)) + '" height="' + ih + '" fill="#0f1738" fill-opacity=".55"/>';
+    const bc = (Math.max(b.a, d0) + Math.min(b.z, d1)) / 2; if (Math.min(b.z, d1) - Math.max(b.a, d0) < (d1 - d0) * .03) continue;
+    s += T((x(Math.max(b.a, d0)) + x(Math.min(b.z, d1))) / 2, m.t + ih + 19, '★' + b.s, ' text-anchor="middle" font-weight="700" fill="' + (b.s <= 4 ? '#c9628a' : '#6f7da3') + '"');
   }
   s += '</g>';
   // the cheap-and-climbing zone: 4 stars or fewer
   const zx = x(cheapEdge(rows)), zw = x(N + .5) - zx, zh = y(0) - m.t;
-  s += '<rect x="' + zx + '" y="' + m.t + '" width="' + zw + '" height="' + zh + '" fill="#ff3877" fill-opacity=".07" stroke="#ff3877" stroke-opacity=".45" stroke-dasharray="4 5"/>';
-  s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#3a4577"/>';
+  s += '<rect clip-path="url(#pc)" x="' + zx + '" y="' + m.t + '" width="' + zw + '" height="' + zh + '" fill="#ff3877" fill-opacity=".07" stroke="#ff3877" stroke-opacity=".45" stroke-dasharray="4 5"/>';
+  s += '<line clip-path="url(#pc)" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#3a4577"/>';
   if (FIRSTPAINT) s += '<g clip-path="url(#pc)"><path class="sweep" style="transform-origin:' + x(N) + 'px ' + m.t + 'px" d="M' + x(N) + ' ' + m.t + ' L' + (x(N) - iw * 1.3) + ' ' + m.t + ' A' + (iw * 1.3) + ' ' + (iw * 1.3) + ' 0 0 0 ' + (x(N) - iw * 1.3 * Math.cos(.55)) + ' ' + (m.t + iw * 1.3 * Math.sin(.55)) + ' Z" fill="url(#wedge)"/></g>';
   // a plain label in each corner says what that part of the chart means
   const q = (tx, ty, a, t, c, w) => T(tx, ty, t, ' text-anchor="' + a + '" fill="' + c + '" font-size="' + (small ? 11 : 13) + '" font-weight="' + (w || 600) + '"');
@@ -1770,20 +1919,22 @@ function scatter(rows, N, fixedY, trails){
   // trails: only for the creators in the three lists, so the plot stays readable
   if (trails && TRAILS){
     const show = new Set(moverLists(rows).flat().map(r => r.id));
-    s += '<g class="trail" pointer-events="none"' + (FIRSTPAINT ? ' style="animation-delay:1.3s"' : '') + '>';
+    s += '<g class="trail" clip-path="url(#pc)" pointer-events="none"' + (FIRSTPAINT ? ' style="animation-delay:1.3s"' : '') + '>';
     for (const r of rows) if (show.has(r.id)) s += pathSvg(r, false);
     s += '</g>';
   }
   // dots, smallest moves first so big movers sit on top
   const cx = x(N), cy = m.t;
+  s += '<g clip-path="url(#pc)">';
   for (const r of rows.slice().sort((a, b) => Math.abs(a.chw) - Math.abs(b.chw))){
+    if (r.xs < d0 - (d1 - d0) * .03 || r.xs > d1 + (d1 - d0) * .03 || r.chw < d2 - (d3 - d2) * .05 || r.chw > d3 + (d3 - d2) * .05) continue;
     const col = dotCol(r);
     const px = x(r.xs), py = y(r.chw);
     const delay = FIRSTPAINT ? (.25 + Math.hypot(cx - px, cy - py) / iw * 1.1).toFixed(2) : 0;
     s += '<g class="hit" data-id="' + r.id + '" tabindex="0" role="button" aria-label="' + esc(r.name) + ', rank ' + r.rank + ', moved ' + r.chw + '"><circle cx="' + px + '" cy="' + py + '" r="11" fill="transparent"/>' +
          '<circle class="dot' + (FIRSTPAINT ? ' dot-in' : '') + '" style="transform-origin:' + px + 'px ' + py + 'px;animation-delay:' + delay + 's" cx="' + px + '" cy="' + py + '" r="5" fill="' + col + '" stroke="#0b1029" stroke-width="2"/></g>';
   }
-  return s + '</svg>';
+  return zWrap('radar', s + '</g></svg>', {W, H: Hh, l: m.l, r: m.r, t: m.t, b: m.b, full, dom: [d0, d1, d2, d3], ax: 'xy', minX: 8, redraw: () => REPLAY ? showFrame(REPLAY.k, 0) : radarPaint(0)});
 }
 /* one creator's path over the last updates: small dots where it was, an arrow toward where it is now; labels when hovered */
 let SC = null;
@@ -1814,18 +1965,33 @@ function showPath(r){
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.setAttribute('class', 'hp'); g.setAttribute('pointer-events', 'none');
   g.innerHTML = html;
-  svg.insertBefore(g, svg.querySelector('.hit'));
+  const h1 = svg.querySelector('.hit'); if (h1) h1.parentNode.insertBefore(g, h1); else svg.appendChild(g);
   svg.classList.add('focus');
 }
 function hidePath(){ const svg = $('scatter').querySelector('svg'); if (!svg) return; svg.querySelectorAll('.hp').forEach(e => e.remove()); svg.classList.remove('focus'); }
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 /* draw the scatter; dots that already existed glide from where they were */
+/* the radar at an earlier saved update: RAT is that update's index, null for now */
+let RAT = null; const RATC = new Map();
+function radarNow(){
+  if (RAT == null || RAT >= SNAPS.length - 1) return {rows: DATA.rows, N: DATA.N, trails: DATA.trails, t: DATA.tNow};
+  const k = RAT + '|' + WIN; if (!RATC.has(k)){ const d = build(RAT); RATC.set(k, {rows: d.rows, N: d.N, trails: true, t: d.tNow}); }
+  return RATC.get(k);
+}
+function radarPaint(dur){ if (!DATA) return; const f = radarNow(); paintScatter(f.rows, f.N, null, dur, f.trails); radarTimeUI(); }
+function radarTimeUI(){
+  const el = $('radT'); if (!el || !DATA) return;
+  const L = SNAPS.length - 1; el.hidden = L < 1 || !!REPLAY;
+  const ts = $('radTs'); ts.max = L; if (document.activeElement !== ts) ts.value = RAT == null ? L : RAT;
+  const t = RAT == null ? DATA.tNow : Date.parse(SNAPS[RAT].asOf);
+  $('radTv').textContent = (RAT == null ? 'Now · ' : '') + dayf(t) + ', ' + hhmm(t); $('radTn').hidden = RAT == null;
+}
 function paintScatter(rows, N, fixedY, dur, trails){
   const el = $('scatter'), old = new Map();
   el.querySelectorAll('.hit').forEach(g => { const c = g.querySelector('.dot'); old.set(g.dataset.id, [+c.getAttribute('cx'), +c.getAttribute('cy')]); });
   el.innerHTML = scatter(rows, N, fixedY, trails);
   bindScatter(rows);
-  if (RM.matches || !old.size) return;
+  if (RM.matches || !old.size || ZQUIET) return;
   const moved = [];
   el.querySelectorAll('.hit').forEach(g => {
     const c = g.querySelector('.dot'), o = old.get(g.dataset.id);
@@ -1845,7 +2011,7 @@ function stopReplay(){
   if (!REPLAY) return;
   clearTimeout(REPLAY.t); REPLAY = null;
   $('replay').textContent = 'Replay 3 days'; $('replay').classList.remove('on'); $('rbar').hidden = true; $('rtime').textContent = '';
-  paintScatter(DATA.rows, DATA.N, null, null, DATA.trails);
+  radarPaint(null);
 }
 function startReplay(){
   const end = SNAPS.length - 1, from = Math.max(0, SNAPS.findIndex(s => Date.parse(s.asOf) >= Date.parse(SNAPS[end].asOf) - 72 * H));
@@ -1854,7 +2020,7 @@ function startReplay(){
   all.forEach(f => f.trails = true);
   const frames = all.slice(all.length - (end - from + 1));
   const fixedY = Math.max(...frames.map(f => reach(f.rows))) * 1.12;
-  REPLAY = {k: 0, frames, fixedY, playing: true, t: 0};
+  REPLAY = {k: 0, frames, fixedY, playing: true, t: 0}; RAT = null; $('radT').hidden = true;
   $('replay').textContent = 'Close replay'; $('replay').classList.add('on');
   $('rbar').hidden = false; $('rslider').max = frames.length - 1;
   showFrame(0); playBtn(); schedule();
@@ -1872,6 +2038,8 @@ function schedule(){
   if (REPLAY.k >= REPLAY.frames.length - 1){ REPLAY.playing = false; playBtn(); return; }
   REPLAY.t = setTimeout(() => { if (!REPLAY) return; showFrame(REPLAY.k + 1); schedule(); }, 1100);
 }
+$('radTs').oninput = e => { const L = SNAPS.length - 1, v = +e.target.value; RAT = v >= L ? null : v; radarPaint(300); };
+$('radTn').onclick = () => { RAT = null; radarPaint(500); };
 $('rplay').onclick = () => { if (!REPLAY) return; if (!REPLAY.playing && REPLAY.k >= REPLAY.frames.length - 1) showFrame(0, 500); REPLAY.playing = !REPLAY.playing; playBtn(); schedule(); };
 $('rslider').oninput = e => { if (!REPLAY) return; REPLAY.playing = false; clearTimeout(REPLAY.t); playBtn(); showFrame(+e.target.value, 350); };
 function bindScatter(rows){
@@ -2196,6 +2364,24 @@ const rankFmt = {type: 'custom', minMove: 1, formatter: v => isRank() ? (v < 0.5
 const per = id => Math.max(2, +$(id).value || 2);
 
 /* the chart shows the chosen window (4h shows 12h so there is a line to read); All fits everything */
+/* zoom buttons and a time slider for the Charts chart; the chart itself zooms with the wheel and moves by dragging */
+function chartZoomUI(){
+  const el = $('tv'); if (!TV || !el) { $('tvRng2').hidden = true; return; }
+  if (!el.querySelector('.zb')) el.insertAdjacentHTML('beforeend', '<div class="zb lz" style="left:10px;top:10px"><button type="button" data-lz="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-lz="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" data-lz="reset" title="Back to the chosen window" style="width:auto;padding:0 11px;font-size:12px;font-weight:650">Reset</button></div>');
+  let lo = Infinity, hi = -Infinity; MAIN.forEach(M => { if (M.d.length){ lo = Math.min(lo, M.d[0].time); hi = Math.max(hi, M.d[M.d.length - 1].time); } });
+  if (!(hi > lo)){ $('tvRng2').hidden = true; return; }
+  const ts = TV.timeScale(), rg = $('tvRng2'); rg._gapV = Math.max(5, Math.round(4 * 3600 / (hi - lo) * 1000));
+  const sync = () => { const r = ts.getVisibleRange(); if (!r) return; zRange(rg, lo, hi, Math.max(lo, +r.from), Math.min(hi, +r.to), t => zTimeFmt(t * 1000), (a, b) => { try { ts.setVisibleRange({from: Math.round(a), to: Math.round(b)}); } catch(e) {} }); };
+  sync(); ts.subscribeVisibleTimeRangeChange(() => { if (CHZ) return; CHZ = requestAnimationFrame(() => { CHZ = 0; sync(); }); });
+}
+let CHZ = 0;
+$('tv').addEventListener('click', e => {
+  const b = e.target.closest('[data-lz]'); if (!b || !TV) return;
+  const ts = TV.timeScale(), r = ts.getVisibleLogicalRange(); if (!r) return;
+  if (b.dataset.lz === 'reset'){ chartRange(); return; }
+  const c = (r.from + r.to) / 2, h = (r.to - r.from) / 2 * (b.dataset.lz === 'in' ? 1 / 1.6 : 1.6);
+  ts.setVisibleLogicalRange({from: c - h, to: c + h});
+});
 function chartRange(){
   if (!TV || !DATA) return;
   const ts = TV.timeScale();
@@ -2205,7 +2391,7 @@ function chartRange(){
 }
 function drawChart(){
   const el = $('tv'), lg = $('legend');
-  if (TV){ TV.remove(); TV = null; } MAIN = []; FOCUS = null; el.innerHTML = ''; lg.innerHTML = '';
+  if (TV){ TV.remove(); TV = null; } MAIN = []; FOCUS = null; el.innerHTML = ''; lg.innerHTML = ''; $('tvRng2').hidden = true;
   if (!window.LightweightCharts){ el.innerHTML = '<div class="blank">The chart library didn\'t load. Check your connection, then reload the page.</div>'; return; }
   $('ikey').innerHTML = ''; CROSSINFO = '';
   if (!DATA || !SEL.length){
@@ -2255,7 +2441,7 @@ function drawChart(){
   });
   if (lowFirst){ const ps = TV.panes(); if (ps.length > 1){ ps[0].setStretchFactor(3); ps[1].setStretchFactor(1.15); } }
   CROSSINFO = '';
-  chartRange();
+  chartRange(); chartZoomUI();
   const key = SEL.join(',');
   if (key !== LASTSEL && SEL.length){ el.classList.remove('reveal'); void el.offsetWidth; el.classList.add('reveal'); }
   LASTSEL = key;
@@ -2772,17 +2958,17 @@ function renderPPS(){
 function valueChart(rows){
   const W = Math.max(320, $('vchart').clientWidth || 900), small = W < 640, H = small ? 360 : 440;
   const m = {l: small ? 40 : 56, r: 12, t: 16, b: 46}, iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const top = Math.max(1000, ...rows.map(r => r.score)), y = v => m.t + ih - v / top * ih;
-  const colW = iw / 8, colX = st => m.l + (8 - st) * colW;   // ★8 on the left, like the Radar
+  const top = Math.max(1000, ...rows.map(r => r.score)), full = [0, 8, 0, top], [u0, u1, v0, v1] = zView('pps', full), y = v => m.t + ih - (v - v0) / (v1 - v0) * ih;
+  const colW = iw / (u1 - u0), colX = st => m.l + (8 - st - u0) * colW;   // ★8 on the left, like the Radar
   const byStar = {}; rows.forEach(r => (byStar[r.stars] = byStar[r.stars] || []).push(r));
   const pos = {};
   for (const st in byStar){ const L = byStar[st].sort((a, b) => b.score - a.score); L.forEach((r, i) => pos[r.id] = colX(+st) + colW * (.18 + .64 * (L.length > 1 ? i / (L.length - 1) : .5))); }
   const ranked = rows.slice().sort((a, b) => b.pps - a.pps), named = new Set(ranked.slice(0, 6).map(r => r.id));
   const T = (tx, ty, t, o) => '<text x="' + tx + '" y="' + ty + '"' + (o || '') + '>' + t + '</text>';
-  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Motion Score against stars for every creator">';
-  for (let st = 8; st >= 1; st--) if (st % 2) g += '<rect x="' + colX(st) + '" y="' + m.t + '" width="' + colW + '" height="' + ih + '" fill="rgba(255,255,255,.025)"/>';
-  for (let v = 0; v <= top; v += 250){ g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1c2550"/>' + T(m.l - 8, y(v) + 4, nf(v), ' text-anchor="end" font-size="12" fill="#5d6a8c"'); }
-  for (let st = 8; st >= 1; st--) g += T(colX(st) + colW / 2, H - 22, '★' + st, ' text-anchor="middle" font-size="13" font-weight="600" fill="' + (st <= 4 ? PINK : '#8e9bb8') + '"');
+  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Motion Score against stars for every creator"><defs>' + zClip('pps', m.l, m.t - 8, iw, ih + 16) + '</defs>';
+  for (let st = 8; st >= 1; st--) if (st % 2) g += '<rect clip-path="url(#zc-pps)" x="' + colX(st) + '" y="' + m.t + '" width="' + colW + '" height="' + ih + '" fill="rgba(255,255,255,.025)"/>';
+  for (const v of zTicks(v0, v1, 6)){ g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1c2550"/>' + T(m.l - 8, y(v) + 4, nf(v), ' text-anchor="end" font-size="12" fill="#5d6a8c"'); }
+  for (let st = 8; st >= 1; st--) if (colX(st) + colW / 2 >= m.l - 1 && colX(st) + colW / 2 <= W - m.r + 1) g += T(colX(st) + colW / 2, H - 22, '★' + st, ' text-anchor="middle" font-size="13" font-weight="600" fill="' + (st <= 4 ? PINK : '#8e9bb8') + '"');
   g += T(m.l + iw / 2, H - 4, "Motion's stars: further right is cheaper", ' text-anchor="middle" font-size="12" fill="#8e9bb8"');
   if (!small) g += '<text transform="translate(14 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="#8e9bb8">Motion Score</text>';
   // the top score in each star column, joined left to right
@@ -2790,6 +2976,7 @@ function valueChart(rows){
   const fp = front.map(r => pos[r.id] + ',' + y(r.score));
   g += '<defs><linearGradient id="vArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + PINK + '" stop-opacity=".22"/><stop offset="1" stop-color="' + PINK + '" stop-opacity="0"/></linearGradient>' +
     '<filter id="vGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+  g += '<g clip-path="url(#zc-pps)">';
   if (front.length > 1) g += '<polygon class="v-area" points="' + pos[front[0].id] + ',' + y(0) + ' ' + fp.join(' ') + ' ' + pos[front[front.length - 1].id] + ',' + y(0) + '" fill="url(#vArea)"/>';
   g += '<polyline class="v-front" pathLength="1" points="' + fp.join(' ') + '" fill="none" stroke="' + PINK + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   for (const r of rows){
@@ -2802,7 +2989,7 @@ function valueChart(rows){
   const labs = ranked.slice(0, 6).map(r => ({r, x: pos[r.id], y: y(r.score)})).sort((a, b) => a.y - b.y);
   for (let i = 1; i < labs.length; i++) for (let j = 0; j < i; j++) if (Math.abs(labs[i].x - labs[j].x) < 150 && labs[i].y - labs[j].y < 17) labs[i].y = labs[j].y + 17;
   for (const L of labs){ const left = L.x > W - 170; g += T(L.x + (left ? -11 : 11), L.y + 4, esc(L.r.name) + ' <tspan fill="#00d8f4" font-weight="700">' + nf(L.r.pps) + '</tspan><tspan fill="#8e9bb8"> per ★</tspan>', ' class="v-lab" font-size="12.5" font-weight="600" fill="#e9edf8" paint-order="stroke" stroke="#0b1029" stroke-width="4" stroke-linejoin="round"' + (left ? ' text-anchor="end"' : '')); }
-  return g + '</svg>';
+  return zWrap('pps', g + '</g></svg>', {W, H, l: m.l, r: m.r, t: m.t, b: m.b, full, dom: [u0, u1, v0, v1], ax: 'xy', minX: 8, redraw: renderPPS});
 }
 /* your cards: creator id -> the rarest card you hold (an index into RARITY), remembered in this browser only */
 let MINE = {}, MINEW = '', MINEHAND = false, CARDMETA = null;
@@ -3558,7 +3745,7 @@ document.querySelectorAll('#hmode button').forEach(b => b.onclick = () => { docu
 $('trails').onclick = () => {
   TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {}
   $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); sLegend();
-  if (REPLAY) showFrame(REPLAY.k, 0); else if (DATA) paintScatter(DATA.rows, DATA.N, null, 0, DATA.trails);
+  if (REPLAY) showFrame(REPLAY.k, 0); else if (DATA) radarPaint(0);
 };
 $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS);
 
@@ -4142,26 +4329,29 @@ function csScatter(D){
   if (!rows.length){ $('csScat').innerHTML = ''; return; }
   const W = 1100, H = 430, l = 56, r = 24, tp = 18, bt = 46, xm = Math.max(...rows.map(c => c.t.pl)), ym = Math.max(1, ...rows.map(c => c.t.lu));
   const xs = niceStep(xm, 6), ys = niceStep(ym, 5), xh = Math.ceil(xm / xs) * xs, yh = Math.ceil(ym / ys) * ys, hm = Math.max(1, ...rows.map(c => c.nh));
-  const X = v => l + v / xh * (W - l - r), Y = v => H - bt - v / yh * (H - tp - bt);
+  const full = [0, xh, 0, yh], [x0, x1, y0, y1] = zView('cs', full);
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), Y = v => H - bt - (v - y0) / (y1 - y0) * (H - tp - bt);
   const med = a => { const s = a.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; }, mxv = med(rows.map(c => c.t.pl)), myv = med(rows.map(c => c.t.lu));
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cards with players against lineup picks, one dot per creator">';
-  for (let v = 0; v <= xh + 1e-9; v += xs) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
-  for (let v = 0; v <= yh + 1e-9; v += ys) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#121a3d"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
-  s += '<line x1="' + X(mxv) + '" x2="' + X(mxv) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#2a3566" stroke-dasharray="4 4"/><line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(myv) + '" y2="' + Y(myv) + '" stroke="#2a3566" stroke-dasharray="4 4"/>';
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cards with players against lineup picks, one dot per creator"><defs>' + zClip('cs', l, tp, W - l - r, H - tp - bt) + '</defs>';
+  for (const v of zTicks(x0, x1, 6)) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  for (const v of zTicks(y0, y1, 5)) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#121a3d"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  s += '<g clip-path="url(#zc-cs)"><line x1="' + X(mxv) + '" x2="' + X(mxv) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#2a3566" stroke-dasharray="4 4"/><line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(myv) + '" y2="' + Y(myv) + '" stroke="#2a3566" stroke-dasharray="4 4"/></g>';
   s += '<text x="' + (l + 8) + '" y="' + (tp + 14) + '" fill="#3fd68f" font-size="12" font-weight="700">Few cards, many picks</text><text x="' + (W - r - 8) + '" y="' + (H - bt - 10) + '" text-anchor="end" fill="#ff7849" font-size="12" font-weight="700">Many cards, few picks</text>';
   s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#8e9bb8" font-size="12">Cards held by players</text><text transform="translate(14 ' + ((tp + H - bt) / 2) + ') rotate(-90)" text-anchor="middle" fill="#8e9bb8" font-size="12">Picks in entered lineups</text>';
   // label the creators furthest from the middle, and yours
   const far = rows.map(c => ({c, d: Math.abs(c.t.lu / ym - c.t.pl / xm)})).sort((a, b) => b.d - a.d).slice(0, 8).map(o => o.c.id);
   const boxes = [], free = (x, y, w) => !boxes.some(b => x < b[0] + b[2] && x + w > b[0] && Math.abs(y - b[1]) < 13) && x + w < W - 4;
   const labs = [];
-  rows.slice().sort((a, b) => b.nh - a.nh).forEach(c => {
+  s += '<g clip-path="url(#zc-cs)">';
+  rows.filter(c => c.t.pl >= x0 - (x1 - x0) * .05 && c.t.pl <= x1 + (x1 - x0) * .05 && c.t.lu >= y0 - (y1 - y0) * .06 && c.t.lu <= y1 + (y1 - y0) * .06).sort((a, b) => b.nh - a.nh).forEach(c => {
     const x = X(c.t.pl), y = Y(c.t.lu), rad = 4 + Math.sqrt(c.nh / hm) * 12, me = mine.has(c.id);
     s += '<g class="cs-dot" data-open="' + esc(c.id) + '" data-cs="' + esc(c.id) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + (me ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (me ? .85 : .45) + '" stroke="' + (me ? '#00d8f4' : '#9fb0ff') + '" stroke-width="1.5"/></g>';
     if (far.includes(c.id) || me) labs.push({x: x + rad + 4, xl: x - rad - 4, y: y + 4, me, name: c.name});
   });
   // labels last, yours first, each only where it does not cover another
   labs.sort((a, b) => b.me - a.me).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.me ? '#00d8f4' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="' + (L.me ? 800 : 650) + '">' + esc(L.name) + '</text>'; });
-  $('csScat').innerHTML = s + '</svg>';
+  s += '</g></svg>';
+  $('csScat').innerHTML = zWrap('cs', s, {W, H, l, r, t: tp, b: bt, full, dom: [x0, x1, y0, y1], ax: 'xy', redraw: () => { if (CD) csScatter(CD); }});
 }
 /* hovering a dot: the creator's cards, picks and market, rarity by rarity */
 $('csScat').onmousemove = e => {
@@ -4990,20 +5180,24 @@ function anaScatter(o){
   const P = o.pts.filter(q => q.x != null && q.y != null); if (P.length < 3) return '<p class="an-none">Not enough data yet.</p>';
   const W = 1100, H = 400, l = 60, r = 24, tp = 18, bt = 46, xm = Math.max(1, ...P.map(q => q.x)), ym = Math.max(1, ...P.map(q => q.y));
   const xs = o.xint ? Math.max(1, niceStep(xm, 6)) : niceStep(xm, 6), ys = niceStep(ym, 5), xh = Math.ceil(xm / xs) * xs, yh = Math.ceil(ym / ys) * ys;
-  const X = v => l + v / xh * (W - l - r), Y = v => H - bt - v / yh * (H - tp - bt);
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.aria) + '">';
-  for (let v = 0; v <= xh + 1e-9; v += xs) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
-  for (let v = 0; v <= yh + 1e-9; v += ys) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#121a3d"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
-  if (o.fit){ const [a, b] = o.fit; s += '<line x1="' + X(0) + '" y1="' + Y(Math.max(0, a)) + '" x2="' + X(xh) + '" y2="' + Y(Math.max(0, Math.min(yh, a + b * xh))) + '" stroke="#ff3877" stroke-width="2" stroke-dasharray="6 5" opacity=".75"/>'; }
+  const K = o.key, full = [0, xh, 0, yh], [x0, x1, y0, y1] = K ? zView(K, full) : full;
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), Y = v => H - bt - (v - y0) / (y1 - y0) * (H - tp - bt);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.aria) + '"><defs>' + zClip(K || 'ana', l - 8, tp - 8, W - l - r + 16, H - tp - bt + 16) + '</defs>';
+  for (const v of zTicks(x0, x1, 6, o.xint)) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#121a3d"/><text x="' + X(v) + '" y="' + (H - bt + 18) + '" text-anchor="middle" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  for (const v of zTicks(y0, y1, 5)) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#121a3d"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + nf(v) + '</text>';
+  s += '<g clip-path="url(#zc-' + (K || 'ana') + ')">';
+  if (o.fit){ const [a, b] = o.fit; s += '<line x1="' + X(x0) + '" y1="' + Y(a + b * x0) + '" x2="' + X(x1) + '" y2="' + Y(a + b * x1) + '" stroke="#ff3877" stroke-width="2" stroke-dasharray="6 5" opacity=".75"/>'; }
   s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#8e9bb8" font-size="12">' + esc(o.xl) + '</text><text transform="translate(16 ' + ((tp + H - bt) / 2) + ') rotate(-90)" text-anchor="middle" fill="#8e9bb8" font-size="12">' + esc(o.yl) + '</text>';
   const boxes = [], free = (x, y, w) => !boxes.some(b => x < b[0] + b[2] && x + w > b[0] && Math.abs(y - b[1]) < 13) && x + w < W - 4, labs = [];
-  P.slice().sort((a, b) => (a.hl ? 1 : 0) - (b.hl ? 1 : 0)).forEach(q => {
+  const inV = q => q.x >= x0 - (x1 - x0) * .02 && q.x <= x1 + (x1 - x0) * .02 && q.y >= y0 - (y1 - y0) * .03 && q.y <= y1 + (y1 - y0) * .03;
+  P.filter(inV).sort((a, b) => (a.hl ? 1 : 0) - (b.hl ? 1 : 0)).forEach(q => {
     const x = X(q.x), y = Y(q.y);
     s += '<g class="ta-dot" data-tip="' + esc(q.tip) + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="transparent"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (q.hl ? 7 : 5.5) + '" fill="' + (q.hl ? '#00d8f4' : '#6f7fd9') + '" fill-opacity="' + (q.hl ? .95 : .55) + '" stroke="' + (q.hl ? '#fff' : '#9aa8ee') + '" stroke-width="' + (q.hl ? 1.6 : .8) + '"/></g>';
     if (q.lab || q.hl) labs.push({x: x + 10, xl: x - 10, y: y + 4, hl: q.hl, name: q.name});
   });
   labs.sort((a, b) => b.hl - a.hl).forEach(L => { const w = L.name.length * 6.6; if (!free(L.x, L.y, w)){ if (L.xl - w > l + 4 && free(L.xl - w, L.y, w)) L.x = L.xl - w; else return; } boxes.push([L.x, L.y, w]); s += '<text x="' + L.x.toFixed(1) + '" y="' + L.y.toFixed(1) + '" fill="' + (L.hl ? '#00d8f4' : '#c5cde3') + '" stroke="#0a0f28" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="12" font-weight="' + (L.hl ? 800 : 600) + '">' + esc(L.name) + '</text>'; });
-  return s + '</svg>';
+  s += '</g></svg>';
+  return K ? zWrap(K, s, {W, H, l, r, t: tp, b: bt, full, dom: [x0, x1, y0, y1], ax: 'xy', minX: o.xint ? Math.max(4, xh / 3) : 40, redraw: o.redraw}) : s;
 }
 /* least squares and Pearson's r */
 function anaFit(P){
@@ -5063,7 +5257,7 @@ function anaOne(){
   // crowd against result
   const lab = new Set(C.slice().sort((a, b) => b.v - a.v).slice(0, 5).concat(byPk.slice(0, 4)).map(q => q.id));
   h += '<h3 class="cs-h">Crowd against result' + ibtn('Crowd against result', 'One dot per creator: how many lineups picked them, against their tournament points. Top left: few picked them and they scored. Bottom right: many picked them and they didn\'t.' + (mine.size ? ' Your picks are cyan.' : '') + '\nHover a dot for the numbers.') + '</h3>' +
-    '<div class="tv-bump">' + anaScatter({aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', xint: true, pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: JSON.stringify({n: q.name, st: q.st, s: '#' + q.pl + ' of ' + C.length + ' creators' + (q.mine ? ' · in your lineup' : ''), g: [['Tournament points', nf(q.v)], ['Picked by', nf(q.pk) + ' of ' + nf(N) + ' lineups'], ['Per star', nf(q.pps)], ['Share of lineups', Math.round(q.pk / Math.max(1, N) * 100) + '%']].concat(moves(q.id)), f: q.pk <= few && q.v >= ptsCut ? 'Few picked them and they scored.' : q.pk >= bigPk && q.v < medV ? 'Many picked them and they scored below the middle creator.' : ''})}))}) + '</div>';
+    '<div class="tv-bump">' + anaScatter({key: 'ana1', redraw: anaRender, aria: 'Lineup picks against tournament points, one dot per creator', xl: 'Lineups that picked them', yl: 'Tournament points', xint: true, pts: C.map(q => ({x: q.pk, y: q.v, name: q.name, hl: q.mine, lab: lab.has(q.id), tip: JSON.stringify({n: q.name, st: q.st, s: '#' + q.pl + ' of ' + C.length + ' creators' + (q.mine ? ' · in your lineup' : ''), g: [['Tournament points', nf(q.v)], ['Picked by', nf(q.pk) + ' of ' + nf(N) + ' lineups'], ['Per star', nf(q.pps)], ['Share of lineups', Math.round(q.pk / Math.max(1, N) * 100) + '%']].concat(moves(q.id)), f: q.pk <= few && q.v >= ptsCut ? 'Few picked them and they scored.' : q.pk >= bigPk && q.v < medV ? 'Many picked them and they scored below the middle creator.' : ''})}))}) + '</div>';
   // did the 7-day score predict the points?
   const at = score7At(I.lock);
   if (at){
@@ -5073,7 +5267,7 @@ function anaOne(){
     const lab2 = new Set(over.slice(0, 4).concat(over.slice(-4)).map(z => z.o.q.id));
     h += '<h3 class="cs-h">Did the 7-day Motion Score predict the points?' + ibtn('7-day score against points', 'Before the lock, the 7-day Motion Score is all a player can go by. Each dot is a creator: their Motion Score at the ' + dayf(at.t) + ', ' + hhmm(at.t) + ' update, just before lineups locked, against their tournament points so far.\nThe correlation runs from 0 (no link) to 1 (a perfect line). Above the dashed line did better than their score suggested, below did worse.') + '</h3>' +
       (f ? '<p class="sub cs-hs">Correlation <b>' + f.r.toFixed(2) + '</b>: the 7-day score ' + word + ' predicted the tournament.</p>' : '') +
-      '<div class="tv-bump">' + anaScatter({aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: JSON.stringify({n: o.q.name, st: o.q.st, s: o.q.mine ? 'In your lineup' : '', g: [['Motion Score at the lock', nf(o.x)], ['Tournament points', nf(o.y)], ['Expected from the score', nf(Math.max(0, f ? f.a + f.b * o.x : 0))], ['Against expected', f ? (o.y - (f.a + f.b * o.x) >= 0 ? '+' : '') + nf(o.y - (f.a + f.b * o.x)) : '–']].concat(moves(o.q.id))})}))}) + '</div>';
+      '<div class="tv-bump">' + anaScatter({key: 'ana2', redraw: anaRender, aria: '7-day Motion Score at the lock against tournament points', xl: 'Motion Score (7 days) at the lock', yl: 'Tournament points', fit: f ? [f.a, f.b] : null, pts: Q.map(o => ({x: o.x, y: o.y, name: o.q.name, hl: o.q.mine, lab: lab2.has(o.q.id), tip: JSON.stringify({n: o.q.name, st: o.q.st, s: o.q.mine ? 'In your lineup' : '', g: [['Motion Score at the lock', nf(o.x)], ['Tournament points', nf(o.y)], ['Expected from the score', nf(Math.max(0, f ? f.a + f.b * o.x : 0))], ['Against expected', f ? (o.y - (f.a + f.b * o.x) >= 0 ? '+' : '') + nf(o.y - (f.a + f.b * o.x)) : '–']].concat(moves(o.q.id))})}))}) + '</div>';
   }
   // your picks against everyone's
   if (myL && myL.p){
@@ -5367,18 +5561,23 @@ function tourChart(){
   let fr = S.fr.slice();
   if (pts && fr.length && fr[0].t > S.start) fr = [{t: S.start, list: [], rk: new Map(), by: new Map(), zero: true}].concat(fr);   // every creator starts the tournament from 0
   if (!sel.length){ el.innerHTML = '<div class="blank">Pick lineups or creators with Quick picks or the search box.</div>'; return; }
-  if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; return; }
+  if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; $('tvRng').hidden = true; return; }
+  /* the time window: the updates inside it, and one on each side so the lines run to the edges */
+  const fullT = [fr[0].t, fr[fr.length - 1].t, 0, 1], [z0, z1] = zView('tv', fullT);
+  { let a = fr.findIndex(f => f.t >= z0 - 6e4), b = fr.length - 1; while (b > 0 && fr[b].t > z1 + 6e4) b--; if (a < 0) a = fr.length - 1; fr = fr.slice(Math.max(0, a - 1), Math.min(fr.length, b + 2)); }
+  const vis = f => f.t >= z0 - 6e4 && f.t <= z1 + 6e4, frV = fr.filter(vis).length ? fr.filter(vis) : fr;
   const val = (f, k) => f.zero ? 0 : pts ? (f.by.get(k) || {}).v : f.rk.get(k);
   // drawn at the width it is shown at, so the text stays its real size beside the side panel
-  const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = fr[0].t, t1 = fr[fr.length - 1].t;
+  const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = z0, t1 = z1;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
   let Y, ticks = [];
-  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
-  else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...fr.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...fr.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
+  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
+  else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...frV.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '"><defs><filter id="tvGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
-  const n = fr.length, step = Math.max(1, Math.ceil(n / 7));
-  fr.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + X(f.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="#6c7a9e" font-size="11">' + esc((f.zero ? 'Start ' : '') + dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
+  const n = frV.length, step = Math.max(1, Math.ceil(n / 7));
+  s += zClip('tv', l, 0, W - l - r + 4, H);
+  frV.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + X(f.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="#6c7a9e" font-size="11">' + esc((f.zero ? 'Start ' : '') + dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
   const ends = [], P = {};
   sel.slice().sort((a, b) => (mine.has(a) ? 1 : 0) - (mine.has(b) ? 1 : 0)).forEach(k => {
     const col = colOf(k), hl = mine.has(k), pp = fr.map((f, j) => { const v = val(f, k); return v == null ? null : [X(f.t), Y(v), j]; }).filter(Boolean);
@@ -5387,23 +5586,29 @@ function tourChart(){
     const runs = [[pp[0]]], dash = [];
     for (let i = 1; i < pp.length; i++){ if (fr[pp[i][2]].t - fr[pp[i - 1][2]].t > TV_GAP || pp[i][2] !== pp[i - 1][2] + 1){ dash.push([pp[i - 1], pp[i]]); runs.push([pp[i]]); } else runs[runs.length - 1].push(pp[i]); }
     const lw = hl ? 4.5 : 2.2;
-    s += '<g class="tv-ln' + (hl ? ' me' : '') + '" data-k="' + esc(k) + '"' + (hl ? ' filter="url(#tvGlow)"' : '') + '>' +
+    s += '<g clip-path="url(#zc-tv)"><g class="tv-ln' + (hl ? ' me' : '') + '" data-k="' + esc(k) + '"' + (hl ? ' filter="url(#tvGlow)"' : '') + '>' +
       runs.filter(r => r.length > 1).map(r => '<polyline fill="none" stroke="' + col + '" stroke-width="' + lw + '" stroke-linejoin="round" stroke-linecap="round" points="' + r.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>').join('') +
-      dash.map(([a, b]) => '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="' + lw + '" stroke-dasharray="7 6" stroke-linecap="round" opacity=".8"/>').join('') + pp.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 5 : 3) + '" fill="' + col + '"' + (hl ? ' stroke="#fff" stroke-width="1.8"' : '') + '/>').join('') + '</g>';
-    const e = pp[pp.length - 1]; ends.push({y: e[1], x: e[0], col, txt: (hl ? (lin ? 'You · ' : '★ ') : '') + tvName(S, k), hl});
+      dash.map(([a, b]) => '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="' + lw + '" stroke-dasharray="7 6" stroke-linecap="round" opacity=".8"/>').join('') + pp.map(p => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hl ? 5 : 3) + '" fill="' + col + '"' + (hl ? ' stroke="#fff" stroke-width="1.8"' : '') + '/>').join('') + '</g></g>';
+    const ppv = pp.filter(p => vis(fr[p[2]])); if (!ppv.length) return;
+    let e = ppv[ppv.length - 1]; const ex = X(z1), nx = pp.find(p => p[0] > ex + .5);
+    if (nx && e[0] < ex){ const u = (ex - e[0]) / (nx[0] - e[0]); e = [ex, e[1] + u * (nx[1] - e[1]), e[2]]; }   // where the line leaves the window
+    ends.push({y: e[1], x: e[0], col, txt: (hl ? (lin ? 'You · ' : '★ ') : '') + tvName(S, k), hl});
   });
   const gapL = (a, b) => (a.hl || b.hl) ? 21 : 14;
   ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gapL(ends[i - 1], ends[i]));
   if (ends.length && ends[ends.length - 1].y > H - bt){ ends[ends.length - 1].y = H - bt; for (let i = ends.length - 2; i >= 0; i--) ends[i].y = Math.min(ends[i].y, ends[i + 1].y - gapL(ends[i], ends[i + 1])); }
   ends.forEach(e => { const pc = e.hl && lin ? '#00d8f4' : e.col, t = e.txt.length > 19 ? e.txt.slice(0, 18) + '…' : e.txt; s += (e.hl ? '<rect x="' + (e.x + 6).toFixed(1) + '" y="' + (e.y - 9.5).toFixed(1) + '" width="' + (W - e.x - 10).toFixed(1) + '" height="19" rx="9.5" fill="' + pc + '" fill-opacity=".16" stroke="' + pc + '" stroke-width="1.2"/>' : '') + '<text x="' + (e.x + (e.hl ? 13 : 10)).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '" fill="' + pc + '" stroke="#0a0f28" stroke-width="3" paint-order="stroke" font-size="12" font-weight="' + (e.hl ? 800 : 650) + '">' + esc(t) + '</text>'; });
   s += '<line class="tv-xh" x1="0" x2="0" y1="' + tp + '" y2="' + (H - bt) + '" stroke="#8e9bb8" stroke-dasharray="3 4" visibility="hidden"/><circle class="tv-xd" r="6" fill="none" stroke="#fff" stroke-width="2" visibility="hidden"/>';
-  el.innerHTML = '<div class="tv-cw">' + s + '</svg></div>';
-  TOUR.cv = {S, fr, sel, P, X, W, H, pts, colOf};
+  el.innerHTML = '<div class="tv-cw">' + zWrap('tv', s + '</svg>', {W, H, l, r, t: tp, b: bt, full: fullT, dom: [z0, z1, 0, 1], ax: 'x', minX: Math.max(1.01, (fullT[1] - fullT[0]) / (8 * H1)), redraw: tourChart}) + '</div>';
+  let jLast = fr.length - 1; while (jLast > 0 && !vis(fr[jLast])) jLast--;
+  TOUR.cv = {S, fr, sel, P, X, W, H, pts, colOf, jLast};
+  const rg = $('tvRng'); rg._gapV = Math.min(900, Math.round(8 * H1 / Math.max(1, fullT[1] - fullT[0]) * 1000));
+  zRange(rg, fullT[0], fullT[1], z0, z1, zTimeFmt, (a, b) => { ZM.tv = a <= fullT[0] + 6e4 && b >= fullT[1] - 6e4 ? null : [a, b, null, null]; zRedraw('tv'); });
   TOUR.cw = el.clientWidth;
   const svg = el.querySelector('svg');
   const move = ev => {
     const b = svg.getBoundingClientRect(), mx = (ev.clientX - b.left) / b.width * W, my = (ev.clientY - b.top) / b.height * H;
-    let j = 0, bd = 1e9; fr.forEach((f, i) => { const d = Math.abs(X(f.t) - mx); if (d < bd){ bd = d; j = i; } });
+    let j = 0, bd = 1e9; fr.forEach((f, i) => { if (!vis(f)) return; const d = Math.abs(X(f.t) - mx); if (d < bd){ bd = d; j = i; } });
     let best = null, by = 1e9; for (const k of sel){ const p = (P[k] || []).find(q => q[2] === j); if (p && Math.abs(p[1] - my) < by){ by = Math.abs(p[1] - my); best = [k, p]; } }
     if (!best) return tvHide();
     const xh = svg.querySelector('.tv-xh'), xd = svg.querySelector('.tv-xd');
@@ -5421,7 +5626,7 @@ function tvHide(){ document.querySelectorAll('#tvBump .tv-xh, #tvBump .tv-xd').f
 function tvSheet(){ return matchMedia('(max-width:700px), (hover:none)').matches; }
 function tvSide(k, j, left){
   const el = $('tvSide'), C = TOUR.cv; if (!el) return;
-  const h = k != null && C ? tvPanelHtml(k, j == null ? C.fr.length - 1 : j) : '';
+  const h = k != null && C ? tvPanelHtml(k, j == null ? (C.jLast != null ? C.jLast : C.fr.length - 1) : j) : '';
   TOUR.sk = h ? k : null;
   if (!h){ el.hidden = true; el.innerHTML = ''; return; }
   el.innerHTML = '<button class="tvs-x" type="button" data-tvx aria-label="Close details">×</button>' + h; el.hidden = false; el.classList.toggle('left', !!left);
