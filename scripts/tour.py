@@ -8,6 +8,9 @@ That history is what the Tournaments tab and the end-of-week race videos are dra
 It keeps reading for two days after a tournament ends, and saves the standings again when Motion marks them final,
 even if no number changed. If no new update has been saved for 4 h 15 min while a tournament runs, it opens a GitHub
 issue (which notifies the repo owner) and closes it again once updates come back.
+
+Since 9 Dec 2026 Motion refuses requests from GitHub's servers (403, or the web page instead of JSON), so it reads
+through the site's own api/motion.js first, which passes the same endpoints on, and falls back to Motion directly.
 """
 import datetime as dt
 import gzip
@@ -18,9 +21,10 @@ import re
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
-HOSTS = os.environ.get("TOUR_SRC", "https://api.motion.game https://motion.game/api").split()
+HOSTS = os.environ.get("TOUR_SRC", "https://motion-radar-tau.vercel.app/api/motion?path= https://api.motion.game https://motion.game/api").split()
 DATA = os.path.join(os.environ.get("DATA_DIR", "data"), "tournaments")
 INDEX = os.path.join(DATA, "index.json")
 PUSH = os.environ.get("PUSH", "1") == "1"
@@ -67,7 +71,9 @@ def get(path, tries=3):
     for host in HOSTS:
         for attempt in range(tries):
             try:
-                req = urllib.request.Request(host + path, headers={"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
+                # a host ending in "=" is the site's pass-through, which takes the whole path as one query value
+                url = host + (urllib.parse.quote(path, safe="") if host.endswith("=") else path)
+                req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
                 resp = urllib.request.urlopen(req, timeout=30)
                 body = resp.read()
                 if resp.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
