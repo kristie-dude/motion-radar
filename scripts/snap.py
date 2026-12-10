@@ -20,7 +20,7 @@ Files
                       Rows from the older feed have only the first four values. Tied creators share a position.
   data/creators.json  the latest per-creator summary: Top 20 finishes, platforms covered, and
                       3-day views and engagement per platform with the change against the 3 days before.
-  data/activity/YYYY-MM.json  one row per creator per day of platform activity, kept for good (creators.json
+  private/activity/YYYY-MM.json  (in the private repo, not here) one row per creator per day of platform activity, kept for good (creators.json
                       only holds the latest). Motion refreshes these numbers once a day, at 00:00 UTC.
                       {"v":1,"cols":["top20","covered","eligible","x.impressions","x.impressions%",...],
                        "days":{"2026-12-10":{"at":summary asOf,"c":{id:[...one value per col...]}}}}
@@ -39,7 +39,10 @@ URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard
 RELAY = os.environ.get("RELAY", "https://motion-radar-tau.vercel.app/api/motion?path=")
 API = "https://api.motion.game"
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
-ACTIVITY = os.path.join(os.environ.get("DATA_DIR", "data"), "activity")
+# the daily activity log goes to a private repo (kristie-dude/motion-radar-data), checked out at ./private by the
+# workflow; without that checkout it is not saved at all, so it never lands in this public repo
+PRIVATE = os.environ.get("PRIVATE_DIR", "private")
+ACTIVITY = os.path.join(PRIVATE, "activity")
 ACT_COLS = ["top20", "covered", "eligible"] + ["%s.%s%s" % (p, m, e) for p, m in (
     ("x", "impressions"), ("x", "likes"), ("instagram", "views"), ("instagram", "engagements"),
     ("youtube", "views"), ("youtube", "engagements"), ("tiktok", "views"), ("tiktok", "engagements")) for e in ("", "%")]
@@ -483,9 +486,12 @@ def metric(x):
 
 
 def activity(day, at, rows):
-    """Adds one day of per-creator platform numbers to data/activity/YYYY-MM.json.
+    """Adds one day of per-creator platform numbers to private/activity/YYYY-MM.json.
     rows: {id: creators.json entry}. A metric Motion starts sending later gets a new column."""
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day or "") or not rows:
+        return
+    if not os.path.isdir(os.path.join(PRIVATE, ".git")):
+        print("activity: not saved, the private data repo is not checked out at", PRIVATE)
         return
     os.makedirs(ACTIVITY, exist_ok=True)
     path = os.path.join(ACTIVITY, day[:7] + ".json")
@@ -602,10 +608,35 @@ def push(message):
         try:
             git("pull", "--rebase", "-q")
             git("push", "-q")
-            return
+            break
         except subprocess.CalledProcessError:
             time.sleep(15)
-    raise SystemExit("push failed")
+    else:
+        raise SystemExit("push failed")
+    push_private(message)
+
+
+def push_private(message):
+    """Commits and pushes the private data repo, if it is checked out and anything in it changed."""
+    if not os.path.isdir(os.path.join(PRIVATE, ".git")):
+        return
+    git = lambda *a: subprocess.run(["git", "-C", PRIVATE, "-c", "user.name=motion-radar-bot",
+                                     "-c", "user.email=actions@users.noreply.github.com", *a], check=True)
+    try:
+        git("add", "-A")
+        if subprocess.run(["git", "-C", PRIVATE, "diff", "--cached", "--quiet"]).returncode == 0:
+            return
+        git("commit", "-q", "-m", message)
+        for attempt in range(3):
+            try:
+                git("pull", "--rebase", "-q")
+                git("push", "-q")
+                return
+            except subprocess.CalledProcessError:
+                time.sleep(15)
+        problem("private data repo: push failed", False)
+    except subprocess.CalledProcessError as e:
+        problem("private data repo: %s" % e, False)
 
 
 def main():
