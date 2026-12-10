@@ -20,6 +20,12 @@ Files
                       Rows from the older feed have only the first four values. Tied creators share a position.
   data/creators.json  the latest per-creator summary: Top 20 finishes, platforms covered, and
                       3-day views and engagement per platform with the change against the 3 days before.
+  data/activity/YYYY-MM.json  one row per creator per day of platform activity, kept for good (creators.json
+                      only holds the latest). Motion refreshes these numbers once a day, at 00:00 UTC.
+                      {"v":1,"cols":["top20","covered","eligible","x.impressions","x.impressions%",...],
+                       "days":{"2026-12-10":{"at":summary asOf,"c":{id:[...one value per col...]}}}}
+                      Each metric is the 3-day total ending that day; "%" is its change against the 3 days
+                      before (0.5 = +50%). null means Motion has no number for that platform.
   data/history.json   the old single-file format; moved into month files and removed.
 """
 import datetime as dt, glob, gzip, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -33,6 +39,10 @@ URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard
 RELAY = os.environ.get("RELAY", "https://motion-radar-tau.vercel.app/api/motion?path=")
 API = "https://api.motion.game"
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
+ACTIVITY = os.path.join(os.environ.get("DATA_DIR", "data"), "activity")
+ACT_COLS = ["top20", "covered", "eligible"] + ["%s.%s%s" % (p, m, e) for p, m in (
+    ("x", "impressions"), ("x", "likes"), ("instagram", "views"), ("instagram", "engagements"),
+    ("youtube", "views"), ("youtube", "engagements"), ("tiktok", "views"), ("tiktok", "engagements")) for e in ("", "%")]
 # Motion's contracts on Fluent (docs.motion.game, Technical): cards, and the registry where lineups are entered
 RPC = os.environ.get("RPC", "https://rpc.fluent.xyz")
 CARDS = "0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778"
@@ -472,10 +482,44 @@ def metric(x):
     return [x.get("metricSum"), round(x.get("rollingAverage") or 0), None if p is None else round(p, 3)]
 
 
+def activity(day, at, rows):
+    """Adds one day of per-creator platform numbers to data/activity/YYYY-MM.json.
+    rows: {id: creators.json entry}. A metric Motion starts sending later gets a new column."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day or "") or not rows:
+        return
+    os.makedirs(ACTIVITY, exist_ok=True)
+    path = os.path.join(ACTIVITY, day[:7] + ".json")
+    a = read(path, {"v": 1, "cols": list(ACT_COLS), "days": {}})
+    for r in rows.values():
+        for p, ms in (r.get("m") or {}).items():
+            for k in (ms or {}):
+                for e in ("", "%"):
+                    if "%s.%s%s" % (p, k, e) not in a["cols"]:
+                        a["cols"].append("%s.%s%s" % (p, k, e))
+    d = a["days"].setdefault(day, {"at": at, "c": {}})
+    d["at"] = at or d.get("at")
+    for cid, r in rows.items():
+        cv = r.get("cv") or [None, None]
+        row = []
+        for col in a["cols"]:
+            if col == "top20":
+                row.append(r.get("t20"))
+            elif col in ("covered", "eligible"):
+                row.append(cv[0] if col == "covered" else cv[1])
+            else:
+                p, k = col.rstrip("%").split(".", 1)
+                v = ((r.get("m") or {}).get(p) or {}).get(k)
+                row.append(None if v is None else (v[2] if col.endswith("%") else v[0]))
+        d["c"][cid] = row
+    a["days"] = dict(sorted(a["days"].items()))
+    write(path, a)
+    print("activity: %s, %d creators" % (day, len(rows)))
+
+
 def summaries(ids, as_of):
     """Per-creator details for the hover cards, written to data/creators.json."""
     old = read(CREATORS, {"c": {}}).get("c", {})
-    out, failed, at = {}, 0, None
+    out, failed, at, by_day = {}, 0, None, {}
     for cid in ids:
         try:
             d = first_of([u % cid for u in SUMMARIES], tries=2)
@@ -488,12 +532,19 @@ def summaries(ids, as_of):
             continue
         at = d.get("asOf") or at
         cov = d.get("coverage") or {}
-        plat = ((d.get("metricRollingStats") or {}).get("platform")) or {}
+        mrs = d.get("metricRollingStats") or {}
+        plat = mrs.get("platform") or {}
         out[cid] = {"t20": (d.get("placements") or {}).get("top20"),
                     "cv": [cov.get("coveredPlatformCount"), cov.get("eligiblePlatformCount")],
                     "m": {p: {k: metric(v) for k, v in (ms or {}).items()} for p, ms in plat.items()}}
+        by_day.setdefault((mrs.get("asOf") or "")[:10], {})[cid] = out[cid]   # the day Motion's numbers are for
         time.sleep(0.25)
     write(CREATORS, {"asOf": as_of, "at": at, "c": out})
+    for day, rows in by_day.items():
+        try:
+            activity(day, at, rows)
+        except Exception as e:
+            problem("daily activity not saved: %s" % e, False)
     print("summaries: %d creators, %d failed" % (len(ids), failed))
     if failed > len(ids) / 2:
         problem("creator summaries failed for %d of %d creators" % (failed, len(ids)))
