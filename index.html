@@ -1060,6 +1060,16 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .tv-tl small{display:block;color:var(--fog);font-size:12px;font-weight:600}
 .tv-tl b{display:block;font-size:15px;margin-top:2px}.tv-tl span{font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}
 .tv-mv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.kg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px}.kg-h h3{margin:0}.kg-h .sub{margin:0}
+.kg-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:900px){.kg-s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kg-c{padding:10px 12px}.kg-c .kg-n{font-size:15px}.kg-c .kg-v{flex-wrap:wrap;gap:0 6px;font-size:13px}.kg-c .kg-v b{font-size:17px}}
+.kg-c{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:0}
+.kg-c:hover{border-color:var(--fog)}.kg-c[aria-pressed="true"]{border-color:var(--cyan);background:linear-gradient(135deg,rgba(0,216,244,.08),rgba(255,56,119,.05)),var(--panel)}
+.kg-c .kg-p{display:flex;align-items:center;gap:7px;color:var(--fog);font-size:13px;font-weight:600}.kg-c .kg-p i{width:9px;height:9px;border-radius:50%;flex:none}
+.kg-c .kg-n{font-size:17px;font-weight:800;font-stretch:108%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kg-c .kg-v{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;color:var(--fog)}.kg-c .kg-v b{color:var(--text);font-size:20px;font-weight:850;font-stretch:112%}
+.kg-1{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(255,56,119,.16);color:#ff8fb0;vertical-align:1px}
 .tv-c{padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
 .tv-c.up b{color:var(--up)}.tv-c.down b{color:var(--down)}
 .tv-t{width:100%}
@@ -1245,7 +1255,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <p class="ti-warn" id="tiWarn"></p>
   </article>
   <article class="panel" data-sec="standings">
-    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button><button class="btn sm" id="tvKings" type="button">Platform kings image</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt an-t tv-t" id="tvTable" role="treegrid" aria-label="Standings"></table></div>
@@ -1258,6 +1268,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <div class="an-more"><button class="btn sm" id="tvEvAll" type="button" hidden>Show all</button></div>
     </div>
     <div id="ctTour" hidden>
+    <div id="kgWrap"></div>
     <div class="scroll cts"><table class="vt ct tt" id="ttable"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="ttNote"></p></details>
     </div>
@@ -2341,15 +2352,18 @@ function tourTable(el, tid, q, noteEl){
   const nm = r => DATA.names[r.talentId] || TOUR.names[r.talentId] || (typeof r.talentName === 'string' ? r.talentName.slice(0, 60) : 'Unknown creator');
   const all = s.talents.filter(r => r && isId(r.talentId)).sort((a, b) => (numOr(a.rank) || 999) - (numOr(b.rank) || 999));
   const L = all.filter(r => !q || nm(r).toLowerCase().includes(q));
+  const kgk = el.id === 'ttable' ? TOUR.kgSort : null; if (kgk) L.sort((a, b) => (numOr(b[kgk]) || 0) - (numOr(a[kgk]) || 0) || (numOr(a.rank) || 999) - (numOr(b.rank) || 999));
+  const kgTop = Object.fromEntries(KG_P.map(([k]) => [k, Math.max(0, ...all.map(r => numOr(r[k]) || 0))]));
   const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
   const pl = v => numOr(v) == null ? '<span class="na">–</span>' : nf(numOr(v));
+  const plk = (r, k) => pl(r[k]) + (el.id === 'ttable' && kgTop[k] > 0 && numOr(r[k]) === kgTop[k] ? '<span class="kg-1" title="Number one on this platform">1st</span>' : '');
   const maxPick = Math.max(1, ...all.map(r => pickOf(r.talentId) || 0)), cols = live ? 13 : 12;
   el.innerHTML = '<thead><tr><th>Place</th><th>Move</th><th class="c0">Creator</th><th>Points</th><th>Stars</th><th>Per star</th><th>' + (live ? 'Your points' : 'Your lineup') + '</th><th>X</th><th>Instagram</th><th>TikTok</th><th>YouTube</th><th>In lineups</th>' + (live ? '<th>Rank, 7-day</th>' : '') + '</tr></thead><tbody>' +
     L.map(r => { const d = byId.get(r.talentId), sc = numOr(r.talentBaseScore ?? r.score), st = d ? d.stars : null, pk = pickOf(r.talentId), y = yp(r.talentId, sc);
       return '<tr data-tvc="' + r.talentId + '" data-tid="' + esc(tid) + '" tabindex="0" title="Show on the tournament chart"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
         '<td><b>' + pl(sc) + '</b></td><td>' + (st ? '<span class="tc-st">★' + st + '</span>' : '<span class="na">–</span>') + '</td><td>' + (sc != null && st ? nf(sc / st) : '<span class="na">–</span>') + '</td>' +
         '<td>' + (!y ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[y.j] + '">' + nf(y.v) + '</b><small class="ypm">×' + RARITY[y.j][1] + '</small>') + '</td>' +
-        '<td>' + pl(r.xScore) + '</td><td>' + pl(r.instagramScore) + '</td><td>' + pl(r.tiktokScore) + '</td><td>' + pl(r.youtubeScore) + '</td>' +
+        '<td>' + plk(r, 'xScore') + '</td><td>' + plk(r, 'instagramScore') + '</td><td>' + plk(r, 'tiktokScore') + '</td><td>' + plk(r, 'youtubeScore') + '</td>' +
         '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
         (live ? '<td>' + (d ? '#' + d.rank : '<span class="na">–</span>') + '</td>' : '') + '</tr>'; }).join('') +
     (L.length ? '' : '<tr><td colspan="' + cols + '" class="na" style="padding:16px;text-align:left">No creator matches "' + esc(q) + '".</td></tr>') + '</tbody>';
@@ -2357,9 +2371,49 @@ function tourTable(el, tid, q, noteEl){
   if (noteEl) noteEl.innerHTML = '<b>Points</b> is Motion\'s tournament score: every creator started from 0 when ' + esc(tourName(t)) + ' began, and only posts from the tournament count. It is the score a lineup earns, times each card\'s boost. ' +
     '<b>X, Instagram, TikTok, YouTube</b> are the parts of the score from each platform, as Motion reports them. <b>Move</b> is the change in place since Motion\'s previous update. ' +
     (live ? '<b>Your points</b> uses the best card you own of each creator. <b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison: the two lists rank creators very differently. ' : '<b>Your lineup</b> shows the points of the creators in the lineup your wallet entered. ') +
+    '<b>1st</b> marks the top score on each platform; <b>Platform kings</b> above the table shows who that is and their overall place, and sorts the table by a platform when you pick it. ' +
     '<b>In lineups</b> counts the entered lineups that picked the creator. The site saves these scores about 15 minutes after each Motion update.';
   return {sub: 'Creators · Motion\'s ' + tourName(t) + ' points · ' + all.length + ' creators · ' + (fin ? 'final ' : '') + dayf(at) + ', ' + hhmm(at) + ' update' + (s.talentStatus === 'provisional' ? ' · provisional' : '')};
 }
+/* platform kings: the number one creator on each platform in a tournament's latest update, their place on the
+   other platforms, and their overall place. Places on a platform count the creators with a higher score, so a tie shares a place. */
+const KG_P = [['xScore', 'X', '#7484ea'], ['instagramScore', 'Instagram', '#e84d92'], ['youtubeScore', 'YouTube', '#c78010'], ['tiktokScore', 'TikTok', '#18a597']];
+function kingsData(tid){
+  const doc = TOUR.docs[tid] || {}, snaps = (Array.isArray(doc.snaps) ? doc.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
+  const s = snaps[snaps.length - 1]; if (!s) return null;
+  const nm = r => (DATA && DATA.names[r.talentId]) || TOUR.names[r.talentId] || (typeof r.talentName === 'string' ? r.talentName.slice(0, 60) : 'Unknown creator');
+  const all = s.talents.filter(r => r && isId(r.talentId) && numOr(r.rank) != null);
+  if (!all.length) return null;
+  const sc = (r, k) => numOr(r[k]) || 0;
+  const place = (r, k) => sc(r, k) > 0 ? 1 + all.filter(o => sc(o, k) > sc(r, k)).length : null;
+  const plat = KG_P.map(([k, label, col]) => { const top = Math.max(...all.map(r => sc(r, k))); return {k, label, col, top, kings: top > 0 ? all.filter(r => sc(r, k) === top) : []}; });
+  const C = new Map();
+  const add = (r, role) => { if (!C.has(r.talentId)) C.set(r.talentId, {id: r.talentId, name: nm(r), rank: numOr(r.rank), total: numOr(r.talentBaseScore ?? r.score), wins: [], over: false,
+    P: KG_P.map(([k, label, col]) => ({label, col, v: sc(r, k), place: place(r, k)}))}); const c = C.get(r.talentId); if (role === 'over') c.over = true; else c.wins.push(role); };
+  plat.forEach(p => p.kings.forEach(r => add(r, p.label)));
+  const lead = all.slice().sort((a, b) => numOr(a.rank) - numOr(b.rank))[0]; add(lead, 'over');
+  const cards = [...C.values()].sort((a, b) => (b.wins.length ? 1 : 0) - (a.wins.length ? 1 : 0) || a.rank - b.rank);
+  return {t: Date.parse(s.asOf || s.at), status: s.talentStatus, n: all.length, plat, cards, lead: C.get(lead.talentId), max: Math.max(1, ...plat.map(p => p.top))};
+}
+const kgf = v => (Math.round(v * 10) / 10).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const kgOrd = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+function kgLine(K){
+  const L = K.lead, multi = K.cards.filter(c => c.wins.length > 1).sort((a, b) => b.wins.length - a.wins.length)[0];
+  const lj = w => w.length < 3 ? w.join(' and ') : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1];
+  const a = multi && multi !== L ? multi.name + ' tops ' + lj(multi.wins) + ' and is ' + kgOrd(multi.rank) + ' overall' : '';
+  const b = L.wins.length ? L.name + ' leads and tops ' + lj(L.wins) : L.name + ' leads without topping a platform';
+  return a ? a + '. ' + b + '.' : b + '.';
+}
+function kingsStrip(tid){
+  const el = $('kgWrap'); if (!el) return;
+  const K = kingsData(tid); if (!K){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="kg-h"><h3>Platform kings</h3><p class="sub">' + esc(kgLine(K)) + ' Pick a platform to sort the table by it.</p></div><div class="kg-s">' +
+    K.plat.map(p => { const on = TOUR.kgSort === p.k, ks = p.kings;
+      return '<button class="kg-c" type="button" data-kg="' + p.k + '" aria-pressed="' + on + '"><span class="kg-p"><i style="background:' + p.col + '"></i>' + esc(p.label) + '</span>' +
+        '<span class="kg-n">' + (ks.length ? esc(ks.map(r => K.cards.find(c => c.id === r.talentId).name).join(', ')) : 'No points yet') + '</span>' +
+        '<span class="kg-v">' + (ks.length ? '<b>' + kgf(p.top) + '</b><span>' + (ks.length > 1 ? 'tied, ' : '') + ks.map(r => kgOrd(numOr(r.rank))).join(', ') + ' overall</span>' : '<span>–</span>') + '</span></button>'; }).join('') + '</div>';
+}
+$('kgWrap').onclick = e => { const b = e.target.closest('[data-kg]'); if (!b) return; TOUR.kgSort = TOUR.kgSort === b.dataset.kg ? null : b.dataset.kg; tourRender(); };
 for (const tb of ['ttable', 'cbTable']){
   $(tb).onclick = e => { const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); };
   $(tb).onkeydown = e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); } };
@@ -5103,7 +5157,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings'], lab: [igLab, 'How Motion scores creators'], rules: [igRules, 'How Motion scoring works']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings'], kings: [igKings, 'Motion platform kings'], lab: [igLab, 'How Motion scores creators'], rules: [igRules, 'How Motion scoring works']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -5203,7 +5257,7 @@ function tourRender(){
     document.querySelectorAll('#tvStV button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'all') === ev));
     $('tvStL').hidden = stc || ev; $('ctTour').hidden = !stc || ev; $('tvEv').hidden = !ev;
     if (ev){ try { tvEvery(stc ? 'C' : 'L'); } catch(e) {} }
-    else if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
+    else if (stc){ kingsStrip(TOUR.sel); const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub + (TOUR.kgSort ? ' · sorted by ' + KG_P.find(p => p[0] === TOUR.kgSort)[1] : ''); }
     if (VIEW === 'value') myActive();
     try { if (AN) tiersRender(); } catch(e) {}
     deckRender();
@@ -5693,6 +5747,7 @@ document.querySelectorAll('#taScope button').forEach(b => b.onclick = () => { TO
 $('taSave').onclick = () => { if (TOUR.ascope === 'lab'){ if (TOUR.labD) igOpen('lab'); } else if (TOUR.anaD) igOpen('ana'); };
 $('ovSave').onclick = () => igOpen('over');
 $('tvTop').onclick = () => igOpen('stand');
+$('tvKings').onclick = () => igOpen('kings');
 /* the Overview picture: phase and countdown, the prize pool, the rules and the schedule */
 function igOver(g, t){
   const I = TOUR.info, T = I.T, c = I.t.constraints || {}, now = Date.now();
@@ -5720,6 +5775,38 @@ function igOver(g, t){
   igFoot(g, 'Unofficial. Tournament data from Motion\'s public API.');
 }
 /* the Standings picture: Motion's top 10, and your lineup if it is further down */
+/* platform kings: one panel per creator who tops a platform, plus the overall leader; each panel shows all four platforms */
+function igKings(g, t){
+  const K = IG.kg, I = TOUR.info, cards = K.cards.slice(0, 4), n = cards.length;
+  cardHead(g, 'Platform kings and their overall place', kgLine(K), K.t);
+  const gap = 22, pw = (CW - PAD * 2 - gap * (n - 1)) / n, py = 252, ph = CH - py - 96;
+  cards.forEach((c, i) => {
+    const x = PAD + i * (pw + gap), a = igW(t, .1 + i * .12, .5);
+    g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 18); cardPanel(g, x, py, pw, ph);
+    if (c.rank === 1){ rr(g, x, py, pw, ph, 22); g.strokeStyle = 'rgba(0,216,244,.55)'; g.lineWidth = 1.5; g.stroke(); }
+    const ix = x + 28, iw = pw - 56;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 600, 17); g.fillStyle = FOG;
+    g.fillText(fit(g, c.wins.length ? 'Number one on ' + (c.wins.length < 3 ? c.wins.join(' and ') : c.wins.slice(0, -1).join(', ') + ' and ' + c.wins[c.wins.length - 1]) : 'Number one overall', iw), ix, py + 42);
+    fnt(g, 850, 44, null, 'semi-expanded'); const rw = g.measureText(kgOrd(c.rank)).width;
+    g.textAlign = 'right'; g.fillStyle = c.rank === 1 ? '#00d8f4' : TXT; g.fillText(kgOrd(c.rank), x + pw - 28, py + 92);
+    fnt(g, 600, 15); g.fillStyle = FOG; g.fillText('overall', x + pw - 28, py + 114);
+    g.textAlign = 'left'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(fit(g, c.name, iw - rw - 24), ix, py + 90);
+    c.P.forEach((p, j) => {
+      const y = py + 166 + j * 84, b = igW(t, .5 + i * .12 + j * .06, .6);
+      g.textAlign = 'left'; g.fillStyle = p.col; g.beginPath(); g.arc(ix + 6, y - 7, 6, 0, 7); g.fill();
+      fnt(g, 650, 20); g.fillStyle = TXT; g.fillText(p.label, ix + 22, y);
+      if (p.place === 1){ fnt(g, 750, 15); const tw = g.measureText('1st').width + 20, tx = ix + 150; rr(g, tx, y - 19, tw, 26, 13); g.fillStyle = 'rgba(255,56,119,.18)'; g.fill(); g.fillStyle = '#ff8fb0'; g.fillText('1st', tx + 10, y); }
+      else { fnt(g, 600, 18); g.fillStyle = p.place ? FOG : '#5d6a8c'; g.fillText(p.place ? kgOrd(p.place) : 'no points', ix + 150, y); }
+      g.textAlign = 'right'; fnt(g, 700, 20); g.fillStyle = p.v ? TXT : '#5d6a8c'; g.fillText(kgf(p.v), x + pw - 28, y);
+      igBar(g, ix, y + 14, iw, 8, p.v / K.max * b, p.col);
+    });
+    g.strokeStyle = '#1c2550'; g.lineWidth = 1; g.beginPath(); g.moveTo(ix, py + ph - 64); g.lineTo(ix + iw, py + ph - 64); g.stroke();
+    g.textAlign = 'left'; fnt(g, 600, 17); g.fillStyle = FOG; g.fillText('Creator score, all platforms', ix, py + ph - 26);
+    g.textAlign = 'right'; fnt(g, 850, 28, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(c.total == null ? '–' : kgf(c.total), x + pw - 28, py + ph - 24);
+    g.restore();
+  });
+  igFoot(g, 'Unofficial. Motion\'s tournament creator scores' + (K.status === 'provisional' ? ', provisional until the tournament ends' : '') + '.');
+}
 function igStand(g, t){
   const I = TOUR.info, last = I.last;
   cardHead(g, 'Motion ' + tourName(I.t) + ': top 10', last ? nf(last.L.length) + ' lineups, Motion\'s standings' + (I.phase[0] === 'Live' ? ', ' + I.phase[1] + ' in ' + I.cd : '') : 'places show after Motion\'s first update', last ? last.t : null);
@@ -6162,9 +6249,10 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
-  if (kind === 'over' || kind === 'stand' || kind === 'lab' || kind === 'rules'){
+  if (kind === 'over' || kind === 'stand' || kind === 'lab' || kind === 'rules' || kind === 'kings'){
     if (!TOUR.info || !TOUR.info.t || ((kind === 'lab' || kind === 'rules') && !TOUR.labD)) return;
-    await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
+    const KG = kind === 'kings' ? kingsData(TOUR.sel) : null; if (kind === 'kings' && !KG){ toast('Platform kings show after Motion\'s first creator scores'); return; }
+    await cardFonts(); IG = {kind, w: null, kg: KG, at: KG ? KG.t : TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
@@ -6186,7 +6274,7 @@ function igLoop(){
   igPaint($('igC'), 1, Math.min(t, D));
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
-function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'lab' || IG.kind === 'rules') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'lab' ? 'score-lab' : IG.kind === 'rules' ? 'how-scoring-works' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
+function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'lab' || IG.kind === 'rules' || IG.kind === 'kings') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'kings' ? 'platform-kings' : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'lab' ? 'score-lab' : IG.kind === 'rules' ? 'how-scoring-works' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
   return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
