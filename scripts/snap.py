@@ -22,12 +22,16 @@ Files
                       3-day views and engagement per platform with the change against the 3 days before.
   data/history.json   the old single-file format; moved into month files and removed.
 """
-import datetime as dt, glob, gzip, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import datetime as dt, glob, gzip, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 # the game's API host first; motion.game/api is the same API behind the website, which sometimes answers with the web page instead
 GAMES = os.environ.get("SRC", "https://api.motion.game/analytics/leaderboards/global https://motion.game/api/analytics/leaderboards/global").split()
 SUMMARIES = os.environ.get("SUMMARY_SRC", "https://api.motion.game/analytics/talents/%s/summary https://motion.game/api/analytics/talents/%s/summary").split()
 URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard")
+# since 10 Dec 2026 Motion refuses requests from GitHub's servers, so every api.motion.game address is first asked
+# through the site's own relay (api/motion.js on Vercel), then directly; RELAY="" turns the relay off
+RELAY = os.environ.get("RELAY", "https://motion-radar-tau.vercel.app/api/motion?path=")
+API = "https://api.motion.game"
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
 # Motion's contracts on Fluent (docs.motion.game, Technical): cards, and the registry where lineups are entered
 RPC = os.environ.get("RPC", "https://rpc.fluent.xyz")
@@ -111,7 +115,12 @@ def get(url, tries=3):
 def first_of(urls, tries=3):
     """The first address that answers with data. None if they all say there is no such update; IOError if none answers."""
     err = None
+    seq = []
     for u in urls:
+        if RELAY and u.startswith(API + "/"):
+            seq.append(RELAY + urllib.parse.quote(u[len(API):], safe=""))
+        seq.append(u)
+    for u in seq:
         try:
             d = get(u, tries)
         except IOError as e:
@@ -119,6 +128,8 @@ def first_of(urls, tries=3):
             continue
         if d is not None:
             return d
+        if RELAY and u.startswith(RELAY):
+            return None   # the relay reached Motion, and Motion has no such update
         err = None
     if err:
         raise err
