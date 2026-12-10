@@ -13,8 +13,17 @@ jobs:
   snap:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      DATA_TOKEN: ${{ secrets.DATA_TOKEN }}   # fine-grained token with write access to kristie-dude/motion-radar-data only
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to the exact commit
+      - name: Get the private data repo (daily creator activity)
+        if: ${{ env.DATA_TOKEN != '' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: kristie-dude/motion-radar-data
+          token: ${{ env.DATA_TOKEN }}
+          path: private
       - name: Watch the leaderboard and save each update
         run: |
           git config user.name "motion-radar-bot"
