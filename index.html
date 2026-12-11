@@ -1181,6 +1181,9 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .tv-sa{display:inline-flex}.tv-sv{font-variant-numeric:tabular-nums}
 .tv-qp .qpr{width:auto;flex:1;margin-left:0}.tv-qp .pick{position:relative;flex:1}
 #tvChips .chip .tv-cr{color:var(--fog);font-size:12px;font-weight:700}
+#tvChips .chip .tv-dm{font-size:11.5px;font-weight:800;margin-left:-2px}
+#tvChips .chip .tv-dm.up{color:var(--up)}
+#tvChips .chip .tv-dm.dn{color:var(--down)}
 #tvChips .chip.mine{border-color:rgba(0,216,244,.55)}
 #tvChips .chip.tv-on{border-color:var(--text)}
 .tv-cw{position:relative;min-width:720px}
@@ -1279,7 +1282,7 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <div class="chips" id="tvChips"></div>
     <div class="tv-lay" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" hidden aria-live="polite"></aside></div>
     <div class="zrg" id="tvRng" hidden></div>
-    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Pick a time window with <b>24h</b>, <b>2 days</b>, <b>All</b> or <b>All, no start</b> (leaves out the first update, when everyone was still near 0), or drag the time bar under the chart. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Pick a time window with <b>24h</b>, <b>2 days</b>, <b>All</b> or <b>All, no start</b> (leaves out the first update, when everyone was still near 0), or drag the time bar under the chart. The arrow on each chip is the places it gained or lost in that window, and <b>Biggest climbers</b> and <b>Biggest fallers</b> are picked for that window: they are picked again when you change it, until you add or remove a line by hand. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
   <article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
@@ -5162,7 +5165,7 @@ const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupp
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
    scored at each saved leaderboard update since the start. */
-const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts', pick: {L: null, C: null}, qp: {L: [], C: []}, cv: null};
+const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts', pick: {L: null, C: null}, qp: {L: [], C: []}, qpAuto: {L: false, C: false}, qpSig: {L: null, C: null}, cv: null};
 const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
 const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
 async function tourLoad(){
@@ -5972,8 +5975,23 @@ function tvState(){
 }
 const tvName = (S, k) => S.lin ? anShort(k) : DATA.names[k] || TOUR.names[k] || 'Unknown creator';
 const tvMove = (S, k) => S.prev && S.prev.rk.has(k) && S.last.rk.has(k) ? S.prev.rk.get(k) - S.last.rk.get(k) : null;
+/* the chart's time window, as two updates: the first and last inside it (ZM.tv; none means the whole tournament) */
+function tvWin(S){
+  const w = ZM.tv, a = w ? w[0] : -Infinity, b = w ? w[1] : Infinity;
+  const base = S.fr.find(f => f.t >= a - 6e4) || null, end = S.fr.slice().reverse().find(f => f.t <= b + 6e4) || null;
+  const label = TOUR.tw === '24' ? 'in the last 24h' : TOUR.tw === '48' ? 'in the last 2 days' : TOUR.tw === 'nz' ? 'since the second update' : w ? 'in the chosen window' : 'since the first update';
+  return {base, end, label, sig: (base ? base.t : 0) + '-' + (end ? end.t : 0)};
+}
+const tvWinMove = (S, k, W) => { W = W || tvWin(S); return W.base && W.end && W.base !== W.end && W.base.rk.has(k) && W.end.rk.has(k) ? W.base.rk.get(k) - W.end.rk.get(k) : null; };
+/* quick-pick groups merged in turn, up to the chart's limit */
+function tvMerge(S, keys, G){
+  G = G || tvGroups(S);
+  const lists = keys.map(k => (G.find(g => g.k === k) || {ids: []}).ids), ids = [];
+  for (let i = 0, more = true; more && ids.length < tvMax(S); i++){ more = false; lists.forEach(L => { if (i < L.length){ more = true; if (!ids.includes(L[i]) && ids.length < tvMax(S)) ids.push(L[i]); } }); }
+  return ids;
+}
 function tvGroups(S){
-  const L = S.last ? S.last.list.slice().sort((a, b) => b.v - a.v).map(x => x.k) : [], mv = k => tvMove(S, k);
+  const Wn = tvWin(S), L = S.last ? S.last.list.slice().sort((a, b) => b.v - a.v).map(x => x.k) : [], mv = k => tvWinMove(S, k, Wn);
   const byMove = d => L.filter(k => (mv(k) || 0) * d > 0).sort((a, b) => (mv(b) - mv(a)) * d);
   if (S.lin){
     const mp = S.me && S.last && S.last.rk.get(S.me), cuts = S.T ? [...new Set(S.T.map(q => q[1]))].filter(n => n <= L.length).map(n => L[n - 1]) : [];
@@ -5982,15 +6000,15 @@ function tvGroups(S){
       {k: 'me', name: 'My lineup', sub: S.me ? (mp ? 'You are #' + mp : 'Not in this tournament') : 'Add your wallet first', ids: S.mine},
       {k: 'near', name: 'Around my place', sub: '3 places above and below you', ids: mp ? L.slice(Math.max(0, mp - 4), mp + 3) : []},
       {k: 'cut', name: 'Prize lines', sub: 'The last paid place of each tier', ids: cuts},
-      {k: 'up', name: 'Biggest climbers', sub: 'Most places gained since the update before', ids: byMove(1).slice(0, 6)},
-      {k: 'down', name: 'Biggest fallers', sub: 'Most places lost since the update before', ids: byMove(-1).slice(0, 6)}];
+      {k: 'up', name: 'Biggest climbers', sub: 'Most places gained ' + Wn.label, ids: byMove(1).slice(0, 6)},
+      {k: 'down', name: 'Biggest fallers', sub: 'Most places lost ' + Wn.label, ids: byMove(-1).slice(0, 6)}];
   }
   const pk = k => chPicks(k) || 0, ps = k => { const d = DATA.rows.find(r => r.id === k); return d && d.stars ? S.last.by.get(k).v / d.stars : 0; };
   return [
     {k: 'top', name: 'Top 10', sub: 'Highest tournament score right now', ids: L.slice(0, 10)},
     {k: 'me', name: 'My lineup', sub: S.me ? (S.mine.length ? 'Your five creators' : 'No lineup in this tournament') : 'Add your wallet first', ids: S.mine},
-    {k: 'up', name: 'Biggest climbers', sub: 'Most places gained since the update before', ids: byMove(1).slice(0, 6)},
-    {k: 'down', name: 'Biggest fallers', sub: 'Most places lost since the update before', ids: byMove(-1).slice(0, 6)},
+    {k: 'up', name: 'Biggest climbers', sub: 'Most places gained ' + Wn.label, ids: byMove(1).slice(0, 6)},
+    {k: 'down', name: 'Biggest fallers', sub: 'Most places lost ' + Wn.label, ids: byMove(-1).slice(0, 6)},
     {k: 'pick', name: 'Most picked', sub: 'In the most entered lineups', ids: L.slice().sort((a, b) => pk(b) - pk(a)).slice(0, 6)},
     {k: 'value', name: 'Best points per star', sub: 'Tournament score for each star', ids: L.slice().sort((a, b) => ps(b) - ps(a)).slice(0, 6)}];
 }
@@ -5999,7 +6017,7 @@ function tvSel(S){
   if (!TOUR.pick[key]){ const g = tvGroups(S); TOUR.pick[key] = [...new Set(g[0].ids.slice(0, S.lin ? 10 : Math.max(5, 10 - S.mine.length)).concat(S.mine))].slice(0, tvMax(S)); }
   return TOUR.pick[key].filter(k => S.last && S.last.by.has(k));
 }
-function tvSet(S, ids){ TOUR.pick[S.lin ? 'L' : 'C'] = [...new Set(ids)].slice(0, tvMax(S)); tourChart(); }
+function tvSet(S, ids, auto){ const key = S.lin ? 'L' : 'C'; TOUR.pick[key] = [...new Set(ids)].slice(0, tvMax(S)); TOUR.qpAuto[key] = !!auto; TOUR.qpSig[key] = auto ? tvWin(S).sig : null; tourChart(); }
 function tvQp(S, open){
   const m = $('tvQpm'); m.hidden = !open; $('tvQpb').setAttribute('aria-expanded', open); if (!open) return;
   const G = tvGroups(S), on = TOUR.qp[S.lin ? 'L' : 'C'];
@@ -6007,9 +6025,7 @@ function tvQp(S, open){
     '<div class="ft"><span>Up to ' + tvMax(S) + ' on the chart</span><button type="button" id="tvQpClr">Clear chart</button></div>';
   m.querySelectorAll('[data-tq]').forEach(i => i.onchange = () => {
     const sel = [...m.querySelectorAll('[data-tq]:checked')].map(x => x.dataset.tq); TOUR.qp[S.lin ? 'L' : 'C'] = sel;
-    const lists = sel.map(k => G.find(g => g.k === k).ids), ids = [];
-    for (let i = 0, more = true; more && ids.length < tvMax(S); i++){ more = false; lists.forEach(L => { if (i < L.length){ more = true; if (!ids.includes(L[i]) && ids.length < tvMax(S)) ids.push(L[i]); } }); }
-    tvSet(S, ids); });
+    tvSet(S, tvMerge(S, sel, G), true); });
   $('tvQpClr').onclick = () => { TOUR.qp[S.lin ? 'L' : 'C'] = []; tvSet(S, []); tvQp(tvState(), true); };
   m.style.left = '0px'; const over = m.getBoundingClientRect().right - (document.documentElement.clientWidth - 16); if (over > 0) m.style.left = -over + 'px';
 }
@@ -6032,10 +6048,28 @@ function tourChart(){
   document.querySelectorAll('#tvChK button').forEach(b => b.classList.toggle('on', b.dataset.k === TOUR.ck));
   document.querySelectorAll('#tvChM button').forEach(b => b.classList.toggle('on', b.dataset.m === TOUR.cm));
   $('tvQ').placeholder = S.lin ? 'Add a lineup: wallet, #place or creator' : 'Add a creator';
+  if (S.fr.length){
+    const fullT = [TOUR.cm === 'pts' && S.fr[0].t > S.start ? S.start : S.fr[0].t, S.fr[S.fr.length - 1].t];
+    /* the window buttons: 24h and 2 days follow the newest update; "All, no start" leaves out the first update, when every
+       creator was still near 0 points and places were mostly noise. Zooming or dragging the time bar clears the button. */
+    {
+      const end = fullT[1], from = TOUR.tw === '24' ? end - 24 * H1 : TOUR.tw === '48' ? end - 48 * H1 : TOUR.tw === 'nz' && S.fr.length > 2 ? S.fr[1].t : null;
+      const same = (a, b) => (!a && !b) || (a && b && Math.abs(a[0] - b[0]) < 6e4 && Math.abs(a[1] - b[1]) < 6e4);
+      if (TOUR.tw && TOUR.tw !== 'all' && TOUR._tws !== undefined && !same(ZM.tv, TOUR._tws)) TOUR.tw = null;   // the user moved the window
+      else if (TOUR.tw === 'all' && ZM.tv) TOUR.tw = null;
+      else if (TOUR.tw) { ZM.tv = from != null && from > fullT[0] + 6e4 ? [from, end, null, null] : null; TOUR._tws = ZM.tv; }
+      document.querySelectorAll('#tvChW button').forEach(b => b.classList.toggle('on', b.dataset.w === (TOUR.tw || (ZM.tv ? '' : 'all'))));
+    }
+    /* quick picks that depend on the window (Biggest climbers, Biggest fallers) are picked again when the window
+       changes, unless lines were added or removed by hand since */
+    const key = S.lin ? 'L' : 'C', Wn = tvWin(S);
+    if (TOUR.qpAuto[key] && TOUR.qp[key].some(k => k === 'up' || k === 'down') && TOUR.qpSig[key] !== Wn.sig){ TOUR.pick[key] = tvMerge(S, TOUR.qp[key]); TOUR.qpSig[key] = Wn.sig; }
+  }
   const pts = TOUR.cm === 'pts', lin = S.lin, sel = S.last ? tvSel(S) : [], mine = new Set(S.mine);
   const oth = sel.filter(k => !(lin && mine.has(k))), colOf = k => mine.has(k) && lin ? '#00d8f4' : TVCOL[oth.indexOf(k) % TVCOL.length];
   tvSide();
-  $('tvChips').innerHTML = sel.map(k => '<span class="chip' + (mine.has(k) ? ' mine' : '') + '" data-tk="' + esc(k) + '"><i style="background:' + colOf(k) + '"></i>' + (lin ? '' : '') + esc(tvName(S, k)) + ' <b class="tv-cr">#' + S.last.rk.get(k) + '</b><button data-trm="' + esc(k) + '" aria-label="Remove ' + esc(tvName(S, k)) + '">×</button></span>').join('');
+  const WIN = tvWin(S);
+  $('tvChips').innerHTML = sel.map(k => '<span class="chip' + (mine.has(k) ? ' mine' : '') + '" data-tk="' + esc(k) + '"><i style="background:' + colOf(k) + '"></i>' + (lin ? '' : '') + esc(tvName(S, k)) + ' <b class="tv-cr">#' + S.last.rk.get(k) + '</b>' + (mvW => mvW ? '<b class="tv-dm ' + (mvW > 0 ? 'up' : 'dn') + '" title="' + (mvW > 0 ? 'Gained ' : 'Lost ') + Math.abs(mvW) + (Math.abs(mvW) === 1 ? ' place ' : ' places ') + esc(WIN.label) + '">' + (mvW > 0 ? '▲' : '▼') + Math.abs(mvW) + '</b>' : '')(tvWinMove(S, k, WIN)) + '<button data-trm="' + esc(k) + '" aria-label="Remove ' + esc(tvName(S, k)) + '">×</button></span>').join('');
   $('tvChips').querySelectorAll('[data-trm]').forEach(b => b.onclick = () => tvSet(S, sel.filter(x => x !== b.dataset.trm)));
   // a chip's details float over the chart's top-left corner while the pointer is on the chip; on a phone a tap opens them as a sheet
   $('tvChips').querySelectorAll('.chip').forEach(c => { c.onmouseenter = () => { if (!tvSheet()){ tvHi(c.dataset.tk); tvSide(c.dataset.tk, null, true); } }; c.onmouseleave = () => { if (!tvSheet()) tvHide(); }; c.onclick = e => { if (e.target.closest('[data-trm]') || !tvSheet()) return; if (TOUR.sk === c.dataset.tk && !$('tvSide').hidden) tvHide(); else { tvHi(c.dataset.tk); tvSide(c.dataset.tk); } }; });
@@ -6049,16 +6083,6 @@ function tourChart(){
   if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; $('tvRng').hidden = true; return; }
   /* the time window: the updates inside it, and one on each side so the lines run to the edges */
   const fullT = [fr[0].t, fr[fr.length - 1].t, 0, 1];
-  /* the window buttons: 24h and 2 days follow the newest update; "All, no start" leaves out the first update, when every
-     creator was still near 0 points and places were mostly noise. Zooming or dragging the time bar clears the button. */
-  {
-    const end = fullT[1], from = TOUR.tw === '24' ? end - 24 * H1 : TOUR.tw === '48' ? end - 48 * H1 : TOUR.tw === 'nz' && S.fr.length > 2 ? S.fr[1].t : null;
-    const same = (a, b) => (!a && !b) || (a && b && Math.abs(a[0] - b[0]) < 6e4 && Math.abs(a[1] - b[1]) < 6e4);
-    if (TOUR.tw && TOUR.tw !== 'all' && TOUR._tws !== undefined && !same(ZM.tv, TOUR._tws)) TOUR.tw = null;   // the user moved the window
-    else if (TOUR.tw === 'all' && ZM.tv) TOUR.tw = null;
-    else if (TOUR.tw) { ZM.tv = from != null && from > fullT[0] + 6e4 ? [from, end, null, null] : null; TOUR._tws = ZM.tv; }
-    document.querySelectorAll('#tvChW button').forEach(b => b.classList.toggle('on', b.dataset.w === (TOUR.tw || (ZM.tv ? '' : 'all'))));
-  }
   const [z0, z1] = zView('tv', fullT);
   { let a = fr.findIndex(f => f.t >= z0 - 6e4), b = fr.length - 1; while (b > 0 && fr[b].t > z1 + 6e4) b--; if (a < 0) a = fr.length - 1; fr = fr.slice(Math.max(0, a - 1), Math.min(fr.length, b + 2)); }
   const vis = f => f.t >= z0 - 6e4 && f.t <= z1 + 6e4, frV = fr.filter(vis).length ? fr.filter(vis) : fr;
