@@ -118,11 +118,34 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
 
 
+# Motion asked on 11 Dec 2026 that per-platform points are no longer shown. The public talent leaderboard leaves them
+# out; these remove them from the updates saved before that (a copy of them is kept in the private data repo).
+PLATFORM = ("xScore", "instagramScore", "tiktokScore", "youtubeScore")
+
+
+def scrub(doc):
+    """Drop per-platform points from every saved update; their key is worked out again, so an unchanged update
+    read from the public endpoint still counts as the same."""
+    changed = False
+    for s in doc.get("snaps") or []:
+        hit = False
+        for t in s.get("talents") or []:
+            for k in PLATFORM:
+                if k in t:
+                    del t[k]
+                    hit = True
+        if hit:
+            s["key"] = digest({"users": s.get("users"), "talents": s.get("talents")})
+            changed = True
+    return changed
+
+
 def record(t):
     """Save one tournament's standings if they changed since the last saved snapshot. Returns a label for the commit, or None."""
     tid = t["tournamentId"].lower()
     path = os.path.join(DATA, tid + ".json")
     doc = read(path, {"v": 1, "id": tid, "snaps": []})
+    scrub(doc)
     doc["meta"] = t
     if "multipliers" not in doc:
         m = get("/tournaments/%s/rarity-multipliers" % tid)
@@ -132,7 +155,7 @@ def record(t):
     if isinstance(c, dict) and isinstance(c.get("entrantCount"), int):
         doc["entrants"] = c["entrantCount"]
     uh, users = pages("/tournaments/%s/user-leaderboard" % tid)
-    th, talents = pages("/analytics/tournaments/%s/talent-leaderboard" % tid)
+    th, talents = pages("/analytics/tournaments/%s/talent-leaderboard-public" % tid)   # public version since 11 Dec 2026: no per-platform points
     snap = {"users": users, "talents": talents}
     key = digest(snap)
     last = doc["snaps"][-1] if doc["snaps"] else None
