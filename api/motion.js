@@ -7,7 +7,7 @@ const HOSTS = ['https://motion.game/api', 'https://api.motion.game'];
 const PATHS = [
   /^\/tournaments\/all$/,
   /^\/tournaments\/0x[0-9a-f]{64}(\/(rarity-multipliers|entrant-count|user-leaderboard))?$/,
-  /^\/analytics\/tournaments\/0x[0-9a-f]{64}\/talent-leaderboard$/,
+  /^\/analytics\/tournaments\/0x[0-9a-f]{64}\/talent-leaderboard-public$/,
   /^\/analytics\/leaderboards\/global$/,
   /^\/analytics\/talents\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/summary$/
 ];
