@@ -1274,12 +1274,12 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     </div>
   </article>
   <article class="panel" data-sec="chart">
-    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
+    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><div class="seg sm" id="tvChW" aria-label="Time window"><button data-w="24">24h</button><button data-w="48">2 days</button><button data-w="all" class="on">All</button><button data-w="nz" title="Everything except the first update, when every creator was still near 0 points">All, no start</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
     <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" role="combobox" aria-autocomplete="list" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
     <div class="tv-lay" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" hidden aria-live="polite"></aside></div>
     <div class="zrg" id="tvRng" hidden></div>
-    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Pick a time window with <b>24h</b>, <b>2 days</b>, <b>All</b> or <b>All, no start</b> (leaves out the first update, when everyone was still near 0), or drag the time bar under the chart. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its score by platform. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
   <article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
@@ -6048,7 +6048,18 @@ function tourChart(){
   if (!sel.length){ el.innerHTML = '<div class="blank">Pick lineups or creators with Quick picks or the search box.</div>'; return; }
   if (fr.length < 2){ el.innerHTML = '<div class="blank">' + (pts ? 'The chart starts with Motion\'s first tournament update.' : 'Places show from Motion\'s second update. Switch to Points to see the climb from 0.') + '</div>'; $('tvRng').hidden = true; return; }
   /* the time window: the updates inside it, and one on each side so the lines run to the edges */
-  const fullT = [fr[0].t, fr[fr.length - 1].t, 0, 1], [z0, z1] = zView('tv', fullT);
+  const fullT = [fr[0].t, fr[fr.length - 1].t, 0, 1];
+  /* the window buttons: 24h and 2 days follow the newest update; "All, no start" leaves out the first update, when every
+     creator was still near 0 points and places were mostly noise. Zooming or dragging the time bar clears the button. */
+  {
+    const end = fullT[1], from = TOUR.tw === '24' ? end - 24 * H1 : TOUR.tw === '48' ? end - 48 * H1 : TOUR.tw === 'nz' && S.fr.length > 2 ? S.fr[1].t : null;
+    const same = (a, b) => (!a && !b) || (a && b && Math.abs(a[0] - b[0]) < 6e4 && Math.abs(a[1] - b[1]) < 6e4);
+    if (TOUR.tw && TOUR.tw !== 'all' && TOUR._tws !== undefined && !same(ZM.tv, TOUR._tws)) TOUR.tw = null;   // the user moved the window
+    else if (TOUR.tw === 'all' && ZM.tv) TOUR.tw = null;
+    else if (TOUR.tw) { ZM.tv = from != null && from > fullT[0] + 6e4 ? [from, end, null, null] : null; TOUR._tws = ZM.tv; }
+    document.querySelectorAll('#tvChW button').forEach(b => b.classList.toggle('on', b.dataset.w === (TOUR.tw || (ZM.tv ? '' : 'all'))));
+  }
+  const [z0, z1] = zView('tv', fullT);
   { let a = fr.findIndex(f => f.t >= z0 - 6e4), b = fr.length - 1; while (b > 0 && fr[b].t > z1 + 6e4) b--; if (a < 0) a = fr.length - 1; fr = fr.slice(Math.max(0, a - 1), Math.min(fr.length, b + 2)); }
   const vis = f => f.t >= z0 - 6e4 && f.t <= z1 + 6e4, frV = fr.filter(vis).length ? fr.filter(vis) : fr;
   const val = (f, k) => f.zero ? 0 : pts ? (f.by.get(k) || {}).v : f.rk.get(k);
@@ -6153,6 +6164,7 @@ function tvCrFromLineups(){
   if (ids.length){ TOUR.pick.C = ids.slice(0, tvMax(SC)); TOUR.qp.C = []; }
 }
 document.querySelectorAll('#tvChM button').forEach(b => b.onclick = () => { TOUR.cm = b.dataset.m; tourChart(); });
+document.querySelectorAll('#tvChW button').forEach(b => b.onclick = () => { TOUR.tw = b.dataset.w; TOUR._tws = undefined; if (b.dataset.w === 'all') ZM.tv = null; tourChart(); });
 $('tvQpb').onclick = e => { e.stopPropagation(); const S = tvState(); if (S) tvQp(S, $('tvQpm').hidden); };
 document.addEventListener('click', e => { if (!$('tvQpm').hidden && !e.target.closest('#tvQpd')) tvQp(null, false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tvQpm').hidden){ tvQp(null, false); $('tvQpb').focus(); } });
