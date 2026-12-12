@@ -1178,6 +1178,94 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .tvp-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvp-l b{text-align:right;font-variant-numeric:tabular-nums}
 .tv-pill.sm{padding:1px 7px;font-size:11px}
 .tvp-p{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.tvp-p small{grid-column:1/3;color:var(--fog);font-size:11.5px}.tvp-p>div{display:flex;justify-content:space-between;padding:2px 0}
+/* My creators: one flip card per card in the wallet, a lineup tray, and an expandable chart */
+.mc-sum{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.mc-sum::-webkit-details-marker{display:none}
+.mc-sum h2{margin:0}
+.mc-sum .sub{margin:0;flex:1;min-width:200px}
+.mc-chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s;flex:none}
+details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
+.mc-tray{margin-top:18px;background:linear-gradient(135deg,rgba(0,216,244,.07),rgba(255,56,119,.05)),var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mc-th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-th h3{margin:0;font-size:17px;display:flex;align-items:center;gap:6px}
+.mc-th .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mc-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.mc-slot{min-height:84px;border:1.5px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative;min-width:0}
+.mc-slot.full{border-style:solid;border-color:var(--rc);background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 18%,transparent),transparent 70%)}
+.mc-slot .nm{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-slot small{color:var(--fog);font-size:12px}
+.mc-slot .x{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fog);cursor:pointer;line-height:1;padding:0}
+.mc-slot .mc-emp{color:var(--dim);font-size:13px;text-align:center}
+.mc-tot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--fog);align-items:center}
+.mc-tot b{color:var(--text);font-size:15px}
+.mc-tot .bad b{color:var(--down)}
+.mc-tot .pts b{font-size:22px;font-weight:850;font-stretch:112%;color:var(--cyan)}
+.mc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+.mc-bar .lbl{color:var(--fog);font-size:13px}
+.mc-leg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.mc-c{height:424px;perspective:1200px;outline:none;-webkit-user-select:none;user-select:none}
+.mc-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.mc-c.flip .mc-in{transform:rotateY(180deg)}
+.mc-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 22%,transparent),rgba(11,16,41,.2) 46%),var(--panel);border:1.5px solid color-mix(in srgb,var(--rc) 70%,transparent);box-shadow:0 18px 40px -26px rgba(0,0,0,.9)}
+.mc-c:focus-visible .mc-f{outline:2px solid var(--cyan);outline-offset:3px}
+.mc-c.on .mc-f{box-shadow:0 0 0 2px var(--cyan),0 18px 40px -26px rgba(0,0,0,.9)}
+.mc-b{transform:rotateY(180deg)}
+.mc-top{display:flex;gap:10px;align-items:center;min-width:0}
+.mc-top .mc-who{min-width:0;flex:1;display:block}
+.mc-top .nm{font-weight:800;font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--fog);min-height:24px}
+.mc-top small{display:block;color:var(--fog);font-size:12.5px;margin-top:2px}
+.mc-top .rc{color:var(--rc);font-weight:750}
+.mc-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:750;padding:3px 4px 3px 10px;border-radius:999px;white-space:nowrap}
+.mc-tag .info{width:18px;height:18px}
+.mc-tag.steady{background:rgba(63,214,143,.15);color:#3fd68f}.mc-tag.cooker{background:rgba(255,194,61,.16);color:#ffc23d}.mc-tag.sleeper{background:rgba(192,132,255,.16);color:#c084ff}
+.mc-tag.rising{background:rgba(0,216,244,.14);color:var(--cyan)}.mc-tag.fading{background:rgba(255,120,73,.15);color:var(--down)}.mc-tag.mixed{background:rgba(155,168,197,.13);color:var(--fog)}.mc-tag.off{background:rgba(155,168,197,.1);color:var(--dim)}
+.mc-m{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mc-k{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:7px 9px;min-width:0}
+.mc-k small{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--fog);font-size:11.5px;font-weight:600;white-space:nowrap}
+.mc-k small .info{width:17px;height:17px}
+.mc-k b{display:block;font-size:21px;font-weight:850;font-stretch:110%;line-height:1.15;margin-top:2px}
+.mc-k i{display:block;font-style:normal;color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-k b .u{font-size:12px;font-weight:650;color:var(--fog);font-stretch:100%;margin-left:3px}
+.mc-k .up{color:var(--up)}.mc-k .dn{color:var(--down)}
+.mc-t{border-top:1px solid rgba(255,255,255,.07);padding-top:8px;display:grid;gap:4px;font-size:12.5px}
+.mc-t div{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--fog)}
+.mc-t div b{color:var(--text);font-weight:750;white-space:nowrap}
+.mc-t .info{width:17px;height:17px}
+.mc-act{margin-top:auto;display:flex;gap:8px;align-items:center}
+.mc-act .btn{padding:6px 12px;font-size:13px;white-space:nowrap}
+.mc-act .add.on{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.mc-act .hint{margin-left:auto;color:var(--dim);font-size:11.5px;text-align:right;white-space:nowrap}
+.mc-flip{width:32px;height:32px;padding:0!important;display:grid;place-items:center}
+.mc-sp{position:relative;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 8px 4px;cursor:zoom-in;border:1px solid rgba(255,255,255,.05)}
+.mc-sp svg{display:block;width:100%;height:82px}
+.mc-sp .ex{position:absolute;top:6px;right:6px;font-size:11px;color:var(--cyan);font-weight:700;background:rgba(5,8,18,.7);border-radius:999px;padding:2px 8px;border:1px solid rgba(0,216,244,.35)}
+.mc-m3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mc-m3 .mc-k b{font-size:18px}
+.mc-tt{width:100%;border-collapse:collapse;font-size:12px}
+.mc-tt th{color:var(--dim);font-weight:650;text-align:right;padding:2px 3px}
+.mc-tt th:first-child,.mc-tt td:first-child{text-align:left}
+.mc-tt td{text-align:right;padding:3px;border-top:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.mc-tt .lv{color:var(--pink);font-weight:750}
+.mc-pl{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--fog)}
+.mc-pl span{display:flex;flex-direction:column;align-items:center;flex:1;background:rgba(255,255,255,.04);border-radius:8px;padding:4px 2px;line-height:1.25;font-size:11px}
+.mc-pl b{color:var(--text);font-size:13px}
+.mc-pl .no b{color:var(--dim)}
+.mc-none{color:var(--fog);padding:18px 4px}
+.mc-dlg{margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);padding:0;width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.mc-dlg::backdrop{background:rgba(3,5,12,.78);backdrop-filter:blur(5px)}
+.mc-dlg .in{padding:20px 22px 22px;overflow:auto;max-height:calc(100vh - 26px)}
+.mc-dlg .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mc-dlg .hd h3{margin:0;font-size:22px}
+.mc-dlg .hd .seg{margin-left:auto}
+.mc-big{position:relative;margin-top:14px}
+.mc-big svg{display:block;width:100%;height:auto}
+.mc-tip{position:absolute;pointer-events:none;background:rgba(5,8,18,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;white-space:nowrap;display:none}
+.mc-dlg .mc-tt{font-size:13.5px;margin-top:16px}
+@media(max-width:860px){.mc-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-slots .mc-slot:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.mc-in{transition:none}}
 </style>
 </head>
 <body>
@@ -1271,6 +1359,14 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
     <div class="vsum" id="vSum" hidden></div>
     <div id="vbest"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="vbNote"></p></details>
+  </article>
+  <article class="panel" id="mcP">
+    <details id="mcD"><summary class="mc-sum"><h2>My creators</h2><p class="sub" id="mcSub"></p><span class="mc-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div id="mcBody"></div>
+    <details class="how"><summary>How this works</summary><p class="note">One card for each of your cards, in its rarity's colour. <b>Double-click</b> a card, press Enter, or use ↻ to turn it over. The front shows <b>Form</b>, <b>Value</b>, <b>X right now</b> and <b>Platforms</b>, the latest tournament and <b>Points now</b>; the back shows the last 14 days of Motion rank (select it for a bigger chart), <b>Swing</b>, <b>Spikes</b>, <b>Trend</b>, every tournament and the 3-day reach per platform. Every number has an (i) that explains it. Form, value, swing, spikes and trend come from Motion's 4-hour updates saved on this site; X and platforms from Motion's own creator stats; tournaments from every tournament saved here. The labels describe how a creator has behaved, not what they will do next. Build a lineup with <b>Add to lineup</b>, or let <b>Fill best lineup</b> pick the highest Points now within the tournament's rules; it's a plan only, so enter it on Motion.</p></details>
+    </details>
+    <dialog class="mc-dlg" id="mcDlg" aria-labelledby="mcDlgH"><div class="in"><div class="hd"><div><h3 id="mcDlgH"></h3><p class="sub" id="mcDlgS" style="margin:2px 0 0"></p></div><div class="seg sm" id="mcDlgM" aria-label="Rank or score"><button data-m="rank" class="on">Rank</button><button data-m="score">Score</button></div><div class="seg sm" id="mcDlgW" aria-label="Time window" style="margin-left:0"><button data-w="14" class="on">14 days</button><button data-w="30">30 days</button><button data-w="all">All</button></div><button class="btn sm" id="mcDlgX" type="button">Close</button></div>
+    <div class="mc-big" id="mcBig"></div><div class="scroll"><table class="mc-tt" id="mcDlgT"></table></div></div></dialog>
   </article>
   <article class="panel" id="anMeP" hidden>
     <div class="head"><div><h2>Where your cards stand</h2></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
@@ -3067,7 +3163,7 @@ function walletClear(){
   $('vw').value = '';
   ownChanged(); if (AN) anRender(false); else $('anMeP').hidden = true;
 }
-function ownChanged(){ $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } mwLabel(); }
+function ownChanged(){ if (typeof mcRender === 'function') setTimeout(mcRender); $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ bestLineups(valueRows(), false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } mwLabel(); }
 $('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
 $('vwClear').onclick = walletClear;
 $('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
@@ -5179,7 +5275,7 @@ function tourRender(){
     $('tvStL').hidden = stc || ev; $('ctTour').hidden = !stc || ev; $('tvEv').hidden = !ev;
     if (ev){ try { tvEvery(stc ? 'C' : 'L'); } catch(e) {} }
     else if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
-    if (VIEW === 'value') myActive();
+    if (VIEW === 'value'){ myActive(); try { mcRender(); } catch(e) {} }
     try { if (AN) tiersRender(); } catch(e) {}
     deckRender();
     if (TSEC === 'analytics') anaRender();
@@ -6022,6 +6118,263 @@ $('igG').onclick = async () => {
   IG.busy = false; btn.disabled = false;
 };
 load();
+/* ---------- My creators: one card for each card in the wallet (front and back), a lineup built by hand or picked best,
+   and a bigger chart per creator. Form, value, swing and spikes come from Motion's 4-hour updates saved here; X and
+   platforms from Motion's 3-day creator stats; tournament rows from every tournament saved here. ---------- */
+const MC = {pick: [], sort: 'form', flip: new Set(), cache: null, tours: null, tKey: '', busy: null, dlg: null};
+try { const s = JSON.parse(localStorage.getItem('mr-mcpick') || 'null'); if (Array.isArray(s)) MC.pick = s.filter(k => typeof k === 'string' && /^.{6,64}:[0-3]$/.test(k)).slice(0, 5); } catch(e) {}
+const mcSave = () => { try { localStorage.setItem('mr-mcpick', JSON.stringify(MC.pick)); } catch(e) {} };
+const MC_INFO = {
+  form: ['Form', 'The average Motion rank over the last 7 days, from every 4-hour update. Lower is better. In Tournament 1 it was the best single sign of how a creator would score.'],
+  value: ['Value', 'The average Motion Score over the last 7 days, divided by the stars the creator costs now, and where that places among every creator on the board. High value means a lot of score for each star.'],
+  x: ['X right now', 'X impressions per day over the last 3 days, from Motion\'s own creator stats. In Tournament 1, X paid about twice as much as any other platform, and every creator whose first X post counted mid-tournament moved up at that update.'],
+  plat: ['Platforms', 'How many of X, Instagram, TikTok and YouTube had views or impressions for this creator over the last 3 days, in Motion\'s own stats. In Tournament 1, creators with points on all four platforms averaged 819 points, on three 586.'],
+  swing: ['Swing', 'How many places lie between the best and worst Motion rank over the last 14 days. A small swing means steady; a big one means the creator comes and goes.'],
+  spikes: ['Spikes', 'How many times the Motion Score jumped by 50 points or more from one 4-hour update to the next, over the last 14 days. A spike usually follows a post that took off.'],
+  trend: ['Trend', 'Places gained (▲) or lost (▼) on Motion\'s board over the last 7 days.'],
+  tour: ['Tournament', 'The creator\'s place among the tournament\'s creators and their tournament points at the latest update. During a live tournament it moves with every update.'],
+  first: ['Lock to first update', 'The Motion rank when lineups locked, then the creator\'s place at the tournament\'s first update. A big move up means a strong start.'],
+  hist: ['Every tournament', 'Each tournament saved here: the creator\'s place among its creators, points, stars when lineups locked, and points per star.'],
+  pts: ['Points now', 'Motion Score now times the card\'s boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×): what the card would add to a lineup at today\'s scores. An estimate, not Motion\'s tournament result.'],
+  lineup: ['Lineup builder', 'Add up to 5 of your cards by hand, or let Fill best lineup pick the highest Points now within the tournament\'s rules: 5 different creators, the star cap, and at most 3 Rare, 2 Epic and 1 Legendary card. It\'s a plan: enter the lineup on Motion.'],
+  steady: ['Steady', 'Averaged a top 10 Motion rank over 7 days and stayed within 12 places over 14 days.'],
+  cooker: ['Cooker', 'Has reached the top 15, swings 20 places or more, had 3 or more spikes in 14 days, and has X reach right now. When they post, they fly.'],
+  sleeper: ['Sleeper', 'The same spiky history as a Cooker, but no X reach in the last 3 days. Could cook as soon as they post.'],
+  rising: ['Rising', 'Gained 10 places or more on Motion\'s board in 7 days.'],
+  fading: ['Fading', 'Lost 10 places or more on Motion\'s board in 7 days.'],
+  mixed: ['No clear pattern', 'None of the other labels fits: not steady enough to be Steady, not spiky enough to be a Cooker, and no big move in 7 days.'],
+  off: ['Off the board', 'Not on Motion\'s board right now, so there is no form, value or trend to show.']
+};
+const mcI = k => ibtn(MC_INFO[k][0], MC_INFO[k][1]);
+const mcAvg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th');
+/* the numbers behind every card, from the last 14 days of Motion updates; worked out once per update */
+function mcStats(){
+  const last = SNAPS[SNAPS.length - 1]; if (!last || !DATA) return null;
+  const key = SNAPS.length + '|' + last.asOf + '|' + (CR && CR.at || '') + '|' + DATA.rows.length;
+  if (MC.cache && MC.cache.key === key) return MC.cache;
+  const tEnd = Date.parse(last.asOf), t14 = tEnd - 14 * 864e5, t7 = tEnd - 7 * 864e5, H = new Map();
+  for (const s of SNAPS){ const t = Date.parse(s.asOf); if (t < t14 - 36e5) continue; for (const r of s.rows){ if (r[2] == null) continue; let a = H.get(r[0]); if (!a) H.set(r[0], a = []); a.push({t, rk: r[2], sc: r[5]}); } }
+  const row = {}; for (const r of DATA.rows) row[r.id] = r;
+  const S = new Map();
+  for (const [id, a] of H){
+    const a7 = a.filter(p => p.t >= t7), now = a[a.length - 1], r = row[id];
+    if (!r || now.t < tEnd - 36e5 || !a7.length){ S.set(id, {id, off: true, h: a}); continue; }
+    const rk = a.map(p => p.rk), sc7 = a7.filter(p => p.sc != null).map(p => p.sc);
+    let spikes = 0; for (let i = 1; i < a.length; i++) if (a[i].sc != null && a[i - 1].sc != null && a[i].sc - a[i - 1].sc >= 50 && a[i].t - a[i - 1].t < 9 * 36e5) spikes++;
+    const c = CR && CR.c && CR.c[id], xm = c && c.m && c.m.x && c.m.x.impressions, xd = xm ? xm[1] || 0 : 0;
+    const st = r.stars || null, sc = mcAvg(sc7);
+    S.set(id, {id, h: a, form: mcAvg(a7.map(p => p.rk)), sc7: sc, stars: st, value: st && sc != null ? sc / st : null, best: Math.min(...rk), worst: Math.max(...rk),
+      spikes, trend: a7[0].rk - now.rk, rank: now.rk, x: xd, m: c && c.m || null, score: s7(r),
+      reach: PLAT.filter(p => c && c.m && c.m[p[0]] && (c.m[p[0]][p[2]] || [0, 0])[1] > 0).map(p => p[1])});
+  }
+  const byV = [...S.values()].filter(s => s.value != null).sort((a, b) => b.value - a.value); byV.forEach((s, i) => s.vRank = i + 1);
+  for (const s of S.values()){
+    if (s.off){ s.tag = 'off'; continue; }
+    s.swing = s.worst - s.best;
+    const spiky = s.best <= 15 && s.swing >= 20 && s.spikes >= 3;
+    s.tag = s.form <= 10 && s.swing <= 12 ? 'steady' : spiky ? (s.x > 0 ? 'cooker' : 'sleeper') : s.trend >= 10 ? 'rising' : s.trend <= -10 ? 'fading' : 'mixed';
+  }
+  return MC.cache = {key, S, tEnd, N: byV.length};
+}
+/* every tournament saved here: place, points, stars at the lock, Motion rank at the lock and place at the first update, per creator */
+async function mcTours(){
+  const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const key = L.map(t => t.tournamentId + (TOUR.docs[t.tournamentId] && TOUR.docs[t.tournamentId].snaps ? TOUR.docs[t.tournamentId].snaps.length : '')).join(',') + '|' + SNAPS.length;
+  if (MC.tours && MC.tKey === key) return MC.tours;
+  if (L.some(t => Date.parse(t.lineupLocksAt || t.startsAt) < (SNAPS[0] ? Date.parse(SNAPS[0].asOf) : Infinity))) await loadAll();
+  for (const t of L) await tourDoc(t.tournamentId);
+  const now = Date.now(), out = [];
+  L.forEach((t, i) => {
+    const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}).frames, lockT = Date.parse(t.lineupLocksAt || t.startsAt);
+    let ls = null; for (const s of SNAPS){ if (Date.parse(s.asOf) <= lockT) ls = s; else break; }
+    const lock = new Map(); if (ls) for (const r of ls.rows) lock.set(r[0], {rk: r[2], st: r[6]});
+    const rankOf = f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, k) => m.set(q.id, {p: k + 1, v: q.v})); return m; };
+    const first = F.length ? rankOf(F[0]) : new Map(), lastF = F.length ? rankOf(F[F.length - 1]) : new Map();
+    out.push({t, no: i + 1, name: tourName(t), live: now >= Date.parse(t.startsAt) && now <= Date.parse(t.endsAt), upcoming: now < Date.parse(t.startsAt), n: F.length, N: lastF.size, first, last: lastF, lock});
+  });
+  MC.tKey = key; MC.tours = out; return out;
+}
+/* the tournament the lineup is for: lineups open now, else the next, else the latest */
+function mcTarget(){
+  const now = Date.now(), L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  return L.find(t => now >= Date.parse(t.lineupOpensAt || 0) && now < Date.parse(t.lineupLocksAt || t.startsAt)) || L.find(t => now < Date.parse(t.startsAt)) || L[L.length - 1] || null;
+}
+function mcCaps(){ const t = mcTarget(), c = t && t.constraints || {}; return {t, star: numOr(c.starCap) || STAR_CAP, cap: [99, numOr(c.rareCardCap) ?? 3, numOr(c.epicCardCap) ?? 2, numOr(c.legendaryCardCap) ?? 1]}; }
+/* the cards to show: every creator and rarity in the wallet, or the cards picked by hand on the leaderboard */
+function mcItems(){
+  const x = myX(), own = {};
+  if (x && x.own) for (const id in x.own) own[id] = x.own[id].slice();
+  else for (const id in MINE) { own[id] = [0, 0, 0, 0]; own[id][MINE[id]] = 1; }
+  const S = mcStats(), row = {}; for (const r of DATA.rows) row[r.id] = r;
+  const out = [];
+  for (const id in own) own[id].forEach((n, j) => { if (!n) return; const r = row[id], st = S && S.S.get(id) || {id, off: true, h: [], tag: 'off'};
+    out.push({k: id + ':' + j, id, j, n, name: (r && r.name) || DATA.names[id] || TOUR.names[id] || 'Unknown creator', r, st, stars: r && r.stars || null, pts: r && s7(r) != null ? s7(r) * RARITY[j][1] : 0}); });
+  return out;
+}
+function mcBest(items, C){
+  const groups = new Map(); for (const it of items) if (it.pts > 0 && it.stars){ if (!groups.has(it.id)) groups.set(it.id, []); groups.get(it.id).push(it); }
+  let dp = new Map([['0|0|0|0|0', {v: 0, pick: []}]]);
+  for (const g of groups.values()){
+    const nx = new Map(dp);
+    for (const [key, s] of dp){
+      const [n, st, r, e, l] = key.split('|').map(Number); if (n >= 5) continue;
+      for (const it of g){
+        const st2 = st + it.stars, r2 = r + (it.j === 1 ? 1 : 0), e2 = e + (it.j === 2 ? 1 : 0), l2 = l + (it.j === 3 ? 1 : 0);
+        if (st2 > C.star || r2 > C.cap[1] || e2 > C.cap[2] || l2 > C.cap[3]) continue;
+        const k2 = (n + 1) + '|' + st2 + '|' + r2 + '|' + e2 + '|' + l2, v = s.v + it.pts, cur = nx.get(k2);
+        if (!cur || v > cur.v) nx.set(k2, {v, pick: s.pick.concat(it.k)});
+      }
+    }
+    dp = nx;
+  }
+  let best = null; for (const s of dp.values()) if (!best || s.v > best.v) best = s;
+  return best ? best.pick : [];
+}
+/* a small rank line for the back of a card: last 14 days, #1 at the top, tournaments shaded */
+function mcSpark(st, T){
+  const a = st.h || []; if (a.length < 2) return '<div class="mc-sp"><svg viewBox="0 0 240 82"></svg></div>';
+  const t0 = a[0].t, t1 = a[a.length - 1].t, lo = Math.min(...a.map(p => p.rk)), hi = Math.max(...a.map(p => p.rk)), pad = Math.max(2, (hi - lo) * .12);
+  const X = t => 4 + (t - t0) / Math.max(1, t1 - t0) * 232, Y = r => 8 + (r - (lo - pad)) / Math.max(1, (hi + pad) - (lo - pad)) * 66;
+  let sh = ''; for (const q of T || []){ const a0 = Math.max(t0, Date.parse(q.t.startsAt)), a1 = Math.min(t1, Date.parse(q.t.endsAt)); if (a1 > a0) sh += '<rect x="' + X(a0).toFixed(1) + '" y="0" width="' + (X(a1) - X(a0)).toFixed(1) + '" height="82" fill="rgba(255,56,119,.12)"/>'; }
+  const pts = a.map(p => X(p.t).toFixed(1) + ',' + Y(p.rk).toFixed(1)).join(' '), b = a.find(p => p.rk === lo), w = a.find(p => p.rk === hi), e = a[a.length - 1];
+  return '<div class="mc-sp" data-exp="' + esc(st.id) + '" role="button" tabindex="0" aria-label="Expand the chart"><span class="ex">Expand</span><svg viewBox="0 0 240 82" preserveAspectRatio="none" aria-hidden="true">' + sh +
+    '<polyline points="' + pts + '" fill="none" stroke="#00d8f4" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' +
+    '<circle cx="' + X(b.t) + '" cy="' + Y(b.rk) + '" r="3" fill="#3fd68f"/><circle cx="' + X(w.t) + '" cy="' + Y(w.rk) + '" r="3" fill="#ff7849"/><circle cx="' + X(e.t) + '" cy="' + Y(e.rk) + '" r="3.2" fill="#eef1fa"/></svg>' +
+    '<div class="mc-pl" style="margin-top:2px"><span style="flex-direction:row;gap:4px;background:none;padding:0;justify-content:flex-start">best <b style="color:#3fd68f">#' + lo + '</b></span><span style="flex-direction:row;gap:4px;background:none;padding:0">worst <b style="color:#ff7849">#' + hi + '</b></span><span style="flex-direction:row;gap:4px;background:none;padding:0;justify-content:flex-end">now <b>#' + e.rk + '</b></span></div></div>';
+}
+function mcCard(it, T, on){
+  const s = it.st, R = RARITY[it.j], off = s.off, tag = s.tag || 'off';
+  const live = (T || []).filter(q => q.n && (q.last.has(it.id))).slice(-1)[0], cur = live && live.last.get(it.id), lk = live && live.lock.get(it.id), fu = live && live.first.get(it.id);
+  const k = (lab, inf, val, sub) => '<div class="mc-k"><small>' + lab + mcI(inf) + '</small><b>' + val + '</b><i>' + sub + '</i></div>';
+  const xs = off ? '–' : s.x > 0 ? kfmt(s.x) : '0', xsub = off ? 'no data' : s.x > 0 ? 'views a day, 3 days' : 'none in 3 days';
+  const trend = off ? '–' : s.trend > 0 ? '<span class="up">▲' + s.trend + '</span>' : s.trend < 0 ? '<span class="dn">▼' + (-s.trend) + '</span>' : '0';
+  const front = '<div class="mc-f">' +
+    '<div class="mc-top">' + avatar(it.name, 42) + '<div class="mc-who"><div class="nm" title="' + esc(it.name) + '">' + esc(it.name) + '</div><small>' + (it.stars ? '★' + it.stars + ' · ' : '') + '<span class="rc">' + R[0] + ' ' + R[1] + '×</span>' + (it.n > 1 ? ' · you hold ' + it.n : '') + '</small></div></div>' +
+    '<div class="mc-meta"><span class="mc-tag ' + tag + '">' + MC_INFO[tag][0] + mcI(tag) + '</span>' + (off ? '' : '<span style="white-space:nowrap">Motion rank <b style="color:var(--text)">#' + s.rank + '</b></span>') + '</div>' +
+    '<div class="mc-m">' +
+      k('Form', 'form', off ? '–' : '#' + s.form.toFixed(1), off ? 'off the board' : 'avg rank, 7 days') +
+      k('Value', 'value', off || s.value == null ? '–' : nf(s.value), off || !s.vRank ? '' : 'per star · ' + ordn(s.vRank)) +
+      k('X right now', 'x', xs, xsub) +
+      k('Platforms', 'plat', off ? '–' : s.reach.length + '<span class="u">of 4</span>', off ? '' : s.reach.map(p => p.replace('Instagram', 'IG').replace('YouTube', 'YT').replace('TikTok', 'TT')).join(' · ') || 'no reach') +
+    '</div>' +
+    '<div class="mc-t">' +
+      '<div><span>' + (live ? esc(live.name) + (live.live ? ' (live)' : '') : 'Tournament') + mcI('tour') + '</span><b>' + (cur ? ordn(cur.p) + ' of ' + live.N + ' · ' + nf(cur.v) + ' pts' : 'no updates yet') + '</b></div>' +
+      '<div><span>Lock → first update' + mcI('first') + '</span><b>' + (lk && fu ? '#' + lk.rk + ' → ' + ordn(fu.p) : '–') + '</b></div>' +
+      '<div><span>Points now' + mcI('pts') + '</span><b>' + (it.pts ? nf(it.pts) : '–') + '</b></div>' +
+    '</div>' +
+    '<div class="mc-act"><button class="btn add' + (on ? ' on' : '') + '" type="button" data-add="' + esc(it.k) + '">' + (on ? 'In lineup ✓' : 'Add to lineup') + '</button><button class="btn mc-flip" type="button" data-flip="' + esc(it.k) + '" aria-label="Turn the card over">↻</button><span class="hint">or double-click</span></div>' +
+  '</div>';
+  const rows = (T || []).filter(q => q.n || q.upcoming).slice(-3).map(q => { const c = q.last.get(it.id), l = q.lock.get(it.id); return '<tr><td' + (q.live ? ' class="lv"' : '') + '>T' + q.no + (q.live ? ' live' : q.upcoming ? ' next' : '') + '</td><td>' + (c ? ordn(c.p) : '–') + '</td><td>' + (c ? nf(c.v) : '–') + '</td><td>' + (l && l.st ? '★' + l.st : '–') + '</td><td>' + (c && l && l.st ? nf(c.v / l.st) : '–') + '</td></tr>'; }).join('');
+  const pl = PLAT.map(([key, lab, a]) => { const m = s.m && s.m[key] && s.m[key][a], v = m ? m[1] : 0; return '<span class="' + (v ? '' : 'no') + '"><b>' + (v ? kfmt(v) : '–') + '</b>' + lab.replace('Instagram', 'IG').replace('YouTube', 'YT').replace('TikTok', 'TT') + '</span>'; }).join('');
+  const back = '<div class="mc-f mc-b">' +
+    '<div class="mc-top"><div class="mc-who"><div class="nm">' + esc(it.name) + '</div><small>Motion rank, 14 days</small></div><button class="btn mc-flip" type="button" data-flip="' + esc(it.k) + '" aria-label="Turn the card back">↻</button></div>' +
+    (off && !(s.h && s.h.length > 1) ? '<p class="mc-none">Not on Motion\'s board in the last 14 days.</p>' : mcSpark(s, T)) +
+    '<div class="mc-m mc-m3">' + k('Swing', 'swing', off ? '–' : s.swing, 'places') + k('Spikes', 'spikes', off ? '–' : s.spikes, '50+ jumps') + k('Trend', 'trend', trend, '7 days') + '</div>' +
+    '<div><table class="mc-tt"><tr><th>Tournament' + mcI('hist') + '</th><th>Place</th><th>Pts</th><th>★</th><th>Pts/★</th></tr>' + (rows || '<tr><td colspan="5">No tournaments yet</td></tr>') + '</table></div>' +
+    '<div class="mc-pl" title="Per day, last 3 days">' + pl + '</div>' +
+  '</div>';
+  return '<div class="mc-c' + (MC.flip.has(it.k) ? ' flip' : '') + (on ? ' on' : '') + '" tabindex="0" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '" aria-label="' + esc(it.name) + ', ' + R[0] + ' card. Press Enter or double-click to turn it over."><div class="mc-in">' + front + back + '</div></div>';
+}
+async function mcRender(){
+  const P = $('mcP'), B = $('mcBody'); if (!P || !B || !DATA) return;
+  const items = mcItems();
+  $('mcSub').textContent = items.length ? nf(items.length) + (items.length === 1 ? ' card' : ' cards') + ' · form, value, volatility and every tournament per card' : 'Add your wallet above to see one card for each of your Motion cards.';
+  if (!$('mcD').open) return;
+  if (!items.length){ B.innerHTML = '<p class="mc-none">No cards yet. Paste your wallet address in Your best lineup above, and each of your cards shows here.</p>'; return; }
+  const T = await mcTours().catch(() => []);
+  const C = mcCaps(), have = new Set(items.map(it => it.k));
+  MC.pick = MC.pick.filter(k => have.has(k));
+  const pk = MC.pick.map(k => items.find(it => it.k === k)), stars = pk.reduce((a, it) => a + (it.stars || 0), 0), cnt = [0, 0, 0, 0]; pk.forEach(it => cnt[it.j]++);
+  const pts = pk.reduce((a, it) => a + it.pts, 0);
+  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts now' : '') + '</small></div>' : '<div class="mc-slot"><span class="mc-emp">Slot ' + (i + 1) + '</span></div>'; };
+  const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b> of ' + mx + '</span>';
+  const sorts = [['form', 'Form'], ['value', 'Value'], ['pts', 'Points now'], ['tag', 'Label'], ['name', 'Name']];
+  const ord = {steady: 0, cooker: 1, rising: 2, sleeper: 3, mixed: 4, fading: 5, off: 6};
+  const sorted = items.slice().sort((a, b) => {
+    const f = MC.sort;
+    if (f === 'name') return a.name.localeCompare(b.name);
+    if (f === 'pts') return b.pts - a.pts;
+    if (f === 'tag') return (ord[a.st.tag] - ord[b.st.tag]) || ((a.st.form || 999) - (b.st.form || 999));
+    if (f === 'value') return (b.st.value || -1) - (a.st.value || -1);
+    return (a.st.form || 999) - (b.st.form || 999) || b.j - a.j;
+  });
+  const tags = ['steady', 'cooker', 'sleeper', 'rising', 'fading', 'mixed'].filter(t => items.some(it => it.st.tag === t));
+  B.innerHTML = '<div class="mc-tray"><div class="mc-th"><h3>Lineup for ' + esc(C.t ? tourName(C.t) : 'the next tournament') + mcI('lineup') + '</h3><div class="tools"><button class="btn sm" type="button" id="mcFill">Fill best lineup</button><button class="btn sm" type="button" id="mcClr"' + (pk.length ? '' : ' hidden') + '>Clear</button></div></div>' +
+    '<div class="mc-slots">' + [0, 1, 2, 3, 4].map(slot).join('') + '</div>' +
+    '<div class="mc-tot"><span class="pts">Points now <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) + '</div></div>' +
+    '<div class="mc-bar"><span class="lbl">Sort</span><select class="btn sm" id="mcSort" aria-label="Sort cards">' + sorts.map(([v, l]) => '<option value="' + v + '"' + (MC.sort === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
+    '<span class="mc-leg">' + tags.map(t => '<span class="mc-tag ' + t + '">' + MC_INFO[t][0] + ' ' + items.filter(it => it.st.tag === t).length + mcI(t) + '</span>').join('') + '</span></div>' +
+    '<div class="mc-grid">' + sorted.map(it => mcCard(it, T, MC.pick.includes(it.k))).join('') + '</div>';
+}
+function mcToggle(k){
+  const items = mcItems(), it = items.find(x => x.k === k); if (!it) return;
+  if (MC.pick.includes(k)){ MC.pick = MC.pick.filter(x => x !== k); mcSave(); mcRender(); return; }
+  const C = mcCaps(), others = MC.pick.map(x => items.find(y => y.k === x)).filter(Boolean).filter(x => x.id !== it.id);
+  if (others.length >= 5){ toast('Your lineup already has 5 cards. Remove one first.'); return; }
+  const stars = others.reduce((a, x) => a + (x.stars || 0), 0) + (it.stars || 0), c = others.filter(x => x.j === it.j).length + 1;
+  if (stars > C.star){ toast('That would make ' + stars + ' stars, over the cap of ' + C.star + '.'); return; }
+  if (it.j > 0 && c > C.cap[it.j]){ toast('At most ' + C.cap[it.j] + ' ' + RARITY[it.j][0] + (C.cap[it.j] === 1 ? ' card' : ' cards') + ' in a lineup.'); return; }
+  MC.pick = others.map(x => x.k).concat(k); mcSave(); mcRender();
+}
+/* the bigger chart: rank or score over 14 days, 30 days or all saved history, tournaments shaded, every tournament below */
+function mcDlgDraw(){
+  const D = MC.dlg; if (!D) return;
+  const tEnd = SNAPS.length ? Date.parse(SNAPS[SNAPS.length - 1].asOf) : Date.now(), t0 = D.w === 'all' ? 0 : tEnd - (+D.w) * 864e5, a = [];
+  for (const s of SNAPS){ const t = Date.parse(s.asOf); if (t < t0) continue; const r = s.rows.find(q => q[0] === D.id); if (r && r[2] != null) a.push({t, rk: r[2], sc: r[5]}); }
+  const box = $('mcBig'), W = 920, H = 360, l = 52, rgt = 16, top = 16, bot = 34, rank = D.m === 'rank';
+  if (a.length < 2){ box.innerHTML = '<p class="mc-none">Not enough updates on Motion\'s board in this window.</p>'; return; }
+  const vals = a.map(p => rank ? p.rk : p.sc).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max(1, (hi - lo) * .08);
+  const xa = a[0].t, xb = a[a.length - 1].t, X = t => l + (t - xa) / Math.max(1, xb - xa) * (W - l - rgt);
+  const Y = v => rank ? top + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * (H - top - bot) : top + ((hi + pad) - v) / ((hi + pad) - (lo - pad)) * (H - top - bot);
+  let g = '';
+  for (let i = 0; i <= 4; i++){ const v = (lo - pad) + ((hi + pad) - (lo - pad)) * i / 4, y = rank ? Y(v) : Y(hi + pad - ((hi + pad) - (lo - pad)) * i / 4), lab = rank ? '#' + Math.max(1, Math.round(v)) : nf(hi + pad - ((hi + pad) - (lo - pad)) * i / 4); g += '<line x1="' + l + '" x2="' + (W - rgt) + '" y1="' + y + '" y2="' + y + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#6c7a9e" font-size="12">' + lab + '</text>'; }
+  for (const q of MC.tours || []){ const s0 = Math.max(xa, Date.parse(q.t.startsAt)), s1 = Math.min(xb, Date.parse(q.t.endsAt)); if (s1 > s0) g += '<rect x="' + X(s0) + '" y="' + top + '" width="' + (X(s1) - X(s0)) + '" height="' + (H - top - bot) + '" fill="rgba(255,56,119,.1)"/><text x="' + (X(s0) + 6) + '" y="' + (top + 16) + '" fill="#ff3877" font-size="12" font-weight="700">' + esc(q.name) + '</text>'; }
+  const days = Math.max(1, Math.round((xb - xa) / 864e5)), step = Math.max(1, Math.ceil(days / 8));
+  for (let d = 0; d <= days; d += step){ const t = xa + d * 864e5; g += '<text x="' + X(t) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#9ba8c5" font-size="12">' + esc(dayf(t)) + '</text>'; }
+  const line = a.filter(p => (rank ? p.rk : p.sc) != null).map(p => X(p.t).toFixed(1) + ',' + Y(rank ? p.rk : p.sc).toFixed(1)).join(' ');
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(D.name) + ', ' + (rank ? 'Motion rank' : 'Motion Score') + ' over time">' + g + '<polyline points="' + line + '" fill="none" stroke="#00d8f4" stroke-width="2.4" stroke-linejoin="round"/><circle id="mcDot" r="5" fill="#eef1fa" stroke="#00d8f4" stroke-width="2" cx="-20" cy="-20"/><rect x="' + l + '" y="0" width="' + (W - l - rgt) + '" height="' + H + '" fill="transparent" id="mcHit"/></svg><div class="mc-tip" id="mcTip"></div>';
+  const svg = box.querySelector('svg'), tip = $('mcTip'), dot = $('mcDot');
+  svg.onmousemove = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W; let p = a[0]; for (const q of a) if (Math.abs(X(q.t) - x) < Math.abs(X(p.t) - x)) p = q;
+    const v = rank ? p.rk : p.sc; if (v == null) return; dot.setAttribute('cx', X(p.t)); dot.setAttribute('cy', Y(v));
+    tip.style.display = 'block'; tip.innerHTML = esc(dayf(p.t) + ', ' + hhmm(p.t)) + ' · <b>#' + p.rk + '</b>' + (p.sc != null ? ' · score ' + nf(p.sc) : '');
+    const px = X(p.t) / W * r.width, py = Y(v) / H * r.height; tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, px - tip.offsetWidth / 2)) + 'px'; tip.style.top = Math.max(0, py - 40) + 'px'; };
+  svg.onmouseleave = () => { tip.style.display = 'none'; dot.setAttribute('cx', -20); };
+  document.querySelectorAll('#mcDlgW button').forEach(b => b.classList.toggle('on', b.dataset.w === D.w));
+  document.querySelectorAll('#mcDlgM button').forEach(b => b.classList.toggle('on', b.dataset.m === D.m));
+}
+async function mcOpenDlg(id){
+  const it = mcItems().find(x => x.id === id), name = it ? it.name : (DATA.names[id] || 'Creator');
+  MC.dlg = {id, name, w: (MC.dlg && MC.dlg.w) || '14', m: (MC.dlg && MC.dlg.m) || 'rank'};
+  $('mcDlgH').textContent = name;
+  const s = it && it.st; $('mcDlgS').textContent = s && !s.off ? 'Form #' + s.form.toFixed(1) + ' · swing ' + s.swing + ' · ' + s.spikes + ' spikes in 14 days · ' + MC_INFO[s.tag][0] : '';
+  const T = MC.tours || [];
+  $('mcDlgT').innerHTML = '<tr><th>Tournament</th><th>Lock rank</th><th>First update</th><th>Final or latest</th><th>Points</th><th>Stars</th><th>Pts per star</th></tr>' + T.map(q => { const c = q.last.get(id), l = q.lock.get(id), f = q.first.get(id); return '<tr><td' + (q.live ? ' class="lv"' : '') + '>' + esc(q.name) + (q.live ? ' (live)' : q.upcoming ? ' (next)' : '') + '</td><td>' + (l ? '#' + l.rk : '–') + '</td><td>' + (f ? ordn(f.p) : '–') + '</td><td>' + (c ? ordn(c.p) + ' of ' + q.N : '–') + '</td><td>' + (c ? nf(c.v) : '–') + '</td><td>' + (l && l.st ? '★' + l.st : '–') + '</td><td>' + (c && l && l.st ? nf(c.v / l.st) : '–') + '</td></tr>'; }).join('');
+  const d = $('mcDlg'); if (!d.open) d.showModal();
+  if (MC.dlg.w === 'all') await loadAll();
+  mcDlgDraw();
+}
+$('mcD').addEventListener('toggle', () => { try { localStorage.setItem('mr-mcopen', $('mcD').open ? '1' : '0'); } catch(e) {} if ($('mcD').open) mcRender(); });
+try { if (localStorage.getItem('mr-mcopen') === '1') $('mcD').open = true; } catch(e) {}
+$('mcBody').addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-flip],[data-rm],[data-exp],#mcFill,#mcClr'); if (!t) return;
+  if (t.dataset.add) mcToggle(t.dataset.add);
+  else if (t.dataset.rm){ MC.pick = MC.pick.filter(k => k !== t.dataset.rm); mcSave(); mcRender(); }
+  else if (t.dataset.flip){ const c = t.closest('.mc-c'); c.classList.toggle('flip'); if (c.classList.contains('flip')) MC.flip.add(t.dataset.flip); else MC.flip.delete(t.dataset.flip); }
+  else if (t.dataset.exp) mcOpenDlg(t.dataset.exp);
+  else if (t.id === 'mcFill'){ const items = mcItems(), best = mcBest(items, mcCaps()); if (!best.length){ toast('No lineup fits the rules with your cards.'); return; } MC.pick = best; mcSave(); mcRender(); }
+  else if (t.id === 'mcClr'){ MC.pick = []; mcSave(); mcRender(); }
+});
+$('mcBody').addEventListener('dblclick', e => { if (e.target.closest('button, select, a, .mc-sp')) return; const c = e.target.closest('.mc-c'); if (!c) return; e.preventDefault(); c.classList.toggle('flip'); if (c.classList.contains('flip')) MC.flip.add(c.dataset.k); else MC.flip.delete(c.dataset.k); try { getSelection().removeAllRanges(); } catch(x) {} });
+$('mcBody').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const sp = e.target.closest('.mc-sp'); if (sp){ e.preventDefault(); mcOpenDlg(sp.dataset.exp); return; }
+  if (!e.target.classList.contains('mc-c')) return; e.preventDefault(); const c = e.target; c.classList.toggle('flip'); if (c.classList.contains('flip')) MC.flip.add(c.dataset.k); else MC.flip.delete(c.dataset.k); });
+$('mcBody').addEventListener('change', e => { if (e.target.id === 'mcSort'){ MC.sort = e.target.value; mcRender(); } });
+$('mcDlgX').onclick = () => $('mcDlg').close();
+$('mcDlg').addEventListener('click', e => { if (e.target === $('mcDlg')) $('mcDlg').close(); });
+document.querySelectorAll('#mcDlgW button').forEach(b => b.onclick = async () => { MC.dlg.w = b.dataset.w; if (b.dataset.w === 'all') await loadAll(); mcDlgDraw(); });
+document.querySelectorAll('#mcDlgM button').forEach(b => b.onclick = () => { MC.dlg.m = b.dataset.m; mcDlgDraw(); });
 </script>
 </body>
 </html>
