@@ -5888,7 +5888,7 @@ function igRace(g, tm){
   fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(uHM(Math.round(tNow / 6e5) * 6e5) + ' UTC', CW - PAD, 352);
   // the leader and the biggest jump: each on its own card, the name shrinks to fit and the move number gets its own line
   const nm = k => S.kind === 'L' ? anShort(k) : S.names(k), cx = CW - PAD - 372, cwid = 372, tx = CW - PAD - 22, tw = cwid - 44;
-  const card = (y, h, col) => { rr(g, cx, y, cwid, h, 16); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.strokeStyle = col; g.globalAlpha = .55; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; rr(g, cx, y, 6, h, 3); g.fillStyle = col; g.fill(); };
+  const card = (y, h, col) => { const gr = g.createLinearGradient(cx, 0, cx + cwid, 0); gr.addColorStop(0, col + '24'); gr.addColorStop(1, 'rgba(255,255,255,.04)'); rr(g, cx, y, cwid, h, 16); g.fillStyle = gr; g.fill(); g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; };
   const big = (txt, y, w0, s0, min, col) => { let s = s0; for (; s > min; s -= 2){ fnt(g, w0, s, null, 'semi-expanded'); if (g.measureText(txt).width <= tw) break; } fnt(g, w0, s, null, 'semi-expanded'); g.fillStyle = col; g.fillText(fit(g, txt, tw), tx, y); };
   const lead = [...B.r].find(([, rk]) => rk === 1);
   if (lead){
