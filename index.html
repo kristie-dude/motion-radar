@@ -5687,6 +5687,20 @@ function tvAdd(k){ const S = tvState(); if (!S) return; const sel = tvSel(S); if
 function tvCloseSug(){ $('tvSug').style.display = 'none'; $('tvQ').setAttribute('aria-expanded', 'false'); }
 function tourChart(){
   const el = $('tvBump'), S = tvState(); if (!S || !el) return;
+  /* before Motion's first tournament update there are no points or places yet: say when it starts instead of an empty picker */
+  const waiting = !S.fr.length, sec = el.closest('[data-sec="chart"]');
+  if (sec) sec.querySelectorAll('.tv-qp, #tvChips, .head .tools').forEach(x => { x.style.display = waiting ? 'none' : ''; });
+  if (waiting){
+    const now = Date.now(), T0 = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel), st = T0 ? Date.parse(T0.startsAt) : NaN;
+    const prev = (TOUR.list || []).filter(x => T0 && Date.parse(x.startsAt) < st).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))[0];
+    $('tvChSub').textContent = 'No tournament updates yet';
+    $('tvRng').hidden = true; if ($('tvSide')) $('tvSide').hidden = true; $('tvQpm').hidden = true;
+    el.innerHTML = '<div class="blank"><div><p style="margin:0;color:var(--text);font-size:16px;font-weight:650">' + esc(T0 ? tourName(T0) : 'This tournament') + (T0 && now < st ? ' starts ' + dayf(st) + ', ' + hhmm(st) + ' your time' : ' has no updates yet') + '</p>' +
+      '<span class="sub">Creators and lineups appear here after Motion\'s first tournament update. Until then there are no tournament points or places to draw.</span>' +
+      (prev ? '<div style="margin-top:14px"><button class="btn sm" type="button" id="tvPrevT">Show ' + esc(tourName(prev)) + '</button></div>' : '') + '</div></div>';
+    if (prev) $('tvPrevT').onclick = () => { $('tvPick').value = prev.tournamentId; $('tvPick').onchange({target: $('tvPick')}); };
+    return;
+  }
   document.querySelectorAll('#tvChK button').forEach(b => b.classList.toggle('on', b.dataset.k === TOUR.ck));
   document.querySelectorAll('#tvChM button').forEach(b => b.classList.toggle('on', b.dataset.m === TOUR.cm));
   $('tvQ').placeholder = S.lin ? 'Add a lineup: wallet, #place or creator' : 'Add a creator';
