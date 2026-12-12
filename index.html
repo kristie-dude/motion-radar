@@ -5886,11 +5886,25 @@ function igRace(g, tm){
   g.textAlign = 'right'; g.textBaseline = 'alphabetic';
   fnt(g, 400, 54, '"Permanent Marker", Archivo'); g.fillStyle = PINK; g.fillText(uDay(tNow), CW - PAD, 300);
   fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(uHM(Math.round(tNow / 6e5) * 6e5) + ' UTC', CW - PAD, 352);
+  // the leader and the biggest jump: each on its own card, the name shrinks to fit and the move number gets its own line
+  const nm = k => S.kind === 'L' ? anShort(k) : S.names(k), cx = CW - PAD - 372, cwid = 372, tx = CW - PAD - 22, tw = cwid - 44;
+  const card = (y, h, col) => { rr(g, cx, y, cwid, h, 16); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.strokeStyle = col; g.globalAlpha = .55; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; rr(g, cx, y, 6, h, 3); g.fillStyle = col; g.fill(); };
+  const big = (txt, y, w0, s0, min, col) => { let s = s0; for (; s > min; s -= 2){ fnt(g, w0, s, null, 'semi-expanded'); if (g.measureText(txt).width <= tw) break; } fnt(g, w0, s, null, 'semi-expanded'); g.fillStyle = col; g.fillText(fit(g, txt, tw), tx, y); };
   const lead = [...B.r].find(([, rk]) => rk === 1);
-  if (lead){ fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Leading', CW - PAD, 420); fnt(g, 800, 26); g.fillStyle = TXT; g.fillText(fit(g, S.kind === 'L' ? anShort(lead[0]) : S.names(lead[0]), 300), CW - PAD, 454); }
+  if (lead){
+    card(392, 156, PINK);
+    fnt(g, 700, 20); g.fillStyle = PINK; g.fillText('Leading', tx, 428);
+    big(nm(lead[0]), 482, 850, 42, 26, TXT);
+    fnt(g, 700, 24); g.fillStyle = FOG; g.fillText(nf(B.m.get(lead[0]) || 0) + ' pts', tx, 526);
+  }
   if (i < n - 1){
     let best = null; B.r.forEach((rk, k) => { const d = (A.r.get(k) || 999) - rk; if (A.r.has(k) && d > 0 && (!best || d > best.d)) best = {k, d}; });
-    if (best){ fnt(g, 600, 18); g.fillStyle = FOG; g.fillText('Biggest jump', CW - PAD, 512); fnt(g, 800, 26); g.fillStyle = '#3fd68f'; g.fillText(fit(g, (S.kind === 'L' ? anShort(best.k) : S.names(best.k)) + ' ▲' + best.d, 300), CW - PAD, 546); }
+    if (best){
+      card(572, 176, UP);
+      fnt(g, 700, 20); g.fillStyle = UP; g.fillText('Biggest jump', tx, 608);
+      big(nm(best.k), 660, 850, 38, 24, TXT);
+      fnt(g, 900, 46, null, 'semi-expanded'); g.fillStyle = UP; g.fillText('▲ ' + best.d + (best.d === 1 ? ' place' : ' places'), tx, 724);
+    }
   }
   g.textAlign = 'left'; igFoot(g, S.src === 'official' ? 'Unofficial. Scores from Motion\'s tournament standings, saved by Motion Radar at every update.' : undefined);
 }
