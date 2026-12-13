@@ -1303,12 +1303,14 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-link{background:none;border:0;color:var(--cyan);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:0 0 0 8px}
 .mc-link:hover{text-decoration:underline}
 .mc-nomatch{grid-column:1/-1;color:var(--fog);padding:26px 6px;text-align:center}
-.mc-rk{display:inline-flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-left:auto;padding:7px 12px;border-radius:12px;background:rgba(0,216,244,.07);border:1px solid rgba(0,216,244,.28);font-size:13px;color:var(--fog)}
-.mc-rk .l{display:inline-flex;align-items:center;gap:2px}
-.mc-rk b{font-size:19px;font-weight:850;font-stretch:110%;color:var(--cyan)}
+.mc-rk{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:16px;row-gap:2px;margin-left:auto;padding:6px 14px 7px;border-radius:12px;background:rgba(0,216,244,.07);border:1px solid rgba(0,216,244,.28);font-size:13px;color:var(--fog);white-space:nowrap}
+.mc-rk .l{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600}
+.mc-rk .mc-link{justify-self:end;padding:0;font-size:12.5px}
+.mc-rk .v{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+.mc-rk b{font-size:20px;font-weight:850;font-stretch:110%;color:var(--cyan);line-height:1.1}
 .mc-rk .tz{color:#3fd68f;font-weight:750}
 .mc-rk .tz.no{color:var(--fog);font-weight:650}
-.mc-rk .mc-link{padding-left:2px}
+.mc-rk .msg{grid-column:1/-1;font-size:12.5px}
 .mc-rkt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:14px}
 .mc-rkt th{position:sticky;top:-20px;z-index:1;background:var(--panel);color:var(--dim);font-weight:600;font-size:12px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 .mc-rkt td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
@@ -6562,12 +6564,13 @@ function mcMine(){
   return {legal, picks: use.map(it => ({id: it.id, j: it.j, name: it.name, v: it.pts})).sort((a, b) => b.v - a.v), v: use.reduce((a, it) => a + it.pts, 0), st: use.reduce((a, it) => a + (it.stars || 0), 0)};
 }
 function mcRankLine(pk, pts, legal){
-  if (pk.length < SIM_PICKS) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Fill 5 slots to see where this lineup ranks <button class="mc-link" type="button" id="mcRkOpen">See the ranking</button></span>';
-  if (!legal) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Over the limits: fix the lineup to rank it</span>';
-  const R = mcRank(pts); if (!R) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Reading every wallet\'s cards…</span>';
-  return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span><b>#' + R.pos + '</b> of ' + nf(R.n) +
-    (R.t ? ' <span class="tz">' + tierName(R.t) + ' · ' + R.t[2] + ' USDnr</span>' : R.T ? ' <span class="tz no">no prize</span>' : '') +
-    (R.need != null && R.nt ? ' <span>+' + nf(R.need) + ' for ' + tierName(R.nt) + '</span>' : '') + ' <button class="mc-link" type="button" id="mcRkOpen">See the ranking</button></span>';
+  const head = '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span><button class="mc-link" type="button" id="mcRkOpen">See the ranking</button>';
+  if (pk.length < SIM_PICKS) return head + '<span class="msg">Fill 5 slots to rank this lineup</span></span>';
+  if (!legal) return head + '<span class="msg">Over the limits: fix the lineup to rank it</span></span>';
+  const R = mcRank(pts); if (!R) return head + '<span class="msg">Reading every wallet\'s cards…</span></span>';
+  return head + '<span class="v"><span><b>#' + R.pos + '</b> of ' + nf(R.n) + '</span>' +
+    (R.t ? '<span class="tz">' + tierName(R.t) + ' · ' + R.t[2] + ' USDnr</span>' : R.T ? '<span class="tz no">no prize</span>' : '') +
+    (R.need != null && R.nt ? '<span>+' + nf(R.need) + ' for ' + tierName(R.nt) + '</span>' : '') + '</span></span>';
 }
 function mcRkOpen(){
   const d = $('mcRkDlg'), me = mcMine(), F = mcField(), t = mcTarget();
