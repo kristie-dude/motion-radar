@@ -1273,24 +1273,35 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-pl b{color:var(--text);font-size:13px}
 .mc-pl .no b{color:var(--dim)}
 .mc-none{color:var(--fog);padding:18px 4px}
-.mc-flt{margin:22px 0 12px;display:grid;gap:10px}
-.mc-fr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.mc-fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.mc-fg>.lbl{color:var(--fog);font-size:12.5px;font-weight:650;margin-right:2px;display:inline-flex;align-items:center;gap:2px}
-.mc-ch{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fog);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap}
-.mc-ch:hover{border-color:#2c3b7a;color:var(--text)}
-.mc-ch[aria-pressed=true]{background:rgba(0,216,244,.13);border-color:rgba(0,216,244,.65);color:var(--text)}
-.mc-ch .n{color:var(--dim);font-weight:600}
-.mc-ch[aria-pressed=true] .n{color:var(--cyan)}
-.mc-ch .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-.mc-ch:disabled{opacity:.38;cursor:default}
-.mc-ch:disabled:hover{border-color:var(--line);color:var(--fog)}
-.mc-fr .sel{height:30px;padding:0 30px 0 11px;font-size:12.5px;min-width:0;width:auto}
-.mc-cnt{color:var(--fog);font-size:13px;white-space:nowrap}
+.mc-flt{margin:22px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.mc-dd{position:relative}
+.mc-ddb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
+.mc-ddb:hover{border-color:#2c3b7a}
+.mc-ddb .v{color:var(--fog);font-weight:600}
+.mc-ddb.act{border-color:rgba(0,216,244,.65);background:rgba(0,216,244,.12)}
+.mc-ddb.act .v{color:var(--cyan)}
+.mc-ddb svg{color:var(--fog);transition:transform .15s}
+.mc-dd.open .mc-ddb svg{transform:rotate(180deg)}
+.mc-ddb:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mc-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:300px;max-width:calc(100vw - 24px);background:#0e1536;border:1px solid #26326a;border-radius:14px;padding:6px;box-shadow:0 22px 50px -18px rgba(0,0,0,.85)}
+.mc-dd:not(.open) .mc-menu{display:none}
+.mc-mi{display:grid;grid-template-columns:18px 1fr auto;align-items:center;column-gap:10px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:var(--text);font:inherit;font-size:13.5px;font-weight:650;text-align:left;cursor:pointer}
+.mc-mi:hover,.mc-mi:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.mc-mi .bx{width:18px;height:18px;border-radius:5px;border:1.5px solid #3a4782;display:grid;place-items:center;color:transparent}
+.mc-mi.rd .bx{border-radius:50%}
+.mc-mi[aria-checked=true] .bx{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
+.mc-mi .t{display:flex;align-items:center;gap:7px;min-width:0}
+.mc-mi .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.mc-mi .n{color:var(--fog);font-weight:600;font-size:12.5px}
+.mc-mi small{grid-column:2/4;color:var(--dim);font-size:11.5px;font-weight:550;margin-top:1px}
+.mc-mi:disabled{opacity:.4;cursor:default}
+.mc-mi:disabled:hover{background:none}
+.mc-mh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 4px;color:var(--fog);font-size:12px;font-weight:650}
+.mc-mf{border-top:1px solid rgba(255,255,255,.07);margin-top:4px;padding:8px 10px 4px;color:var(--dim);font-size:11.5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mc-cnt{color:var(--fog);font-size:13px;white-space:nowrap;margin-left:4px}
 .mc-cnt b{color:var(--text)}
 .mc-link{background:none;border:0;color:var(--cyan);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:0 0 0 8px}
 .mc-link:hover{text-decoration:underline}
-.mc-hint{color:var(--dim);font-size:12px}
 .mc-nomatch{grid-column:1/-1;color:var(--fog);padding:26px 6px;text-align:center}
 .mc-dlg{margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);padding:0;width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 .mc-dlg::backdrop{background:rgba(3,5,12,.78);backdrop-filter:blur(5px)}
@@ -1303,7 +1314,8 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-tip{position:absolute;pointer-events:none;background:rgba(5,8,18,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;white-space:nowrap;display:none}
 .mc-dlg .mc-tt{font-size:13.5px;margin-top:16px}
 @media(max-width:860px){.mc-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-slots .mc-slot:last-child{grid-column:1/-1}}
-@media(max-width:640px){.mc-fr{flex-direction:column;align-items:stretch;gap:8px}.mc-fg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}.mc-fg::-webkit-scrollbar{display:none}.mc-key{margin-left:0}}
+@media(max-width:640px){.mc-key{margin-left:0}.mc-cnt{flex-basis:100%;margin-left:2px}}
+@media(hover:hover){.mc-k .info,.mc-hero .info,.mc-t .info,.mc-sec .info{opacity:0;transition:opacity .15s}.mc-c:hover .info,.mc-c:focus-within .info,.mc-c .info[aria-expanded=true]{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mc-in{transition:none}}
 </style>
 </head>
@@ -1402,7 +1414,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
   <article class="panel" id="mcP">
     <details id="mcD"><summary class="mc-sum"><h2>My creators</h2><p class="sub" id="mcSub"></p><span class="mc-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
     <div id="mcBody"></div>
-    <details class="how"><summary>How this works</summary><p class="note">One card for each of your cards, in its rarity's colour. <b>Double-click</b> a card, press Enter, or use ↻ to turn it over. The front shows <b>Form</b>, <b>Value</b>, <b>X right now</b> and <b>Platforms</b>, the latest tournament and <b>Points now</b>; the back shows the last 14 days of Motion rank (select it for a bigger chart), <b>Swing</b>, <b>Spikes</b>, <b>Trend</b>, every tournament and the 3-day reach per platform. Every number has an (i) that explains it, and its colour shows how it compares with other creators: green better, red worse. Form, value, swing, spikes and trend come from Motion's 4-hour updates saved on this site; X and platforms from Motion's own creator stats; tournaments from every tournament saved here. The labels describe how a creator has behaved, not what they will do next. Build a lineup by dragging cards onto it or with <b>Add to lineup</b> (drag a slot back to the cards to take it out, or onto another slot to swap), or let <b>Fill best lineup</b> pick the highest Points now within the tournament's rules; it's a plan only, so enter it on Motion.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">One card for each of your cards, in its rarity's colour. <b>Double-click</b> a card, press Enter, or use ↻ to turn it over. The front shows <b>Form</b>, <b>Value</b>, <b>X right now</b> and <b>Platforms</b>, the latest tournament and <b>Points now</b>; the back shows the last 14 days of Motion rank (select it for a bigger chart), <b>Swing</b>, <b>Spikes</b>, <b>Trend</b>, every tournament and the 3-day reach per platform. Every number has an (i) that explains it (on a computer it shows when you point at the card), and its colour shows how it compares with other creators: green better, red worse. The menus above the cards filter them by label, rarity, indicators and stars, and sort them. Form, value, swing, spikes and trend come from Motion's 4-hour updates saved on this site; X and platforms from Motion's own creator stats; tournaments from every tournament saved here. The labels describe how a creator has behaved, not what they will do next. Build a lineup by dragging cards onto it or with <b>Add to lineup</b> (drag a slot back to the cards to take it out, or onto another slot to swap), or let <b>Fill best lineup</b> pick the highest Points now within the tournament's rules; it's a plan only, so enter it on Motion.</p></details>
     </details>
     <dialog class="mc-dlg" id="mcDlg" aria-labelledby="mcDlgH"><div class="in"><div class="hd"><div><h3 id="mcDlgH"></h3><p class="sub" id="mcDlgS" style="margin:2px 0 0"></p></div><div class="seg sm" id="mcDlgM" aria-label="Rank or score"><button data-m="rank" class="on">Rank</button><button data-m="score">Score</button></div><div class="seg sm" id="mcDlgW" aria-label="Time window" style="margin-left:0"><button data-w="14" class="on">14 days</button><button data-w="30">30 days</button><button data-w="all">All</button></div><button class="btn sm" id="mcDlgX" type="button">Close</button></div>
     <div class="mc-big" id="mcBig"></div><div class="scroll"><table class="mc-tt" id="mcDlgT"></table></div></div></dialog>
@@ -6205,6 +6217,7 @@ const MC_INFO = {
   mixed: ['No clear pattern', 'None of the other labels fits: not steady enough to be Steady, not spiky enough to be a Cooker, and no big move in 7 days.'],
   off: ['Off the board', 'Not on Motion\'s board right now, so there is no form, value or trend to show.']
 };
+MC_INFO.labels = ['Labels', 'Each card gets one label from Motion\'s updates over the last 14 days. It describes how a creator has behaved, not what they will do next.\n' + ['steady', 'cooker', 'sleeper', 'rising', 'fading', 'mixed', 'off'].map(k => '<b style="display:inline;font-size:inherit">' + MC_INFO[k][0] + '</b>: ' + MC_INFO[k][1]).join('\n')];
 const mcI = k => ibtn(MC_INFO[k][0], MC_INFO[k][1]);
 const mcAvg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
 const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th');
@@ -6375,7 +6388,7 @@ async function mcRender(){
   const P = $('mcP'), B = $('mcBody'); if (!P || !B || !DATA) return;
   const items = mcItems();
   const nCards = items.reduce((a, it) => a + it.n, 0);
-  $('mcSub').textContent = items.length ? nf(nCards) + (nCards === 1 ? ' card' : ' cards') + (nCards > items.length ? ' (' + nf(items.length) + ' different creator and rarity pairs)' : '') + ' · form, value, volatility and every tournament per card' : 'Add your wallet above to see one card for each of your Motion cards.';
+  $('mcSub').textContent = items.length ? nf(nCards) + (nCards === 1 ? ' card' : ' cards') + (nCards > items.length ? ' · ' + nf(items.length) + ' different creator and rarity pairs' : '') : 'Add your wallet above to see one card for each of your Motion cards.';
   if (!$('mcD').open) return;
   if (!items.length){ B.innerHTML = '<p class="mc-none">No cards yet. Paste your wallet address in Your best lineup above, and each of your cards shows here.</p>'; return; }
   const T = await mcTours().catch(() => []);
@@ -6400,24 +6413,32 @@ async function mcRender(){
     return nv(A.form, 999) - nv(Bs.form, 999) || b.j - a.j;
   });
   const F = MC.flt, TAGC = {steady: '#3fd68f', cooker: '#ffc23d', sleeper: '#c084ff', rising: '#00d8f4', fading: '#ff7849', mixed: '#9ba8c5', off: '#6c7a9e'};
-  const chip = (attr, val, on, lab, n, dot) => '<button class="mc-ch" type="button" ' + attr + '="' + val + '" aria-pressed="' + on + '"' + (!n && !on ? ' disabled' : '') + '>' + (dot ? '<span class="dot" style="--c:' + dot + '"></span>' : '') + lab + ' <span class="n">' + n + '</span></button>';
+  const TAGS = {steady: 'Top 10 form, within 12 places', cooker: 'Spiky, has peaked top 15, on X now', sleeper: 'Spiky, but no X posts in 3 days', rising: 'Up 10 or more places in 7 days', fading: 'Down 10 or more places in 7 days', mixed: 'None of the other labels fits', off: 'Not on Motion\'s board now'};
+  const QS = {form: 'Average Motion rank 10 or better, 7 days', value: 'Among the 20 with most score per star', x: 'X impressions in the last 3 days', plat: 'Reach on X, IG, TikTok and YouTube', spikes: '3 or more 50-point jumps in 14 days', swing: 'Stayed within 12 places in 14 days'};
+  const tick = '<span class="bx"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  const mi = (attr, val, on, lab, n, sub, dot, radio) => '<button class="mc-mi' + (radio ? ' rd' : '') + '" type="button" role="' + (radio ? 'menuitemradio' : 'menuitemcheckbox') + '" ' + attr + '="' + val + '" aria-checked="' + on + '"' + (n === 0 && !on ? ' disabled' : '') + '>' + tick +
+    '<span class="t">' + (dot ? '<span class="dot" style="--c:' + dot + '"></span>' : '') + lab + '</span>' + (n == null ? '<span></span>' : '<span class="n">' + n + '</span>') + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+  const sel = (arr, name) => !arr.length ? '' : arr.length === 1 ? name(arr[0]) : arr.length + ' picked';
+  const dd = (k, lab, val, menu) => '<div class="mc-dd' + (MC.dd === k ? ' open' : '') + '" data-ddw="' + k + '"><button class="mc-ddb' + (val && k !== 'sort' ? ' act' : '') + '" type="button" data-dd="' + k + '" aria-haspopup="menu" aria-expanded="' + (MC.dd === k) + '">' + lab + (val ? ' <span class="v">' + val + '</span>' : '') +
+    '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mc-menu" role="menu" aria-label="' + lab + '">' + menu + '</div></div>';
   const tags = ['steady', 'cooker', 'sleeper', 'rising', 'fading', 'mixed', 'off'].filter(t => items.some(it => (it.st.tag || 'off') === t) || F.tag.includes(t));
-  const stSet = [...new Set(items.map(it => it.stars).filter(Boolean))].sort((a, b) => a - b);
+  const stSet = [...new Set(items.map(it => it.stars).filter(Boolean))].sort((a, b) => a - b); if (F.st && !stSet.includes(F.st)) stSet.push(F.st);
+  const sortL = (sorts.find(x => x[0] === MC.sort) || sorts[0])[1];
   const flt = '<div class="mc-flt">' +
-    '<div class="mc-fr"><div class="mc-fg"><span class="lbl">Label</span>' + tags.map(t => chip('data-ft', t, F.tag.includes(t), MC_INFO[t][0], items.filter(it => (it.st.tag || 'off') === t).length, TAGC[t])).join('') + '</div>' +
-      '<div class="mc-fg"><span class="lbl">Rarity</span>' + RARITY.map((r, j) => chip('data-fr', j, F.rar.includes(j), r[0], items.filter(it => it.j === j).length, RCOL[j])).join('') + '</div></div>' +
-    '<div class="mc-fr"><div class="mc-fg"><span class="lbl">Indicators' + mcI('flt') + '</span>' + Object.keys(MC_Q).map(q => chip('data-fq', q, F.q.includes(q), MC_Q[q][0], items.filter(it => MC_Q[q][1](it.st)).length)).join('') + '</div>' +
-      '<div class="mc-fg"><span class="lbl">Stars</span><select class="btn sm sel" id="mcSt" aria-label="Most stars">' + '<option value="0">Any</option>' + stSet.map(v => '<option value="' + v + '"' + (F.st === v ? ' selected' : '') + '>★' + v + ' or less</option>').join('') + (F.st && !stSet.includes(F.st) ? '<option value="' + F.st + '" selected>★' + F.st + ' or less</option>' : '') + '</select></div></div>' +
-    '<div class="mc-fr"><div class="mc-fg"><span class="lbl">Sort</span><select class="btn sm sel" id="mcSort" aria-label="Sort cards">' + sorts.map(([v, l]) => '<option value="' + v + '"' + (MC.sort === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
-      '<span class="mc-cnt">Showing <b>' + sorted.length + '</b> of ' + items.length + (mcFltOn() ? '<button class="mc-link" type="button" id="mcFx">Clear filters</button>' : '') + '</span>' +
-      '<span class="mc-hint">Double-click a card to turn it over</span>' +
-      '<span class="mc-key">better<i style="background:#3fd68f"></i><i style="background:#a8eac0"></i><i style="background:#eef1fa"></i><i style="background:#ffb26b"></i><i style="background:#ff6b6b"></i>worse' + mcI('colors') + '</span></div>' +
+    dd('tag', 'Label', sel(F.tag, t => MC_INFO[t][0]), '<div class="mc-mh">How each creator has behaved' + mcI('labels') + '</div>' + tags.map(t => mi('data-ft', t, F.tag.includes(t), MC_INFO[t][0], items.filter(it => (it.st.tag || 'off') === t).length, TAGS[t], TAGC[t])).join('')) +
+    dd('rar', 'Rarity', sel(F.rar, j => RARITY[j][0]), RARITY.map((r, j) => mi('data-fr', j, F.rar.includes(j), r[0] + ' <span class="n">' + r[1] + '×</span>', items.filter(it => it.j === j).length, '', RCOL[j])).join('')) +
+    dd('q', 'Indicators', sel(F.q, q => MC_Q[q][0]), '<div class="mc-mh">A card must match every one you tick' + mcI('flt') + '</div>' + Object.keys(MC_Q).map(q => mi('data-fq', q, F.q.includes(q), MC_Q[q][0], items.filter(it => MC_Q[q][1](it.st)).length, QS[q])).join('')) +
+    dd('st', 'Stars', F.st ? '★' + F.st + ' or less' : '', mi('data-fs', 0, !F.st, 'Any', null, '', '', true) + stSet.map(v => mi('data-fs', v, F.st === v, '★' + v + ' or less', items.filter(it => it.stars && it.stars <= v).length, '', '', true)).join('')) +
+    dd('sort', 'Sort', sortL, sorts.map(([v, l]) => mi('data-so', v, MC.sort === v, l, null, '', '', true)).join('')) +
+    '<span class="mc-cnt">Showing <b>' + sorted.length + '</b> of ' + items.length + (mcFltOn() ? '<button class="mc-link" type="button" id="mcFx">Clear filters</button>' : '') + '</span>' +
+    '<span class="mc-key">better<i style="background:#3fd68f"></i><i style="background:#a8eac0"></i><i style="background:#eef1fa"></i><i style="background:#ffb26b"></i><i style="background:#ff6b6b"></i>worse' + mcI('colors') + '</span>' +
   '</div>';
   B.innerHTML = '<div class="mc-tray"><div class="mc-th"><h3>Lineup for ' + esc(C.t ? tourName(C.t) : 'the next tournament') + mcI('lineup') + '</h3><div class="tools"><button class="btn sm" type="button" id="mcFill">Fill best lineup</button><button class="btn sm" type="button" id="mcClr"' + (pk.length ? '' : ' hidden') + '>Clear</button></div></div>' +
     '<div class="mc-slots">' + [0, 1, 2, 3, 4].map(slot).join('') + '</div>' +
     '<div class="mc-tot"><span class="pts">Points now <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) + '</div></div>' +
     flt +
     '<div class="mc-win" id="mcWin"><div class="mc-grid">' + (sorted.length ? sorted.map(it => mcCard(it, T, MC.pick.includes(it.k))).join('') : '<p class="mc-nomatch">No cards match these filters. <button class="mc-link" type="button" data-fx="1">Clear filters</button></p>') + '</div></div>';
+  mcDdFix();
 }
 function mcToggle(k){
   if (MC.pick.includes(k)){ MC.pick = MC.pick.filter(x => x !== k); mcSave(); mcRender(); return; }
@@ -6479,13 +6500,29 @@ async function mcOpenDlg(id){
 }
 $('mcD').addEventListener('toggle', () => { try { localStorage.setItem('mr-mcopen', $('mcD').open ? '1' : '0'); } catch(e) {} if ($('mcD').open) mcRender(); });
 try { if (localStorage.getItem('mr-mcopen') === '1') $('mcD').open = true; } catch(e) {}
+/* the filter menus: one open at a time, kept open while ticking, closed by a click outside or Escape */
+function mcDd(k){
+  MC.dd = k || null;
+  $('mcBody').querySelectorAll('.mc-dd').forEach(d => { const on = d.dataset.ddw === MC.dd; d.classList.toggle('open', on); d.querySelector('.mc-ddb').setAttribute('aria-expanded', on); });
+  mcDdFix();
+}
+function mcDdFix(){
+  const m = MC.dd && $('mcBody').querySelector('.mc-dd.open .mc-menu'); if (!m) return;
+  m.style.left = ''; const r = m.getBoundingClientRect(), over = r.right - (innerWidth - 12); if (over > 0) m.style.left = -over + 'px';
+}
+document.addEventListener('click', e => { if (MC.dd && !e.target.closest('.mc-dd')) mcDd(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && MC.dd){ const b = $('mcBody').querySelector('.mc-dd.open .mc-ddb'); mcDd(null); if (b) b.focus(); } });
 $('mcBody').addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-flip],[data-rm],[data-exp],[data-ft],[data-fr],[data-fq],[data-fx],#mcFx,#mcFill,#mcClr'); if (!t) return;
-  const tg = (a, v) => { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); mcFltSave(); mcRender(); };
-  if (t.dataset.ft){ tg(MC.flt.tag, t.dataset.ft); return; }
-  if (t.dataset.fr){ tg(MC.flt.rar, +t.dataset.fr); return; }
-  if (t.dataset.fq){ tg(MC.flt.q, t.dataset.fq); return; }
-  if (t.id === 'mcFx' || t.dataset.fx){ MC.flt = {tag: [], rar: [], q: [], st: 0}; mcFltSave(); mcRender(); return; }
+  const t = e.target.closest('[data-add],[data-flip],[data-rm],[data-exp],[data-dd],[data-ft],[data-fr],[data-fq],[data-fs],[data-so],[data-fx],#mcFx,#mcFill,#mcClr'); if (!t) return;
+  if (t.dataset.dd){ mcDd(MC.dd === t.dataset.dd ? null : t.dataset.dd); return; }
+  if (t.dataset.fs != null){ MC.flt.st = +t.dataset.fs || 0; MC.dd = null; mcFltSave(); mcRender(); return; }
+  if (t.dataset.so){ MC.sort = t.dataset.so; MC.dd = null; try { localStorage.setItem('mr-mcsort', MC.sort); } catch(x) {} mcRender(); return; }
+  const tg = (a, v) => { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); mcFltSave(); return mcRender(); };
+  const keep = (p, a) => p.then(() => { const q = $('mcBody').querySelector('[' + a + '="' + t.getAttribute(a) + '"]'); if (q) q.focus(); });
+  if (t.dataset.ft){ keep(tg(MC.flt.tag, t.dataset.ft), 'data-ft'); return; }
+  if (t.dataset.fr){ keep(tg(MC.flt.rar, +t.dataset.fr), 'data-fr'); return; }
+  if (t.dataset.fq){ keep(tg(MC.flt.q, t.dataset.fq), 'data-fq'); return; }
+  if (t.id === 'mcFx' || t.dataset.fx){ MC.flt = {tag: [], rar: [], q: [], st: 0}; MC.dd = null; mcFltSave(); mcRender(); return; }
   if (t.dataset.add) mcToggle(t.dataset.add);
   else if (t.dataset.rm){ MC.pick = MC.pick.filter(k => k !== t.dataset.rm); mcSave(); mcRender(); }
   else if (t.dataset.flip){ const c = t.closest('.mc-c'); c.classList.toggle('flip'); if (c.classList.contains('flip')) MC.flip.add(t.dataset.flip); else MC.flip.delete(t.dataset.flip); }
