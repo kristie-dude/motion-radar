@@ -1303,6 +1303,22 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-link{background:none;border:0;color:var(--cyan);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:0 0 0 8px}
 .mc-link:hover{text-decoration:underline}
 .mc-nomatch{grid-column:1/-1;color:var(--fog);padding:26px 6px;text-align:center}
+.mc-rk{display:inline-flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-left:auto;padding:7px 12px;border-radius:12px;background:rgba(0,216,244,.07);border:1px solid rgba(0,216,244,.28);font-size:13px;color:var(--fog)}
+.mc-rk .l{display:inline-flex;align-items:center;gap:2px}
+.mc-rk b{font-size:19px;font-weight:850;font-stretch:110%;color:var(--cyan)}
+.mc-rk .tz{color:#3fd68f;font-weight:750}
+.mc-rk .tz.no{color:var(--fog);font-weight:650}
+.mc-rk .mc-link{padding-left:2px}
+.mc-rkt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:14px}
+.mc-rkt th{position:sticky;top:0;background:var(--panel);color:var(--dim);font-weight:600;font-size:12px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mc-rkt td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+.mc-rkt .r{text-align:right}
+.mc-rkt tr.cut td{border-top:1.5px solid rgba(0,216,244,.35)}
+.mc-rkt tr.me td{background:rgba(0,216,244,.13);font-weight:750}
+.mc-rkt tr.me td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+.mc-rkt tr.gap td{color:var(--dim);text-align:center;padding:2px}
+.mc-rkt .pz small{color:var(--fog);font-weight:550;margin-left:4px}
+.mc-chip{display:inline-grid;place-items:center;min-width:27px;height:22px;padding:0 3px;border-radius:6px;border:1.5px solid var(--c);color:var(--text);font-size:10.5px;font-weight:800;margin-right:3px;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .mc-dlg{margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);padding:0;width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 .mc-dlg::backdrop{background:rgba(3,5,12,.78);backdrop-filter:blur(5px)}
 .mc-dlg .in{padding:20px 22px 22px;overflow:auto;max-height:calc(100vh - 26px)}
@@ -1418,6 +1434,9 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
     </details>
     <dialog class="mc-dlg" id="mcDlg" aria-labelledby="mcDlgH"><div class="in"><div class="hd"><div><h3 id="mcDlgH"></h3><p class="sub" id="mcDlgS" style="margin:2px 0 0"></p></div><div class="seg sm" id="mcDlgM" aria-label="Rank or score"><button data-m="rank" class="on">Rank</button><button data-m="score">Score</button></div><div class="seg sm" id="mcDlgW" aria-label="Time window" style="margin-left:0"><button data-w="14" class="on">14 days</button><button data-w="30">30 days</button><button data-w="all">All</button></div><button class="btn sm" id="mcDlgX" type="button">Close</button></div>
     <div class="mc-big" id="mcBig"></div><div class="scroll"><table class="mc-tt" id="mcDlgT"></table></div></div></dialog>
+    <dialog class="mc-dlg" id="mcRkDlg" aria-labelledby="mcRkH"><div class="in"><div class="hd"><div><h3 id="mcRkH"></h3><p class="sub" id="mcRkS" style="margin:2px 0 0"></p></div><button class="btn sm" id="mcRkX" type="button" style="margin-left:auto">Close</button></div>
+    <p class="note" style="margin:12px 0 0">Each wallet's best legal lineup from the cards it holds now plus its entered lineup, scored like Points now. A snapshot to compare lineups, not a forecast: tournament points start from 0, and most players won't enter their best.</p>
+    <table class="mc-rkt" id="mcRkT"></table></div></dialog>
   </article>
   <article class="panel" id="anMeP" hidden>
     <div class="head"><div><h2>Where your cards stand</h2></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
@@ -4114,9 +4133,10 @@ const LOCK_FIRST = Date.UTC(2026, 11, 7, 12), LOCK_GAP = 4 * 864e5 + 10 * 36e5;
 const lockOf = E => E && E.end ? E.end - LOCK_GAP : LOCK_FIRST;
 const isLocked = E => Date.now() >= lockOf(E);
 /* Motion's published Prize Table, by tournament end time (docs.motion.game, Help and rules, Prizes) */
-const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']]};
+const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']], [Date.UTC(2026, 11, 18, 22)]: [['2,499.53', '41,400'], ['1,249.76', '20,700'], ['749.86', '12,420']]};
 /* every paid tier: [first place, last place, USDnr each, BLEND each], from the same Prize Table */
-const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']]};
+const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']],
+  [Date.UTC(2026, 11, 18, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']]};
 try { ANW = localStorage.getItem('mr-anw') || ''; if (!isAddr(ANW)) ANW = ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -6217,6 +6237,7 @@ const MC_INFO = {
   mixed: ['No clear pattern', 'None of the other labels fits: not steady enough to be Steady, not spiky enough to be a Cooker, and no big move in 7 days.'],
   off: ['Off the board', 'Not on Motion\'s board right now, so there is no form, value or trend to show.']
 };
+MC_INFO.rank = ['If everyone plays their best', 'Where this lineup would place if every other wallet entered its best legal lineup for this tournament: 5 different creators within the star cap and the rarity limits, from the cards it holds now plus its entered lineup. Every lineup is scored like Points now: Motion Score now times the card\'s boost. The prize is from Motion\'s Prize Table for this tournament. A snapshot to compare lineups, not a forecast: tournament points start from 0, and most players won\'t enter their best.'];
 MC_INFO.labels = ['Labels', 'Each card gets one label from Motion\'s updates over the last 14 days. It describes how a creator has behaved, not what they will do next.\n' + ['steady', 'cooker', 'sleeper', 'rising', 'fading', 'mixed', 'off'].map(k => '<b style="display:inline;font-size:inherit">' + MC_INFO[k][0] + '</b>: ' + MC_INFO[k][1]).join('\n')];
 const mcI = k => ibtn(MC_INFO[k][0], MC_INFO[k][1]);
 const mcAvg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
@@ -6435,7 +6456,8 @@ async function mcRender(){
   '</div>';
   B.innerHTML = '<div class="mc-tray"><div class="mc-th"><h3>Lineup for ' + esc(C.t ? tourName(C.t) : 'the next tournament') + mcI('lineup') + '</h3><div class="tools"><button class="btn sm" type="button" id="mcFill">Fill best lineup</button><button class="btn sm" type="button" id="mcClr"' + (pk.length ? '' : ' hidden') + '>Clear</button></div></div>' +
     '<div class="mc-slots">' + [0, 1, 2, 3, 4].map(slot).join('') + '</div>' +
-    '<div class="mc-tot"><span class="pts">Points now <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) + '</div></div>' +
+    '<div class="mc-tot"><span class="pts">Points now <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) +
+      mcRankLine(pk, pts, stars <= C.star && cnt.every((c, j) => !j || c <= C.cap[j])) + '</div></div>' +
     flt +
     '<div class="mc-win" id="mcWin"><div class="mc-grid">' + (sorted.length ? sorted.map(it => mcCard(it, T, MC.pick.includes(it.k))).join('') : '<p class="mc-nomatch">No cards match these filters. <button class="mc-link" type="button" data-fx="1">Clear filters</button></p>') + '</div></div>';
   mcDdFix();
@@ -6500,6 +6522,72 @@ async function mcOpenDlg(id){
 }
 $('mcD').addEventListener('toggle', () => { try { localStorage.setItem('mr-mcopen', $('mcD').open ? '1' : '0'); } catch(e) {} if ($('mcD').open) mcRender(); });
 try { if (localStorage.getItem('mr-mcopen') === '1') $('mcD').open = true; } catch(e) {}
+/* rank if everyone plays their best: every wallet's best legal lineup for the lineup's tournament, from the cards it holds plus
+   its entered lineup, scored like the cards here (Motion Score now times the card's boost) */
+let MCF = null;
+const mcTiers = () => { const t = mcTarget(); return t ? TIERS[Date.parse(t.endsAt)] || null : null; };
+function mcField(){
+  if (!AN || !DATA) return null;
+  const key = AN.head + '|' + SNAPS.length + '|' + DATA.rows.length + '|' + (TOUR.sel || '');
+  if (MCF && MCF.key === key) return MCF;
+  const row = {}; for (const r of DATA.rows) row[r.id] = r;
+  const L = [];
+  for (const x of AN.wallets.concat(AN.noCards)){
+    if (!x.pool) continue;
+    const items = []; for (const id in x.pool){ const r = row[id], s = r ? s7(r) : null; if (r && r.stars && s != null) for (const j of heldRarities(x.pool[id])) items.push({id, st: r.stars, j, v: s * RARITY[j][1]}); }
+    const p = bestPick(items, SIM_PICKS); if (p.ids.length !== SIM_PICKS) continue;
+    const picks = p.ids.map(id => ({id, j: p.js[id], name: row[id].name, v: s7(row[id]) * RARITY[p.js[id]][1]})).sort((a, b) => b.v - a.v);
+    L.push({w: x.w, v: p.v, st: p.ids.reduce((a, id) => a + row[id].stars, 0), picks});
+  }
+  L.sort((a, b) => b.v - a.v);
+  return MCF = {key, L};
+}
+function mcRank(v){
+  const F = mcField(); if (!F) return null;
+  const w = myW(), others = F.L.filter(o => o.w !== w), T = mcTiers();
+  const pos = 1 + others.filter(o => o.v > v + 1e-6).length, tierOf = p => T ? T.find(q => p >= q[0] && p <= q[1]) || null : null, t = tierOf(pos);
+  // the points needed for the next better tier: beat the lineup that holds its last place
+  const i = t ? T.indexOf(t) : T ? T.length : -1, nt = T && i > 0 ? T[i - 1] : null, need = nt && others[nt[1] - 1] ? others[nt[1] - 1].v : null;
+  return {pos, n: others.length + 1, t, nt, need: need != null ? Math.max(1, Math.ceil(need - v + 0.01)) : null, T, others, tierOf};
+}
+const mcIni = s => String(s || '?').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const mcChips = picks => picks.map(p => '<span class="mc-chip" style="--c:' + RCOL[p.j] + '" title="' + esc(p.name + ', ' + RARITY[p.j][0]) + '">' + esc(mcIni(p.name)) + '</span>').join('');
+/* the lineup to rank: the 5 picked cards when they make a legal lineup, else the wallet's best */
+function mcMine(){
+  const items = mcItems(), C = mcCaps(), pk = MC.pick.map(k => items.find(it => it.k === k)).filter(Boolean);
+  const cnt = [0, 0, 0, 0]; pk.forEach(it => cnt[it.j]++);
+  const legal = pk.length === SIM_PICKS && pk.reduce((a, it) => a + (it.stars || 0), 0) <= C.star && cnt.every((c, j) => !j || c <= C.cap[j]);
+  const use = legal ? pk : mcBest(items, C).map(k => items.find(it => it.k === k)).filter(Boolean);
+  if (use.length !== SIM_PICKS) return null;
+  return {legal, picks: use.map(it => ({id: it.id, j: it.j, name: it.name, v: it.pts})).sort((a, b) => b.v - a.v), v: use.reduce((a, it) => a + it.pts, 0), st: use.reduce((a, it) => a + (it.stars || 0), 0)};
+}
+function mcRankLine(pk, pts, legal){
+  if (pk.length < SIM_PICKS) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Fill 5 slots to see where this lineup ranks <button class="mc-link" type="button" id="mcRkOpen">See the ranking</button></span>';
+  if (!legal) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Over the limits: fix the lineup to rank it</span>';
+  const R = mcRank(pts); if (!R) return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span>Reading every wallet\'s cards…</span>';
+  return '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span><b>#' + R.pos + '</b> of ' + nf(R.n) +
+    (R.t ? ' <span class="tz">' + tierName(R.t) + ' · ' + R.t[2] + ' USDnr</span>' : R.T ? ' <span class="tz no">no prize</span>' : '') +
+    (R.need != null && R.nt ? ' <span>+' + nf(R.need) + ' for ' + tierName(R.nt) + '</span>' : '') + ' <button class="mc-link" type="button" id="mcRkOpen">See the ranking</button></span>';
+}
+function mcRkOpen(){
+  const d = $('mcRkDlg'), me = mcMine(), F = mcField(), t = mcTarget();
+  $('mcRkH').textContent = 'Prize places if everyone plays their best';
+  if (!F){ $('mcRkS').textContent = 'Reading every wallet\'s cards from the chain. Try again in a moment.'; $('mcRkT').innerHTML = ''; if (!d.open) d.showModal(); return; }
+  const R = me ? mcRank(me.v) : null, T = mcTiers(), last = T ? T[T.length - 1][1] : 50;
+  $('mcRkS').textContent = (t ? tourName(t) + ' · ' : '') + nf(F.L.length) + ' wallets can enter a legal lineup · Motion Score now × card boost';
+  const rows = (R ? R.others : F.L).map(o => ({o})); if (R) rows.splice(R.pos - 1, 0, {me: true});
+  const tierOf = p => T ? T.find(q => p >= q[0] && p <= q[1]) || null : null;
+  const tr = (x, p) => { const q = tierOf(p), o = x.me ? me : x.o, cut = q && q[0] === p && p > 1;
+    return '<tr class="' + (x.me ? 'me' : '') + (cut ? ' cut' : '') + '"><td>#' + p + '</td><td>' + (x.me ? (me.legal ? 'You, this lineup' : 'You, your best') : esc(anShort(o.w))) + '</td><td>' + mcChips(o.picks) + '</td><td class="r">★' + o.st + '</td><td class="r">' + nf(o.v) + '</td><td class="r pz">' + (q ? q[2] + '<small>USDnr + ' + q[3] + ' BLEND</small>' : '–') + '</td></tr>'; };
+  let h = '<thead><tr><th>Place</th><th>Wallet</th><th>Best lineup</th><th class="r">Stars</th><th class="r">Points</th><th class="r">Prize</th></tr></thead><tbody>';
+  rows.slice(0, last).forEach((x, i) => h += tr(x, i + 1));
+  if (R && R.pos > last) h += '<tr class="gap"><td colspan="6">⋯</td></tr>' + tr({me: true}, R.pos);
+  $('mcRkT').innerHTML = h + '</tbody>';
+  if (!d.open) d.showModal();
+  const m = d.querySelector('tr.me'); if (m) m.scrollIntoView({block: 'center'});
+}
+$('mcRkX').addEventListener('click', () => $('mcRkDlg').close());
+$('mcRkDlg').addEventListener('click', e => { if (e.target === $('mcRkDlg')) $('mcRkDlg').close(); });
 /* the filter menus: one open at a time, kept open while ticking, closed by a click outside or Escape */
 function mcDd(k){
   MC.dd = k || null;
@@ -6513,7 +6601,8 @@ function mcDdFix(){
 document.addEventListener('click', e => { if (MC.dd && !e.target.closest('.mc-dd')) mcDd(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && MC.dd){ const b = $('mcBody').querySelector('.mc-dd.open .mc-ddb'); mcDd(null); if (b) b.focus(); } });
 $('mcBody').addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-flip],[data-rm],[data-exp],[data-dd],[data-ft],[data-fr],[data-fq],[data-fs],[data-so],[data-fx],#mcFx,#mcFill,#mcClr'); if (!t) return;
+  const t = e.target.closest('#mcRkOpen,[data-add],[data-flip],[data-rm],[data-exp],[data-dd],[data-ft],[data-fr],[data-fq],[data-fs],[data-so],[data-fx],#mcFx,#mcFill,#mcClr'); if (!t) return;
+  if (t.id === 'mcRkOpen'){ mcRkOpen(); return; }
   if (t.dataset.dd){ mcDd(MC.dd === t.dataset.dd ? null : t.dataset.dd); return; }
   if (t.dataset.fs != null){ MC.flt.st = +t.dataset.fs || 0; MC.dd = null; mcFltSave(); mcRender(); return; }
   if (t.dataset.so){ MC.sort = t.dataset.so; MC.dd = null; try { localStorage.setItem('mr-mcsort', MC.sort); } catch(x) {} mcRender(); return; }
