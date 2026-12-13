@@ -1945,7 +1945,7 @@ async function refreshLive(){
     const idx = cleanIdx(await getJSON('data/index.json')), keys = Object.keys(idx.months).sort(), k = keys[keys.length - 1];
     if (REPLAY || !k || idx.months[k].last <= SNAPS[SNAPS.length - 1].asOf) return;
     IDX = idx; LOADED.delete(k); await loadMonths([k]); await loadCreators();
-    render(); if (VIEW === 'charts') drawChart();
+    render(); if (VIEW === 'charts') drawChart(); ownChanged();
     toast('New leaderboard update');
   } catch(e) {}
 }
@@ -4716,7 +4716,7 @@ function applyLive(){
    (every creator starts from 0 at the start), not the 7-day Motion Score. The recorder saves those scores at every update. */
 async function tourScores(force){
   try {
-    await tourLoad();
+    if (await tourLoad(!!force)){ if (VIEW === 'tour' || VIEW === 'value') tourRender(); ownChanged(); }
     /* a finished tournament keeps its scores for 2 days, but not once the next tournament's lineups are open: then lineups are
        planned with the 7-day Motion Score again, everywhere on the site */
     const now = Date.now(), L = TOUR.list || [], t = L.find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5 &&
@@ -4757,6 +4757,7 @@ async function liveRefresh(manual){
   if (LIVEBUSY) return LIVEBUSY;
   LIVEBUSY = (async () => {
     liveLabel(true);
+    if (manual){ refreshLive(); tourScores(true); }
     let ok = false, cards = true, moved = [];
     // Motion first: a slow or failing wallet read must never hold back the stars
     try {
@@ -4820,7 +4821,10 @@ async function anQuiet(){
 }
 setInterval(anQuiet, 3 * 60e3);
 (function liveWake(){ if (!DATA || !DATA.off) return setTimeout(liveWake, 700); liveRefresh(false); })();
-setInterval(() => { if (!document.hidden) liveRefresh(false); }, 10 * 60e3);
+setInterval(() => { if (!document.hidden) liveRefresh(false); }, 5 * 60e3);
+/* back to the tab after 2 minutes or more: stars, tournament points, wallet cards and lineups at once, not at the next timer */
+let BGAT = Date.now();
+document.addEventListener('visibilitychange', () => { if (document.hidden){ BGAT = Math.min(BGAT, Date.now()); return; } if (!DATA || Date.now() - BGAT < 2 * 60e3) return; BGAT = Date.now(); liveRefresh(false); tourScores(true); anQuiet(); });
 
 /* ---------- my wallet: entered once, then one button for everything about it ---------- */
 var ICO_WAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg>';
@@ -5258,9 +5262,10 @@ const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupp
 const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts', pick: {L: null, C: null}, qp: {L: [], C: []}, qpAuto: {L: false, C: false}, qpSig: {L: null, C: null}, cv: null};
 const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
 const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
-async function tourLoad(){
-  if (TOUR.list) return;
+async function tourLoad(fresh){
+  if (TOUR.list && !fresh) return false;
   let ix = null; try { ix = await getJSON('data/tournaments/index.json'); } catch(e) {}
+  if (TOUR.list) return tourMerge(ix);
   const ok = /^0x[0-9a-f]{64}$/;
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
     .filter(t => Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= Date.now())
@@ -5268,6 +5273,24 @@ async function tourLoad(){
   if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
   const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
   TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
+  return false;
+}
+/* while the page stays open: add tournaments whose lineups have opened since, and keep times, status and rules current.
+   The shown tournament moves to the new one only if it was showing the default one. */
+function tourMerge(ix){
+  const ok = /^0x[0-9a-f]{64}$/, now = Date.now();
+  const L = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)) && Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= now);
+  if (!L.length) return false;
+  const pickDef = () => { const lv = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)); return (lv[0] || TOUR.list[0] || {}).tournamentId || null; };
+  const def0 = pickDef(), have = new Map(TOUR.list.map(t => [t.tournamentId, t])); let added = false;
+  for (const t of L){
+    const o = have.get(t.tournamentId), c = t.constraints && typeof t.constraints === 'object' ? t.constraints : null;
+    if (o){ for (const k of ['lineupOpensAt', 'lineupLocksAt', 'startsAt', 'endsAt']) if (t[k]) o[k] = t[k]; if (t.status) o.status = nameOf(t.status); if (c) o.constraints = c; }
+    else { TOUR.list.push({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: c}); added = true; }
+  }
+  const def1 = pickDef();
+  if (def1 !== def0 && TOUR.sel === def0){ TOUR.sel = def1; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; added = true; }
+  return added;
 }
 /* Motion's latest standings, read through the site's own server (api/motion.js) while a tournament runs, so a new update
    shows within minutes even when the recorder that saves the history is behind. Added as one more update when it is newer
