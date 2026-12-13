@@ -6419,8 +6419,8 @@ async function mcRender(){
   MC.pick = MC.pick.filter(k => have.has(k));
   const pk = MC.pick.map(k => items.find(it => it.k === k)), stars = pk.reduce((a, it) => a + (it.stars || 0), 0), cnt = [0, 0, 0, 0]; pk.forEach(it => cnt[it.j]++);
   const pts = pk.reduce((a, it) => a + it.pts, 0); MC.ptsAll = items.map(it => it.pts).filter(v => v > 0);
-  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts now' : '') + '</small></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
-  const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b> of ' + mx + '</span>';
+  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
+  const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b>/' + mx + '</span>';
   const sorts = [['pts', 'Points now'], ['form', 'Form'], ['value', 'Value'], ['rank', 'Motion rank'], ['x', 'X right now'], ['spikes', 'Spikes'], ['swing', 'Swing'], ['tag', 'Label'], ['name', 'Name']];
   const ord = {steady: 0, cooker: 1, rising: 2, sleeper: 3, mixed: 4, fading: 5, off: 6}, nv = (v, d) => v == null || isNaN(v) ? d : v;
   const sorted = items.filter(mcPass).sort((a, b) => {
@@ -6458,7 +6458,7 @@ async function mcRender(){
   '</div>';
   B.innerHTML = '<div class="mc-tray"><div class="mc-th"><h3>Lineup for ' + esc(C.t ? tourName(C.t) : 'the next tournament') + mcI('lineup') + '</h3><div class="tools"><button class="btn sm" type="button" id="mcFill">Fill best lineup</button><button class="btn sm" type="button" id="mcClr"' + (pk.length ? '' : ' hidden') + '>Clear</button></div></div>' +
     '<div class="mc-slots">' + [0, 1, 2, 3, 4].map(slot).join('') + '</div>' +
-    '<div class="mc-tot"><span class="pts">Points now <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) +
+    '<div class="mc-tot"><span class="pts">Points <b>' + nf(pts) + '</b></span>' + lim('Stars', stars, C.star) + lim('Rare', cnt[1], C.cap[1]) + lim('Epic', cnt[2], C.cap[2]) + lim('Legendary', cnt[3], C.cap[3]) +
       mcRankLine(pk, pts, stars <= C.star && cnt.every((c, j) => !j || c <= C.cap[j])) + '</div></div>' +
     flt +
     '<div class="mc-win" id="mcWin"><div class="mc-grid">' + (sorted.length ? sorted.map(it => mcCard(it, T, MC.pick.includes(it.k))).join('') : '<p class="mc-nomatch">No cards match these filters. <button class="mc-link" type="button" data-fx="1">Clear filters</button></p>') + '</div></div>';
@@ -6564,13 +6564,13 @@ function mcMine(){
   return {legal, picks: use.map(it => ({id: it.id, j: it.j, name: it.name, v: it.pts})).sort((a, b) => b.v - a.v), v: use.reduce((a, it) => a + it.pts, 0), st: use.reduce((a, it) => a + (it.stars || 0), 0)};
 }
 function mcRankLine(pk, pts, legal){
-  const head = '<span class="mc-rk"><span class="l">If everyone plays their best' + mcI('rank') + '</span><button class="mc-link" type="button" id="mcRkOpen">See the ranking</button>';
-  if (pk.length < SIM_PICKS) return head + '<span class="msg">Fill 5 slots to rank this lineup</span></span>';
-  if (!legal) return head + '<span class="msg">Over the limits: fix the lineup to rank it</span></span>';
-  const R = mcRank(pts); if (!R) return head + '<span class="msg">Reading every wallet\'s cards…</span></span>';
-  return head + '<span class="v"><span><b>#' + R.pos + '</b> of ' + nf(R.n) + '</span>' +
+  const head = '<span class="mc-rk"><span class="l">If all play their best' + mcI('rank') + '</span><button class="mc-link" type="button" id="mcRkOpen">Ranking</button>';
+  if (pk.length < SIM_PICKS) return head + '<span class="msg">Fill 5 slots to rank</span></span>';
+  if (!legal) return head + '<span class="msg">Over the limits</span></span>';
+  const R = mcRank(pts); if (!R) return head + '<span class="msg">Loading wallets…</span></span>';
+  return head + '<span class="v"><span><b>#' + R.pos + '</b>/' + nf(R.n) + '</span>' +
     (R.t ? '<span class="tz">' + tierName(R.t) + ' · ' + R.t[2] + ' USDnr</span>' : R.T ? '<span class="tz no">no prize</span>' : '') +
-    (R.need != null && R.nt ? '<span>+' + nf(R.need) + ' for ' + tierName(R.nt) + '</span>' : '') + '</span></span>';
+    (R.need != null && R.nt ? '<span>+' + nf(R.need) + ' → ' + tierName(R.nt) + '</span>' : '') + '</span></span>';
 }
 function mcRkOpen(){
   const d = $('mcRkDlg'), me = mcMine(), F = mcField(), t = mcTarget();
