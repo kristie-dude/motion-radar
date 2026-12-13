@@ -4654,7 +4654,10 @@ function applyLive(){
 async function tourScores(force){
   try {
     await tourLoad();
-    const now = Date.now(), t = (TOUR.list || []).find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5);
+    /* a finished tournament keeps its scores for 2 days, but not once the next tournament's lineups are open: then lineups are
+       planned with the 7-day Motion Score again, everywhere on the site */
+    const now = Date.now(), L = TOUR.list || [], t = L.find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5 &&
+      !(now > Date.parse(x.endsAt) && L.some(y => Date.parse(y.startsAt) > Date.parse(x.startsAt) && now >= Date.parse(y.lineupOpensAt || y.startsAt))));
     if (!t){ if (TSC){ TSC = null; rescore(); } return; }
     const d = await tourDoc(t.tournamentId, !!force), snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
     const s = snaps[snaps.length - 1]; if (!s) return;
@@ -6208,7 +6211,8 @@ async function mcTours(){
     const F = tourFrames(t, TOUR.docs[t.tournamentId] || {}).frames, lockT = Date.parse(t.lineupLocksAt || t.startsAt);
     let ls = null; for (const s of SNAPS){ if (Date.parse(s.asOf) <= lockT) ls = s; else break; }
     const lock = new Map(); if (ls) for (const r of ls.rows) lock.set(r[0], {rk: r[2], st: r[6]});
-    const rankOf = f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, k) => m.set(q.id, {p: k + 1, v: q.v})); return m; };
+    /* Motion's own place when the update carries it (tied creators share a place), else the same rule worked out here */
+    const rankOf = f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); let pl = 0; o.forEach((q, k) => { if (!k || q.v < o[k - 1].v) pl = k + 1; const r = q.r && numOr(q.r.rank); m.set(q.id, {p: r != null && r > 0 ? r : pl, v: q.v}); }); return m; };
     const first = F.length ? rankOf(F[0]) : new Map(), lastF = F.length ? rankOf(F[F.length - 1]) : new Map();
     const pps = []; for (const [id, c] of lastF){ const l = lock.get(id); if (l && l.st) pps.push(c.v / l.st); }
     out.push({t, no: i + 1, name: tourName(t), live: now >= Date.parse(t.startsAt) && now <= Date.parse(t.endsAt), upcoming: now < Date.parse(t.startsAt), n: F.length, N: lastF.size, first, last: lastF, lock, pps});
@@ -6248,8 +6252,9 @@ function mcBest(items, C){
     }
     dp = nx;
   }
-  let best = null; for (const s of dp.values()) if (!best || s.v > best.v) best = s;
-  return best ? best.pick : [];
+  /* a lineup is exactly 5 creators: the best full lineup, or the most cards that fit when 5 can't */
+  let best = null; for (const s of dp.values()) if (!best || s.pick.length > best.pick.length || (s.pick.length === best.pick.length && s.v > best.v)) best = s;
+  return best && best.pick.length ? best.pick : [];
 }
 /* a small rank line for the back of a card: last 14 days, #1 at the top, tournaments shaded */
 function mcSpark(st, T){
