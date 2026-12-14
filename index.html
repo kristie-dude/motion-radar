@@ -1345,7 +1345,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 
 /* ================= redesign ================= */
 [hidden]{display:none!important}
-.dw-b{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dw-b{display:flex;flex-direction:column;min-width:0}
 .dw-b>.hl-l,.dw-b>.bars,.dw-b>.dw-mm{align-self:stretch}
 .wordmark span{color:var(--cyan)}
 .pg-t{font-size:40px;font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.05}
@@ -1418,7 +1418,21 @@ h2{font-stretch:118%;font-weight:800}
 .hl-r .mv{font-size:15px;min-width:34px;text-align:right}
 .hl-r .na{min-width:34px;text-align:right}
 .htiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
-.htiles.in{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.htiles.in{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.htiles.in .ht b{font-size:16.5px}
+.dw .gauge{max-width:210px}
+.dw-L .hl-l{display:block;columns:3 260px;column-gap:36px}
+.dw-L .hl-l .hl-r{break-inside:avoid}
+.dw-L .hl-l .hl-r:first-child,.dw-L .hl-l .hl-r{border-top:1px solid #151d42}
+.dw-L .bars{display:block;columns:2 320px;column-gap:40px}
+.dw-L .bars .bar-r{break-inside:avoid;margin-bottom:8px;width:100%}
+.dw-L .bar-r{grid-template-columns:minmax(120px,1fr) minmax(0,1.2fr) 52px}
+.stw{display:flex;align-items:center;gap:24px}
+.stw .gauge{flex:none;width:190px;margin:0}
+.stw .hl-l{flex:1;min-width:0}
+.dw-L .stw .hl-l{columns:2 240px}
+.mix-l{max-width:380px}
+@media(max-width:640px){.stw{flex-direction:column;align-items:stretch;gap:8px}.stw .gauge{width:170px;margin:0 auto}}
 .ht{border:1px solid #1a2250;background:#0a0f2c;border-radius:14px;padding:14px 18px}
 .ht small{display:block;color:var(--fog);font-size:12px}
 .ht b{font-size:19px;font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -1446,7 +1460,8 @@ h2{font-stretch:118%;font-weight:800}
 /* rows that open the panel */
 #ctable tr[data-prof]:hover>td,#ttable tr[data-open]:hover>td,.matrix td.c0[data-open]:hover{background:rgba(0,216,244,.06);cursor:pointer}
 /* My dashboard */
-.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px;grid-auto-flow:dense}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px;row-gap:0;grid-auto-rows:4px;margin-top:14px;grid-auto-flow:dense}
+.dgrid>.dw{align-self:start;margin-bottom:18px}
 .dsec{margin-top:26px}
 .dsec-h{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:850;font-stretch:120%}
 .dsec-h small{font-size:13px;font-weight:500;font-stretch:100%;color:var(--fog)}
@@ -1472,6 +1487,7 @@ h2{font-stretch:118%;font-weight:800}
 .mix-l b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .mix-l em{font-style:normal;color:var(--fog);font-variant-numeric:tabular-nums}
 .dw-S .mix{flex-direction:column}
+.heat.s{grid-template-columns:28px repeat(var(--n),minmax(0,1fr))!important}
 .heat{display:grid;grid-template-columns:minmax(90px,150px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:center}
 .heat-n{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;padding:0;min-width:0;text-align:left}
 .heat-k{display:flex;align-items:center;gap:8px}.heat-k .ramp{display:inline-flex;gap:2px}.heat-k .ramp i{width:12px;height:8px;border-radius:2px}
@@ -1488,7 +1504,8 @@ h2{font-stretch:118%;font-weight:800}
 .dw-add{align-items:center;justify-content:center;text-align:center;min-height:160px}
 .dw-add p{color:var(--fog);font-size:13.5px}
 .dw-opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.dw-big{display:flex;align-items:baseline;gap:8px}
+.dw-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dw-big.s .dw-pts{flex-basis:100%;margin-left:0}
 .dw-big b{font-size:40px;font-weight:850;font-stretch:125%;line-height:1}
 .dw-big small{color:var(--fog)}
 .dw-pts{margin-left:auto;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -1502,6 +1519,7 @@ h2{font-stretch:118%;font-weight:800}
 .dw-foot>*{white-space:nowrap}
 @media(max-width:640px){#v-dash .td-h{flex-direction:column;align-items:flex-start;gap:12px}.gauge{max-width:200px}}
 .bars{display:flex;flex-direction:column;gap:8px}
+.dw-M .bar-r,.dw-L .bar-r{grid-template-columns:minmax(120px,.6fr) minmax(0,1.4fr) 52px}
 .bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 42px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;padding:0}
 .bar-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-r i{height:8px;border-radius:4px;background:#151d42;display:block;overflow:hidden}
@@ -7142,7 +7160,7 @@ const DW = {
   spread: ['Points spread', 'M', dwSpread, 'T'],
   topc: ['Top creators', 'S', dwTopC, 'T'],
   mix: ['Field picks', 'M', dwMix, 'T'],
-  heat: ['My creators, update by update', 'M', dwHeat, 'T']
+  heat: ['My picks by update', 'M', dwHeat, 'T']
 };
 const DW_INFO = {
   lineup: 'Your entered lineup at Motion\'s latest tournament update: place, move since the update before, points, the prize the place pays now and the points needed for the next prize group.',
@@ -7177,20 +7195,24 @@ function dwLineup(z){
   const M = mlbInfo();
   if (!M) return '<p class="an-none">No tournament on record yet.</p>';
   if (M.st !== 'in') return '<p class="an-none">' + (M.st === 'nowallet' ? 'Add your wallet to see your lineup.' : M.st === 'wait' ? 'Places show after Motion\'s first update.' : 'No lineup in ' + esc(M.tn) + '.') + '</p>';
-  return '<div class="dw-big"><b>#' + M.me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '<span class="dw-pts">' + nf(M.me.v) + ' pts</span></div><p class="dw-pz"><b class="' + (M.me.tr ? 'win' : '') + '">' + tierTxt(M.me.tr) + '</b>' + (M.me.nt && M.me.gap ? ' · +' + nf(M.me.gap) + ' → ' + tierName(M.me.nt) : '') + '</p>' +
+  return '<div class="dw-big' + (z === 'S' ? ' s' : '') + '"><b>#' + M.me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '<span class="dw-pts">' + nf(M.me.v) + ' pts</span></div><p class="dw-pz"><b class="' + (M.me.tr ? 'win' : '') + '">' + tierTxt(M.me.tr) + '</b>' + (M.me.nt && M.me.gap ? (z === 'S' ? '<br>' : ' · ') + '+' + nf(M.me.gap) + ' → ' + tierName(M.me.nt) : '') + '</p>' +
     '<div class="hl-l">' + M.picks.map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 28) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small></span>' + (z === 'S' ? '' : '<span class="dw-v">' + (p.pts != null ? nf(p.pts) : '–') + '</span>') + mvB(p.d) + '</button>').join('') + '</div>';
 }
-function ladderHtml(){
+function ladderHtml(z){
   const I = TOUR.info;
   if (!I || !I.rows || !I.T) return '<p class="an-none">The prize ladder shows once the tournament has standings.</p>';
   const rows = I.rows, cuts = I.T.map(q => q[1]).filter(p => p <= rows.length).sort((a, b) => b - a).filter((p, i, a) => [50, 25, 10, 3, 1].includes(p));
   if (!cuts.length) return '<p class="an-none">Not enough lineups yet.</p>';
   const lo = Math.min(rows[cuts[0] - 1].v, I.me ? I.me.v : Infinity), hi = rows[0].v, X = v => 4 + (v - lo) / Math.max(1, hi - lo) * 92;
-  const tierOf = p => I.T.find(q => p >= q[0] && p <= q[1]);
-  return '<div class="lad"><div class="lad-bar"></div>' + cuts.map(p => '<div class="lad-c" style="left:' + X(rows[p - 1].v).toFixed(1) + '%"><i></i><b>#' + p + '</b><small>' + nf(rows[p - 1].v) + '</small><em>' + tierOf(p)[2] + '</em></div>').join('') +
+  const tierOf = p => I.T.find(q => p >= q[0] && p <= q[1]), gap = z ? Math.max(8, 74 / DWW(z) * 100) : 8, xs = cuts.map(p => X(rows[p - 1].v));
+  // keep #1, then walk down and drop any label that would touch the one kept before it
+  const keep = new Set([cuts.length - 1]); let last = xs[cuts.length - 1];
+  for (let i = cuts.length - 2; i >= 0; i--) if (last - xs[i] >= gap){ keep.add(i); last = xs[i]; }
+  const show = cuts.filter((p, i) => keep.has(i));
+  return '<div class="lad"><div class="lad-bar"></div>' + show.map(p => '<div class="lad-c" style="left:' + X(rows[p - 1].v).toFixed(1) + '%"><i></i><b>#' + p + '</b><small>' + nf(rows[p - 1].v) + '</small><em>' + tierOf(p)[2] + '</em></div>').join('') +
     (I.me ? '<div class="lad-me" style="left:' + X(I.me.v).toFixed(1) + '%"><span>You #' + I.me.pos + '</span><i></i></div>' : '') + '</div>';
 }
-function dwPrize(){ const I = TOUR.info; return ladderHtml() + (I && I.me ? '<div class="dw-foot"><span>You <b>' + nf(I.me.v) + '</b></span><b class="' + (I.me.tr ? 'win' : '') + '">' + tierTxt(I.me.tr) + '</b>' + (I.me.nt && I.me.gap ? '<span>+' + nf(I.me.gap) + ' → ' + tierName(I.me.nt) + '</span>' : '<span></span>') + '</div>' : ''); }
+function dwPrize(z){ const I = TOUR.info; return ladderHtml(z) + (I && I.me ? '<div class="dw-foot"><span>You <b>' + nf(I.me.v) + '</b></span><b class="' + (I.me.tr ? 'win' : '') + '">' + tierTxt(I.me.tr) + '</b>' + (I.me.nt && I.me.gap ? '<span>+' + nf(I.me.gap) + ' → ' + tierName(I.me.nt) + '</span>' : '<span></span>') + '</div>' : ''); }
 function dwPicked(z){
   if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
   const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 5 : 10), mx = L.length ? L[0].s : 1;
@@ -7202,10 +7224,11 @@ function gauge(v, cap, lab){
   return '<svg class="gauge" viewBox="0 12 200 160" role="img" aria-label="' + v + ' of ' + cap + ' ' + lab + '">' + arc(a0, a0 + Math.PI * 1.4, '#151d42') + (f > 0 ? arc(a0, Math.max(a0 + .01, a1), v > cap ? '#ff7849' : '#00d8f4') : '') +
     '<text x="100" y="112" text-anchor="middle" fill="#eef1fa" font-size="40" font-weight="850" font-stretch="120%">' + v + '</text><text x="100" y="136" text-anchor="middle" fill="#8792b5" font-size="12">of ' + cap + ' ' + lab + '</text></svg>';
 }
-function dwStars(){
+function dwStars(z){
   const M = mlbInfo(), I = TOUR.info, cap = I && I.cap || STAR_CAP;
-  let st = null;
-  if (M && M.st === 'in'){ const x = I.rows.find(y => y.w === M.w), E = x ? tourPicks(x, new Map(I.last.C.map(q => [q.id, q.v]))) : null; if (E) st = E.reduce((a, p) => a + (+p.st || 0), 0); }
+  let st = null, E = null;
+  if (M && M.st === 'in'){ const x = I.rows.find(y => y.w === M.w); E = x ? tourPicks(x, new Map(I.last.C.map(q => [q.id, q.v]))) : null; if (E) st = E.reduce((a, p) => a + (+p.st || 0), 0); }
+  if (st != null && E && z && z !== 'S') return '<div class="stw">' + gauge(st, cap, 'stars') + '<div class="hl-l">' + E.slice().sort((a, b) => (+b.st || 0) - (+a.st || 0)).map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 26) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + '</small></span><span class="dw-v">★' + (p.st || '–') + '</span></button>').join('') + '</div></div>';
   if (st == null && typeof MC !== 'undefined' && MC.pick && MC.pick.length){ try { st = mcItems().filter(it => MC.pick.includes(it.k)).reduce((a, it) => a + (it.stars || 0), 0); } catch(e) {} }
   return st == null ? '<p class="an-none">Pick a lineup in Lineup to see its stars.</p>' : gauge(st, cap, 'stars');
 }
@@ -7217,20 +7240,20 @@ function dwMine(z){
 function dwLeaders(z){
   if (!DATA) return '';
   const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, z === 'L' ? 15 : z === 'M' ? 10 : 5);
-  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="dw-rk">#' + r.rank + '</span>' + avatar(r.name, 26) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>' + r.stars + '★</small></span><span class="dw-v">' + (s7(r) == null ? '–' : nf(s7(r))) + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
+  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="dw-rk">#' + r.rank + '</span>' + (z === 'S' ? '' : avatar(r.name, 26)) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>' + r.stars + '★</small></span><span class="dw-v">' + (s7(r) == null ? '–' : nf(s7(r))) + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
 }
 function dwTCre(z){
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
   const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = z === 'L' ? 20 : z === 'M' ? 10 : 5;
   const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), nm = id => DATA.names[id] || (TOUR.names && TOUR.names[id]) || 'Unknown';
   const L = o.slice(0, n).map((q, i) => [q, i + 1]); o.forEach((q, i) => { if (i >= n && mine.has(q.id)) L.push([q, i + 1]); });
-  return '<div class="hl-l">' + L.map(([q, p]) => '<button type="button" class="hl-r' + (mine.has(q.id) ? ' you' : '') + '" data-open="' + q.id + '"><span class="dw-rk">#' + p + '</span>' + avatar(nm(q.id), 26) + '<span class="hl-n"><b>' + esc(nm(q.id)) + '</b><small>' + (mine.has(q.id) ? 'In your lineup' : '') + '</small></span><span class="dw-v">' + nf(q.v) + '</span>' + mvB(P && P.has(q.id) ? P.get(q.id) - p : null) + '</button>').join('') + '</div>';
+  return '<div class="hl-l">' + L.map(([q, p]) => '<button type="button" class="hl-r' + (mine.has(q.id) ? ' you' : '') + '" data-open="' + q.id + '"><span class="dw-rk">#' + p + '</span>' + (z === 'S' ? '' : avatar(nm(q.id), 26)) + '<span class="hl-n"><b>' + esc(nm(q.id)) + '</b>' + (z === 'S' ? '' : '<small>' + (mine.has(q.id) ? 'In your lineup' : '') + '</small>') + '</span><span class="dw-v">' + nf(q.v) + '</span>' + mvB(P && P.has(q.id) ? P.get(q.id) - p : null) + '</button>').join('') + '</div>';
 }
 function dwStand(z){
   const I = TOUR.info; if (!I || !I.rows) return '<p class="an-none">Standings show after Motion\'s first update.</p>';
   const P = I.prev ? tourRank(I.prev.L) : null, me = myW(), n = z === 'L' ? 15 : z === 'M' ? 10 : 5;
   const L = I.rows.slice(0, n).map((x, i) => [x, i + 1]); if (I.me && I.me.pos > n) L.push([I.rows[I.me.pos - 1], I.me.pos]);
-  return '<div class="hl-l">' + L.map(([x, p]) => { const t = I.T ? I.T.find(q => p >= q[0] && p <= q[1]) : null; return '<div class="hl-r st' + (x.w === me ? ' you' : '') + '"><span class="dw-rk">#' + p + '</span><span class="hl-n"><b>' + (x.w === me ? 'You' : esc(x.w.slice(0, 6) + '…' + x.w.slice(-4))) + '</b><small>' + (t ? t[2] + ' USDnr' : '') + '</small></span><span class="dw-v">' + nf(x.v) + '</span>' + mvB(P && P.has(x.w) ? P.get(x.w) - p : null) + '</div>'; }).join('') + '</div>';
+  return '<div class="hl-l">' + L.map(([x, p]) => { const t = I.T ? I.T.find(q => p >= q[0] && p <= q[1]) : null; return '<div class="hl-r st' + (x.w === me ? ' you' : '') + '"><span class="dw-rk">#' + p + '</span><span class="hl-n"><b>' + (x.w === me ? 'You' : esc(z === 'S' ? x.w.slice(0, 6) + '…' : x.w.slice(0, 6) + '…' + x.w.slice(-4))) + '</b><small>' + (t ? t[2] + ' USDnr' : '') + '</small></span><span class="dw-v">' + nf(x.v) + '</span>' + mvB(P && P.has(x.w) ? P.get(x.w) - p : null) + '</div>'; }).join('') + '</div>';
 }
 function dashRender(){
   const el = $('dGrid'); if (!el) return;
@@ -7241,13 +7264,19 @@ function dashRender(){
   const card = ([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
     return '<article class="dw dw-' + z + '" data-dw="' + i + '"' + (RD.edit ? ' draggable="true"' : '') + '><div class="dw-h">' + (RD.edit ? '<span class="dw-g" aria-hidden="true">⋮⋮</span>' : '') + '<h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
       (RD.edit ? '<div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Remove ' + t + '">×</button>' : '') + '</div><div class="dw-b">' + body + '</div></article>'; };
+  dwW = (() => { const g = el.clientWidth || 1200, c = innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 4; return {g, c, col: (g - (c - 1) * 18) / c}; })();
   el.innerHTML = DW_GRP.map(([g, name, sub]) => {
     const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
     if (!items.length && !RD.edit) return '';
     return '<section class="dsec"><h2 class="dsec-h">' + name + '<small>' + sub + '</small></h2><div class="dgrid">' + items.map(([x, i]) => card(x, i)).join('') +
       (RD.edit && free.length ? '<div class="dw dw-S dw-add"><p>Add a ' + name.toLowerCase() + ' panel</p><div class="dw-opts">' + free.map(k => '<button type="button" class="btn sm" data-da="' + k + '">' + DW[k][0] + '</button>').join('') + '</div></div>' : '') + '</div></section>';
   }).join('') + (!L.length && !RD.edit ? '<p class="an-none">Nothing pinned yet. Press Edit to add panels.</p>' : '');
+  dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
 }
+/* each panel spans as many 4px rows as it is tall, so short panels don't leave holes */
+function dwPack(){ document.querySelectorAll('#dGrid .dgrid>.dw').forEach(d => { d.style.gridRowEnd = 'span ' + Math.ceil((d.getBoundingClientRect().height + 18) / 4); }); }
+let dwW = null;
+addEventListener('resize', () => { if (VIEW === 'dash'){ clearTimeout(dwPack.t); dwPack.t = setTimeout(dashRender, 200); } });
 $('dEdit').onclick = () => { RD.edit = !RD.edit; dashRender(); };
 $('dReset').onclick = () => { dwSave(DW_DEF); dashRender(); };
 $('dLink').onclick = async () => {
@@ -7272,7 +7301,7 @@ $('dGrid').addEventListener('mousemove', e => { if (e.target.closest('.dw-mm')){
 $('dGrid').addEventListener('mouseleave', () => hideTip());
 
 /* ---------- chart panels for the dashboard: hover any mark for its numbers ---------- */
-const DWW = z => innerWidth < 700 ? Math.max(280, innerWidth - 72) : z === 'S' ? 300 : z === 'M' ? 620 : 1260, DWH = z => z === 'S' ? 190 : z === 'M' ? 230 : 280;
+const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => z === 'S' ? 190 : z === 'M' ? 230 : 280;
 const tipA = s => ' data-tip="' + esc(s) + '"';
 const tourFr = () => { const I = TOUR.info; return I && I.fr ? I.fr.filter(f => f.L && f.L.length) : []; };
 const ordV = L => L.map(x => x.v).sort((a, b) => b - a);
@@ -7341,9 +7370,9 @@ function dwHeat(z){
   if (!fr.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
   const F = fr.slice(-(z === 'S' ? 6 : z === 'M' ? 12 : 24)), R = F.map(f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, i) => m.set(q.id, i + 1)); return m; }), N = fr[fr.length - 1].C.length || 79;
 
-  return '<div class="heat" style="--n:' + F.length + '">' + M.picks.map(p => '<button type="button" class="heat-n" data-open="' + p.id + '">' + avatar(p.name, 20) + '<span>' + esc(p.name) + '</span></button>' +
+  return '<div class="heat' + (z === 'S' ? ' s' : '') + '" style="--n:' + F.length + '">' + M.picks.map(p => '<button type="button" class="heat-n" data-open="' + p.id + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + (z === 'S' ? '' : '<span>' + esc(p.name) + '</span>') + '</button>' +
     F.map((f, i) => { const v = R[i].get(p.id), pv = i ? R[i - 1].get(p.id) : null, d = v != null && pv != null ? pv - v : null;
-      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (z === 'S' ? '' : v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span>Lost places · gained places · number = place</p>';
+      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span>' + (z === 'S' ? '▼ lost · ▲ gained' : 'Lost places · gained places · number = place') + '</p>';
 }
 
 /* ---------- keep the new parts in step with the rest of the site ---------- */
