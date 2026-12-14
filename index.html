@@ -1453,7 +1453,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2><span id="ctH">Leaderboard</span></h2><p class="sub" id="ctSub"></p></div>
-      <div class="tools"><select class="btn sm cboard" id="cBoard" aria-label="Which leaderboard"><option value="">Motion leaderboard, 7 days</option></select><div class="seg sm" id="cview" aria-label="Columns" hidden><button data-c="now" class="on">Performance</button><button data-c="cards">Cards</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
+      <div class="tools"><select class="btn sm cboard" id="cBoard" aria-label="Which leaderboard"><option value="">Motion leaderboard, 7 days</option></select><div class="seg sm" id="cEv" aria-label="Latest or every update"><button data-e="now" class="on">Latest update</button><button data-e="every">Every update</button></div><div class="seg sm" id="cview" aria-label="Columns" hidden><button data-c="now" class="on">Performance</button><button data-c="cards">Cards</button></div><input class="search" id="cq" type="search" placeholder="Find a creator" aria-label="Find a creator"><button class="btn sm" id="cMore" type="button" aria-pressed="false">More columns</button></div></div>
     <div id="ctNow">
     <div class="scroll cts"><table class="vt ct" id="ctable" role="treegrid" aria-label="Creators leaderboard"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="ctNote"></p></details>
@@ -1570,7 +1570,7 @@ let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
 const HASHOF = {value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
 const GRP = v => v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
-function hashOf(v){ if (v === 'creators' && CVIEW === 'cards') return 'cards'; return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
+function hashOf(v){ if (v === 'creators' && CVIEW === 'cards') return 'cards'; if (v === 'creators' && typeof CEVERY !== 'undefined' && CEVERY) return 'history'; return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
 /* which group, section and panel show: used before the data loads and on every switch */
 function layout(v){
   const id = k => document.getElementById(k), g = GRP(v);
@@ -2429,7 +2429,7 @@ function matrix(){
 }
 $('ramp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
 
-let CVIEW = 'now', CPICKED = false, CBOARD = '';
+let CVIEW = 'now', CPICKED = false, CBOARD = '', CEVERY = false;
 /* the board picker: Motion's 7-day leaderboard, or any tournament's own leaderboard */
 async function cboardFill(){
   try { await tourLoad(); } catch(e) { return; }
@@ -2444,7 +2444,8 @@ $('cBoard').onchange = async e => { CBOARD = e.target.value; if (CBOARD) await t
 function creatorsView(){
   if (CVIEW !== 'cards') CVIEW = 'now';
   const cards = CVIEW === 'cards';
-  $('ctH').textContent = cards ? 'Cards' : 'Leaderboard'; $('cBoard').hidden = cards;
+  $('ctH').textContent = cards ? 'Cards' : 'Leaderboard'; $('cBoard').hidden = cards; $('cEv').hidden = cards || !!CBOARD;
+  document.querySelectorAll('#cEv button').forEach(b => b.classList.toggle('on', (b.dataset.e === 'every') === CEVERY));
   cboardFill();
   if (CBOARD && !cards){
     const t = (TOUR.list || []).find(x => x.tournamentId === CBOARD);
@@ -2457,13 +2458,16 @@ function creatorsView(){
   }
   $('ctTourC').hidden = true;
   document.querySelectorAll('#cview button').forEach(b => b.classList.toggle('on', b.dataset.c === CVIEW));
-  $('ctNow').hidden = cards; $('ctCards').hidden = !cards; $('ctEvery').hidden = true; $('cMore').hidden = cards; $('cq').hidden = cards;
-  $('ppsP').hidden = cards; $('crowdP').hidden = !cards;
-  $('ctSub').textContent = cards ? 'Every Motion card, from Fluent' : 'Motion\'s 7-day leaderboard';
+  const ev = !cards && CEVERY;
+  $('ctNow').hidden = cards || ev; $('ctCards').hidden = !cards; $('ctEvery').hidden = !ev; $('cMore').hidden = cards || ev; $('cq').hidden = cards;
+  $('ppsP').hidden = cards || ev; $('crowdP').hidden = !cards;
+  $('ctSub').textContent = cards ? 'Every Motion card, from Fluent' : ev ? 'Motion\'s 7-day leaderboard · place at every update since ' + new Date(DATA.first).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : 'Motion\'s 7-day leaderboard';
+  if (ev){ HQ = $('cq').value; matrix(); return; }
   if (cards){ if (AN){ try { cardsRender(); } catch(e) {} anCrowdUI(); } else anOpen(); }
   else { creatorsTable(); renderPPS(); }
 }
 document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; CPICKED = true; creatorsView(); });
+document.querySelectorAll('#cEv button').forEach(b => b.onclick = () => { CEVERY = b.dataset.e === 'every'; creatorsView(); if (VIEW === 'creators') history.replaceState(null, '', '#' + hashOf('creators')); });
 /* a tournament's own creator leaderboard: Motion's tournament scores from that tournament's last saved update, every creator from 0 at its start */
 function tourTable(el, tid, q, noteEl){
   if (!el || !DATA || !tid) return null;
@@ -3936,7 +3940,7 @@ function route(){
     if (ids.length) SEL = ids.filter(id => DATA.pts[id]).slice(0, MAXSEL);
   } else {
     if (v === 'tour' || v === 'value') TSEC = v === 'value' ? 'lineup' : secOf(h);
-    const h0 = h.split('/')[0]; if (h0 === 'cards') CVIEW = 'cards'; else if (h0 === 'creators' || h0 === 'history') CVIEW = 'now';
+    const h0 = h.split('/')[0]; if (h0 === 'cards') CVIEW = 'cards'; else if (h0 === 'creators' || h0 === 'history'){ CVIEW = 'now'; CEVERY = h0 === 'history'; }
     if (h && hashOf(v) !== h) history.replaceState(null, '', '#' + hashOf(v));
   }
   show(v);
