@@ -1802,12 +1802,14 @@ function picsSet(P){
   const ok = u => typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\/[\w\/.~%-]+$/i.test(u) ? u : null;
   PICS = {}; for (const id in P) if (isId(id) && Array.isArray(P[id])) PICS[id] = [ok(P[id][0]), ok(P[id][1])];
   PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n) PICN[n] = PICS[id]; }
+  // pictures arrive after the first drawing: put them into every avatar already on the page
+  for (const el of document.querySelectorAll('.av[data-n]')) if (!el.querySelector('img')) el.insertAdjacentHTML('beforeend', picImg(el.dataset.n));
   return true;
 }
 function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
   const [a, b] = AVBG[h % AVBG.length], ring = move > 0 ? UP : move < 0 ? DOWN : null;
-  return '<span class="av" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
+  return '<span class="av" aria-hidden="true" data-n="' + esc(n) + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
     (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + picImg(n) + '</span>';
 }
 const WINS = {4: ['4h', 'the last 4 hours'], 24: ['24h', 'the last 24 hours'], 48: ['2 days', 'the last 2 days'], 72: ['3 days', 'the last 3 days'], 168: ['1 week', 'the last week'], 0: ['All', 'all saved history']};
