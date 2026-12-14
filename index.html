@@ -1368,7 +1368,11 @@ h2{font-stretch:118%;font-weight:800}
 .mlb-pos small{color:var(--fog);font-size:13px}
 .mlb-k small{display:block;font-size:11.5px;color:var(--fog);line-height:1.1}
 .mlb-k b{font-size:20px;font-weight:850;font-stretch:120%;font-variant-numeric:tabular-nums}
-.mlb-pz b{display:block;font-size:14px;font-weight:750}
+.mlb-pz b{display:block;font-size:14px;font-weight:750;white-space:nowrap}
+.mlb-pz small{white-space:nowrap}
+.mlb-pos .mv{font-size:15px;font-weight:800}
+.dw-big .mv{font-size:17px;font-weight:800}
+.hside>.panel{margin:0}
 .mlb-pz b.win,.dw-pz b.win,.dw-foot b.win{color:var(--up)}
 .mlb-pz small{color:var(--fog);font-size:12.5px}
 .mlb-ch{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;overflow:hidden}
@@ -1377,6 +1381,7 @@ h2{font-stretch:118%;font-weight:800}
 .mlb-t{margin-left:auto;color:var(--fog);font-size:12.5px;white-space:nowrap;flex:none}
 .mlb-msg{color:var(--fog);font-size:14px}
 .mv.up{color:var(--up)}.mv.down{color:var(--down)}
+@media(max-width:1400px){.mlb-c:nth-child(n+5){display:none}}
 @media(max-width:1250px){.mlb-c:nth-child(n+4){display:none}}
 @media(max-width:1050px){.mlb-ch{display:none}}
 @media(max-width:940px){.mlb{top:56px;gap:12px;padding:8px 12px 8px 0;min-height:0;margin:10px 0 2px}.mlb-tag{font-size:11px;padding:5px 18px 5px 12px}.mlb-pos b{font-size:24px}.mlb-k b{font-size:16px}.mlb-t{display:none}.mlb-pz small{display:none}}
@@ -6945,7 +6950,7 @@ function mlbRender(){
     '<button class="mlb-pos" type="button" data-mlb="lineup" aria-label="Open my lineup"><b>#' + me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '</button>' +
     '<span class="mlb-k"><small>Points</small><b>' + nf(me.v) + '</b></span>' +
     '<span class="mlb-pz"><b class="' + (me.tr ? 'win' : '') + '">' + tierTxt(me.tr) + '</b>' + (me.nt && me.gap ? '<small>+' + nf(me.gap) + ' → ' + tierName(me.nt) + '</small>' : '') + '</span>' +
-    '<span class="mlb-ch">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 24) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span>' + mvB(p.d) + '</button>').join('') + '</span>' +
+    '<span class="mlb-ch">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 24) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span>' + (p.d == null ? '' : mvB(p.d)) + '</button>').join('') + '</span>' +
     side;
 }
 document.addEventListener('click', e => {
@@ -7056,7 +7061,7 @@ function crPanel(id){
   if (!r){ const L = DATA.left.find(x => x.id === id); if (L) r = Object.assign({gone: true, rank: L.lastR, stars: '–', chw: null, avg: L.lastR}, L); }
   if (!r) return;
   const d = $('crp'), s = pickShare(r.id), mine = MINE && MINE[r.id] != null ? MINE[r.id] : null;
-  $('crpH').innerHTML = avatar(r.name, 56, r.gone ? null : r.chw) + '<div class="crp-n"><h2>' + esc(r.name) + '</h2><p>' + (r.gone ? 'Off the board' : '#' + r.rank + ' · ' + r.stars + '★ · ' + mvB(r.chw) + ' ' + winTxtS()) + ' · ' + pctTxt(s) + ' picked' + (mine != null ? ' · <span class="tv-pill" style="--c:' + RCOL[mine] + '">Your ' + RARITY[mine][0] + '</span>' : '') + '</p></div>';
+  $('crpH').innerHTML = avatar(r.name, 56, r.gone ? null : r.chw) + '<div class="crp-n"><h2>' + esc(r.name) + '</h2><p>' + (r.gone ? 'Off the board' : '#' + r.rank + ' · ' + r.stars + '★ · ' + winTxtS() + ' ' + mvB(r.chw)) + ' · ' + pctTxt(s) + ' picked' + (mine != null ? ' · <span class="tv-pill" style="--c:' + RCOL[mine] + '">Your ' + RARITY[mine][0] + '</span>' : '') + '</p></div>';
   const tr = crProfile(r);
   $('crpB').innerHTML = tr.replace(/^<tr class="cp-x"><td colspan="\d+">/, '').replace(/<\/td><\/tr>$/, '');
   $('crpB').querySelectorAll('[data-open]').forEach(b => { b.dataset.chart = b.dataset.open; b.removeAttribute('data-open'); });
