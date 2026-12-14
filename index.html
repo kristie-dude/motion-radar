@@ -7316,7 +7316,7 @@ function dwMix(z){
 }
 /* your five creators' places among the tournament's creators at every update */
 function dwHeat(z){
-  const M = mlbInfo(), fr = tourFr(); if (!M || M.st !== 'in') return '<p class="an-none">Shows your lineup once it is in the standings.</p>';
+  const M = mlbInfo(), fr = tourFr().filter(f => f.C && f.C.some(q => q.v > 0)); if (!M || M.st !== 'in') return '<p class="an-none">Shows your lineup once it is in the standings.</p>';
   if (!fr.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
   const F = fr.slice(-(z === 'S' ? 6 : z === 'M' ? 12 : 24)), R = F.map(f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, i) => m.set(q.id, i + 1)); return m; }), N = fr[fr.length - 1].C.length || 79;
   const col = p => p == null ? '#0f1638' : 'hsl(' + (190 - Math.min(1, (p - 1) / Math.max(1, N - 1)) * 175) + ',' + 75 + '%,' + (52 - Math.min(1, (p - 1) / N) * 22) + '%)';
