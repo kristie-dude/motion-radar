@@ -1470,8 +1470,9 @@ h2{font-stretch:118%;font-weight:800}
 .dw-S .mix{flex-direction:column}
 .heat{display:grid;grid-template-columns:minmax(90px,150px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:center}
 .heat-n{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;padding:0;min-width:0;text-align:left}
+.heat-k{display:flex;align-items:center;gap:8px}.heat-k .ramp{display:inline-flex;gap:2px}.heat-k .ramp i{width:12px;height:8px;border-radius:2px}
 .heat-n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.heat i{height:24px;border-radius:4px;font-style:normal;font-size:10.5px;font-weight:700;color:#03081c;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.heat i{height:24px;border-radius:4px;font-style:normal;font-size:11px;font-weight:700;color:var(--text);display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .dw-h h3{font-size:16.5px;font-weight:800;font-stretch:118%;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dw-g{color:var(--dim);cursor:grab;letter-spacing:-3px;font-size:14px}
 .seg.xs{padding:2px;gap:2px}
@@ -1492,8 +1493,10 @@ h2{font-stretch:118%;font-weight:800}
 .dw-v{font-variant-numeric:tabular-nums;font-weight:750;font-size:14px;min-width:46px;text-align:right}
 .dw-rk{width:34px;flex:none;color:var(--fog);font-weight:750;font-variant-numeric:tabular-nums}
 .dw-mm .mm{max-height:100%}
-.dw-foot{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #151d42;padding-top:10px;font-size:13.5px;color:var(--fog)}
+.dw-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;border-top:1px solid #151d42;padding-top:10px;font-size:13.5px;color:var(--fog)}
 .dw-foot b{color:var(--text)}
+.dw-foot>*{white-space:nowrap}
+@media(max-width:640px){#v-dash .td-h{flex-direction:column;align-items:flex-start;gap:12px}.gauge{max-width:200px}}
 .bars{display:flex;flex-direction:column;gap:8px}
 .bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 42px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;padding:0}
 .bar-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -7119,7 +7122,7 @@ document.addEventListener('keydown', e => {
 const DW = {
   lineup: ['My lineup', 'M', dwLineup],
   prize: ['Prize ladder', 'M', dwPrize],
-  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, z === 'S' ? 300 : z === 'M' ? 620 : 1240, z === 'S' ? 190 : z === 'M' ? 260 : 380, {mini: true}) + '</div>' : ''],
+  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, DWW(z), z === 'S' ? 190 : z === 'M' ? 260 : 380, {mini: true}) + '</div>' : ''],
   climbers: ['Value climbers', 'S', z => listHtml('climbers', z === 'S' ? 4 : 8)],
   crowded: ['Crowded climbs', 'S', z => listHtml('crowded', z === 'S' ? 4 : 8)],
   quiet: ['Quiet climbs', 'S', z => listHtml('quiet', z === 'S' ? 4 : 8)],
@@ -7151,7 +7154,7 @@ const DW_INFO = {
   spread: 'How the points of all lineups are spread at the latest update. Your bar is pink; the dashed lines are the points #10, #25 and #50 have.',
   topc: 'The tournament\'s highest-scoring creators so far (tournament score at the latest update). Creators in your lineup are cyan.',
   mix: 'Which creators the field picked. The ring splits all picks in this tournament\'s lineups; the % is the share of lineups that include the creator. Read from Fluent.',
-  heat: 'Your five creators\' places among the tournament\'s creators at every update. Brighter colour is a better place.'
+  heat: 'Your five creators\' places among the tournament\'s creators at every update (the number). Colour is the move since the update before: green gained places, orange-red lost places, grey no move. Same colours as Standings, every update.'
 };
 const DW_DEF = [['prize', 'M'], ['race', 'M'], ['heat', 'M'], ['topc', 'S'], ['stars', 'S'], ['mix', 'M'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['standings', 'M']];
 function dwLoad(){
@@ -7247,11 +7250,11 @@ $('dGrid').addEventListener('drop', e => { if (DWDRAG < 0) return; e.preventDefa
 $('dGrid').addEventListener('dragend', () => { DWDRAG = -1; document.querySelectorAll('.dw.over,.dw.drag').forEach(x => x.classList.remove('over', 'drag')); });
 // phones: move with the arrows in edit mode (no drag there)
 $('dGrid').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (!b) return; const L = dwLoad(), i = +b.closest('[data-dw]').dataset.dw, j = i + +b.dataset.dm; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; dwSave(L); dashRender(); });
-$('dGrid').addEventListener('mousemove', e => { if (e.target.closest('.dw-mm')){ mmTip(e); return; } const t = e.target.closest('[data-tip]'); if (t){ const [h, ...r] = t.dataset.tip.split('|'); showTip(e, '<div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('')); } else hideTip(); });
+$('dGrid').addEventListener('mousemove', e => { if (e.target.closest('.dw-mm')){ mmTip(e); return; } const t = e.target.closest('[data-tip]'); if (t){ const [h, ...r] = t.dataset.tip.split('|'); showTip(e, '<div class="tc-h"><div style="min-width:0"><div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('') + '</div></div>'); } else hideTip(); });
 $('dGrid').addEventListener('mouseleave', () => hideTip());
 
 /* ---------- chart panels for the dashboard: hover any mark for its numbers ---------- */
-const DWW = z => z === 'S' ? 300 : z === 'M' ? 620 : 1260, DWH = z => z === 'S' ? 190 : z === 'M' ? 230 : 280;
+const DWW = z => innerWidth < 700 ? Math.max(280, innerWidth - 72) : z === 'S' ? 300 : z === 'M' ? 620 : 1260, DWH = z => z === 'S' ? 190 : z === 'M' ? 230 : 280;
 const tipA = s => ' data-tip="' + esc(s) + '"';
 const tourFr = () => { const I = TOUR.info; return I && I.fr ? I.fr.filter(f => f.L && f.L.length) : []; };
 const ordV = L => L.map(x => x.v).sort((a, b) => b - a);
@@ -7319,9 +7322,10 @@ function dwHeat(z){
   const M = mlbInfo(), fr = tourFr().filter(f => f.C && f.C.some(q => q.v > 0)); if (!M || M.st !== 'in') return '<p class="an-none">Shows your lineup once it is in the standings.</p>';
   if (!fr.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
   const F = fr.slice(-(z === 'S' ? 6 : z === 'M' ? 12 : 24)), R = F.map(f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, i) => m.set(q.id, i + 1)); return m; }), N = fr[fr.length - 1].C.length || 79;
-  const col = p => p == null ? '#0f1638' : 'hsl(' + (190 - Math.min(1, (p - 1) / Math.max(1, N - 1)) * 175) + ',' + 75 + '%,' + (52 - Math.min(1, (p - 1) / N) * 22) + '%)';
+
   return '<div class="heat" style="--n:' + F.length + '">' + M.picks.map(p => '<button type="button" class="heat-n" data-open="' + p.id + '">' + avatar(p.name, 20) + '<span>' + esc(p.name) + '</span></button>' +
-    F.map((f, i) => { const v = R[i].get(p.id); return '<i style="background:' + col(v) + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score')) + '>' + (z === 'S' ? '' : v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub">Brighter is better · newest on the right</p>';
+    F.map((f, i) => { const v = R[i].get(p.id), pv = i ? R[i - 1].get(p.id) : null, d = v != null && pv != null ? pv - v : null;
+      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (z === 'S' ? '' : v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span>Lost places · gained places · number = place</p>';
 }
 
 /* ---------- keep the new parts in step with the rest of the site ---------- */
