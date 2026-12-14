@@ -4,6 +4,10 @@
 // With ?t=<tournament id> it also passes on that tournament's lineup rules (star cap, rarity limits, lock time).
 const BOARDS = ['https://api.motion.game/analytics/leaderboards/global', 'https://motion.game/api/analytics/leaderboards/global'];
 const TOURNAMENT = 'https://motion.game/api/tournaments/';
+// Motion's public creator leaderboard: each creator's portrait (Motion's own picture, and their X picture as a backup)
+const PICS = 'https://leaderboard.motion.game/api/leaderboard';
+const PIC_HOST = 'https://leaderboard.motion.game';
+const okUrl = u => typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\/[\w\/.~%-]+$/i.test(u) ? u : null;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
@@ -39,6 +43,18 @@ async function rules(t){
   } catch (e) { return null; }
 }
 
+async function pics(){
+  try {
+    const j = await getJSON(PICS), out = {};
+    for (const r of Array.isArray(j.rows) ? j.rows : []){
+      if (!r || !UUID.test(r.id)) continue;
+      const a = typeof r.image === 'string' && /^\/[\w\/.-]+\.(jpg|jpeg|png|webp)$/i.test(r.image) ? PIC_HOST + r.image : okUrl(r.image), b = okUrl(r.fallbackImage);
+      if (a || b) out[r.id] = [a, b];
+    }
+    return out;
+  } catch (e) { return null; }
+}
+
 module.exports = async (req, res) => {
   const t = typeof req.query.t === 'string' && /^0x[0-9a-f]{64}$/i.test(req.query.t) ? req.query.t.toLowerCase() : null;
   // ?n=<15-second slot> is a Refresh click: it gets its own copy, at most 15 seconds old. Only slots within 2 minutes of
@@ -50,9 +66,9 @@ module.exports = async (req, res) => {
     fresh = true;
   }
   try {
-    const [b, r] = await Promise.all([board(), t ? rules(t) : null]);
+    const [b, r, p] = await Promise.all([board(), t ? rules(t) : null, pics()]);
     res.setHeader('Cache-Control', fresh ? 'public, s-maxage=15' : 'public, s-maxage=60, stale-while-revalidate=60');
-    res.status(200).json({at: new Date().toISOString(), asOf: b.asOf, rows: b.rows, rules: r});
+    res.status(200).json({at: new Date().toISOString(), asOf: b.asOf, rows: b.rows, rules: r, pics: p});
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(502).json({error: 'Could not read Motion just now'});
