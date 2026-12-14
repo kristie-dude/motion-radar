@@ -1411,7 +1411,7 @@ h2{font-stretch:118%;font-weight:800}
 .hl-r:first-child{border-top:0}
 .hl-r:hover .hl-n b{color:var(--cyan)}
 .hl-r.st{cursor:default}
-.hl-r.you{background:rgba(0,216,244,.07);border-radius:8px;padding-left:8px;padding-right:8px}
+.hl-r.you{background:rgba(0,216,244,.07);border-radius:8px;margin:0 -8px;padding-left:10px;padding-right:10px;width:calc(100% + 16px)}
 .hl-n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .hl-n b{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hl-n small{font-size:12px;color:var(--fog);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1446,13 +1446,17 @@ h2{font-stretch:118%;font-weight:800}
 /* rows that open the panel */
 #ctable tr[data-prof]:hover>td,#ttable tr[data-open]:hover>td,.matrix td.c0[data-open]:hover{background:rgba(0,216,244,.06);cursor:pointer}
 /* My dashboard */
-.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px;grid-auto-flow:dense}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px;grid-auto-flow:dense}
+.dsec{margin-top:26px}
+.dsec-h{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:850;font-stretch:120%}
+.dsec-h small{font-size:13px;font-weight:500;font-stretch:100%;color:var(--fog)}
+.dw-add h4{font-size:12.5px;color:var(--fog);font-weight:650;margin:6px 0 2px}
 .dw{background:#0a0f2c;border:1px solid #1a2250;border-radius:18px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .dw-S{grid-column:span 1}.dw-M{grid-column:span 2}.dw-L{grid-column:span 4}
 .dw-h{display:flex;align-items:center;gap:8px;min-height:30px;flex-wrap:wrap}
-.dgrid.editing .dw-h h3{flex:1 1 calc(100% - 30px)}
+.editing .dw-h h3{flex:1 1 calc(100% - 30px)}
 .dw-g{width:14px;flex:none}
-.dgrid.editing .dw-x{margin-left:auto}
+.editing .dw-x{margin-left:auto}
 .dwc{width:100%;height:auto;display:block}
 .dwc .hit-c{cursor:crosshair}
 .dwl{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--fog)}
@@ -1479,7 +1483,7 @@ h2{font-stretch:118%;font-weight:800}
 .seg.xs button{padding:3px 9px;font-size:12px}
 .seg.xs button.on{background:var(--text);color:var(--ink)}
 .dw-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fog);cursor:pointer;line-height:1}
-.dgrid.editing .dw{border-style:dashed;border-color:#2a3462}
+.editing .dw{border-style:dashed;border-color:#2a3462}
 .dw.drag{opacity:.4}.dw.over{border-color:var(--cyan)!important}
 .dw-add{align-items:center;justify-content:center;text-align:center;min-height:160px}
 .dw-add p{color:var(--fog);font-size:13.5px}
@@ -1571,7 +1575,7 @@ h2{font-stretch:118%;font-weight:800}
 <div class="grp" id="gDash" hidden>
 <section id="v-dash" role="tabpanel">
   <div class="td-h"><div><h2 class="pg-t">My dashboard</h2><p class="sub">Pin any panel. Saved on this device.</p></div><div class="tools"><button class="btn sm" id="dReset" type="button">Reset</button><button class="btn sm" id="dLink" type="button">Copy link</button><button class="btn sm" id="dEdit" type="button">Edit</button></div></div>
-  <div class="dgrid" id="dGrid"></div>
+  <div class="dwrap" id="dGrid"></div>
 </section>
 </div>
 <div class="grp" id="gTour">
@@ -7120,24 +7124,25 @@ document.addEventListener('keydown', e => {
 
 /* ---------- My dashboard: pin any panel, three sizes, saved on this device, shareable as a link ---------- */
 const DW = {
-  lineup: ['My lineup', 'M', dwLineup],
-  prize: ['Prize ladder', 'M', dwPrize],
-  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, DWW(z), z === 'S' ? 190 : z === 'M' ? 260 : 380, {mini: true}) + '</div>' : ''],
-  climbers: ['Value climbers', 'S', z => listHtml('climbers', z === 'S' ? 4 : 8)],
-  crowded: ['Crowded climbs', 'S', z => listHtml('crowded', z === 'S' ? 4 : 8)],
-  quiet: ['Quiet climbs', 'S', z => listHtml('quiet', z === 'S' ? 4 : 8)],
-  falling: ['Falling', 'S', z => listHtml('falling', z === 'S' ? 4 : 8)],
-  picked: ['Most picked', 'S', dwPicked],
-  stars: ['Stars', 'S', dwStars],
-  mycards: ['My cards', 'S', dwMine],
-  leaders: ['Leaderboard', 'M', dwLeaders],
-  standings: ['Standings', 'M', dwStand],
-  tour: ['Tournament', 'L', () => '<div class="htiles in">' + tilesHtml() + '</div>'],
-  race: ['Prize race', 'M', dwRace],
-  spread: ['Points spread', 'M', dwSpread],
-  topc: ['Top creators', 'S', dwTopC],
-  mix: ['Field picks', 'M', dwMix],
-  heat: ['My creators, update by update', 'M', dwHeat]
+  lineup: ['My lineup', 'M', dwLineup, 'T'],
+  tcre: ['Tournament creators', 'M', dwTCre, 'T'],
+  prize: ['Prize ladder', 'M', dwPrize, 'T'],
+  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, DWW(z), z === 'S' ? 190 : z === 'M' ? 260 : 380, {mini: true}) + '</div>' : '', 'G'],
+  climbers: ['Value climbers', 'S', z => listHtml('climbers', z === 'S' ? 4 : 8), 'G'],
+  crowded: ['Crowded climbs', 'S', z => listHtml('crowded', z === 'S' ? 4 : 8), 'G'],
+  quiet: ['Quiet climbs', 'S', z => listHtml('quiet', z === 'S' ? 4 : 8), 'G'],
+  falling: ['Falling', 'S', z => listHtml('falling', z === 'S' ? 4 : 8), 'G'],
+  picked: ['Most picked', 'S', dwPicked, 'T'],
+  stars: ['Stars', 'S', dwStars, 'T'],
+  mycards: ['My cards', 'S', dwMine, 'G'],
+  leaders: ['Motion leaderboard', 'M', dwLeaders, 'G'],
+  standings: ['Tournament standings', 'M', dwStand, 'T'],
+  tour: ['Tournament', 'L', () => '<div class="htiles in">' + tilesHtml() + '</div>', 'T'],
+  race: ['Prize race', 'M', dwRace, 'T'],
+  spread: ['Points spread', 'M', dwSpread, 'T'],
+  topc: ['Top creators', 'S', dwTopC, 'T'],
+  mix: ['Field picks', 'M', dwMix, 'T'],
+  heat: ['My creators, update by update', 'M', dwHeat, 'T']
 };
 const DW_INFO = {
   lineup: 'Your entered lineup at Motion\'s latest tournament update: place, move since the update before, points, the prize the place pays now and the points needed for the next prize group.',
@@ -7147,16 +7152,18 @@ const DW_INFO = {
   picked: 'Share of this tournament\'s entered lineups that include each creator, read from Motion\'s contracts on Fluent.',
   stars: 'Stars used by your entered lineup (or the lineup you are building in Lineup) against the tournament\'s star cap.',
   mycards: 'Creators you hold a card of, best rank first: your rarest card, stars, rank now and move in the chosen window.',
-  leaders: 'Motion\'s 7-day leaderboard: rank, stars, Motion Score and move in the chosen window.',
-  standings: 'Tournament standings at Motion\'s latest update: place, wallet, prize the place pays now, points and move since the update before.',
+  leaders: 'Motion\'s overall 7-day leaderboard (not the tournament): rank, stars, Motion Score and move in the window chosen on Radar.',
+  tcre: 'The tournament leaderboard of creators: each creator\'s tournament points at Motion\'s latest update, place and move since the update before. Your picks are highlighted.',
+  standings: 'The tournament leaderboard of lineups at Motion\'s latest update: place, wallet, prize the place pays now, points and move since the update before.',
   tour: 'The current tournament at a glance: phase, entered lineups, star cap, prize pool and end time.',
   race: 'Your lineup\'s points at every tournament update (pink) against the points #1, #10, #25 and #50 had. Hover for the numbers.',
   spread: 'How the points of all lineups are spread at the latest update. Your bar is pink; the dashed lines are the points #10, #25 and #50 have.',
-  topc: 'The tournament\'s highest-scoring creators so far (tournament score at the latest update). Creators in your lineup are cyan.',
+  topc: 'The tournament\'s highest-scoring creators as bars (tournament score at the latest update). Creators in your lineup are cyan.',
   mix: 'Which creators the field picked. The ring splits all picks in this tournament\'s lineups; the % is the share of lineups that include the creator. Read from Fluent.',
   heat: 'Your five creators\' places among the tournament\'s creators at every update (the number). Colour is the move since the update before: green gained places, orange-red lost places, grey no move. Same colours as Standings, every update.'
 };
-const DW_DEF = [['prize', 'M'], ['race', 'M'], ['heat', 'M'], ['topc', 'S'], ['stars', 'S'], ['mix', 'M'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['standings', 'M']];
+const DW_DEF = [['prize', 'M'], ['race', 'M'], ['standings', 'M'], ['tcre', 'M'], ['heat', 'M'], ['stars', 'S'], ['mix', 'M'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['mycards', 'S']];
+const DW_GRP = [['T', 'Tournament', 'Your lineup, standings and this tournament\'s creators'], ['G', 'Creators and cards', 'Motion\'s overall leaderboard, movers and your cards']];
 function dwLoad(){
   let L = null;
   const h = decodeURIComponent(location.hash.slice(1));
@@ -7212,6 +7219,13 @@ function dwLeaders(z){
   const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, z === 'L' ? 15 : z === 'M' ? 10 : 5);
   return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="dw-rk">#' + r.rank + '</span>' + avatar(r.name, 26) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>' + r.stars + '★</small></span><span class="dw-v">' + (s7(r) == null ? '–' : nf(s7(r))) + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
 }
+function dwTCre(z){
+  const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
+  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = z === 'L' ? 20 : z === 'M' ? 10 : 5;
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), nm = id => DATA.names[id] || (TOUR.names && TOUR.names[id]) || 'Unknown';
+  const L = o.slice(0, n).map((q, i) => [q, i + 1]); o.forEach((q, i) => { if (i >= n && mine.has(q.id)) L.push([q, i + 1]); });
+  return '<div class="hl-l">' + L.map(([q, p]) => '<button type="button" class="hl-r' + (mine.has(q.id) ? ' you' : '') + '" data-open="' + q.id + '"><span class="dw-rk">#' + p + '</span>' + avatar(nm(q.id), 26) + '<span class="hl-n"><b>' + esc(nm(q.id)) + '</b><small>' + (mine.has(q.id) ? 'In your lineup' : '') + '</small></span><span class="dw-v">' + nf(q.v) + '</span>' + mvB(P && P.has(q.id) ? P.get(q.id) - p : null) + '</button>').join('') + '</div>';
+}
 function dwStand(z){
   const I = TOUR.info; if (!I || !I.rows) return '<p class="an-none">Standings show after Motion\'s first update.</p>';
   const P = I.prev ? tourRank(I.prev.L) : null, me = myW(), n = z === 'L' ? 15 : z === 'M' ? 10 : 5;
@@ -7224,11 +7238,15 @@ function dashRender(){
   $('dEdit').textContent = RD.edit ? 'Done editing' : 'Edit';
   $('dEdit').classList.toggle('pri', RD.edit);
   el.classList.toggle('editing', RD.edit);
-  el.innerHTML = L.map(([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
+  const card = ([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
     return '<article class="dw dw-' + z + '" data-dw="' + i + '"' + (RD.edit ? ' draggable="true"' : '') + '><div class="dw-h">' + (RD.edit ? '<span class="dw-g" aria-hidden="true">⋮⋮</span>' : '') + '<h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
-      (RD.edit ? '<div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Remove ' + t + '">×</button>' : '') + '</div><div class="dw-b">' + body + '</div></article>'; }).join('') +
-    (RD.edit ? '<div class="dw dw-S dw-add"><p>Add a panel</p><div class="dw-opts">' + Object.keys(DW).filter(k => !L.some(x => x[0] === k)).map(k => '<button type="button" class="btn sm" data-da="' + k + '">' + DW[k][0] + '</button>').join('') + '</div></div>' : '') +
-    (!L.length && !RD.edit ? '<p class="an-none">Nothing pinned yet. Press Edit to add panels.</p>' : '');
+      (RD.edit ? '<div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Remove ' + t + '">×</button>' : '') + '</div><div class="dw-b">' + body + '</div></article>'; };
+  el.innerHTML = DW_GRP.map(([g, name, sub]) => {
+    const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
+    if (!items.length && !RD.edit) return '';
+    return '<section class="dsec"><h2 class="dsec-h">' + name + '<small>' + sub + '</small></h2><div class="dgrid">' + items.map(([x, i]) => card(x, i)).join('') +
+      (RD.edit && free.length ? '<div class="dw dw-S dw-add"><p>Add a ' + name.toLowerCase() + ' panel</p><div class="dw-opts">' + free.map(k => '<button type="button" class="btn sm" data-da="' + k + '">' + DW[k][0] + '</button>').join('') + '</div></div>' : '') + '</div></section>';
+  }).join('') + (!L.length && !RD.edit ? '<p class="an-none">Nothing pinned yet. Press Edit to add panels.</p>' : '');
 }
 $('dEdit').onclick = () => { RD.edit = !RD.edit; dashRender(); };
 $('dReset').onclick = () => { dwSave(DW_DEF); dashRender(); };
