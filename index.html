@@ -11,18 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#050812; --panel:#0b1029; --raise:#121a3d; --line:#1c2550; --line-soft:#151d42;
+  --ink:#000419; --panel:#0a0f2c; --raise:#0f1638; --line:#1c2550; --line-soft:#151d42;
   --text:#eef1fa; --fog:#9ba8c5; --dim:#6c7a9e;
-  --pink:#ff3877; --cyan:#00d8f4; --up:#3fd68f; --down:#ff7849;
+  --pink:#e71659; --cyan:#00d8f4; --up:#3fd68f; --down:#ff7849;
   --r-lg:18px; --r-md:10px; --r-sm:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink)}
 body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--text);min-height:100vh;
   background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    linear-gradient(rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
-    linear-gradient(90deg,rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
     radial-gradient(1200px 600px at 85% -10%,rgba(0,216,244,.08),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,56,119,.07),transparent 60%),var(--ink);
   -webkit-font-smoothing:antialiased;line-height:1.5}
 button,input,select{font:inherit;color:inherit}
@@ -83,7 +80,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* tabs */
 .tabs{position:sticky;top:12px;z-index:20;margin-top:28px;width:max-content}
-.tabs .seg{background:rgba(11,16,41,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tabs .seg{border-radius:14px;gap:6px;padding:5px}
+.tabs .seg button{border-radius:0;padding:9px 26px 9px 18px;background:rgba(255,255,255,.05);color:#b9c4e7;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+.tabs .seg button[aria-selected=true]{background:var(--cyan);color:#03081c}
+.tabs .seg{background:rgba(10,15,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .seg button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-weight:650;font-size:15px;color:var(--fog);cursor:pointer;transition:background .15s,color .15s}
 .seg button:hover{color:var(--text)}
@@ -304,7 +304,8 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 @media(max-width:700px){.matrix thead th.c0{min-width:150px}.matrix td.c0 .rk{width:32px}#tv{height:400px}.wrap{padding:20px 16px 48px}.tabs{margin-top:22px}.panel{padding:18px;border-radius:18px}.sticker{transform:rotate(1.5deg)}}
 .blank{display:grid;place-items:center;text-align:center;height:100%;color:var(--fog);font-size:15px;border:1px dashed var(--line);border-radius:var(--r-md);padding:24px}
 
-.av{display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;font-stretch:104%;color:#fff;letter-spacing:.03em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#0f1638}
+.av{position:relative;overflow:hidden;display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;font-stretch:104%;color:#fff;letter-spacing:.03em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .who{display:inline-flex;align-items:center;gap:12px;min-width:0;vertical-align:middle;padding:3px 0}
 #tip{position:fixed;z-index:50;width:300px;background:linear-gradient(180deg,#121a42,#0b102d);border:1px solid rgba(80,96,170,.45);border-radius:16px;font-size:13px;line-height:1.4;display:none;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transform-origin:top left}
 #tip.in{animation:tipIn .16s cubic-bezier(.2,.8,.3,1)}
@@ -950,8 +951,8 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .top .wordmark{font-size:20px}
 .top .tabs{position:static;margin:0;width:auto;flex:none}
 .top .tabs .seg{background:transparent;box-shadow:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:2px}
-.top .tabs .seg button{padding:7px 13px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
-.top .tabs .seg button[aria-selected=true]{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.top .tabs .seg button{padding:7px 24px 7px 14px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.top .tabs .seg button[aria-selected=true]{background:var(--cyan);color:#03081c}
 .top .tabs .tic{display:none}
 .top .hdr-r{gap:10px;flex-wrap:nowrap;margin-left:auto}
 .top .sticker{transform:none;box-shadow:none;flex-direction:row;align-items:center;gap:8px;background:rgba(0,216,244,.08);border:1px solid rgba(0,216,244,.28);color:var(--fog);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:550;max-width:none;white-space:nowrap}
@@ -971,7 +972,7 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .top .brand,.top .wordmark,.top .mwb,.top .sticker,.top .tabs .seg button{white-space:nowrap}
 .top .brand,.top .hdr-r>*{flex-shrink:0}
 @media(max-width:1200px){.top .wordmark{display:none}.top .mwb .mwt{display:none}}
-@media(max-width:1100px){.top .tabs .seg button{padding:7px 10px}}
+@media(max-width:1100px){.top .tabs .seg button{padding:7px 20px 7px 11px}}
 @media(max-width:1020px){.top .stR{display:none}}
 /* phones: the tabs become a bar at the bottom of the screen, with icons */
 @media(max-width:940px){
@@ -981,7 +982,7 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
   .top .sticker #statusText{display:none}
   .top .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;max-width:none;z-index:40;background:rgba(5,8,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .top .tabs .seg{display:flex;width:100%;justify-content:space-around;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
-  .top .tabs .seg button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;font-weight:650;border-radius:12px;color:var(--dim)}
+  .top .tabs .seg button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;font-weight:650;border-radius:12px;color:var(--dim);clip-path:none;background:transparent}
   .top .tabs .seg button[aria-selected=true]{background:transparent;box-shadow:none;color:#00d8f4}
   .top .tabs .tic{display:block}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -1789,11 +1790,25 @@ function spark(p, N, w = 56, h = 18){
 }
 const AVBG = [['#a8235a', '#4f0f30'], ['#08758e', '#0a3349'], ['#5a3dc0', '#251a5c'], ['#862a83', '#291f5e'], ['#0c7a6d', '#0b383f'], ['#46378f', '#6b1b4c']];
 function initials(n){ const w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
+/* creator pictures: Motion's portrait, else the X picture, else the initials underneath stay */
+let PICS = {}, PICN = {};
+function picImg(n){
+  const p = PICN[n]; if (!p) return '';
+  const a = p[0] || p[1], b = p[0] && p[1] ? p[1] : '';
+  return '<img src="' + esc(a) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"' + (b ? ' data-f="' + esc(b) + '"' : '') + ' onerror="if(this.dataset.f){this.src=this.dataset.f;this.dataset.f=\'\'}else this.remove()">';
+}
+function picsSet(P){
+  if (!P || typeof P !== 'object') return false;
+  const ok = u => typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\/[\w\/.~%-]+$/i.test(u) ? u : null;
+  PICS = {}; for (const id in P) if (isId(id) && Array.isArray(P[id])) PICS[id] = [ok(P[id][0]), ok(P[id][1])];
+  PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n) PICN[n] = PICS[id]; }
+  return true;
+}
 function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
   const [a, b] = AVBG[h % AVBG.length], ring = move > 0 ? UP : move < 0 ? DOWN : null;
   return '<span class="av" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
-    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + '</span>';
+    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + picImg(n) + '</span>';
 }
 const WINS = {4: ['4h', 'the last 4 hours'], 24: ['24h', 'the last 24 hours'], 48: ['2 days', 'the last 2 days'], 72: ['3 days', 'the last 3 days'], 168: ['1 week', 'the last week'], 0: ['All', 'all saved history']};
 const winLabel = () => WIN ? (WINS[WIN] || [WIN + 'h'])[0] : 'all saved';
@@ -3207,7 +3222,7 @@ let MINE = {}, MINEW = '', MINEHAND = false, CARDMETA = null;
 try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = {}; for (const k in keepIds(s.m)){ const j = s.m[k]; if (j === 0 || j === 1 || j === 2 || j === 3) MINE[k] = j; } MINEW = isAddr(s.w) ? s.w : ''; MINEHAND = !!s.h; } } catch(e) {}
 const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m: MINE, w: MINEW, h: MINEHAND})); } catch(e) {} };
 const hasMine = () => Object.keys(MINE).length > 0;
-const RCOL = ['#9aa6c4', '#4da3ff', '#c084ff', '#ffc23d'];
+const RCOL = ['#61c505', '#03cdf5', '#d04cf7', '#faa01f'];
 const rarIdx = nm => Math.max(0, RARITY.findIndex(r => r[0] === nm));
 const rarChip = j => '<span class="rch rch' + j + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>';
 const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
@@ -4781,6 +4796,7 @@ async function liveRefresh(manual){
       [[1, R.rare], [2, R.epic], [3, R.legendary]].forEach(([k, v]) => { if (numOr(v) != null && numOr(v) >= 0) BOOST_CAP[k] = numOr(v); });
       const was = DATA ? Object.fromEntries(DATA.rows.map(r => [r.id, r.stars])) : {};
       LIVE = {at: j.at, by, checked: Date.now()};
+      if (picsSet(j.pics)) try { ownChanged(); } catch(e) {}
       render();
       if (DATA) moved = DATA.rows.filter(r => was[r.id] != null && was[r.id] !== r.stars).map(r => r.name + ' ' + was[r.id] + '→' + r.stars + '★');
       ok = true;
