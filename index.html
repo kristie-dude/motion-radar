@@ -1375,14 +1375,12 @@ h2{font-stretch:118%;font-weight:800}
 .hside>.panel{margin:0}
 .mlb-pz b.win,.dw-pz b.win,.dw-foot b.win{color:var(--up)}
 .mlb-pz small{color:var(--fog);font-size:12.5px}
-.mlb-ch{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+.mlb-ch{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;flex:1 1 auto;overflow:hidden;padding:2px 0}
 .mlb-c{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;border:1.5px solid var(--rc);background:rgba(10,15,44,.8);color:var(--text);font:inherit;font-size:13px;cursor:pointer;flex:none;font-variant-numeric:tabular-nums}
 .mlb-c .mv{font-size:12.5px}
 .mlb-t{margin-left:auto;color:var(--fog);font-size:12.5px;white-space:nowrap;flex:none}
 .mlb-msg{color:var(--fog);font-size:14px}
 .mv.up{color:var(--up)}.mv.down{color:var(--down)}
-@media(max-width:1400px){.mlb-c:nth-child(n+5){display:none}}
-@media(max-width:1250px){.mlb-c:nth-child(n+4){display:none}}
 @media(max-width:1050px){.mlb-ch{display:none}}
 @media(max-width:940px){.mlb{top:56px;gap:12px;padding:8px 12px 8px 0;min-height:0;margin:10px 0 2px}.mlb-tag{font-size:11px;padding:5px 18px 5px 12px}.mlb-pos b{font-size:24px}.mlb-k b{font-size:16px}.mlb-t{display:none}.mlb-pz small{display:none}}
 @media(max-width:560px){.mlb-pz{display:none}.mlb-msg{font-size:12.5px;line-height:1.3}.mlb .btn{white-space:nowrap;margin-right:0}}
@@ -6952,7 +6950,17 @@ function mlbRender(){
     '<span class="mlb-pz"><b class="' + (me.tr ? 'win' : '') + '">' + tierTxt(me.tr) + '</b>' + (me.nt && me.gap ? '<small>+' + nf(me.gap) + ' → ' + tierName(me.nt) + '</small>' : '') + '</span>' +
     '<span class="mlb-ch">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 24) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span>' + (p.d == null ? '' : mvB(p.d)) + '</button>').join('') + '</span>' +
     side;
+  mlbFit();
 }
+/* only whole pills: hide the ones that would be cut at the right edge */
+function mlbFit(){
+  const ch = document.querySelector('#mlb .mlb-ch'); if (!ch) return;
+  const cs = [...ch.children]; cs.forEach(c => c.hidden = false);
+  const right = ch.getBoundingClientRect().right + .5;
+  const k = cs.findIndex(c => c.getBoundingClientRect().right > right);
+  if (k >= 0) cs.slice(k).forEach(c => c.hidden = true);
+}
+addEventListener('resize', () => { try { mlbFit(); } catch(e) {} });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mlb]'); if (!b) return;
   if (b.dataset.mlb === 'wallet'){ $('mwb').click(); return; }
