@@ -1207,6 +1207,12 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-c[draggable=true]{cursor:grab}.mc-c.drag{opacity:.4}
 .mc-slot.drop,.mc-slot.full.drop{border-color:var(--cyan);border-style:solid;background:rgba(0,216,244,.13)}
 .mc-slot.full{cursor:grab}
+.mc-slot.full{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:10px 11px}
+.mc-slot.full .av{outline:2px solid var(--rc)!important;outline-offset:2px}
+.mc-sl-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mc-sl-t .nm{padding-right:20px}
+.mc-sl-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av img{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .mc-tray.drop{outline:2px dashed var(--cyan);outline-offset:3px}
 .mc-tg2{color:#3fd68f!important}.mc-tg1{color:#a8eac0!important}.mc-tr1{color:#ffb26b!important}.mc-tr2{color:#ff6b6b!important}
 .mc-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fog);margin-left:auto}
@@ -6464,7 +6470,7 @@ async function mcRender(){
   MC.pick = MC.pick.filter(k => have.has(k));
   const pk = MC.pick.map(k => items.find(it => it.k === k)), stars = pk.reduce((a, it) => a + (it.stars || 0), 0), cnt = [0, 0, 0, 0]; pk.forEach(it => cnt[it.j]++);
   const pts = pk.reduce((a, it) => a + it.pts, 0); MC.ptsAll = items.map(it => it.pts).filter(v => v > 0);
-  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
+  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button>' + avatar(it.name, 40) + '<span class="mc-sl-t"><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></span></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
   const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b>/' + mx + '</span>';
   const sorts = [['pts', 'Points now'], ['form', 'Form'], ['value', 'Value'], ['rank', 'Motion rank'], ['x', 'X right now'], ['spikes', 'Spikes'], ['swing', 'Swing'], ['tag', 'Label'], ['name', 'Name']];
   const ord = {steady: 0, cooker: 1, rising: 2, sleeper: 3, mixed: 4, fading: 5, off: 6}, nv = (v, d) => v == null || isNaN(v) ? d : v;
