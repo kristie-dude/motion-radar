@@ -1797,7 +1797,7 @@ function spark(p, N, w = 56, h = 18){
 const AVBG = [['#a8235a', '#4f0f30'], ['#08758e', '#0a3349'], ['#5a3dc0', '#251a5c'], ['#862a83', '#291f5e'], ['#0c7a6d', '#0b383f'], ['#46378f', '#6b1b4c']];
 function initials(n){ const w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
 /* creator pictures: Motion's portrait, else the X picture, else the initials underneath stay */
-let PICS = {}, PICN = {};
+let PICS = {}, PICN = {}, PICID = {}, PIMG = {};
 function picImg(n){
   const p = PICN[n]; if (!p) return '';
   const a = p[0] || p[1], b = p[0] && p[1] ? p[1] : '';
@@ -1807,10 +1807,16 @@ function picsSet(P){
   if (!P || typeof P !== 'object') return false;
   const ok = u => typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\/[\w\/.~%-]+$/i.test(u) ? u : null;
   PICS = {}; for (const id in P) if (isId(id) && Array.isArray(P[id])) PICS[id] = [ok(P[id][0]), ok(P[id][1])];
-  PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n) PICN[n] = PICS[id]; }
+  PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n){ PICN[n] = PICS[id]; PICID[n] = id; } }
   // pictures arrive after the first drawing: put them into every avatar already on the page
   for (const el of document.querySelectorAll('.av[data-n]')) if (!el.querySelector('img')) el.insertAdjacentHTML('beforeend', picImg(el.dataset.n));
   return true;
+}
+/* the same pictures for share images and videos: loaded from the site itself (a canvas can't use other sites' pictures) */
+async function picsLoad(){
+  const todo = Object.keys(PICID).filter(n => !PIMG[n]);
+  const one = n => new Promise(ok => { const im = new Image(); im.onload = () => { PIMG[n] = im; ok(); }; im.onerror = () => { PIMG[n] = false; ok(); }; im.src = '/api/pic?id=' + PICID[n]; });
+  if (todo.length) await Promise.race([Promise.all(todo.map(one)), new Promise(ok => setTimeout(ok, 6000))]);
 }
 function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
@@ -2743,7 +2749,7 @@ function rr(g, x, y, w, h, r){ g.beginPath(); if (g.roundRect) g.roundRect(x, y,
 const uDay = t => new Date(t).toLocaleDateString('en-GB', {timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short'});
 const uDayS = t => new Date(t).toLocaleDateString('en-GB', {timeZone: 'UTC', weekday: 'short', day: 'numeric'});
 const uHM = t => new Date(t).toLocaleTimeString('en-GB', {timeZone: 'UTC', hour: '2-digit', minute: '2-digit'});
-async function cardFonts(){ try { await Promise.all(['850 30px Archivo', '750 46px Archivo', '600 16px Archivo', '400 28px "Permanent Marker"', '700 32px Caveat'].map(f => document.fonts.load(f))); } catch(e) {} }
+async function cardFonts(){ try { await picsLoad(); } catch(e) {} try { await Promise.all(['850 30px Archivo', '750 46px Archivo', '600 16px Archivo', '400 28px "Permanent Marker"', '700 32px Caveat'].map(f => document.fonts.load(f))); } catch(e) {} }
 function cardBase(){
   const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS;
   const g = c.getContext('2d'); g.scale(CS, CS); cardBg(g);
@@ -3583,6 +3589,12 @@ function cardAvatar(g, name, x, y, r, ring){
   const [a, b] = avCols(name), gr = g.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, a); gr.addColorStop(1, b);
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill();
   g.lineWidth = 2.5; g.strokeStyle = ring || '#2a3462'; g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.stroke();
+  const im = PIMG[name];
+  if (im && im.naturalWidth){   // the creator's picture, cropped to a circle
+    const s = Math.min(im.naturalWidth, im.naturalHeight);
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+    g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, x - r, y - r, r * 2, r * 2); g.restore(); return;
+  }
   fnt(g, 800, Math.round(r * .66)); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(initials(name), x, y + 1);
 }
 function cardScoreBlock(g, P, label, value, unit){
