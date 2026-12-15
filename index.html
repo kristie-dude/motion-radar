@@ -1550,11 +1550,11 @@ h2{font-stretch:118%;font-weight:800}
 .bf{display:flex;flex-direction:column;gap:6px}
 .bf-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;min-height:28px}
 .bf-n{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bf-r.up .bf-n{text-align:right}
-.bf-t{display:flex;align-items:center;gap:0;min-width:0}
+.bf-r.up .bf-n{text-align:right}.bf-r.dn .bf-n{text-align:left}
+.bf-t{display:flex;align-items:center;gap:4px;min-width:0}
 .bf-b{display:block;height:10px;border-radius:5px;min-width:4px}
-.bf-r.up .bf-b{background:#3fd68f;border-radius:2px 5px 5px 2px}.bf-r.up .bf-t .av{margin-left:-6px}
-.bf-r.dn .bf-t{flex-direction:row-reverse}.bf-r.dn .bf-b{background:#ff7849;border-radius:5px 2px 2px 5px}.bf-r.dn .bf-t .av{margin-right:-6px}
+.bf-r.up .bf-b{background:#3fd68f;border-radius:2px 5px 5px 2px}
+.bf-r.dn .bf-t{flex-direction:row-reverse}.bf-r.dn .bf-b{background:#ff7849;border-radius:5px 2px 2px 5px}
 .bf-r.dn{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}
 .bf-v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}.bf-r.up .bf-v{color:#3fd68f}.bf-r.dn .bf-v{color:#ff7849}
 .br{display:flex;flex-direction:column}
@@ -1563,7 +1563,8 @@ h2{font-stretch:118%;font-weight:800}
 .br-t{flex:1 1 auto;height:8px;border-radius:4px;background:#151d42;overflow:hidden}.br-t em{display:block;height:100%;border-radius:4px;background:#2c4a7a}
 .br-r.mine .br-t em{background:var(--cyan)}.br-r.mine .br-n b{color:var(--cyan)}
 .br-m{width:38px;text-align:right;flex:none}
-.br-S .dw-rk{display:none}.br-S .br-r{gap:8px}.br-S .br-m{width:30px}.br-S .br-n b{font-size:13px;letter-spacing:-.1px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}.br-S .dw-v{width:40px}
+.br-S .dw-rk{display:none}.br-S.br-k .dw-rk{display:block;width:30px}
+.tc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.tc-L{grid-template-columns:repeat(3,minmax(0,1fr))}.tc2 .tc-h{margin:0 0 2px;padding:0 2px;font-size:12px;font-weight:700;color:var(--fog);text-align:left}.tc2 .br-r{padding:4px 2px}.tc2 .br-r .av{width:26px!important;height:26px!important}.br-S .br-r{gap:8px}.br-S .br-m{width:30px}.br-S .br-n b{font-size:13px;letter-spacing:-.1px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}.br-S .dw-v{width:40px}
 .br .dw-v{width:46px;text-align:right;flex:none}
 .dw-L .br{display:block;columns:2 420px;column-gap:40px}.dw-L .br-r{break-inside:avoid}
 .mix-l .av,.vb-c .av,.bf-t .av,.br-r .av,.bub-c .av{flex:none}
@@ -7373,7 +7374,7 @@ const DW_INFO = {
   stars: 'Stars used by your entered lineup (or the lineup you are building in Lineup) against the tournament\'s star cap.',
   mycards: 'Creators you hold a card of, best rank first: your rarest card, stars, rank now and move in the chosen window.',
   leaders: 'Motion\'s overall 7-day leaderboard (not the tournament): rank, stars, Motion Score and move in the window chosen on Radar.',
-  tcre: 'The tournament leaderboard of creators: each creator\'s tournament points at Motion\'s latest update, place and move since the update before. Your picks are highlighted.',
+  tcre: 'Creators ranked by the points they have scored in this tournament so far (Motion\'s latest update). Top: the leading creators. Your picks: where each of your five stands. Arrow: places gained or lost since the update before.',
   standings: 'The tournament leaderboard of lineups at Motion\'s latest update: place, wallet, prize the place pays now, points and move since the update before.',
   tour: 'The current tournament at a glance: phase, entered lineups, star cap, prize pool and end time.',
   race: 'Your lineup\'s points at every tournament update (pink) against the points #1, #10, #25 and #50 had. Hover for the numbers.',
@@ -7448,11 +7449,15 @@ function dwLeaders(z){
   return barRows(L.map(r => ({id: r.id, name: r.name, v: s7(r) || 0, rk: r.rank, sub: r.stars + '★', mine: ids.has(r.id), mv: r.chw})), z, v => v ? nf(v) : '–');
 }
 function dwTCre(z){
+  /* creators ranked by the points they scored in this tournament: the top ones, and beside them your own picks and where they stand */
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
-  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = BROW(z);
+  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null;
   const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []);
-  const extra = o.map((q, i) => [q, i + 1]).filter(([q, p]) => p > n && mine.has(q.id)).slice(0, z === 'S' ? 1 : 3), L = o.slice(0, n - extra.length).map((q, i) => [q, i + 1]).concat(extra);
-  return barRows(L.map(([q, p]) => ({id: q.id, name: DWN(q.id), v: q.v, rk: p, mine: mine.has(q.id), mv: P && P.has(q.id) ? P.get(q.id) - p : null})), z, nf);
+  const item = (q, p) => ({id: q.id, name: DWN(q.id), v: q.v, rk: p, mine: mine.has(q.id), mv: P && P.has(q.id) ? P.get(q.id) - p : null});
+  const all = o.map((q, i) => item(q, i + 1)), top = n => all.slice(0, n), my = all.filter(x => x.mine);
+  const col = (h, L, zz) => '<div><h4 class="tc-h">' + h + '</h4>' + barRows(L, zz, nf, true) + '</div>';
+  if (z === 'S' || !my.length) return z === 'S' ? barRows(top(5), 'S', nf) : '<div class="tc2 tc-' + z + '">' + (z === 'L' ? col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S') + col('11–15', top(15).slice(10), 'S') : col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S')) + '</div>';
+  return '<div class="tc2 tc-' + z + '">' + (z === 'L' ? col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S') : col('Top 5', top(5), 'S')) + col('Your picks', my, 'S') + '</div>';
 }
 function dwStand(z){
   const I = TOUR.info; if (!I || !I.rows) return '<p class="an-none">Standings show after Motion\'s first update.</p>';
@@ -7616,9 +7621,9 @@ function butterfly(rows, z){
   return '<div class="bf">' + up.map(r => row(r, 'up')).join('') + dn.map(r => row(r, 'dn')).join('') + '</div><p class="sub dw-k">Places moved · ' + winTxtS() + '</p>';
 }
 /* rows with picture and a value bar: rank, picture, name, bar, value, move */
-function barRows(items, z, fmt){
+function barRows(items, z, fmt, rank){
   const mx = Math.max(...items.map(x => x.v), 1);
-  return '<div class="br br-' + z + '">' + items.map(x => '<button type="button" class="br-r' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"><span class="dw-rk">#' + x.rk + '</span>' + avatar(x.name, 28) + '<span class="br-n"><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</span>' + (z === 'S' ? '' : '<i class="br-t"><em style="width:' + (x.v / mx * 100).toFixed(1) + '%"></em></i>') + '<span class="dw-v">' + fmt(x.v) + '</span><span class="br-m">' + mvB(x.mv) + '</span></button>').join('') + '</div>';
+  return '<div class="br br-' + z + (rank ? ' br-k' : '') + '">' + items.map(x => '<button type="button" class="br-r' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"><span class="dw-rk">#' + x.rk + '</span>' + avatar(x.name, 28) + '<span class="br-n"><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</span>' + (z === 'S' ? '' : '<i class="br-t"><em style="width:' + (x.v / mx * 100).toFixed(1) + '%"></em></i>') + '<span class="dw-v">' + fmt(x.v) + '</span><span class="br-m">' + mvB(x.mv) + '</span></button>').join('') + '</div>';
 }
 /* which creators the field picked: share of all picks, as a donut */
 function dwMix(z){
