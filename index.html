@@ -1405,6 +1405,9 @@ h2{font-stretch:118%;font-weight:800}
 .hleg{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--fog);margin-top:8px}
 .hleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .hleg i.o{border:1.5px solid var(--fog);width:12px;height:12px}
+.hleg i.ln{width:18px;height:2px;border-radius:2px;background:var(--fog);vertical-align:3px}
+.hgrid{align-items:stretch}.hside>.panel{flex:1 1 auto}
+.mm-tr{animation:fadein .45s ease-out both}
 .hleg-r{margin-left:auto}
 .hside{display:flex;flex-direction:column;gap:20px}
 .hlp{padding:20px 20px 12px}
@@ -1596,11 +1599,13 @@ h2{font-stretch:118%;font-weight:800}
   <div class="hbar"><div class="seg sm" id="hWin" aria-label="Time window"><button data-w="4">4h</button><button data-w="24">24h</button><button data-w="72">3d</button><button data-w="168">7d</button></div>
     <span class="hsep" aria-hidden="true"></span>
     <div class="hflt" id="hFlt" aria-label="Filters"><button type="button" data-f="cheap">≤5★</button><button type="button" data-f="up">Climbing</button><button type="button" data-f="low">Low ownership</button><button type="button" data-f="mine">My cards</button></div>
+    <span class="hsep" aria-hidden="true"></span>
+    <div class="hflt"><button type="button" id="hTr" aria-pressed="false" title="Show each listed creator's path over the window">Trails</button></div>
     <span class="hnext" id="hNext"></span></div>
   <div class="hgrid">
     <article class="panel hmap"><div class="head"><div><h2>Who's moving <button class="info h-i" type="button" aria-label="What is this?" data-ix="Each dot is a creator. Across: their average rank over the last 14 days, best on the left. Up: places gained (down: lost) in the chosen window. Size: share of this tournament's lineups that picked them. The value zone is climbing creators outside the top 20 on average, who usually cost fewer stars."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub" id="hMapSub"></p></div></div>
       <div id="hMap"></div>
-      <div class="hleg"><span><i style="background:#3fd68f"></i>Climbing</span><span><i style="background:#ff7849"></i>Falling</span><span><i class="o"></i>Size: share of lineups</span><span class="hleg-r">Click a dot for the creator</span></div></article>
+      <div class="hleg"><span><i style="background:#3fd68f"></i>Climbing</span><span><i style="background:#ff7849"></i>Falling</span><span><i class="o"></i>Size: share of lineups</span><span id="hLegTr"><i class="ln"></i>Trail: path over the window</span><span class="hleg-r">Click a dot for the creator</span></div></article>
     <div class="hside">
       <article class="panel hlp"><div class="head"><div><h2>Value climbers <button class="info h-i" type="button" aria-label="What is this?" data-ix="Creators with 5 stars or fewer who gained places in the chosen window. Cheap to fit in a lineup."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub">5★ or less, climbing</p></div><button class="lnk" type="button" data-all>All</button></div><div id="hL-climbers"></div></article>
       <article class="panel hlp"><div class="head"><div><h2>Crowded climbs <button class="info h-i" type="button" aria-label="What is this?" data-ix="Climbing creators already in at least 10% of this tournament's lineups: picking them keeps you level with the field."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub">Climbing, in many lineups</p></div><button class="lnk" type="button" data-all>All</button></div><div id="hL-crowded"></div></article>
@@ -7127,6 +7132,19 @@ function moveMap(rows, W, Hh, opt){
     g += '<text x="' + (m.l + iw / 2) + '" y="' + (Hh - 8) + '" text-anchor="middle" fill="#8792b5" font-size="12">14-day average rank → </text>' +
       '<text transform="translate(14 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" fill="#8792b5" font-size="12">Places moved, ' + winTxtS() + '</text>';
   } else g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="#2a3462"/>';
+  /* trails: where each listed creator was during the window, ending at its dot (time runs left to right) */
+  if (opt.trails){
+    const show = new Set(moverLists(rows).flat().map(r => r.id)), L = Math.max(40, iw * .07), cy = v => Y(Math.max(-lim, Math.min(lim, v)));
+    g += '<g class="mm-tr" pointer-events="none">';
+    for (const r of rows){
+      const pth = r.path; if (!show.has(r.id) || !pth || pth.length < 2) continue;
+      const t0 = pth[0][0], t1 = pth[pth.length - 1][0], x1 = X(r.avg), d = r.chw || 0, c = d > 0 ? UP : d < 0 ? DOWN : '#8792b5';
+      const pts = pth.map(([t, v]) => [x1 - L * (t1 - t) / Math.max(t1 - t0, 1), cy(v)]), a = pts[0];
+      g += '<polyline points="' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '" fill="none" stroke="' + c + '" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="2.4" fill="#0a0f2c" stroke="' + c + '" stroke-width="1.6"/>';
+    }
+    g += '</g>';
+  }
   const o = rows.slice().sort((a, b) => R(b.id) - R(a.id));
   for (const r of o){
     const d = r.chw || 0, c = d > 0 ? UP : d < 0 ? DOWN : '#8792b5';
@@ -7181,9 +7199,18 @@ function homeRender(){
   $('hFlt').querySelector('[data-f=mine]').hidden = !myIds().size;
   const rows = homeRows(), box = $('hMap');
   $('hMapSub').textContent = rows.length + ' creators · ' + winTxtS();
-  const W = Math.max(320, Math.round(box.clientWidth || 900)), Hh = Math.round(Math.min(640, Math.max(360, W * .62)));
-  box.innerHTML = rows.length ? moveMap(rows, W, Hh) : '<p class="an-none">No creator matches these filters.</p>';
   for (const k of ['climbers', 'crowded', 'quiet']) $('hL-' + k).innerHTML = listHtml(k, 4);
+  $('hTr').classList.toggle('on', TRAILS); $('hTr').setAttribute('aria-pressed', TRAILS); $('hLegTr').hidden = !TRAILS;
+  const W = Math.max(320, Math.round(box.clientWidth || 900)); let Hh = Math.round(Math.min(640, Math.max(360, W * .62)));
+  const draw = () => { box.innerHTML = rows.length ? moveMap(rows, W, Hh, {trails: TRAILS}) : '<p class="an-none">No creator matches these filters.</p>'; };
+  draw();
+  /* side by side, the map grows to the lists' height so the two columns end together */
+  const side = document.querySelector('#v-home .hside'), mp = box.closest('.hmap');
+  if (rows.length && side && mp && getComputedStyle(side).display === 'flex'){
+    const gr = side.parentElement; gr.style.alignItems = 'start';
+    const gap = side.offsetHeight - mp.offsetHeight; gr.style.alignItems = '';
+    if (gap > 4){ Hh = Math.min(1000, Hh + gap); draw(); }
+  }
   $('hTiles').innerHTML = tilesHtml();
   $('hNext').textContent = (() => { try { return nextTxt(); } catch(e) { return ''; } })();
 }
@@ -7191,6 +7218,7 @@ $('hMap').addEventListener('mousemove', mmTip);
 $('hMap').addEventListener('mouseleave', () => hideTip());
 document.querySelectorAll('#hWin button').forEach(b => b.onclick = () => { const t = document.querySelector('#win button[data-w="' + b.dataset.w + '"]'); if (t) t.click(); else { WIN = +b.dataset.w; render(); } homeRender(); });
 document.querySelectorAll('#hFlt button').forEach(b => b.onclick = () => { const f = b.dataset.f; RD.flt.has(f) ? RD.flt.delete(f) : RD.flt.add(f); homeRender(); });
+$('hTr').onclick = () => { TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {} if ($('trails')){ $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); } homeRender(); };
 document.addEventListener('click', e => { const a = e.target.closest('[data-all]'); if (!a) return; CVIEW = 'now'; go('creators'); });
 
 /* ---------- the creator panel: one creator, opened from any table, list or chart ---------- */
