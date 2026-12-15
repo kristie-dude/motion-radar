@@ -1354,6 +1354,9 @@ h2{font-stretch:118%;font-weight:800}
 .panel{background:#0a0f2c;border-color:#1a2250}
 .top .fbk{color:var(--text);text-decoration:none;height:34px;padding:0 14px;display:inline-flex;align-items:center;font-size:13.5px}
 .btn.pri{background:var(--cyan);border-color:var(--cyan);color:#03081c}
+.an-go a{color:var(--cyan)}
+.sum-i{position:absolute;z-index:1}
+#mcD{position:relative}
 .lnk{background:none;border:0;color:var(--cyan);font-weight:700;font-size:13px;cursor:pointer;padding:4px 2px}
 /* sub-tabs: the same pointed chevrons as the main tabs */
 #tdeck,#csub{background:transparent;border:0;padding:0;gap:6px;border-radius:0}
@@ -4377,6 +4380,9 @@ function howInfo(){
     const a = d.closest('article, .panel'); if (!a || a.classList.contains('has-i')) return;
     const h = a.querySelector('.head h2, h2'); if (!h) return;
     const lb = h.querySelector('.lb7'); (lb || h).insertAdjacentHTML(lb ? 'beforebegin' : 'beforeend', ' <button class="info h-i" type="button" aria-label="How this works" data-auto><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>');
+    // a button may not sit inside a <summary> (the summary is the control): move it just after, placed beside the title
+    const sm = h.closest('summary'), ib = sm && h.querySelector('[data-auto]');
+    if (ib){ sm.after(ib); ib.classList.add('sum-i'); const place = () => { const r = h.getBoundingClientRect(), p = sm.parentElement.getBoundingClientRect(); if (!r.width) return; ib.style.left = (r.right - p.left + 8) + 'px'; ib.style.top = (r.top - p.top + (r.height - ib.offsetHeight) / 2) + 'px'; }; place(); addEventListener('resize', place); new ResizeObserver(place).observe(sm); }
     a.classList.add('has-i');
   });
 }
@@ -7005,7 +7011,7 @@ function mlbRender(){
   if (M.st === 'none'){ el.innerHTML = tag + '<span class="mlb-msg">No lineup in ' + esc(M.tn) + ' for this wallet.</span><button class="btn sm" type="button" data-mlb="lineup">Build one</button>' + side; return; }
   const me = M.me;
   el.innerHTML = tag.replace('</span>', '</span>' + ibtn('My lineup', 'Your entered lineup at Motion\'s latest tournament update.\nPlace out of all lineups, and ▲▼ the places moved since the update before.\nPoints: the lineup\'s tournament score.\nGreen: the prize group your place is in and what it pays now. +N → the points you need to reach the next prize group.\nChips: your 5 creators and their place among the tournament\'s creators.')) +
-    '<button class="mlb-pos" type="button" data-mlb="lineup" aria-label="Open my lineup"><b>#' + me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '</button>' +
+    '<button class="mlb-pos" type="button" data-mlb="lineup" title="Open my lineup"><b>#' + me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '</button>' +
     '<span class="mlb-k"><small>Points</small><b>' + nf(me.v) + '</b></span>' +
     '<span class="mlb-pz"><b class="' + (me.tr ? 'win' : '') + '">' + tierTxt(me.tr) + '</b>' + (me.nt && me.gap ? '<small>+' + nf(me.gap) + ' → ' + tierName(me.nt) + '</small>' : '') + '</span>' +
     '<span class="mlb-ch">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 24) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span>' + (p.d == null ? '' : mvB(p.d)) + '</button>').join('') + '</span>' +
