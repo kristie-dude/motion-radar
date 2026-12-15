@@ -21,5 +21,25 @@
         }
       ]
     }
-  ]
+  ],
+  "images": {
+    "sizes": [
+      64,
+      128
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "leaderboard.motion.game"
+      },
+      {
+        "protocol": "https",
+        "hostname": "pbs.twimg.com"
+      }
+    ],
+    "minimumCacheTTL": 86400,
+    "formats": [
+      "image/webp"
+    ]
+  }
 }
