@@ -1345,7 +1345,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 
 /* ================= redesign ================= */
 [hidden]{display:none!important}
-.dw-b{display:flex;flex-direction:column;min-width:0;flex:1}
+.dw-b{display:flex;flex-direction:column;min-width:0;flex:1;min-height:0;overflow:hidden}
 .dw-b:has(>.lad,>.stw,>.mix,>.heat,>.dw-mm,>.dwc,>.gauge){justify-content:center}
 .dw-b>.hl-l,.dw-b>.bars,.dw-b>.dw-mm{align-self:stretch}
 .wordmark span{color:var(--cyan)}
@@ -1434,6 +1434,16 @@ h2{font-stretch:118%;font-weight:800}
 .dw-M .stw .hl-l{columns:auto}
 .stw .hl-r{padding:4px 2px}
 .dw .ht{padding:10px 14px}
+.dw-S .htiles.in{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-S .htiles.in .ht:first-child,.dw-S .htiles.in .ht:nth-child(4){grid-column:1/-1}.dw-S .htiles.in .ht:last-child{display:none}.dw-M .htiles.in{grid-template-columns:repeat(3,minmax(0,1fr))}.dw-M .htiles.in .ht:first-child{grid-column:span 2}.dw-L .htiles.in{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dw-S .htiles.in .ht b{font-size:15px}
+.dw[data-k=tour] .dw-b,.dw[data-k=picked] .dw-b,.dw[data-k=topc] .dw-b,.dw[data-k=moving] .dw-b,.dw[data-k=prize] .dw-b{justify-content:center}
+.dw[data-k=heat] .heat i{height:38px}
+.lu5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.lu5-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border:1px solid #1a2250;border-top:3px solid var(--rc);border-radius:14px;background:#0d1335;color:var(--text);font:inherit;cursor:pointer;min-width:0}
+.lu5-c .av{margin-bottom:4px;flex:none}.lu5-c b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lu5-c small{font-size:11.5px;color:var(--fog)}
+.lu5-c .lu5-v{display:flex;gap:8px;align-items:baseline;margin-top:2px}.lu5-c em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.dw-L .dwd{width:190px}.dw-L .mix{gap:36px}.dw-L .mix-l{max-width:none;columns:2;display:block}.dw-L .mix-l span{margin-bottom:6px}
+.dw[data-k=lineup] .hl-n b{font-size:13px;letter-spacing:-.1px}.dw[data-k=lineup] .hl-r{gap:9px}
 .dw .htiles.in{gap:10px}
 .dw-L .hl-l .hl-r{break-inside:avoid}
 .dw-L .hl-l .hl-r:first-child,.dw-L .hl-l .hl-r{border-top:1px solid #151d42}
@@ -1528,7 +1538,7 @@ h2{font-stretch:118%;font-weight:800}
 .vb-c.mine .vb-b{background:var(--cyan)}.vb-c.mine .vb-v{color:var(--cyan)}
 .vb-c:hover .vb-b{filter:brightness(1.3)}
 .vb-c small{font-size:11.5px;color:var(--fog);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:10px 14px;padding-top:4px}
+.bub{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));align-items:end;justify-items:center;gap:10px 8px;padding-top:2px}
 .bub-c{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;max-width:96px}
 .bub-c b{font-size:13px;font-variant-numeric:tabular-nums}.bub-c small{font-size:11.5px;color:var(--fog);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bub-c.mine .av{box-shadow:0 0 0 2px var(--cyan)}.bub-c.mine b{color:var(--cyan)}
@@ -1544,11 +1554,11 @@ h2{font-stretch:118%;font-weight:800}
 .bf-v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}.bf-r.up .bf-v{color:#3fd68f}.bf-r.dn .bf-v{color:#ff7849}
 .br{display:flex;flex-direction:column}
 .br-r{display:flex;align-items:center;gap:10px;padding:7px 2px;border:0;border-top:1px solid #151d42;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
-.br-n{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.br-n b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br-n small{font-size:11.5px;color:var(--fog)}
-.br-t{flex:0 1 38%;height:8px;border-radius:4px;background:#151d42;overflow:hidden}.br-t em{display:block;height:100%;border-radius:4px;background:#2c4a7a}
+.br-n{flex:0 0 40%;min-width:0;display:flex;align-items:baseline;gap:6px}.br-S .br-n{flex:1 1 auto}.br-n small{flex:none}.br-n b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br-n small{font-size:11.5px;color:var(--fog)}
+.br-t{flex:1 1 auto;height:8px;border-radius:4px;background:#151d42;overflow:hidden}.br-t em{display:block;height:100%;border-radius:4px;background:#2c4a7a}
 .br-r.mine .br-t em{background:var(--cyan)}.br-r.mine .br-n b{color:var(--cyan)}
 .br-m{width:38px;text-align:right;flex:none}
-.br-S .dw-rk{display:none}.br-S .br-r{gap:8px}.br-S .br-m{width:30px}
+.br-S .dw-rk{display:none}.br-S .br-r{gap:8px}.br-S .br-m{width:30px}.br-S .br-n b{font-size:13px;letter-spacing:-.1px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}.br-S .dw-v{width:40px}
 .br .dw-v{width:46px;text-align:right;flex:none}
 .dw-L .br{display:block;columns:2 420px;column-gap:40px}.dw-L .br-r{break-inside:avoid}
 .mix-l .av,.vb-c .av,.bf-t .av,.br-r .av,.bub-c .av{flex:none}
@@ -1607,6 +1617,7 @@ h2{font-stretch:118%;font-weight:800}
 .lad-bar{position:absolute;left:0;right:0;top:20px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1c2550,#0e7490 45%,#00d8f4 75%,#faa01f)}
 .lad-c{position:absolute;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lad-c i{width:2px;height:16px;background:#8792b5;margin-bottom:6px}
+.lad-c.r{transform:translateX(calc(-100% + 1px));align-items:flex-end;text-align:right}.lad-c.l{transform:translateX(-1px);align-items:flex-start;text-align:left}
 .lad-c b{font-size:14px;font-weight:800}
 .lad-c small{font-size:12px;color:var(--fog)}
 .lad-c em{font-style:normal;font-size:11.5px;color:var(--up)}
@@ -1614,7 +1625,7 @@ h2{font-stretch:118%;font-weight:800}
 .lad-me span{background:var(--pink);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .lad-me i{width:14px;height:14px;border-radius:50%;background:var(--pink);border:3px solid #0a0f2c;margin-top:2px}
 @media(max-width:1100px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-L{grid-column:span 2}}
-@media(max-width:640px){.dgrid{grid-template-columns:1fr}.dw-S,.dw-M,.dw-L{grid-column:span 1}.pg-t{font-size:30px}}
+@media(max-width:640px){.dgrid{grid-template-columns:minmax(0,1fr)}.dw-S,.dw-M,.dw-L{grid-column:span 1}.pg-t{font-size:30px}}
 /* phones: five tabs at the bottom */
 @media(max-width:940px){.top .fbk{display:none}}
 </style>
@@ -2110,10 +2121,17 @@ const AVBG = [['#a8235a', '#4f0f30'], ['#08758e', '#0a3349'], ['#5a3dc0', '#251a
 function initials(n){ const w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
 /* creator pictures: Motion's portrait, else the X picture, else the initials underneath stay */
 let PICS = {}, PICN = {}, PICID = {}, PIMG = {};
-function picImg(n){
+/* pictures: last visit's list at once, a fresh list from /api/pics (kept at the edge, so it answers quickly) right after */
+let PICRAW = null, PICON = false; try { PICRAW = JSON.parse(localStorage.getItem('mr-pics') || 'null'); } catch(e) {}
+fetch('/api/pics').then(r => r.ok ? r.json() : null).then(P => { if (!P || typeof P !== 'object') return; PICRAW = P; try { localStorage.setItem('mr-pics', JSON.stringify(P)); } catch(e) {} if (DATA){ PICON = true; picsSet(P); } }).catch(() => {});
+/* on the live site the pictures come resized from Vercel's image service (small files); the original is the fallback */
+const PICOPT = /\.vercel\.app$/.test(location.hostname);
+const picOpt = (u, w) => PICOPT && u && /^https:\/\/(leaderboard\.motion\.game|pbs\.twimg\.com)\//.test(u) ? '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + w + '&q=75' : '';
+function picImg(n, size){
   const p = PICN[n]; if (!p) return '';
-  const a = p[0] || p[1], b = p[0] && p[1] ? p[1] : '';
-  return '<img src="' + esc(a) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"' + (b ? ' data-f="' + esc(b) + '"' : '') + ' onerror="if(this.dataset.f){this.src=this.dataset.f;this.dataset.f=\'\'}else this.remove()">';
+  const w = (size || 28) * 2 > 64 ? 128 : 64, L = [picOpt(p[0], w), p[0], picOpt(p[1], w), p[1]].filter((u, k, a) => u && a.indexOf(u) === k);
+  if (!L.length) return '';
+  return '<img src="' + esc(L[0]) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"' + (L.length > 1 ? ' data-f="' + esc(L.slice(1).join(' ')) + '"' : '') + ' onerror="const f=(this.dataset.f||\'\').split(\' \').filter(Boolean);if(f.length){this.dataset.f=f.slice(1).join(\' \');this.src=f[0]}else this.remove()">';
 }
 function picsSet(P){
   if (!P || typeof P !== 'object') return false;
@@ -2121,7 +2139,7 @@ function picsSet(P){
   PICS = {}; for (const id in P) if (isId(id) && Array.isArray(P[id])) PICS[id] = [ok(P[id][0]), ok(P[id][1])];
   PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n){ PICN[n] = PICS[id]; PICID[n] = id; } }
   // pictures arrive after the first drawing: put them into every avatar already on the page
-  for (const el of document.querySelectorAll('.av[data-n]')) if (!el.querySelector('img')) el.insertAdjacentHTML('beforeend', picImg(el.dataset.n));
+  for (const el of document.querySelectorAll('.av[data-n]')) if (!el.querySelector('img')) el.insertAdjacentHTML('beforeend', picImg(el.dataset.n, parseInt(el.style.width) || 28));
   return true;
 }
 /* the same pictures for share images and videos: loaded from the site itself (a canvas can't use other sites' pictures) */
@@ -2134,7 +2152,7 @@ function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
   const [a, b] = AVBG[h % AVBG.length], ring = move > 0 ? UP : move < 0 ? DOWN : null;
   return '<span class="av" aria-hidden="true" data-n="' + esc(n) + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
-    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + picImg(n) + '</span>';
+    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + picImg(n, size) + '</span>';
 }
 const WINS = {4: ['4h', 'the last 4 hours'], 24: ['24h', 'the last 24 hours'], 48: ['2 days', 'the last 2 days'], 72: ['3 days', 'the last 3 days'], 168: ['1 week', 'the last week'], 0: ['All', 'all saved history']};
 const winLabel = () => WIN ? (WINS[WIN] || [WIN + 'h'])[0] : 'all saved';
@@ -2295,6 +2313,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) tick
 
 function render(){
   DATA = build(); applyLive(); applyTour();
+  if (!PICON && PICRAW){ PICON = true; picsSet(PICRAW); }
   const {rows, N} = DATA, L = SNAPS.length - 1, prev = [];
   DATA.trails = true;
   if (REPLAY) stopReplay();
@@ -7366,7 +7385,8 @@ function dwLineup(z){
   if (!M) return '<p class="an-none">No tournament on record yet.</p>';
   if (M.st !== 'in') return '<p class="an-none">' + (M.st === 'nowallet' ? 'Add your wallet to see your lineup.' : M.st === 'wait' ? 'Places show after Motion\'s first update.' : 'No lineup in ' + esc(M.tn) + '.') + '</p>';
   return '<div class="dw-big' + (z === 'S' ? ' s' : '') + '"><b>#' + M.me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '<span class="dw-pts">' + nf(M.me.v) + ' pts</span></div><p class="dw-pz"><b class="' + (M.me.tr ? 'win' : '') + '">' + tierTxt(M.me.tr) + '</b>' + (M.me.nt && M.me.gap ? (z === 'S' ? '<br>' : ' · ') + '+' + nf(M.me.gap) + ' → ' + tierName(M.me.nt) : '') + '</p>' +
-    (z === 'S' ? '<div class="dw-chips">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span></button>').join('') + '</div>' :
+    (z === 'L' ? '<div class="lu5">' + M.picks.map(p => '<button type="button" class="lu5-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '">' + avatar(p.name, 46) + '<b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small><span class="lu5-v"><em>' + (p.pts != null ? nf(p.pts) : '–') + '</em>' + mvB(p.d) + '</span></button>').join('') + '</div>' :
+    z === 'S' ? '<div class="dw-chips">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span></button>').join('') + '</div>' :
     '<div class="hl-l">' + M.picks.map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 28) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small></span><span class="dw-v">' + (p.pts != null ? nf(p.pts) : '–') + '</span>' + mvB(p.d) + '</button>').join('') + '</div>');
 }
 function ladderHtml(z){
@@ -7380,14 +7400,14 @@ function ladderHtml(z){
   const keep = new Set([cuts.length - 1]); let last = xs[cuts.length - 1];
   for (let i = cuts.length - 2; i >= 0; i--) if (last - xs[i] >= gap){ keep.add(i); last = xs[i]; }
   const show = cuts.filter((p, i) => keep.has(i));
-  return '<div class="lad"><div class="lad-bar"></div>' + show.map(p => '<div class="lad-c" style="left:' + X(rows[p - 1].v).toFixed(1) + '%"><i></i><b>#' + p + '</b><small>' + nf(rows[p - 1].v) + '</small><em>' + tierOf(p)[2] + '</em></div>').join('') +
+  return '<div class="lad"><div class="lad-bar"></div>' + show.map(p => { const x = X(rows[p - 1].v); return '<div class="lad-c' + (x > 86 ? ' r' : x < 14 ? ' l' : '') + '" style="left:' + X(rows[p - 1].v).toFixed(1) + '%"><i></i><b>#' + p + '</b><small>' + nf(rows[p - 1].v) + '</small><em>' + tierOf(p)[2] + '</em></div>'; }).join('') +
     (I.me ? '<div class="lad-me" style="left:' + X(I.me.v).toFixed(1) + '%"><span>You #' + I.me.pos + '</span><i></i></div>' : '') + '</div>';
 }
 function dwPrize(z){ const I = TOUR.info; return ladderHtml(z) + (I && I.me ? '<div class="dw-foot"><span>You <b>' + nf(I.me.v) + '</b></span><b class="' + (I.me.tr ? 'win' : '') + '">' + tierTxt(I.me.tr) + '</b>' + (I.me.nt && I.me.gap ? '<span>+' + nf(I.me.gap) + ' → ' + tierName(I.me.nt) + '</span>' : '<span></span>') + '</div>' : ''); }
 function dwPicked(z){
   if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
   const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []);
-  const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 3 : z === 'M' ? 6 : 12);
+  const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 4 : z === 'M' ? 8 : 14);
   return bubbles(L.map(x => ({id: x.r.id, name: x.r.name, v: x.s, mine: mine.has(x.r.id)})), z, pctTxt) + '<p class="sub dw-k">Share of ' + nf(CHN.lineups.n) + ' lineups</p>';
 }
 function gauge(v, cap, lab){
@@ -7411,12 +7431,12 @@ function dwMine(z){
 }
 function dwLeaders(z){
   if (!DATA) return '';
-  const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, NROW(z)), ids = myIds();
+  const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, BROW(z)), ids = myIds();
   return barRows(L.map(r => ({id: r.id, name: r.name, v: s7(r) || 0, rk: r.rank, sub: r.stars + '★', mine: ids.has(r.id), mv: r.chw})), z, v => v ? nf(v) : '–');
 }
 function dwTCre(z){
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
-  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = NROW(z);
+  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = BROW(z);
   const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []);
   const extra = o.map((q, i) => [q, i + 1]).filter(([q, p]) => p > n && mine.has(q.id)).slice(0, z === 'S' ? 1 : 3), L = o.slice(0, n - extra.length).map((q, i) => [q, i + 1]).concat(extra);
   return barRows(L.map(([q, p]) => ({id: q.id, name: DWN(q.id), v: q.v, rk: p, mine: mine.has(q.id), mv: P && P.has(q.id) ? P.get(q.id) - p : null})), z, nf);
@@ -7430,10 +7450,10 @@ function dwStand(z){
 function dashRender(){
   const el = $('dGrid'); if (!el) return;
   const L = dwLoad();
-  const card = ([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
-    return '<article class="dw dw-' + z + '" data-dw="' + i + '" draggable="true"><div class="dw-h"><span class="dw-g" aria-hidden="true" title="Drag to move">⋮⋮</span><h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
-      '<div class="dw-t"><button type="button" class="dw-x dw-im" data-dimg aria-label="Save ' + t + ' as an image" title="Save image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
   dwW = (() => { const g = el.clientWidth || 1200, c = innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 4; return {g, c, col: (g - (c - 1) * 18) / c}; })();
+  const card = ([k, z0], i) => { const [t, , f] = DW[k], z = ZE(z0), hb = k === 'tour' && z === 'L' ? 1 : 2; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
+    return '<article class="dw dw-' + z + '" data-k="' + k + '" data-dw="' + i + '" draggable="true" style="grid-row-end:span ' + hb + '"><div class="dw-h"><span class="dw-g" aria-hidden="true" title="Drag to move">⋮⋮</span><h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
+      '<div class="dw-t"><button type="button" class="dw-x dw-im" data-dimg aria-label="Save ' + t + ' as an image" title="Save image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z0 ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
   el.innerHTML = DW_GRP.map(([g, name, sub]) => {
     const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
     if (!items.length) return '';
@@ -7443,13 +7463,8 @@ function dashRender(){
   el.querySelectorAll('.dw').forEach(d => { const b = d.querySelector('[data-dimg]'); if (b) b.hidden = ![...d.querySelectorAll('.dw-b svg')].some(v => v.getBoundingClientRect().width > 100); });
   dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
 }
-/* panels take whole blocks of 150px (plus gaps), so tops and bottoms line up across columns; contents are sized to fill a block */
-function dwPack(){
-  const D = [...document.querySelectorAll('#dGrid .dgrid>.dw')];
-  D.forEach(d => { d.classList.add('meas'); d.style.gridRowEnd = ''; });
-  const H = D.map(d => d.getBoundingClientRect().height);
-  D.forEach((d, i) => { d.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((H[i] + 18) / 168)); d.classList.remove('meas'); });
-}
+/* every panel is two 150px blocks tall (the Tournament tiles at L: one), so all tops and bottoms line up; each panel's content is sized to fill that height */
+function dwPack(){}   // panels have fixed heights now (see card): nothing to measure
 let dwW = null;
 addEventListener('resize', () => { if (VIEW === 'dash'){ clearTimeout(dwPack.t); dwPack.t = setTimeout(dashRender, 200); } });
 $('dReset').onclick = () => { dwSave(DW_DEF); dashRender(); };
@@ -7511,7 +7526,11 @@ document.addEventListener('pointerup', e => {
 });
 
 /* ---------- chart panels for the dashboard: hover any mark for its numbers ---------- */
-const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => z === 'S' ? 170 : z === 'M' ? 190 : 200;
+/* the size a panel's content is drawn at: on phones everything is S, on tablets L is drawn as M */
+const ZE = z => { const c = dwW ? dwW.c : 4; return c === 1 ? 'S' : c === 2 && z === 'L' ? 'M' : z; };
+const DWB = 242;   // body height of a two-block panel
+const BROW = z => z === 'L' ? 10 : 5;
+const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => DWB - 28;
 const tipA = s => ' data-tip="' + esc(s) + '"';
 const tourFr = () => { const I = TOUR.info; return I && I.fr ? I.fr.filter(f => f.L && f.L.length) : []; };
 const ordV = L => L.map(x => x.v).sort((a, b) => b - a);
@@ -7546,7 +7565,7 @@ function dwSpread(z){
   const v = I.rows.map(x => x.v), lo = Math.min(...v), hi = Math.max(...v), nb = z === 'S' ? 14 : z === 'M' ? 24 : 40, bw = (hi - lo) / nb || 1, bins = new Array(nb).fill(0);
   for (const x of v) bins[Math.min(nb - 1, Math.floor((x - lo) / bw))]++;
   const meB = I.me ? Math.min(nb - 1, Math.floor((I.me.v - lo) / bw)) : -1, mx = Math.max(...bins);
-  const W = DWW(z), Hh = DWH(z), m = {l: 10, r: 10, t: 10, b: 22}, iw = W - m.l - m.r, ih = Hh - m.t - m.b, cw = iw / nb;
+  const W = DWW(z), Hh = DWB - 6, m = {l: 10, r: 10, t: 10, b: 22}, iw = W - m.l - m.r, ih = Hh - m.t - m.b, cw = iw / nb;
   let g = '';
   bins.forEach((b, i) => { const h = b / mx * ih, x = m.l + i * cw; g += '<rect x="' + (x + 1).toFixed(1) + '" y="' + (m.t + ih - h).toFixed(1) + '" width="' + Math.max(1, cw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === meB ? '#e71659' : '#2b5f8a') + '"/>' +
     '<rect class="hit-c" x="' + x.toFixed(1) + '" y="' + m.t + '" width="' + cw.toFixed(1) + '" height="' + ih + '" fill="transparent"' + tipA(nf(lo + i * bw) + '–' + nf(lo + (i + 1) * bw) + ' pts|' + b + (b === 1 ? ' lineup' : ' lineups') + (i === meB ? '|Yours is here' : '')) + '/>'; });
@@ -7557,7 +7576,7 @@ function dwSpread(z){
 /* the tournament's best creators so far; yours highlighted */
 function dwTopC(z){
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
-  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), L = I.last.C.slice().sort((a, b) => b.v - a.v).slice(0, z === 'S' ? 5 : z === 'M' ? 9 : 16);
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), L = I.last.C.slice().sort((a, b) => b.v - a.v).slice(0, z === 'S' ? 5 : z === 'M' ? 9 : 15);
   return vBars(L.map((q, i) => ({id: q.id, name: DWN(q.id), v: q.v, mine: mine.has(q.id), tip: '#' + (i + 1) + ' · ' + nf(q.v) + ' tournament points'})), z, nf) + (mine.size ? '<p class="sub dw-k"><i class="kq"></i>In your lineup</p>' : '');
 }
 /* ---------- dashboard visuals with creator pictures ---------- */
@@ -7566,18 +7585,18 @@ const firstN = n => { const w = String(n).split(/\s+/); return w[0].length > 2 |
 /* vertical bars: picture on top of each bar, value above, first name below */
 function vBars(items, z, fmt){
   if (!items.length) return '';
-  const mx = Math.max(...items.map(x => x.v), 1), BH = z === 'S' ? 96 : z === 'M' ? 120 : 140, av = z === 'S' ? 30 : 34;
+  const mx = Math.max(...items.map(x => x.v), 1), av = z === 'S' ? 30 : 34, BH = DWB - 40 - (16 + av + 16 + 18);
   return '<div class="vb vb-' + z + '">' + items.map(x => '<button type="button" class="vb-c' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"' + tipA(x.name + '|' + (x.tip || fmt(x.v))) + '><b class="vb-v">' + fmt(x.v) + '</b>' + avatar(x.name, av) + '<i class="vb-b" style="height:' + Math.max(4, x.v / mx * BH).toFixed(0) + 'px"></i><small>' + esc(firstN(x.name)) + '</small></button>').join('') + '</div>';
 }
 /* bubbles: picture circles sized by share (area), share below */
 function bubbles(items, z, fmt){
   if (!items.length) return '';
-  const mx = Math.max(...items.map(x => x.v), 1e-9), D = z === 'S' ? 64 : z === 'M' ? 78 : 88, d0 = z === 'S' ? 26 : 30;
-  return '<div class="bub">' + items.map(x => { const d = Math.round(d0 + Math.sqrt(x.v / mx) * (D - d0)); return '<button type="button" class="bub-c' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"' + tipA(x.name + '|' + fmt(x.v)) + '>' + avatar(x.name, d) + '<b>' + fmt(x.v) + '</b><small>' + esc(firstN(x.name)) + '</small></button>'; }).join('') + '</div>';
+  const mx = Math.max(...items.map(x => x.v), 1e-9), D = 60, d0 = 30;
+  return '<div class="bub" style="--c:' + Math.ceil(items.length / 2) + '">' + items.map(x => { const d = Math.round(d0 + Math.sqrt(x.v / mx) * (D - d0)); return '<button type="button" class="bub-c' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"' + tipA(x.name + '|' + fmt(x.v)) + '>' + avatar(x.name, d) + '<b>' + fmt(x.v) + '</b><small>' + esc(firstN(x.name)) + '</small></button>'; }).join('') + '</div>';
 }
 /* butterfly: climbers to the right in green, fallers to the left in orange, picture at the bar end */
 function butterfly(rows, z){
-  const n = z === 'S' ? 3 : z === 'M' ? 5 : 7, up = rows.filter(r => r.chw > 0).sort((a, b) => b.chw - a.chw).slice(0, n), dn = rows.filter(r => r.chw < 0).sort((a, b) => a.chw - b.chw).slice(0, n);
+  const n = 3, up = rows.filter(r => r.chw > 0).sort((a, b) => b.chw - a.chw).slice(0, n), dn = rows.filter(r => r.chw < 0).sort((a, b) => a.chw - b.chw).slice(0, n);
   const mx = Math.max(1, ...up.map(r => r.chw), ...dn.map(r => -r.chw));
   const row = (r, side) => { const w = (Math.abs(r.chw) / mx * 100).toFixed(1); const bar = '<span class="bf-t"><i class="bf-b" style="width:' + w + '%"></i>' + avatar(r.name, 24) + '</span>';
     return '<button type="button" class="bf-r ' + side + '" data-open="' + r.id + '"' + tipA(r.name + '|' + (r.chw > 0 ? '▲' : '▼') + Math.abs(r.chw) + ' places · #' + r.rank) + '>' + (side === 'up' ? '<span class="bf-n">' + esc(r.name) + '</span>' + bar : bar + '<span class="bf-n">' + esc(r.name) + '</span>') + '<b class="bf-v">' + (r.chw > 0 ? '+' : '') + r.chw + '</b></button>'; };
