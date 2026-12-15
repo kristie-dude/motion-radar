@@ -1488,10 +1488,16 @@ h2{font-stretch:118%;font-weight:800}
 .dw{background:#0a0f2c;border:1px solid #1a2250;border-radius:18px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .dw-S{grid-column:span 1}.dw-M{grid-column:span 2}.dw-L{grid-column:span 4}
 .dw-h{display:flex;align-items:center;gap:8px;min-height:30px;flex-wrap:nowrap}
-.editing .dw-h h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.editing .dw-h .seg{flex:none;margin-left:auto}
+.dw-h h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-h .seg{flex:none;margin-left:auto}
 .dw-g{width:14px;flex:none}
-.editing .dw-x{margin-left:auto}
+/* panel tools (size, unpin, drag grip) show on hover or keyboard focus; on touch screens they stay visible */
+.dw-t{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none;opacity:0;transition:opacity .15s}
+.dw:hover .dw-t,.dw:focus-within .dw-t{opacity:1}
+.dw{position:relative}.dw-g{position:absolute;left:4px;top:22px;opacity:0;transition:opacity .15s}.dw:hover .dw-g{opacity:1}
+@media(hover:none){.dw-t{opacity:1}.dw-g{display:none}.dw-t .seg{display:none}}
+.dw-x svg{width:14px;height:14px;display:block;margin:auto}
+.dw-x:hover{color:var(--pink);border-color:var(--pink)}
 .dwc{width:100%;height:auto;display:block}
 .dwc .hit-c{cursor:crosshair}
 .dwl{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--fog)}
@@ -1521,15 +1527,20 @@ h2{font-stretch:118%;font-weight:800}
 .seg.xs button{padding:3px 9px;font-size:12px}
 .seg.xs button.on{background:var(--text);color:var(--ink)}
 .dw-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fog);cursor:pointer;line-height:1}
-.editing .dw{border-style:dashed;border-color:#2a3462}
+.dw.drag{opacity:.5}.dw.over{border-color:var(--cyan)}
 .dw.drag{opacity:.4}.dw.over{border-color:var(--cyan)!important}
 .dwa-g{margin:18px 0 8px;font-size:13px;color:var(--fog);font-weight:700}
 .dwa-l{display:flex;flex-direction:column;gap:6px}
 .dwa-r{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--raise);color:var(--text);font:inherit;cursor:pointer}
 .dwa-r:hover:not(:disabled){border-color:var(--cyan)}
 .dwa-r span{flex:1;min-width:0}.dwa-r b{display:block;font-size:14.5px}.dwa-r small{display:block;color:var(--fog);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dwa-r em{font-style:normal;font-weight:800;color:var(--cyan);font-size:18px;flex:none}
-.dwa-r:disabled{opacity:.5;cursor:default}.dwa-r:disabled em{font-size:12.5px;color:var(--fog)}
+.dwa-r input{position:absolute;opacity:0;pointer-events:none}
+.dwa-r{position:relative}.dwa-r:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.dwa-c{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #3a4680;display:grid;place-items:center}
+.dwa-r:has(input:checked){border-color:#1f6f86}
+.dwa-r:has(input:checked) .dwa-c{background:var(--cyan);border-color:var(--cyan)}
+.dwa-r:has(input:checked) .dwa-c::after{content:"";width:10px;height:5px;border:2.5px solid #000419;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.dwa-f{position:sticky;bottom:0;padding:14px 22px 20px;background:linear-gradient(transparent,#0a0f2c 30%);display:flex;justify-content:flex-end}
 .dw-new{box-shadow:0 0 0 2px var(--cyan);transition:box-shadow .3s}
 .dw-add p{color:var(--fog);font-size:13.5px}
 .dw-opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -1625,7 +1636,7 @@ h2{font-stretch:118%;font-weight:800}
 </div>
 <div class="grp" id="gDash" hidden>
 <section id="v-dash" role="tabpanel">
-  <div class="td-h"><div><h2 class="pg-t">My dashboard</h2><p class="sub">Pin any panel. Saved on this device.</p></div><div class="tools"><button class="btn sm pri" id="dAdd" type="button">+ Add panel</button><button class="btn sm" id="dReset" type="button">Reset</button><button class="btn sm" id="dLink" type="button">Copy link</button><button class="btn sm" id="dEdit" type="button">Edit</button></div></div>
+  <div class="td-h"><div><h2 class="pg-t">My dashboard</h2><p class="sub">Pin any panel. Hover a panel to resize, move or unpin it. Saved on this device.</p></div><div class="tools"><button class="btn sm pri" id="dAdd" type="button">+ Add panel</button><button class="btn sm" id="dReset" type="button">Reset</button><button class="btn sm" id="dLink" type="button">Copy link</button></div></div>
   <div class="dwrap" id="dGrid"></div>
 </section>
 </div>
@@ -1878,7 +1889,7 @@ function layout(v){
 
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
 <dialog id="crp" class="crp" aria-labelledby="crpH"><div class="crp-top"><div class="crp-h" id="crpH"></div><button class="btn sm crp-x" id="crpX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="crpB"></div></dialog>
-<dialog id="dwA" class="crp" aria-labelledby="dwAH"><div class="crp-top"><div class="crp-h"><div class="crp-n"><h2 id="dwAH">Add a panel</h2><p>It goes to the top of its section</p></div></div><button class="btn sm crp-x" id="dwAX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="dwAB"></div></dialog>
+<dialog id="dwA" class="crp" aria-labelledby="dwAH"><div class="crp-top"><div class="crp-h"><div class="crp-n"><h2 id="dwAH">Add a panel</h2><p>Tick as many as you like</p></div></div><button class="btn sm crp-x" id="dwAX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="dwAB"></div><div class="dwa-f"><button class="btn pri" id="dwAD" type="button">Done</button></div></dialog>
 <dialog id="tcp" class="crp" aria-labelledby="tcpH"><div class="crp-top"><div class="crp-h" id="tcpH"></div><button class="btn sm crp-x" id="tcpX" type="button" aria-label="Close">×</button></div><div class="crp-b"><div class="cp-k tcp-k" id="tcpK"></div><div class="tcp-bar"><div class="tcp-r" id="tcpR" aria-live="polite"></div><div class="seg sm" id="tcpM" aria-label="Points or place"><button data-m="pts" type="button">Points</button><button data-m="rk" type="button">Place</button></div></div><div id="tcpC"></div><div class="cp-b"><button class="btn sm" type="button" id="tcpCmp">Compare with my lineup</button><button class="btn sm" type="button" id="tcpP">Creator profile</button></div></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
@@ -7381,19 +7392,16 @@ function dwStand(z){
 function dashRender(){
   const el = $('dGrid'); if (!el) return;
   const L = dwLoad();
-  $('dEdit').textContent = RD.edit ? 'Done editing' : 'Edit';
-  $('dEdit').classList.toggle('pri', RD.edit);
-  el.classList.toggle('editing', RD.edit);
   const card = ([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
-    return '<article class="dw dw-' + z + '" data-dw="' + i + '"' + (RD.edit ? ' draggable="true"' : '') + '><div class="dw-h">' + (RD.edit ? '<span class="dw-g" aria-hidden="true">⋮⋮</span>' : '') + '<h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
-      (RD.edit ? '<div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Remove ' + t + '">×</button>' : '') + '</div><div class="dw-b">' + body + '</div></article>'; };
+    return '<article class="dw dw-' + z + '" data-dw="' + i + '" draggable="true"><div class="dw-h"><span class="dw-g" aria-hidden="true" title="Drag to move">⋮⋮</span><h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
+      '<div class="dw-t"><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
   dwW = (() => { const g = el.clientWidth || 1200, c = innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 4; return {g, c, col: (g - (c - 1) * 18) / c}; })();
   el.innerHTML = DW_GRP.map(([g, name, sub]) => {
     const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
-    if (!items.length && !RD.edit) return '';
+    if (!items.length) return '';
     return '<section class="dsec"><h2 class="dsec-h">' + name + '<small>' + sub + '</small></h2><div class="dgrid">' + items.map(([x, i]) => card(x, i)).join('') +
       '</div></section>';
-  }).join('') + (!L.length && !RD.edit ? '<p class="an-none">Nothing pinned yet. Press Edit to add panels.</p>' : '');
+  }).join('') + (!L.length ? '<p class="an-none">Nothing pinned yet. Use + Add panel.</p>' : '');
   dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
 }
 /* panels take whole blocks of 150px (plus gaps), so tops and bottoms line up across columns; contents are sized to fill a block */
@@ -7405,7 +7413,6 @@ function dwPack(){
 }
 let dwW = null;
 addEventListener('resize', () => { if (VIEW === 'dash'){ clearTimeout(dwPack.t); dwPack.t = setTimeout(dashRender, 200); } });
-$('dEdit').onclick = () => { RD.edit = !RD.edit; dashRender(); };
 $('dReset').onclick = () => { dwSave(DW_DEF); dashRender(); };
 $('dLink').onclick = async () => {
   const u = location.origin + location.pathname + '#dashboard=' + dwLoad().map(x => x.join('.')).join(',');
@@ -7417,27 +7424,34 @@ $('dGrid').addEventListener('click', e => {
   if (z && i >= 0){ L[i][1] = z.dataset.dz; dwSave(L); dashRender(); }
   else if (x && i >= 0){ L.splice(i, 1); dwSave(L); dashRender(); }
 }, true);
-/* adding a panel: a picker over the page; the new panel goes to the top of its section and is scrolled to */
-function dwAddOpen(){
+/* adding panels: a picker over the page with a tick per panel; each tick pins or unpins at once (new ones go to the top of their section).
+   Closing it scrolls to the first panel added. */
+let DWNEW = null;
+function dwAddList(){
   const L = dwLoad();
   $('dwAB').innerHTML = DW_GRP.map(([g, name]) => '<h4 class="dwa-g">' + name + '</h4><div class="dwa-l">' + Object.keys(DW).filter(k => DW[k][3] === g).map(k => {
     const on = L.some(x => x[0] === k), d = (DW_INFO[k] || '').split(/(?<=\.)\s/)[0];
-    return '<button type="button" class="dwa-r" data-da="' + k + '"' + (on ? ' disabled' : '') + '><span><b>' + DW[k][0] + '</b><small>' + esc(d) + '</small></span><em>' + (on ? 'Added' : '+') + '</em></button>';
+    return '<label class="dwa-r"><input type="checkbox" data-da="' + k + '"' + (on ? ' checked' : '') + '><span><b>' + DW[k][0] + '</b><small>' + esc(d) + '</small></span><i class="dwa-c" aria-hidden="true"></i></label>';
   }).join('') + '</div>').join('');
-  $('dwA').showModal();
 }
+function dwAddOpen(){ DWNEW = null; dwAddList(); $('dwA').showModal(); }
 $('dAdd').onclick = dwAddOpen;
 $('dwAX').onclick = () => $('dwA').close();
-$('dwA').addEventListener('click', e => {
-  if (e.target === $('dwA')){ $('dwA').close(); return; }
-  const a = e.target.closest('[data-da]'); if (!a || a.disabled) return;
-  const k = a.dataset.da, L = dwLoad(), g = DW[k][3], at = L.findIndex(x => DW[x[0]][3] === g);
-  L.splice(at < 0 ? L.length : at, 0, [k, DW[k][1]]); dwSave(L); $('dwA').close(); dashRender();
-  const c = document.querySelector('#dGrid [data-dw="' + (at < 0 ? L.length - 1 : at) + '"]');
+$('dwAD').onclick = () => $('dwA').close();
+$('dwA').addEventListener('click', e => { if (e.target === $('dwA')) $('dwA').close(); });
+$('dwA').addEventListener('change', e => {
+  const c = e.target.closest('input[data-da]'); if (!c) return;
+  const k = c.dataset.da, L = dwLoad();
+  if (c.checked){ if (!L.some(x => x[0] === k)){ const g = DW[k][3], at = L.findIndex(x => DW[x[0]][3] === g); L.splice(at < 0 ? L.length : at, 0, [k, DW[k][1]]); DWNEW = k; } }
+  else { const i = L.findIndex(x => x[0] === k); if (i >= 0) L.splice(i, 1); if (DWNEW === k) DWNEW = null; }
+  dwSave(L); dashRender();
+});
+$('dwA').addEventListener('close', () => {
+  if (!DWNEW) return; const i = dwLoad().findIndex(x => x[0] === DWNEW), c = document.querySelector('#dGrid [data-dw="' + i + '"]'); DWNEW = null;
   if (c){ c.scrollIntoView({behavior: 'smooth', block: 'center'}); c.classList.add('dw-new'); setTimeout(() => c.classList.remove('dw-new'), 1600); }
 });
 let DWDRAG = -1;
-$('dGrid').addEventListener('dragstart', e => { const c = e.target.closest('[data-dw]'); if (!c || !RD.edit) return; DWDRAG = +c.dataset.dw; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'dw'); } catch(_) {} c.classList.add('drag'); });
+$('dGrid').addEventListener('dragstart', e => { const c = e.target.closest('[data-dw]'); if (!c || e.target.closest('button,a,input')) return; DWDRAG = +c.dataset.dw; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'dw'); } catch(_) {} c.classList.add('drag'); });
 $('dGrid').addEventListener('dragover', e => { if (DWDRAG < 0) return; e.preventDefault(); document.querySelectorAll('.dw.over').forEach(x => x.classList.remove('over')); const c = e.target.closest('[data-dw]'); if (c) c.classList.add('over'); });
 $('dGrid').addEventListener('drop', e => { if (DWDRAG < 0) return; e.preventDefault(); const c = e.target.closest('[data-dw]'), L = dwLoad(); if (c){ const to = +c.dataset.dw, [m] = L.splice(DWDRAG, 1); L.splice(to, 0, m); dwSave(L); } DWDRAG = -1; dashRender(); });
 $('dGrid').addEventListener('dragend', () => { DWDRAG = -1; document.querySelectorAll('.dw.over,.dw.drag').forEach(x => x.classList.remove('over', 'drag')); });
