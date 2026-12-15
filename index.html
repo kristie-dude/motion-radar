@@ -1471,7 +1471,11 @@ h2{font-stretch:118%;font-weight:800}
 .crp-h{display:flex;gap:16px;align-items:center;flex:1;min-width:0}
 .crp-n h2{font-size:24px}
 .crp-n p{color:var(--fog);font-size:13.5px;margin-top:4px}
-.crp-x{width:34px;height:34px;padding:0;justify-content:center;font-size:20px}
+.crp-x{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#151d42;color:var(--fog);cursor:pointer;transition:background .15s,color .15s}
+.crp-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.crp-x:hover{background:#222c62;color:var(--text)}
+.crp-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:50%}
+.crp [tabindex="-1"]:focus{outline:none}
 .crp-b{padding:6px 22px 26px}
 .tcp-k{margin:16px 0 4px}.tcp-k .tcp-of{display:inline;font-size:12px;color:var(--fog);font-weight:600}
 .tcp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}
@@ -1934,9 +1938,9 @@ function layout(v){
 <dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
-<dialog id="crp" class="crp" aria-labelledby="crpH"><div class="crp-top"><div class="crp-h" id="crpH"></div><button class="btn sm crp-x" id="crpX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="crpB"></div></dialog>
-<dialog id="dwA" class="crp" aria-labelledby="dwAH"><div class="crp-top"><div class="crp-h"><div class="crp-n"><h2 id="dwAH">Add a panel</h2><p>Tick as many as you like</p></div></div><button class="btn sm crp-x" id="dwAX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="dwAB"></div><div class="dwa-f"><button class="btn pri" id="dwAD" type="button">Done</button></div></dialog>
-<dialog id="tcp" class="crp" aria-labelledby="tcpH"><div class="crp-top"><div class="crp-h" id="tcpH"></div><button class="btn sm crp-x" id="tcpX" type="button" aria-label="Close">×</button></div><div class="crp-b"><div class="cp-k tcp-k" id="tcpK"></div><div class="tcp-bar"><div class="tcp-r" id="tcpR" aria-live="polite"></div><div class="seg sm" id="tcpM" aria-label="Points or place"><button data-m="pts" type="button">Points</button><button data-m="rk" type="button">Place</button></div></div><div id="tcpC"></div><div class="cp-b"><button class="btn sm" type="button" id="tcpCmp">Compare with my lineup</button><button class="btn sm" type="button" id="tcpP">Creator profile</button></div></div></dialog>
+<dialog id="crp" class="crp" aria-labelledby="crpH"><div class="crp-top"><div class="crp-h" id="crpH"></div><button class="crp-x" id="crpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b" id="crpB" tabindex="-1" data-af></div></dialog>
+<dialog id="dwA" class="crp" aria-labelledby="dwAH"><div class="crp-top"><div class="crp-h"><div class="crp-n"><h2 id="dwAH">Add a panel</h2><p>Tick as many as you like</p></div></div><button class="crp-x" id="dwAX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b" id="dwAB" tabindex="-1" data-af></div><div class="dwa-f"><button class="btn pri" id="dwAD" type="button">Done</button></div></dialog>
+<dialog id="tcp" class="crp" aria-labelledby="tcpH"><div class="crp-top"><div class="crp-h" id="tcpH" tabindex="-1" data-af></div><button class="crp-x" id="tcpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b"><div class="cp-k tcp-k" id="tcpK"></div><div class="tcp-bar"><div class="tcp-r" id="tcpR" aria-live="polite"></div><div class="seg sm" id="tcpM" aria-label="Points or place"><button data-m="pts" type="button">Points</button><button data-m="rk" type="button">Place</button></div></div><div id="tcpC"></div><div class="cp-b"><button class="btn sm" type="button" id="tcpCmp">Compare with my lineup</button><button class="btn sm" type="button" id="tcpP">Creator profile</button></div></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
@@ -7321,6 +7325,8 @@ function crPanel(id){
   $('crpH').dataset.id = id;
 }
 $('crpX').onclick = () => $('crp').close();
+/* side panels open with focus on their content, not on the close button (no ring on a mouse click), scrolled to the top */
+document.querySelectorAll('dialog.crp').forEach(d => { d.showModal = function(){ HTMLDialogElement.prototype.showModal.call(this); const f = this.querySelector('[data-af]'); if (f) f.focus({preventScroll: true}); const b = this.querySelector('.crp-b'); if (b) b.scrollTop = 0; this.scrollTop = 0; }; });
 $('crp').addEventListener('click', e => { if (e.target === $('crp')) $('crp').close(); });
 // any creator anywhere opens the panel; inside the panel "Open in Charts" opens the chart
 document.addEventListener('click', e => {
