@@ -1345,7 +1345,8 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 
 /* ================= redesign ================= */
 [hidden]{display:none!important}
-.dw-b{display:flex;flex-direction:column;min-width:0}
+.dw-b{display:flex;flex-direction:column;min-width:0;flex:1}
+.dw-b:has(>.lad,>.stw,>.mix,>.heat,>.dw-mm,>.dwc,>.gauge){justify-content:center}
 .dw-b>.hl-l,.dw-b>.bars,.dw-b>.dw-mm{align-self:stretch}
 .wordmark span{color:var(--cyan)}
 .pg-t{font-size:40px;font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.05}
@@ -1422,6 +1423,12 @@ h2{font-stretch:118%;font-weight:800}
 .htiles.in .ht b{font-size:16.5px}
 .dw .gauge{max-width:210px}
 .dw-L .hl-l{display:block;columns:3 260px;column-gap:36px}
+.dw-M .hl-l{display:block;columns:2 220px;column-gap:28px}
+.dw-M .hl-l .hl-r{break-inside:avoid;border-top:1px solid #151d42}
+.dw-M .stw .hl-l{columns:auto}
+.stw .hl-r{padding:4px 2px}
+.dw .ht{padding:10px 14px}
+.dw .htiles.in{gap:10px}
 .dw-L .hl-l .hl-r{break-inside:avoid}
 .dw-L .hl-l .hl-r:first-child,.dw-L .hl-l .hl-r{border-top:1px solid #151d42}
 .dw-L .bars{display:block;columns:2 320px;column-gap:40px}
@@ -1460,8 +1467,10 @@ h2{font-stretch:118%;font-weight:800}
 /* rows that open the panel */
 #ctable tr[data-prof]:hover>td,#ttable tr[data-open]:hover>td,.matrix td.c0[data-open]:hover{background:rgba(0,216,244,.06);cursor:pointer}
 /* My dashboard */
-.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px;row-gap:0;grid-auto-rows:4px;margin-top:14px;grid-auto-flow:dense}
-.dgrid>.dw{align-self:start;margin-bottom:18px}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;grid-auto-rows:300px;margin-top:14px;grid-auto-flow:dense}
+.dgrid>.dw{align-self:stretch}
+.dgrid>.dw.meas{align-self:start}
+.dgrid>.dw{overflow:hidden}
 .dsec{margin-top:26px}
 .dsec-h{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:850;font-stretch:120%}
 .dsec-h small{font-size:13px;font-weight:500;font-stretch:100%;color:var(--fog)}
@@ -1486,7 +1495,8 @@ h2{font-stretch:118%;font-weight:800}
 .mix-l i{width:9px;height:9px;border-radius:2px;flex:none}
 .mix-l b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .mix-l em{font-style:normal;color:var(--fog);font-variant-numeric:tabular-nums}
-.dw-S .mix{flex-direction:column}
+.dw-S .mix{flex-direction:column;gap:10px}
+.dw-S .dwd{width:118px}
 .dw-S .dw-h h3{font-size:15.5px}
 .heat.s{grid-template-columns:28px repeat(var(--n),minmax(0,1fr))!important}
 .heat{display:grid;grid-template-columns:minmax(90px,150px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:center}
@@ -1507,6 +1517,8 @@ h2{font-stretch:118%;font-weight:800}
 .dw-opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .dw-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .dw-big.s .dw-pts{flex-basis:100%;margin-left:0}
+.dw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dw-chips .mlb-c{font-size:12px;padding-right:8px}
 .dw-big b{font-size:40px;font-weight:850;font-stretch:125%;line-height:1}
 .dw-big small{color:var(--fog)}
 .dw-pts{margin-left:auto;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -7146,11 +7158,11 @@ const DW = {
   lineup: ['My lineup', 'M', dwLineup, 'T'],
   tcre: ['Tournament creators', 'M', dwTCre, 'T'],
   prize: ['Prize ladder', 'M', dwPrize, 'T'],
-  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, DWW(z), z === 'S' ? 190 : z === 'M' ? 260 : 380, {mini: true}) + '</div>' : '', 'G'],
-  climbers: ['Value climbers', 'S', z => listHtml('climbers', z === 'S' ? 4 : 8), 'G'],
-  crowded: ['Crowded climbs', 'S', z => listHtml('crowded', z === 'S' ? 4 : 8), 'G'],
-  quiet: ['Quiet climbs', 'S', z => listHtml('quiet', z === 'S' ? 4 : 8), 'G'],
-  falling: ['Falling', 'S', z => listHtml('falling', z === 'S' ? 4 : 8), 'G'],
+  moving: ['Who\'s moving', 'M', z => DATA ? '<div class="dw-mm">' + moveMap(DATA.rows, DWW(z), 215, {mini: true}) + '</div>' : '', 'G'],
+  climbers: ['Value climbers', 'S', z => listHtml('climbers', NROW(z)), 'G'],
+  crowded: ['Crowded climbs', 'S', z => listHtml('crowded', NROW(z)), 'G'],
+  quiet: ['Quiet climbs', 'S', z => listHtml('quiet', NROW(z)), 'G'],
+  falling: ['Falling', 'S', z => listHtml('falling', NROW(z)), 'G'],
   picked: ['Most picked', 'S', dwPicked, 'T'],
   stars: ['Stars', 'S', dwStars, 'T'],
   mycards: ['My cards', 'S', dwMine, 'G'],
@@ -7163,6 +7175,7 @@ const DW = {
   mix: ['Field picks', 'M', dwMix, 'T'],
   heat: ['My picks by update', 'M', dwHeat, 'T']
 };
+const NROW = z => z === 'S' ? 4 : z === 'M' ? 8 : 12;
 const DW_INFO = {
   lineup: 'Your entered lineup at Motion\'s latest tournament update: place, move since the update before, points, the prize the place pays now and the points needed for the next prize group.',
   prize: 'Points each prize place needs at the latest update, and where your lineup stands. Cuts move at every update.',
@@ -7181,7 +7194,7 @@ const DW_INFO = {
   mix: 'Which creators the field picked. The ring splits all picks in this tournament\'s lineups; the % is the share of lineups that include the creator. Read from Fluent.',
   heat: 'Your five creators\' places among the tournament\'s creators at every update (the number). Colour is the move since the update before: green gained places, orange-red lost places, grey no move. Same colours as Standings, every update.'
 };
-const DW_DEF = [['prize', 'M'], ['race', 'M'], ['standings', 'M'], ['tcre', 'M'], ['heat', 'M'], ['stars', 'S'], ['mix', 'M'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['mycards', 'S']];
+const DW_DEF = [['prize', 'M'], ['race', 'M'], ['standings', 'M'], ['tcre', 'M'], ['heat', 'M'], ['stars', 'M'], ['mix', 'M'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['mycards', 'S'], ['crowded', 'S']];
 const DW_GRP = [['T', 'Tournament', 'Your lineup, standings and this tournament\'s creators'], ['G', 'Creators and cards', 'Motion\'s overall leaderboard, movers and your cards']];
 function dwLoad(){
   let L = null;
@@ -7197,7 +7210,8 @@ function dwLineup(z){
   if (!M) return '<p class="an-none">No tournament on record yet.</p>';
   if (M.st !== 'in') return '<p class="an-none">' + (M.st === 'nowallet' ? 'Add your wallet to see your lineup.' : M.st === 'wait' ? 'Places show after Motion\'s first update.' : 'No lineup in ' + esc(M.tn) + '.') + '</p>';
   return '<div class="dw-big' + (z === 'S' ? ' s' : '') + '"><b>#' + M.me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '<span class="dw-pts">' + nf(M.me.v) + ' pts</span></div><p class="dw-pz"><b class="' + (M.me.tr ? 'win' : '') + '">' + tierTxt(M.me.tr) + '</b>' + (M.me.nt && M.me.gap ? (z === 'S' ? '<br>' : ' · ') + '+' + nf(M.me.gap) + ' → ' + tierName(M.me.nt) : '') + '</p>' +
-    '<div class="hl-l">' + M.picks.map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 28) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small></span>' + (z === 'S' ? '' : '<span class="dw-v">' + (p.pts != null ? nf(p.pts) : '–') + '</span>') + mvB(p.d) + '</button>').join('') + '</div>';
+    (z === 'S' ? '<div class="dw-chips">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span></button>').join('') + '</div>' :
+    '<div class="hl-l">' + M.picks.map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 28) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small></span><span class="dw-v">' + (p.pts != null ? nf(p.pts) : '–') + '</span>' + mvB(p.d) + '</button>').join('') + '</div>');
 }
 function ladderHtml(z){
   const I = TOUR.info;
@@ -7216,7 +7230,7 @@ function ladderHtml(z){
 function dwPrize(z){ const I = TOUR.info; return ladderHtml(z) + (I && I.me ? '<div class="dw-foot"><span>You <b>' + nf(I.me.v) + '</b></span><b class="' + (I.me.tr ? 'win' : '') + '">' + tierTxt(I.me.tr) + '</b>' + (I.me.nt && I.me.gap ? '<span>+' + nf(I.me.gap) + ' → ' + tierName(I.me.nt) + '</span>' : '<span></span>') + '</div>' : ''); }
 function dwPicked(z){
   if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
-  const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 5 : 10), mx = L.length ? L[0].s : 1;
+  const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 5 : z === 'M' ? 6 : 14), mx = L.length ? L[0].s : 1;
   return '<div class="bars">' + L.map(x => '<button type="button" class="bar-r" data-open="' + x.r.id + '"><span>' + esc(x.r.name) + '</span><i><em style="width:' + (x.s / mx * 100).toFixed(1) + '%"></em></i><b>' + pctTxt(x.s) + '</b></button>').join('') + '</div><p class="sub">' + nf(CHN.lineups.n) + ' lineups</p>';
 }
 function gauge(v, cap, lab){
@@ -7235,25 +7249,25 @@ function dwStars(z){
 }
 function dwMine(z){
   const ids = myIds(); if (!ids.size || !DATA) return '<p class="an-none">Add your wallet to see your cards.</p>';
-  const L = DATA.rows.filter(r => ids.has(r.id)).sort((a, b) => a.rank - b.rank).slice(0, z === 'S' ? 4 : 10);
+  const L = DATA.rows.filter(r => ids.has(r.id)).sort((a, b) => a.rank - b.rank).slice(0, NROW(z));
   return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="an-rg" style="--c:' + RCOL[MINE[r.id]] + '">' + avatar(r.name, 28) + '</span><span class="hl-n"><b>' + esc(r.name) + '</b><small>' + RARITY[MINE[r.id]][0] + ' · ' + r.stars + '★</small></span><span class="dw-v">#' + r.rank + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
 }
 function dwLeaders(z){
   if (!DATA) return '';
-  const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, z === 'L' ? 15 : z === 'M' ? 10 : 5);
-  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="dw-rk">#' + r.rank + '</span>' + (z === 'S' ? '' : avatar(r.name, 26)) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>' + r.stars + '★</small></span><span class="dw-v">' + (s7(r) == null ? '–' : nf(s7(r))) + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
+  const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, NROW(z));
+  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="dw-rk">#' + r.rank + '</span>' + (z !== 'L' ? '' : avatar(r.name, 26)) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>' + r.stars + '★</small></span><span class="dw-v">' + (s7(r) == null ? '–' : nf(s7(r))) + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
 }
 function dwTCre(z){
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
-  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = z === 'L' ? 20 : z === 'M' ? 10 : 5;
+  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null, n = NROW(z);
   const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), nm = id => DATA.names[id] || (TOUR.names && TOUR.names[id]) || 'Unknown';
-  const L = o.slice(0, n).map((q, i) => [q, i + 1]); o.forEach((q, i) => { if (i >= n && mine.has(q.id)) L.push([q, i + 1]); });
-  return '<div class="hl-l">' + L.map(([q, p]) => '<button type="button" class="hl-r' + (mine.has(q.id) ? ' you' : '') + '" data-open="' + q.id + '"><span class="dw-rk">#' + p + '</span>' + (z === 'S' ? '' : avatar(nm(q.id), 26)) + '<span class="hl-n"><b>' + esc(nm(q.id)) + '</b>' + (z === 'S' ? '' : '<small>' + (mine.has(q.id) ? 'In your lineup' : '') + '</small>') + '</span><span class="dw-v">' + nf(q.v) + '</span>' + mvB(P && P.has(q.id) ? P.get(q.id) - p : null) + '</button>').join('') + '</div>';
+  const extra = o.map((q, i) => [q, i + 1]).filter(([q, p]) => p > n && mine.has(q.id)).slice(0, z === 'S' ? 1 : 3), L = o.slice(0, n - extra.length).map((q, i) => [q, i + 1]).concat(extra);
+  return '<div class="hl-l">' + L.map(([q, p]) => '<button type="button" class="hl-r' + (mine.has(q.id) ? ' you' : '') + '" data-open="' + q.id + '"><span class="dw-rk">#' + p + '</span>' + (z !== 'L' ? '' : avatar(nm(q.id), 26)) + '<span class="hl-n"><b>' + esc(nm(q.id)) + '</b>' + (z !== 'L' ? '' : '<small>' + (mine.has(q.id) ? 'In your lineup' : '') + '</small>') + '</span><span class="dw-v">' + nf(q.v) + '</span>' + mvB(P && P.has(q.id) ? P.get(q.id) - p : null) + '</button>').join('') + '</div>';
 }
 function dwStand(z){
   const I = TOUR.info; if (!I || !I.rows) return '<p class="an-none">Standings show after Motion\'s first update.</p>';
-  const P = I.prev ? tourRank(I.prev.L) : null, me = myW(), n = z === 'L' ? 15 : z === 'M' ? 10 : 5;
-  const L = I.rows.slice(0, n).map((x, i) => [x, i + 1]); if (I.me && I.me.pos > n) L.push([I.rows[I.me.pos - 1], I.me.pos]);
+  const P = I.prev ? tourRank(I.prev.L) : null, me = myW(), n = NROW(z), out = I.me && I.me.pos > n;
+  const L = I.rows.slice(0, out ? n - 1 : n).map((x, i) => [x, i + 1]); if (out) L.push([I.rows[I.me.pos - 1], I.me.pos]);
   return '<div class="hl-l">' + L.map(([x, p]) => { const t = I.T ? I.T.find(q => p >= q[0] && p <= q[1]) : null; return '<div class="hl-r st' + (x.w === me ? ' you' : '') + '"><span class="dw-rk">#' + p + '</span><span class="hl-n"><b>' + (x.w === me ? 'You' : esc(z === 'S' ? x.w.slice(0, 6) + '…' : x.w.slice(0, 6) + '…' + x.w.slice(-4))) + '</b><small>' + (t ? t[2] + ' USDnr' : '') + '</small></span><span class="dw-v">' + nf(x.v) + '</span>' + mvB(P && P.has(x.w) ? P.get(x.w) - p : null) + '</div>'; }).join('') + '</div>';
 }
 function dashRender(){
@@ -7274,8 +7288,13 @@ function dashRender(){
   }).join('') + (!L.length && !RD.edit ? '<p class="an-none">Nothing pinned yet. Press Edit to add panels.</p>' : '');
   dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
 }
-/* each panel spans as many 4px rows as it is tall, so short panels don't leave holes */
-function dwPack(){ document.querySelectorAll('#dGrid .dgrid>.dw').forEach(d => { d.style.gridRowEnd = 'span ' + Math.ceil((d.getBoundingClientRect().height + 18) / 4); }); }
+/* panels are 1, 2 or 3 blocks of 300px tall, so tops and bottoms line up across columns; contents are sized to fill a block */
+function dwPack(){
+  const D = [...document.querySelectorAll('#dGrid .dgrid>.dw')];
+  D.forEach(d => { d.classList.add('meas'); d.style.gridRowEnd = ''; });
+  const H = D.map(d => d.getBoundingClientRect().height);
+  D.forEach((d, i) => { d.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((H[i] + 18) / 318)); d.classList.remove('meas'); });
+}
 let dwW = null;
 addEventListener('resize', () => { if (VIEW === 'dash'){ clearTimeout(dwPack.t); dwPack.t = setTimeout(dashRender, 200); } });
 $('dEdit').onclick = () => { RD.edit = !RD.edit; dashRender(); };
@@ -7300,9 +7319,18 @@ $('dGrid').addEventListener('dragend', () => { DWDRAG = -1; document.querySelect
 $('dGrid').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (!b) return; const L = dwLoad(), i = +b.closest('[data-dw]').dataset.dw, j = i + +b.dataset.dm; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; dwSave(L); dashRender(); });
 $('dGrid').addEventListener('mousemove', e => { if (e.target.closest('.dw-mm')){ mmTip(e); return; } const t = e.target.closest('[data-tip]'); if (t){ const [h, ...r] = t.dataset.tip.split('|'); showTip(e, '<div class="tc-h"><div style="min-width:0"><div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('') + '</div></div>'); } else hideTip(); });
 $('dGrid').addEventListener('mouseleave', () => hideTip());
+let TAPTIP = 0;
+document.addEventListener('pointerup', e => {
+  if (e.pointerType === 'mouse') return;
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t){ if (!e.target.closest('#tip')) hideTip(); return; }
+  const [h, ...r] = t.dataset.tip.split('|');
+  showTip(e, '<div class="tc-h"><div style="min-width:0"><div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('') + '</div></div>');
+  clearTimeout(TAPTIP); TAPTIP = setTimeout(hideTip, 4000);
+});
 
 /* ---------- chart panels for the dashboard: hover any mark for its numbers ---------- */
-const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => z === 'S' ? 190 : z === 'M' ? 230 : 280;
+const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => z === 'S' ? 170 : z === 'M' ? 190 : 200;
 const tipA = s => ' data-tip="' + esc(s) + '"';
 const tourFr = () => { const I = TOUR.info; return I && I.fr ? I.fr.filter(f => f.L && f.L.length) : []; };
 const ordV = L => L.map(x => x.v).sort((a, b) => b - a);
@@ -7348,7 +7376,7 @@ function dwSpread(z){
 /* the tournament's best creators so far; yours highlighted */
 function dwTopC(z){
   const I = TOUR.info; if (!I || !I.last || !I.last.C.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
-  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), L = I.last.C.slice().sort((a, b) => b.v - a.v).slice(0, z === 'S' ? 6 : z === 'M' ? 10 : 15), mx = L.length ? L[0].v : 1;
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), L = I.last.C.slice().sort((a, b) => b.v - a.v).slice(0, z === 'S' ? 5 : z === 'M' ? 6 : 14), mx = L.length ? L[0].v : 1;
   const nm = id => DATA.names[id] || (TOUR.names && TOUR.names[id]) || 'Unknown';
   return '<div class="bars tc">' + L.map((q, i) => '<button type="button" class="bar-r' + (mine.has(q.id) ? ' mine' : '') + '" data-open="' + q.id + '"><span>' + (i + 1) + '. ' + esc(nm(q.id)) + '</span><i><em style="width:' + (q.v / mx * 100).toFixed(1) + '%"></em></i><b>' + nf(q.v) + '</b></button>').join('') + '</div>' + (mine.size ? '<p class="sub"><i class="dot-m"></i>In your lineup</p>' : '');
 }
@@ -7356,7 +7384,7 @@ function dwTopC(z){
 function dwMix(z){
   if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
   const all = DATA.rows.map(r => ({r, p: chPicks(r.id) || 0})).filter(x => x.p).sort((a, b) => b.p - a.p), tot = all.reduce((a, x) => a + x.p, 0); if (!tot) return '';
-  const k = z === 'S' ? 5 : 7, top = all.slice(0, k), rest = tot - top.reduce((a, x) => a + x.p, 0);
+  const k = z === 'S' ? 3 : 7, top = all.slice(0, k), rest = tot - top.reduce((a, x) => a + x.p, 0);
   const C = ['#00d8f4', '#e71659', '#faa01f', '#3fd68f', '#d04cf7', '#03a9c9', '#ff7849', '#3a4577'];
   const seg = top.map((x, i) => ({n: x.r.name, id: x.r.id, p: x.p, c: C[i]})).concat(rest ? [{n: 'Everyone else', p: rest, c: C[7]}] : []);
   const R = 62, r0 = 40, cx = 80, cy = 80; let a = -Math.PI / 2, g = '';
