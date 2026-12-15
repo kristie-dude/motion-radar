@@ -6307,7 +6307,18 @@ function tourChart(){
   const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = z0, t1 = z1;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
   let Y, ticks = [];
-  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
+  /* the points scale follows the window: lowest line near the bottom, highest near the top, so zooming in spreads the lines out.
+     Values at the window's edges count too (where a line crosses the edge between two updates). */
+  if (pts){
+    const seen = [];
+    sel.forEach(k => {
+      frV.forEach(f => { const v = val(f, k); if (v != null) seen.push(v); });
+      [z0, z1].forEach(tt => { const i = fr.findIndex(f => f.t >= tt); if (i > 0){ const A = fr[i - 1], B = fr[i], va = val(A, k), vb = val(B, k); if (va != null && vb != null) seen.push(va + (vb - va) * (tt - A.t) / Math.max(1, B.t - A.t)); } });
+    });
+    let mn = seen.length ? Math.min(...seen) : 0, mx = seen.length ? Math.max(...seen) : 1; if (mx - mn < 1){ mn = Math.max(0, mn - 1); mx = mx + 1; }
+    const st = niceStep(mx - mn, 5), lo = Math.max(0, Math.floor(mn / st) * st), hi = Math.max(lo + st, Math.ceil(mx / st) * st);
+    Y = v => H - bt - (v - lo) / (hi - lo) * (H - tp - bt); for (let v = lo; v <= hi + 1e-9; v += st) ticks.push([v, nf(Math.round(v))]);
+  }
   else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...frV.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '"><defs><filter id="tvGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
