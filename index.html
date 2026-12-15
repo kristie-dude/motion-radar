@@ -1459,6 +1459,10 @@ h2{font-stretch:118%;font-weight:800}
 .crp-n p{color:var(--fog);font-size:13.5px;margin-top:4px}
 .crp-x{width:34px;height:34px;padding:0;justify-content:center;font-size:20px}
 .crp-b{padding:6px 22px 26px}
+.tcp-k{margin:16px 0 4px}.tcp-k .tcp-of{display:inline;font-size:12px;color:var(--fog);font-weight:600}
+.tcp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}
+.tcp-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;min-height:24px;padding:0 2px;font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}.tcp-r b{color:var(--text);font-size:14px}.tcp-r .mv-p{color:var(--fog)}
+.tcp-svg{width:100%;height:auto;display:block;touch-action:pan-y}
 .crp .cp{display:block;padding:12px 0 0}
 .crp .cp-l,.crp .cp-r{min-width:0;max-width:100%}
 .crp .cp-r{margin-top:22px}
@@ -1861,6 +1865,7 @@ function layout(v){
 
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
 <dialog id="crp" class="crp" aria-labelledby="crpH"><div class="crp-top"><div class="crp-h" id="crpH"></div><button class="btn sm crp-x" id="crpX" type="button" aria-label="Close">×</button></div><div class="crp-b" id="crpB"></div></dialog>
+<dialog id="tcp" class="crp" aria-labelledby="tcpH"><div class="crp-top"><div class="crp-h" id="tcpH"></div><button class="btn sm crp-x" id="tcpX" type="button" aria-label="Close">×</button></div><div class="crp-b"><div class="cp-k tcp-k" id="tcpK"></div><div class="tcp-bar"><div class="tcp-r" id="tcpR" aria-live="polite"></div><div class="seg sm" id="tcpM" aria-label="Points or place"><button data-m="pts" type="button">Points</button><button data-m="rk" type="button">Place</button></div></div><div id="tcpC"></div><div class="cp-b"><button class="btn sm" type="button" id="tcpCmp">Compare with my lineup</button><button class="btn sm" type="button" id="tcpP">Creator profile</button></div></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
@@ -6032,7 +6037,56 @@ function deckRender(){
 }
 async function tvShowCreator(id, tid){
   if (tid && tid !== TOUR.sel && (TOUR.list || []).some(x => x.tournamentId === tid)){ TOUR.sel = tid; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; await tourDoc(tid); if ($('tvPick')) $('tvPick').value = tid; }
-  TOUR.ck = 'C'; const S = tvState(); if (S){ const cur = tvSel(S); TOUR.pick.C = [...new Set([id].concat(cur))].slice(0, tvMax(S)); } setSec('chart'); }
+  tcpOpen(id); }
+/* one creator's tournament run, in a pop-up over the page: closing it leaves you where you were */
+let TCP = {id: null, m: 'pts', i: -1};
+function tcpOpen(id){
+  const ck = TOUR.ck; TOUR.ck = 'C'; const S = tvState(); TOUR.ck = ck; if (!S || !DATA) return;
+  TCP.id = id; TCP.i = -1;
+  const pts = S.fr.map(f => { const x = f.by.get(id); return x ? {t: f.t, v: x.v, rk: f.rk.get(id), n: f.list.length} : null; }).filter(Boolean);
+  const name = tvName(S, id), last = pts[pts.length - 1], prev = pts[pts.length - 2];
+  const mv = last && prev ? prev.rk - last.rk : null, best = pts.length ? Math.min(...pts.map(q => q.rk)) : null;
+  const row = DATA.rows.find(r => r.id === id);
+  $('tcpH').innerHTML = avatar(name, 56) + '<div class="crp-n"><h2>' + esc(name) + '</h2><p>' + esc(tourName(S.t)) + (row ? ' · ' + row.stars + '★' : '') + '</p></div>';
+  $('tcpK').innerHTML = last ? [['Points', nf(last.v)], ['Place', '#' + last.rk + '<small class="tcp-of">/' + nf(last.n) + '</small>'], ['Move', mv == null ? '–' : mvB(mv)], ['Best', '#' + best]].map(c => '<div><small>' + c[0] + '</small><b>' + c[1] + '</b></div>').join('') : '';
+  $('tcpM').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === TCP.m));
+  TCP.pts = pts; TCP.start = S.start;
+  if (!$('tcp').open) $('tcp').showModal();
+  tcpDraw();
+}
+function tcpDraw(){
+  const P = TCP.pts || [], el = $('tcpC'), rd = $('tcpR'); if (!el) return;
+  if (!P.length){ el.innerHTML = '<p class="sub" style="padding:24px 0">No tournament points yet.</p>'; rd.textContent = ''; return; }
+  const plc = TCP.m === 'rk', W = Math.max(280, Math.round(el.clientWidth || 556)), H = 240, l = 44, r = 14, t = 14, b = 28;
+  const D = plc ? P : (TCP.start < P[0].t ? [{t: TCP.start, v: 0, start: true}] : []).concat(P);
+  const t0 = D[0].t, t1 = D[D.length - 1].t || t0 + 1, X = tt => l + (t1 === t0 ? (W - l - r) / 2 : (tt - t0) / (t1 - t0) * (W - l - r));
+  let lo, hi; if (plc){ lo = 1; hi = Math.max(...P.map(q => q.rk), 5); } else { lo = 0; hi = Math.max(...D.map(q => q.v), 1); }
+  const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+  if (!plc) hi = nice(hi);
+  const Y = v => plc ? t + (v - lo) / Math.max(1, hi - lo) * (H - t - b) : H - b - (v - lo) / (hi - lo) * (H - t - b);
+  const ticks = plc ? [...new Set([1, Math.round((1 + hi) / 2), hi])] : [0, hi / 2, hi];
+  const val = q => plc ? q.rk : q.v, sel = TCP.i < 0 || TCP.i >= D.length ? D.length - 1 : TCP.i;
+  let g = ticks.map(v => '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1a2350"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#8b93b8" font-size="11">' + (plc ? '#' + v : nf(v)) + '</text>').join('');
+  const xs = D.length > 1 ? [D[0], D[D.length - 1]] : [D[0]]; g += xs.map((q, i) => '<text x="' + X(q.t) + '" y="' + (H - 8) + '" text-anchor="' + (D.length < 2 ? 'middle' : i ? 'end' : 'start') + '" fill="#8b93b8" font-size="11">' + (q.start ? 'Start ' : '') + dayf(q.t) + ' ' + hhmm(q.t) + '</text>').join('');
+  g += '<line x1="' + X(D[sel].t) + '" x2="' + X(D[sel].t) + '" y1="' + t + '" y2="' + (H - b) + '" stroke="#2a3670" stroke-dasharray="3 3"/>';
+  g += '<polyline fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linejoin="round" points="' + D.map(q => X(q.t) + ',' + Y(val(q))).join(' ') + '"/>';
+  g += D.map((q, i) => '<circle cx="' + X(q.t) + '" cy="' + Y(val(q)) + '" r="' + (i === sel ? 6 : 4) + '" fill="' + (i === sel ? 'var(--cyan)' : '#0a0f2c') + '" stroke="var(--cyan)" stroke-width="2"/>').join('');
+  g += D.map((q, i) => { const a = i ? (X(D[i - 1].t) + X(q.t)) / 2 : l, z = i < D.length - 1 ? (X(q.t) + X(D[i + 1].t)) / 2 : W - r; return '<rect data-i="' + i + '" x="' + a + '" y="0" width="' + Math.max(1, z - a) + '" height="' + H + '" fill="transparent"/>'; }).join('');
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tcp-svg" role="img" aria-label="' + (plc ? 'Place' : 'Points') + ' at each tournament update">' + g + '</svg>';
+  const q = D[sel], pi = P.indexOf(q), pq = pi > 0 ? P[pi - 1] : null;
+  rd.innerHTML = '<span>' + (q.start ? 'Start ' : '') + dayf(q.t) + ', ' + hhmm(q.t) + '</span>' + (q.start ? '<b>0 points</b>' : '<b>' + nf(q.v) + ' points</b><b>#' + q.rk + '</b>' + (pq ? mvB(pq.rk - q.rk) + '<span class="mv-p">' + (q.v - pq.v >= 0 ? '+' : '') + nf(q.v - pq.v) + '</span>' : ''));
+  TCP.D = D;
+}
+(() => {
+  const pick = e => { const r = e.target.closest && e.target.closest('#tcpC rect[data-i]'); if (!r) return; const i = +r.dataset.i; if (i !== TCP.i){ TCP.i = i; tcpDraw(); } };
+  $('tcpC').addEventListener('pointermove', pick); $('tcpC').addEventListener('pointerdown', pick);
+  $('tcpC').addEventListener('mouseleave', () => { TCP.i = -1; tcpDraw(); });
+  $('tcpM').onclick = e => { const b = e.target.closest('button[data-m]'); if (!b) return; TCP.m = b.dataset.m; TCP.i = -1; tcpOpen(TCP.id); };
+  $('tcpX').onclick = () => $('tcp').close();
+  $('tcp').addEventListener('click', e => { if (e.target === $('tcp')) $('tcp').close(); });
+  $('tcpCmp').onclick = () => { const id = TCP.id; $('tcp').close(); TOUR.ck = 'C'; const S = tvState(); if (S) TOUR.pick.C = [id].concat(S.mine.filter(k => k !== id)).slice(0, tvMax(S)); TOUR.qp.C = []; setSec('chart'); };
+  $('tcpP').onclick = () => { const id = TCP.id; $('tcp').close(); crPanel(id); };
+})();
 document.querySelectorAll('#tvStK button').forEach(b => b.onclick = () => { TOUR.stk = b.dataset.k; tourRender(); });
 document.querySelectorAll('#tvStV button').forEach(b => b.onclick = () => { TOUR.stv = b.dataset.v; tourRender(); });
 $('tvEvRamp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
