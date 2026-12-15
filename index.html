@@ -1380,6 +1380,7 @@ h2{font-stretch:118%;font-weight:800}
 .mlb-pz b.win,.dw-pz b.win,.dw-foot b.win{color:var(--up)}
 .mlb-pz small{color:var(--fog);font-size:12.5px}
 .mlb-ch{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;flex:1 1 auto;overflow:hidden;padding:2px 0}
+.mlb-ch.tight{gap:6px}.mlb-ch.tight .mlb-c{gap:5px;padding-right:8px}.mlb-ch.tight .mlb-c .mv,.mlb-ch.tight .mlb-c .na{display:none}
 .mlb-c{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;border:1.5px solid var(--rc);background:rgba(10,15,44,.8);color:var(--text);font:inherit;font-size:13px;cursor:pointer;flex:none;font-variant-numeric:tabular-nums}
 .mlb-c .mv{font-size:12.5px}
 .mlb-t{margin-left:auto;color:var(--fog);font-size:12.5px;white-space:nowrap;flex:none}
@@ -7170,12 +7171,18 @@ function mlbRender(){
 }
 /* only whole pills: hide the ones that would be cut at the right edge */
 function mlbFit(){
-  const ch = document.querySelector('#mlb .mlb-ch'); if (!ch) return;
-  const cs = [...ch.children]; cs.forEach(c => c.hidden = false);
-  const right = ch.getBoundingClientRect().right + .5;
-  const k = cs.findIndex(c => c.getBoundingClientRect().right > right);
+  /* all five picks must show: first drop the tournament label, then shorten the pills, and only if even that fails hide the last ones */
+  const ch = document.querySelector('#mlb .mlb-ch'), bar = $('mlb'); if (!ch || !bar) return;
+  const cs = [...ch.children], t = bar.querySelector('.mlb-t');
+  cs.forEach(c => c.hidden = false); ch.classList.remove('tight'); if (t) t.hidden = false;
+  const fits = () => { const r = ch.getBoundingClientRect().right + .5; return !cs.some(c => c.getBoundingClientRect().right > r); };
+  if (fits()) return;
+  if (t){ t.hidden = true; if (fits()) return; }
+  ch.classList.add('tight'); if (fits()) return;
+  const right = ch.getBoundingClientRect().right + .5, k = cs.findIndex(c => c.getBoundingClientRect().right > right);
   if (k >= 0) cs.slice(k).forEach(c => c.hidden = true);
 }
+try { document.fonts.ready.then(() => { try { mlbFit(); } catch(e) {} }); } catch(e) {}
 addEventListener('resize', () => { try { mlbFit(); } catch(e) {} });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mlb]'); if (!b) return;
