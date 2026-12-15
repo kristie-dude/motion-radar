@@ -1449,7 +1449,7 @@ h2{font-stretch:118%;font-weight:800}
 .ht{border:1px solid #1a2250;background:#0a0f2c;border-radius:14px;padding:14px 18px}
 .ht small{display:block;color:var(--fog);font-size:12px}
 .ht b{font-size:19px;font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-@media(max-width:1100px){.hgrid{grid-template-columns:1fr}.hside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.hside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.hside{grid-template-columns:1fr}.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hnext{display:none}.hmap{padding:16px 12px 12px}.hleg-r{display:none}}
 /* creator panel: slides in from the right; a sheet from the bottom on phones */
 .crp{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(600px,100vw);max-width:100vw;border:0;border-left:1px solid var(--line);background:#0a0f2c;color:var(--text);padding:0;overflow:auto}
@@ -1497,6 +1497,7 @@ h2{font-stretch:118%;font-weight:800}
 .dw{position:relative}.dw-g{position:absolute;left:4px;top:22px;opacity:0;transition:opacity .15s}.dw:hover .dw-g{opacity:1}
 @media(hover:none){.dw-t{opacity:1}.dw-g{display:none}.dw-t .seg{display:none}}
 .dw-x svg{width:14px;height:14px;display:block;margin:auto}
+.dw-x.dw-im:hover{color:var(--cyan);border-color:var(--cyan)}
 .dw-x:hover{color:var(--pink);border-color:var(--pink)}
 .dwc{width:100%;height:auto;display:block}
 .dwc .hit-c{cursor:crosshair}
@@ -1518,7 +1519,7 @@ h2{font-stretch:118%;font-weight:800}
 .heat.s{grid-template-columns:28px repeat(var(--n),minmax(0,1fr))!important}
 .heat{display:grid;grid-template-columns:minmax(90px,150px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:center}
 .heat-n{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;padding:0;min-width:0;text-align:left}
-.heat-k{display:flex;align-items:center;gap:8px}.heat-k .ramp{display:inline-flex;gap:2px}.heat-k .ramp i{width:12px;height:8px;border-radius:2px}
+.heat-k{display:flex;align-items:center;gap:8px}.heat-k .heat-n{margin-left:10px}.heat-k .ramp{display:inline-flex;gap:2px}.heat-k .ramp i{width:12px;height:8px;border-radius:2px}
 .heat-n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .heat i{height:24px;border-radius:4px;font-style:normal;font-size:11px;font-weight:700;color:var(--text);display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .dw-h h3{font-size:16.5px;font-weight:800;font-stretch:118%;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1730,7 +1731,7 @@ h2{font-stretch:118%;font-weight:800}
   </div>
 </div>
 <div class="grp" id="gCrea" hidden>
-  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar">Map</button><button role="tab" data-v="players">Wallets</button></div>
+  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar" hidden>Map</button><button role="tab" data-v="players">Wallets</button></div>
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2><span id="ctH">Leaderboard</span></h2><p class="sub" id="ctSub"></p></div>
@@ -2393,7 +2394,7 @@ const zTimeFmt = t => dayf(t) + ', ' + hhmm(t);
 function scatter(rows, N, fixedY, trails){
   $('scatter').dataset.w = $('scatter').clientWidth;   // show() redraws if the radar was drawn while hidden or at another width
   const cw = $('scatter').clientWidth || 1140, W = Math.max(320, Math.min(1200, cw)), small = W < 560;
-  const Hh = small ? Math.round(W * 1.05) : 460, m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
+  const Hh = small ? Math.round(W * 1.05) : 460 + (+$('scatter').dataset.xh || 0), m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
   const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
   // keep a band at the top and bottom free so dots never sit on the corner labels
   const ymax = (fixedY || reach(rows) * 1.12) * ih / (ih - 2 * (small ? 26 : 32));
@@ -4215,13 +4216,14 @@ function rewindCard(){
 /* ---------- routing & events ---------- */
 let VIEW = 'value';
 function show(v){
-  if (v !== 'radar' && REPLAY) stopReplay();
+  if (v === 'radar') v = 'home';   // the radar lives on the Radar tab now
+  if (v !== 'home' && REPLAY) stopReplay();
   if (v === 'value') TSEC = 'lineup'; else if (v === 'tour' && (!TSEC || TSEC === 'lineup')) TSEC = 'overview';
   if (typeof $ === 'function' && $('crp') && $('crp').open) $('crp').close();
   if (GRP(v) === 'crea') LASTC = v;
   VIEW = v; layout(v);
   if (typeof vStickVis === 'function') vStickVis();
-  if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
+  if (v === 'home' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
   if (v === 'creators' && DATA) creatorsView();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
@@ -4438,7 +4440,7 @@ $('setb').onclick = e => { e.stopPropagation(); const open = $('setp').hidden; $
 document.addEventListener('click', e => { if (!$('setp').hidden && !e.target.closest('.setw')){ $('setp').hidden = true; $('setb').setAttribute('aria-expanded', false); } });
 $('replay').onclick = () => REPLAY ? stopReplay() : startReplay();
 window.addEventListener('hashchange', () => { if (DATA) route(); });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); if (AN && VIEW === 'players') $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px'); }, 200); });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'home' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); if (AN && VIEW === 'players') $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px'); }, 200); });
 /* rewind events */
 $('v-sim').addEventListener('click', e => {
   if (e.target.closest('select')) return;
@@ -6550,6 +6552,12 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
+  if (kind === 'el'){   // any chart drawn as an SVG: w = {svg, key, save: [title, sub, at]}
+    await cardFonts(); let img; try { img = await svgImage(w.svg); } catch(e) { toast('Could not draw that chart'); return; }
+    IG = {kind: 'svg', w: null, key: w.key, img, save: w.save, at: w.save[2], t0: performance.now(), raf: 0};
+    $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', w.save[0] + ', animated');
+    $('ig').showModal(); igLoop(); return;
+  }
   if (kind === 'over' || kind === 'stand'){
     if (!TOUR.info || !TOUR.info.t) return;
     await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
@@ -7214,28 +7222,25 @@ function tilesHtml(){
 }
 function homeRender(){
   if (!DATA || !$('v-home')) return;
-  document.querySelectorAll('#hWin button').forEach(b => b.classList.toggle('on', +b.dataset.w === WIN));
-  document.querySelectorAll('#hFlt button').forEach(b => b.classList.toggle('on', RD.flt.has(b.dataset.f)));
-  $('hFlt').querySelector('[data-f=mine]').hidden = !myIds().size;
-  const rows = homeRows(), box = $('hMap');
-  $('hMapSub').textContent = rows.length + ' creators · ' + winTxtS();
-  for (const k of ['climbers', 'crowded', 'quiet']) $('hL-' + k).innerHTML = listHtml(k, 4);
-  $('hTr').classList.toggle('on', TRAILS); $('hTr').setAttribute('aria-pressed', TRAILS); $('hLegTr').hidden = !TRAILS;
-  const W = Math.max(320, Math.round(box.clientWidth || 900)); let Hh = Math.round(Math.min(640, Math.max(360, W * .62)));
-  const draw = () => { box.innerHTML = rows.length ? moveMap(rows, W, Hh, {trails: TRAILS}) : '<p class="an-none">No creator matches these filters.</p>'; };
-  draw();
-  /* side by side, the map grows to the lists' height so the two columns end together */
-  const side = document.querySelector('#v-home .hside'), mp = box.closest('.hmap');
-  if (rows.length && side && mp && getComputedStyle(side).display === 'flex'){
-    const gr = side.parentElement; gr.style.alignItems = 'start';
-    const gap = side.offsetHeight - mp.offsetHeight; gr.style.alignItems = '';
-    if (gap > 4){ Hh = Math.min(1000, Hh + gap); draw(); }
-  }
+  for (const k of ['climbers', 'crowded', 'quiet']) $('hL-' + k).innerHTML = listHtml(k, 3);
   $('hTiles').innerHTML = tilesHtml();
-  $('hNext').textContent = (() => { try { return nextTxt(); } catch(e) { return ''; } })();
+  homeFit();
 }
-$('hMap').addEventListener('mousemove', mmTip);
-$('hMap').addEventListener('mouseleave', () => hideTip());
+/* side by side, the radar grows to the lists' height so both columns end together */
+function homeFit(){
+  const sc = $('scatter'), side = document.querySelector('#v-home .hside'), rp = sc && sc.closest('.hmap');
+  if (!sc || !side || !rp || !DATA || REPLAY || VIEW !== 'home') return;
+  const was = +sc.dataset.xh || 0; let xh = 0;
+  if (getComputedStyle(side).display === 'flex'){ const gr = side.parentElement; gr.style.alignItems = 'start'; xh = Math.max(0, Math.min(400, was + side.offsetHeight - rp.offsetHeight)); gr.style.alignItems = ''; }
+  if (Math.abs(xh - was) > 4){ sc.dataset.xh = xh; sc.innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
+}
+/* the Radar tab shows the original radar (dots by stars, trails, replay, save image) beside the lists */
+(() => {
+  const rp = document.querySelector('#v-radar > article.panel'), hm = document.querySelector('#v-home .hmap');
+  if (rp && hm){ hm.replaceWith(rp); rp.classList.add('hmap'); }
+  const hb = document.querySelector('#v-home .hbar'); if (hb) hb.hidden = true;
+  $('win').addEventListener('click', () => setTimeout(() => { if (VIEW === 'home') homeRender(); }, 0));
+})();
 document.querySelectorAll('#hWin button').forEach(b => b.onclick = () => { const t = document.querySelector('#win button[data-w="' + b.dataset.w + '"]'); if (t) t.click(); else { WIN = +b.dataset.w; render(); } homeRender(); });
 document.querySelectorAll('#hFlt button').forEach(b => b.onclick = () => { const f = b.dataset.f; RD.flt.has(f) ? RD.flt.delete(f) : RD.flt.add(f); homeRender(); });
 $('hTr').onclick = () => { TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {} if ($('trails')){ $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); } homeRender(); };
@@ -7394,7 +7399,7 @@ function dashRender(){
   const L = dwLoad();
   const card = ([k, z], i) => { const [t, , f] = DW[k]; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
     return '<article class="dw dw-' + z + '" data-dw="' + i + '" draggable="true"><div class="dw-h"><span class="dw-g" aria-hidden="true" title="Drag to move">⋮⋮</span><h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
-      '<div class="dw-t"><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
+      '<div class="dw-t"><button type="button" class="dw-x dw-im" data-dimg aria-label="Save ' + t + ' as an image" title="Save image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
   dwW = (() => { const g = el.clientWidth || 1200, c = innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 4; return {g, c, col: (g - (c - 1) * 18) / c}; })();
   el.innerHTML = DW_GRP.map(([g, name, sub]) => {
     const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
@@ -7402,6 +7407,7 @@ function dashRender(){
     return '<section class="dsec"><h2 class="dsec-h">' + name + '<small>' + sub + '</small></h2><div class="dgrid">' + items.map(([x, i]) => card(x, i)).join('') +
       '</div></section>';
   }).join('') + (!L.length ? '<p class="an-none">Nothing pinned yet. Use + Add panel.</p>' : '');
+  el.querySelectorAll('.dw').forEach(d => { const b = d.querySelector('[data-dimg]'); if (b) b.hidden = ![...d.querySelectorAll('.dw-b svg')].some(v => v.getBoundingClientRect().width > 100); });
   dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
 }
 /* panels take whole blocks of 150px (plus gaps), so tops and bottoms line up across columns; contents are sized to fill a block */
@@ -7421,6 +7427,8 @@ $('dLink').onclick = async () => {
 $('dGrid').addEventListener('click', e => {
   const L = dwLoad(), card = e.target.closest('[data-dw]'), i = card ? +card.dataset.dw : -1;
   const z = e.target.closest('[data-dz]'), x = e.target.closest('[data-dx]'), a = e.target.closest('[data-da]');
+  const im = e.target.closest('[data-dimg]');
+  if (im && i >= 0){ const sv = [...card.querySelectorAll('.dw-b svg')].find(v => v.getBoundingClientRect().width > 100); if (sv) igOpen('el', {svg: sv, key: L[i][0], save: [DW[L[i][0]][0], DW[L[i][0]][3] === 'T' && TOUR.info && TOUR.info.t ? tourName(TOUR.info.t) : 'Motion leaderboard', TOUR.info && TOUR.info.last ? TOUR.info.last.t : null]}); return; }
   if (z && i >= 0){ L[i][1] = z.dataset.dz; dwSave(L); dashRender(); }
   else if (x && i >= 0){ L.splice(i, 1); dwSave(L); dashRender(); }
 }, true);
@@ -7541,7 +7549,7 @@ function dwHeat(z){
 
   return '<div class="heat' + (z === 'S' ? ' s' : '') + '" style="--n:' + F.length + '">' + M.picks.map(p => '<button type="button" class="heat-n" data-open="' + p.id + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + (z === 'S' ? '' : '<span>' + esc(p.name) + '</span>') + '</button>' +
     F.map((f, i) => { const v = R[i].get(p.id), pv = i ? R[i - 1].get(p.id) : null, d = v != null && pv != null ? pv - v : null;
-      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span>' + (z === 'S' ? '▼ lost · ▲ gained' : 'Lost places · gained places · number = place') + '</p>';
+      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span>Lost</span><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span><span>Gained</span>' + (z === 'S' ? '' : '<span class="heat-n">Number = place</span>') + '</p>';
 }
 
 /* ---------- keep the new parts in step with the rest of the site ---------- */
