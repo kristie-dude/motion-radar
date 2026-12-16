@@ -1565,6 +1565,16 @@ body:has(#nxDialog.prDialog[open]){overflow:hidden}
 .prStats .prDef{background:none;color:#b9c3d9;font-weight:550;font-family:inherit;font-size:12px;padding:0;justify-self:start;border:0;border-bottom:1px dotted #626982;cursor:help}
 @media(min-width:761px){.prStats{grid-template-columns:repeat(6,minmax(0,1fr))}.prStats>div{padding-left:14px}}
 @media(max-width:760px){.prStats .prDef{font-size:11px}}
+.wcInfo{background:#121c26;border:1px solid #264048;padding:14px 16px;border-radius:12px;margin:12px 0;color:#d9fff6}
+.wcEntry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #31404e}
+.wcEntry .nxBtns{margin-top:7px;gap:12px;flex-wrap:wrap}
+.wcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));gap:12px;padding:0 20px 20px}
+.wcCard{display:grid;gap:11px;min-width:0;padding:16px;border-radius:15px;border:1px solid #363b50;border-top:3px solid var(--tier);background:linear-gradient(145deg,color-mix(in srgb,var(--tier) 14%,#151826),#141724 65%)}
+.wcCard b{font-size:13px;color:var(--tier)}.wcCard small{color:#c3cae0}.wcCard.wcOn{box-shadow:inset 0 0 0 2px #69e1bd}
+.wcCard .nxName,.wcEntry .nxName{min-width:0;max-width:100%}.wcCard .nxName span,.wcEntry .nxName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcCard .nxName img{width:42px;height:42px;border-radius:50%}.wcCard .nxSub{margin:0}
+@media(max-width:540px){.wcGrid{padding:0 10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wcCard{padding:10px;gap:8px;font-size:12px;grid-template-columns:minmax(0,1fr)}.wcCard .nxName{flex-direction:column;align-items:flex-start;font-size:13px}.wcCard .nxName span{max-width:100%}.wcCard .nxBtn{font-size:12px;padding-inline:4px}.wcCard .nxBetween{gap:4px;flex-wrap:wrap}.wcCard .nxSub{font-size:11px}.wcInfo{padding:10px;font-size:13px}}
+.nxTable:has(.wcGrid){scroll-margin-top:145px}.wcCard{grid-template-columns:minmax(0,1fr)}
 
 </style></head>
 <body><script src="/portraits.js"></script><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
@@ -3450,16 +3460,29 @@ const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F4
 /* one wallet for the Value and Analytics tabs, read fresh from every card transfer on Fluent each time it is loaded */
 function setWallet(v){ MINEW = ANW = v; try { if (v) localStorage.setItem('mr-anw', v); else localStorage.removeItem('mr-anw'); } catch(e) {} }
 function walletMsg(t, bad){ $('vwMsg').textContent = t; $('vwMsg').className = bad ? 'bad' : ''; }
+let walletState='',walletEpoch=0;
+function walletInventory(){
+ if(!MINEW||MINEHAND)return null;
+ if(AN)return myX();
+ const c=NX.savedCards();
+ return c?.w===myW()?c:null;
+}
 async function walletLoad(addr, src){
   if (!addr){ walletClear(); return; }
   const raw = addr; addr = addrFrom(addr);
   if (!isAddr(addr)){ walletMsg(addrWhy(raw), true); return; }
   if (!DATA) return;
   walletMsg('Reading your cards from Fluent…'); $('vwGo').disabled = true;
-  setWallet(addr); $('vw').value = addr;
+  const ticket=++walletEpoch;
+  if(myW()!==addr.toLowerCase()){MINE={};MINEHAND=false;}
+  setWallet(addr); $('vw').value = addr; saveMine();
+  walletState='loading'; NX.walletUpdate(src!=='auto');
   const was = AN && AN.at;
   await anOpen(true);
+  if(ticket!==walletEpoch)return;
   $('vwGo').disabled = false;
+  walletState=!AN||AN.at===was?'failed':'';
+  if(walletState)NX.walletUpdate(false);
   if (!AN || AN.at === was){ walletMsg('Could not read cards from Fluent just now. Try again in a minute.', true); return; }
   const x = AN.byW[addr.toLowerCase()];
   MINE = mineFrom(x); MINEHAND = false; saveMine(); VFORM = false;
@@ -3470,12 +3493,12 @@ async function walletLoad(addr, src){
   ownChanged(); anRender(false); mwLabel();
   if (VIEW === 'value' && $('anMe').offsetParent) anPlay($('anMe'));
 }
-function walletClear(){
+function walletClear(){ ++walletEpoch; walletState=''; $('vwGo').disabled=false; NX.forgetCards();
   setWallet(''); MINE = {}; MINEHAND = false; saveMine(); walletMsg('');
   $('vw').value = '';
   ownChanged(); if (AN) anRender(false); else $('anMeP').hidden = true;
 }
-function ownChanged(){ if (typeof mcRender === 'function') setTimeout(mcRender); $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ if (VIEW==='draft') NX.refresh(); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } mwLabel(); }
+function ownChanged(){ if (typeof mcRender === 'function') setTimeout(mcRender); $('vw').value = MINEW; $('vwClear').hidden = !hasMine() && !MINEW; if (DATA && DATA.off){ NX.walletUpdate(false); if (VIEW === 'creators' && CVIEW === 'now') creatorsTable(); } mwLabel(); }
 $('vown').onsubmit = e => { e.preventDefault(); walletLoad($('vw').value.trim(), 'value'); };
 $('vwClear').onclick = walletClear;
 $('ctable').addEventListener('change', e => { const sl = e.target.closest('select[data-mine]'); if (!sl) return; if (sl.value === '') delete MINE[sl.dataset.mine]; else MINE[sl.dataset.mine] = +sl.value; MINEHAND = true; saveMine(); ownChanged(); });
@@ -3504,8 +3527,8 @@ function lineupsFrom(pool, opts){
 /* the rarities you can play for a creator: every one your wallet holds, else the one set by hand in the table */
 function myOpts(id){
   const x = typeof AN !== 'undefined' && AN && !MINEHAND && MINEW ? AN.byW[MINEW.toLowerCase()] : null;
-  const own = x && (x.pool || x.own);
-  if (own && own[id]) return heldRarities(own[id]);
+  const w=x||walletInventory(),own=w&&(w.pool||w.own);
+  if (own) return heldRarities(own[id]);
   return MINE[id] != null ? [MINE[id]] : [];
 }
 const myLineups = () => DATA && hasMine() ? lineupsFrom(DATA.rows.filter(r=>MINE[r.id]!=null&&s7(r)!=null).map(r=>({...r,score:s7(r)})),myOpts) : [];
@@ -5067,7 +5090,7 @@ function mwRender(){
     setTimeout(() => $('mwi') && $('mwi').focus(), 0);
   } else {
     const x = myX();
-    const head = x ? nf(x.n) + (x.n === 1 ? ' card' : ' cards') + ', ' + x.creators + (x.creators === 1 ? ' creator' : ' creators') + (x.ent ? ', lineup entered' : ', no lineup entered yet') : AN ? 'No Motion cards in this wallet right now' : 'Reading your cards from Fluent…';
+    const head = x ? nf(x.n) + (x.n === 1 ? ' card' : ' cards') + ', ' + x.creators + (x.creators === 1 ? ' creator' : ' creators') + (x.ent ? ', lineup entered' : ', no lineup entered yet') : walletState==='failed'?'Wallet refresh failed. Retry in Lineup Studio.':AN ? 'No Motion cards in this wallet right now' : 'Reading your cards from Fluent…';
     const it = (k, t, sub, dis) => '<button class="mwi" type="button" data-mw="' + k + '"' + (dis ? ' disabled' : '') + '><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
     m.innerHTML = '<div class="mw-h"><b title="' + esc(w) + '">' + anShort(w) + '</b><span>' + head + '</span></div>' +
       it('best','Lineup Studio','General leaderboard estimates') +
@@ -5076,7 +5099,7 @@ function mwRender(){
       it('chart', 'My cards on the chart', '') +
       it('image', 'Save my lineup image', '', !(x && (x.ent || x.picks.length === SIM_PICKS))) +
       '<div class="mw-ft"><button type="button" data-mw="change">Change wallet</button><button type="button" data-mw="remove">Remove wallet</button></div>';
-    if (!AN) anOpen().then(() => { if (!$('mwm').hidden) mwRender(); mwLabel(); });
+    if (!AN&&!walletState) walletLoad(w,'auto');
   }
 }
 function mwToggle(open){
@@ -5091,7 +5114,7 @@ async function mwDo(k){
   if (k === 'change'){ MWEDIT = true; mwRender(); return; }
   if (k === 'remove'){ walletClear(); MWEDIT = false; mwLabel(); mwRender(); return; }
   mwToggle(false);
-  if (k === 'best'){goView('draft');scrollTo(0,0)}
+  if (k === 'best'){NX.walletUpdate(true);goView('draft');scrollTo(0,0)}
   if (k === 'stand'){ goView('value'); await anOpen(); scrollToEl($('anMeP')); }
   if (k === 'entered'){ TOUR.stk = 'L'; TOUR.open.add(w); setSec('standings'); await tourOpen(); tourRender(); scrollToEl(document.querySelector('#tvTable tr[data-w="' + w + '"]')); }
   if (k === 'chart'){ goView('charts'); myToggle(true); }
@@ -6559,6 +6582,7 @@ const anchors=()=>'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchl
 const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
 const sortHead=(k,label)=>helpBtn(k)+btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
 function table(drafting=false){
+ if(drafting&&pool==='owned')return walletGrid()
  if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
  if(!rows.length)return empty((watch&&!pins.size?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
@@ -6566,7 +6590,7 @@ function table(drafting=false){
 }
 function board(drafting=false){
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
- return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?'Choose creators':'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'Your cards':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 function dashboard(){
  const rise=list.filter(r=>r.move>0).length,fall=list.filter(r=>r.move<0).length,best=sorted(list,'value')[0]
@@ -6803,7 +6827,7 @@ function breadth(a){
  return '<section class="nxBox">'+header('Movement by update','Share of the filtered field climbing above the line and falling below. Last '+cols.length+' updates.')+'<div class="breadth">'+cols.join('')+'</div><div class="nxBetween nxSmall">'+date(times[start])+'<span>'+date(times.at(-1))+'</span></div></section>'
 }
 
-let prior='',mode='build',pool=read('pool','all'),plans=[],swaps=[],custom=false,hiddenCols=read('hiddenCols',[]),fine=false
+let prior='',mode='build',pool=read('pool',myW()||hasMine()?'owned':'all'),plans=[],swaps=[],custom=false,hiddenCols=read('hiddenCols',[]),fine=false
 const link=(route,title,on=false)=>'<a class="nxBtn '+(on?'active':'')+'" href="#'+route+'">'+title+'</a>'
 const notice='Built from the general leaderboard’s seven-day Motion Scores. When the tournament leaderboard goes live, points and rankings can change. Tournament scoring starts from zero.'
 const warning=()=>'<aside class="studioNote" role="note"><strong>General leaderboard estimate</strong><span>'+notice+'</span></aside>'
@@ -6886,8 +6910,8 @@ function studio(){
  const title=intro('Lineup Studio',(C.t?esc(tourName(C.t))+' rules · ':'')+C.star+' stars · '+C.cap.slice(1).join(' / ')+' Rare, Epic, Legendary limits',timebar())+studioTabs(false)+warning()
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=stats([['Est. points',num(total),'General · '+date(DATA.tNow)],['Points / star',num(cost&&total!=null?total/cost:null),'Boosted points ÷ stars used'],['Stars used',cost+' / '+C.star,(C.star-cost)+' remaining'],['Picks',team.length+' / 5',valid(team,C)?'Within limits':'Check selection']])
- const head='<section class="nxBox">'+header('Your picks','Shared across Builder, Optimizer and Backtest. No entries are submitted.','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My cards'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
- (pool==='owned'?'<p class="nxSub">Using your saved collection. <a href="#tournaments/lineup">Load wallet</a> or set My card in <a href="#creators">Creators → Table → Ownership</a>.</p>':'')+
+ const head='<section class="nxBox">'+header('Draft picks','Adding a wallet shows your cards. Choose five or copy an entry. Drafts never submit entries.','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My cards'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
+ (pool==='owned'?inventoryInfo():'')+
  team.map(r=>{const jset=pool==='owned'?[...new Set([r.j,...allowed(r.id)])]:RARITY.map((_,j)=>j)
  return '<div class="nxRow studioPick">'+person(r)+select('rarity-'+r.id,Object.fromEntries(jset.map(j=>[j,RARITY[j][0]+' ×'+RARITY[j][1]])),r.j,'')+'<span>'+r.stars+' ★</span><strong>'+num(r.score)+' pts</strong><span class="eff">'+num(r.stars&&r.score!=null?r.score/r.stars:null)+' pts/★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'}).join('')+
  '<p class="nxSub nxGap">'+esc(issue||'Five eligible picks within the limits.')+'</p>'+(high>C.star&&risk.length?'<p class="riskWarn">Star risk · '+risk.map(x=>esc(x.name)+' +'+x.extra).join(', ')+' at recent highs. That would use '+high+' of '+C.star+' stars.</p>':'')+'</section>'
@@ -6919,6 +6943,40 @@ async function pastField(){
  }catch{}
  }
  if(el.isConnected)el.querySelector('#pendingField')?.remove();if(el.isConnected)el.innerHTML+=html||empty('No matching tournament with complete scores for these picks.')
+}
+const savedCards=()=>read('walletCards',null)
+const forgetCards=()=>save('walletCards',null)
+function walletUpdate(selectOwned){
+ if(selectOwned){pool='owned';save('pool',pool);filter='';watch=false;maxStars=8}
+ const x=myX()
+ if(AN&&myW()&&!MINEHAND&&walletState!=='loading'){
+ const picks=x?.ent?.picks?.map(({id,j})=>({id,j}))||[]
+ save('walletCards',{w:myW(),at:AN.at,pool:x?.pool||x?.own||{},unknown:x?.unknown||0,ent:picks.length?{picks}:null})
+ }
+ plans=[]
+ if(VIEW==='draft'&&DATA){collect();refresh()}
+}
+function inventoryInfo(){
+ const x=walletInventory(),w=myW(),live=!!(w&&AN&&!MINEHAND),items=list.filter(r=>allowed(r.id).length)
+ const counts=x?.pool||x?.own,n=counts?Object.values(counts).reduce((a,v)=>a+v.reduce((m,b)=>m+b,0),0):null
+ const unavailable=counts?Object.keys(counts).filter(id=>!getRow(id)&&heldRarities(counts[id]).length).length:0
+ const source=MINEHAND?'Manual collection':w?esc(anShort(w)):'My cards'
+ const title=source+' · '+(n==null?'':num(n)+' card'+(n===1?'':'s')+' · ')+items.length+' eligible creator'+(items.length===1?'':'s')
+ const status=[walletState==='loading'?'Refreshing wallet…':walletState==='failed'?'Refresh failed. Retry to check balances.':'',live?'Fluent · '+date(AN.at):x?'Saved balances · '+date(x.at):w&&!MINEHAND&&items.length?'Saved rarities only':'',x?.unknown?num(x.unknown)+' cards awaiting identification':'',unavailable?unavailable+' creators outside the current leaderboard':''].filter(Boolean).join(' · ')
+ const picks=x?.ent?.picks||[],canCopy=picks.length===5&&picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j))
+ const copy=picks.length?'<div class="wcEntry"><div><b>'+(live?'Entered lineup':'Last saved entry')+'</b><div class="nxBtns">'+picks.map(p=>getRow(p.id)?person(getRow(p.id)):'Unavailable').join('')+'</div></div>'+btn('wcCopy',draft.length?'Replace draft with entry':'Copy to draft','','nxBtn','Copy the five cards into this draft',!canCopy)+'</div>':''
+ return '<div class="wcInfo" role="status"><div class="nxBetween"><div><b>'+title+'</b><div class="nxSub">'+status+'</div></div><div class="nxBtns">'+(mode==='build'&&items.length?btn('wcJump','View cards ↓','','nxBtn primary'):'')+btn('wcLoad',w?(MINEHAND?'Use wallet':'Refresh cards'):'Add wallet','','nxBtn','',walletState==='loading')+'</div></div>'+copy+'</div>'
+}
+function walletGrid(){
+ const x=walletInventory(),counts=x?.pool||x?.own
+ const cards=visible().flatMap(r=>allowed(r.id).reverse().map(j=>{
+ const selected=draft.find(p=>p.id===r.id),on=selected?.j===j,n=counts?.[r.id]?.[j],pts=r.score==null?null:r.score*RARITY[j][1]
+ const entered=x?.ent?.picks.some(p=>p.id===r.id&&p.j===j)
+ return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(n?num(n)+' owned':'Saved')+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
+ }))
+ if(cards.length)return '<div class="wcGrid">'+cards.join('')+'</div>'
+ if(list.some(r=>allowed(r.id).length))return empty('No cards match these filters.')+btn('wcReset','Clear filters')
+ return empty(walletState==='loading'?'Reading your wallet…':walletState==='failed'?'Balances unavailable. Retry with Refresh cards.':!myW()?'Add your wallet above to see your cards.':!AN&&!x?'Waiting for wallet balances…':'No eligible cards in this collection.')
 }
 
 function columns(){
@@ -7466,7 +7524,27 @@ document.addEventListener('click',async e=>{
  const {nx:a,arg:v}=b.dataset,r=getRow(v)
  switch(a){
  case 'mode':mode=v;if(VIEW!=='draft'){go('draft');mode=v;scrollTo(0,0)}break
- case 'pool':plans=[];pool=v;save('pool',pool);break
+ case 'wcJump':$('nxResults')?.closest('section')?.scrollIntoView({block:'start'});return
+ case 'wcLoad':if(myW())await walletLoad(myW(),'builder');else mwToggle(true);return
+ case 'wcReset':filter='';watch=false;maxStars=8;break
+ case 'wcCopy':{
+ const picks=walletInventory()?.ent?.picks||[]
+ if(picks.length!==5||!picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j)))return
+ if(draft.length&&!confirm('Replace your current draft with the entered lineup?'))return
+ applyTeam(picks);break}
+ case 'wcPick':{
+ const [id,n]=v.split(':'),j=+n
+ if(!allowed(id).includes(j))return
+ const old=draft.find(p=>p.id===id)
+ if(!old&&draft.length>=5)return toast('Remove a pick first.')
+ const next=draft.filter(p=>p.id!==id)
+ if(old?.j!==j)next.push({id,j})
+ const y=b.getBoundingClientRect().top
+ applyTeam(next);refresh()
+ const el=Array.from(root.querySelectorAll('[data-nx=wcPick]')).find(el=>el.dataset.arg===v)
+ if(el){window.scrollBy(0,el.getBoundingClientRect().top-y);el.focus({preventScroll:true})}
+ return}
+ case 'pool':filter='';watch=false;maxStars=8;plans=[];pool=v;save('pool',pool);break
  case 'cols':custom=!custom;break
  case 'scope':scope=v;if(v==='left')await loadAll();collect();break
  case 'density':fine=!fine;break
@@ -7549,7 +7627,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
