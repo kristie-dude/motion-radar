@@ -1336,18 +1336,85 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 @media(hover:hover){.mc-k .info,.mc-hero .info,.mc-t .info,.mc-sec .info{opacity:0;transition:opacity .15s}.mc-c:hover .info,.mc-c:focus-within .info,.mc-c .info[aria-expanded=true]{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mc-in{transition:none}}
 </style>
-</head>
-<body>
+<style>
+:root{--ink:#0b0d14;--panel:#131620;--raise:#202437;--line:#2b3042;--line-soft:#232734;--text:#f4f6fd;--fog:#a7afc6;--dim:#8b92a8;--pink:#b7a3ff;--cyan:#6edfcf;--up:#60dfb1;--down:#ff8f84;--rail:210px;--lav:#b7a3ff;--violet:#7861fa}
+body{background:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-left:var(--rail);min-height:100vh}
+body>.wrap{max-width:1512px;padding:0 30px 54px}
+#nxNav{background:#10121c;position:fixed;inset:0 auto 0 0;width:var(--rail);padding:0 14px 28px;border-right:1px solid var(--line-soft);overflow:auto;z-index:90}
+#nxNav a,.nxLeft,.nxSearch,.nxFlex,.nxRow,.nxBetween,.nxBtns,.nxTabs,.nxBtn,.nxName,.nxBrand{display:flex;align-items:center;gap:10px}
+#nxNav a{text-decoration:none;font-weight:550;letter-spacing:-.12px;font-size:14px;color:var(--fog);padding:11px 14px;gap:13px;border-radius:9px;margin:2px 0}
+#nxNav .nxBrand{height:74px;padding:0 7px;font-size:18px;font-weight:780;letter-spacing:-.8px;gap:9px;color:white;white-space:nowrap}
+#nxNav .nxBrand svg{flex-shrink:0}#nxNav [aria-current=page]{background:#292549;color:#cdc4ff}#nxNav a:hover{color:white;background:#202333}
+.nxGroup small,.nxCap{display:block;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase}
+.nxGroup small{margin:24px 14px 10px}.nxGroup+.nxGroup{border-top:1px solid var(--line-soft);margin-top:17px}
+body .wrap>.top{min-height:74px;margin:0 0 24px;padding:10px 0;justify-content:space-between;border-bottom:1px solid var(--line-soft);background:rgba(11,13,20,.96);gap:10px}
+#nxTitle{font-size:21px;font-weight:680;letter-spacing:-.7px}.nxLeft{gap:24px}
+.nxSearch,.nxBtn,#nx select,#nx input,#nxDialog input,#nxDialog select,.nxTabs{background:#1b1e2b;color:var(--text);border:1px solid var(--line);border-radius:9px;min-height:36px;font:inherit;font-weight:550;font-size:13px;padding:8px 12px;max-width:100%}
+.nxSearch{color:var(--fog);font-weight:450;background:#131620}.nxSearch kbd{margin-left:22px;border:1px solid #343849;padding:0 5px;border-radius:4px}
+.nxBtn,.nxSearch,.nxTabs button,.nxName,.nxPlain{cursor:pointer;white-space:nowrap;justify-content:center;text-decoration:none}
+body .btn,body .seg,body .seg button,body .top .mwb,body .top .liveb,body .top .sticker{border-radius:9px}
+body .btn,body .top .mwb,body .top .liveb{font-size:13px;font-weight:600;background:#1a1e2c;border-color:var(--line)}
+body .top .sticker{border:0;background:none;color:var(--fog);box-shadow:none;transform:none;padding:0 8px}body .top .sticker b{font-size:12px}
+body .btn.pri,.nxBtn.primary{background:#7257ee;color:white;border:1px solid #8e79f7}
+body .seg{background:#0d0f18;border-color:var(--line-soft);padding:3px}body .seg button{font-size:13px;border-radius:7px;padding:8px 13px}body .seg button.on,body .seg button[aria-selected=true]{background:#2b2d49;color:white}
+body .panel,.nxBox{background:var(--panel);box-shadow:none;border:1px solid var(--line-soft);border-radius:16px;padding:21px;min-width:0}
+body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:100%;font-size:19px;letter-spacing:-.55px;line-height:1.25;font-weight:670;color:var(--text);text-transform:none}
+#nxMenu{display:none}#nxShade:not([hidden]){position:fixed;inset:0;z-index:89;background:#030511a6}
+.nxFlex,.nxBtns,.nxBetween{flex-wrap:wrap}.nxBetween{justify-content:space-between}.nxBtns{gap:7px}
+.nxBtn:hover,.nxSearch:hover,#nxMenu:hover,body .btn:hover{border-color:#9c8bfc;color:white;background:#343252}.nxBtn:disabled{opacity:.55;cursor:default}
+.nxBtn svg,.nxSearch svg,.nxName svg{flex:none}.nxBtn.flat,.nxPlain,.nxName,.nxTabs button{background:none;border:none;color:var(--lav);font-size:13px;padding:0;font-weight:560}
+.nxBtn.flat:hover,.nxName:hover,.nxPlain:hover{color:white}.nxName{color:var(--text);justify-content:flex-start;font-size:14px;gap:9px;max-width:100%;text-align:left}.nxName span:last-child{overflow:hidden;text-overflow:ellipsis}
+.nxTabs{display:inline-flex;gap:2px;background:#0d1019;padding:3px;overflow:auto;scrollbar-width:none;min-height:0}
+.nxTabs button{padding:7px 12px;border-radius:6px;color:var(--fog);font-size:12.5px;flex-shrink:0}.nxTabs button.on{background:#302d49;color:#e3ddff}.nxTabs button:hover{color:#fff}
+.nxStack{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.nxGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(312px,1fr);gap:18px}.nxGrid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nxIntro h2{font-size:29px;font-weight:670;letter-spacing:-1px;line-height:1.25}.nxSub,#nx .nxSub,#nxDialog .nxSub{font-size:13px;line-height:1.5;color:var(--fog);margin:5px 0 0}
+.nxStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.nxStats>div{background:linear-gradient(120deg,#181b2a,#131620 80%);padding:16px 18px;border:1px solid var(--line-soft);border-radius:13px;min-width:0}
+.nxStats strong{display:block;font-size:25px;line-height:1.3;letter-spacing:-.9px;margin:5px 0 3px;overflow-wrap:anywhere}.nxStats small,.nxSmall{font-size:12px;color:var(--fog);line-height:1.45}
+.nxStats .nxCap{font-size:10px;letter-spacing:1px}.nxDot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.nxPlot{position:relative;min-width:0}.nxPlot svg{width:100%;height:auto;display:block;touch-action:pan-y}.nxPlot text,.nxSpark text{font:11px Archivo,Arial,sans-serif;fill:var(--fog)}
+.nxTip{position:absolute;background:#202439;box-shadow:0 7px 20px #0006;z-index:4;border:1px solid #353d55;pointer-events:none;top:8px;border-radius:10px;font-size:12px;padding:10px 13px;line-height:1.9;max-width:94%}.nxTip .nxBetween{gap:20px}
+.nxLegend{display:flex;gap:12px 19px;align-items:center;flex-wrap:wrap;margin:15px 0 10px}.nxLegend button{font-size:13px;color:var(--text)}.nxLegend b{margin-left:5px}
+.nxRow{padding:11px 0;border-bottom:1px solid var(--line-soft);min-width:0;font-size:13px}.nxRow:last-child{border:0;padding-bottom:0}.nxGrow{flex:1;min-width:0}.nxGap{margin-top:14px}.nxTag{font-size:12px;padding:4px 8px;white-space:nowrap;border-radius:6px;background:#25293a;min-width:41px;text-align:center;display:inline-block;font-weight:600}
+.nxUp{color:var(--up)}.nxDown{color:var(--down)}.nxTag.nxUp{background:#15362f}.nxTag.nxDown{background:#3a232b}
+.nxAv{display:grid;place-items:center;background:hsl(var(--h) 32% 24%);color:hsl(var(--h) 75% 82%);border-radius:50%;font-size:11px;font-weight:700;flex:none;width:31px;height:31px}
+.nxSpark{width:74px;max-width:20%;height:28px}.nxTable{padding:0;overflow:hidden}.nxPad{padding:17px 20px}
+.nxScroll{overflow:auto;max-height:64vh;scrollbar-width:thin}.nxTable table,#nxDialog table,.nxBox table{border-collapse:separate;width:100%;border-spacing:0;font-size:13px;text-align:right;white-space:nowrap;min-width:0}
+.nxScroll :is(td,th){border:0;border-bottom:1px solid var(--line-soft);padding:10px 14px;text-align:right;background:var(--panel);font-weight:450;vertical-align:middle}
+.nxScroll th{position:sticky;top:0;z-index:2;background:#181b28;color:var(--fog);font-size:12px;text-transform:none;letter-spacing:0}
+.nxScroll :is(th,td):first-child{position:sticky;left:0;text-align:left;z-index:1;padding-left:20px}.nxScroll th:first-child{z-index:3}.nxScroll tr:hover td{background:#1a1e2e}.nxScroll tr:last-child td{border-bottom:0}
+.nxScroll td .nxSpark{max-width:none;vertical-align:middle}.nxScroll .nxPlain{color:var(--fog);font-size:12px}.nxScroll .nxPlain.on{color:var(--lav)}
+.nxScroll td.nxHeat{padding:4px 2px;min-width:43px}.nxHeat div{border-radius:5px;text-align:center;padding:8px 2px;font-size:12px}.nxScroll .nxHeatHead{font-size:11px;text-align:center;padding:8px 4px}
+.nxMini{display:inline-grid;place-items:center;background:none;border:none;padding:5px;color:var(--fog);cursor:pointer;border-radius:6px}.nxMini:hover,.nxMini.on{background:#312c4b;color:#b9a5ff}
+#nxDialog{width:min(660px,96vw);max-width:96vw;max-height:92dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:17px;padding:21px;margin:auto;overflow:auto}
+#nxDialog::backdrop{background:#030511b8;backdrop-filter:blur(4px)}#nxDialog .nxScroll{max-height:45vh}#nxDialog input{width:100%}#nxDialog h3{margin:16px 0 5px;font-size:16px}#nxDialog .nxStats>div{padding:10px}#nxDialog .nxStats strong{font-size:20px}
+.nxEmpty{text-align:center;color:var(--fog);padding:34px 14px;font-size:14px}.nxBars{margin-top:16px}.nxBar{height:6px;background:#222634;border-radius:5px;overflow:hidden;margin:6px 0}.nxBar i{display:block;height:100%;border-radius:5px}
+.nxGrid canvas,#nxDialog canvas{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;border-radius:12px}
+.nxCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nxCards .nxBox{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.nxCards .nxSub{flex:1}.nxBox h3{font-size:16px;letter-spacing:-.2px;font-weight:650}
+.nxLabel{font-size:12px;display:grid;gap:5px;color:var(--fog);min-width:0}.nxLabel select{width:100%}
+.nxData{gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nxData .nxRow{justify-content:space-between;padding:8px;align-items:baseline}.nxData b{font-size:15px}
+.nxPip{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:5px}
+@media(min-width:1041px){body .top .hdr-r{margin-left:auto}.nxSearch{min-width:184px}.nxSearch kbd{margin-left:auto}}
+@media(max-width:1230px){:root{--rail:182px}body>.wrap{padding-inline:19px}.nxGrid{gap:13px;grid-template-columns:minmax(0,1.6fr) minmax(296px,1fr)}.nxBox:not(.nxTable){padding:15px}.nxStats>div{padding:13px}.nxSearch span,.nxSearch kbd{display:none}.nxSearch{min-width:0;padding:9px}.nxLeft{gap:12px}}
+@media(max-width:1040px){body{padding-left:0}#nxNav{width:228px;display:none}#nxNav.open{display:block}#nxMenu{display:flex}body .wrap>.top{min-height:62px;margin-bottom:16px}.nxStats{gap:9px}.nxCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.nxGrid,.nxGrid.even{grid-template-columns:minmax(0,1fr)}.nxStats{grid-template-columns:repeat(2,minmax(0,1fr))}.nxStack{gap:13px}.nxStats strong{font-size:22px}.nxIntro h2{font-size:24px}.nxLeft{gap:8px}body .top .sticker{display:none}#nxTitle{font-size:17px}.nxScroll :is(td,th):first-child{padding-left:10px;max-width:46vw}.nxScroll .nxName span:last-child{max-width:28vw}.nxScroll .nxAv{display:none}.nxScroll td,.nxScroll th{padding:9px}.nxScroll .nxFlex{gap:4px;flex-wrap:nowrap}.nxScroll .nxName{font-size:13px}.nxPad{padding:13px}.nxRow{gap:7px}.nxBtns{gap:6px}.nxCards{gap:10px}.nxName{font-size:13px}.nxTabs button{padding:7px 10px}body .panel{padding:15px}}
+@media(max-width:580px){body>.wrap{padding:0 12px 40px}.nxCards{grid-template-columns:minmax(0,1fr)}.nxStats .nxCap{font-size:9px;letter-spacing:.7px}.nxStats>div{padding:11px}.nxStats strong{font-size:20px}.nxStats small{font-size:11px}.nxData{grid-template-columns:minmax(0,1fr)}#nxDialog{padding:14px}.nxIntro .nxTabs{width:100%}.nxIntro .nxTabs button{flex:1}.nxBox h2{font-size:17px}.nxBtns .nxBtn{padding:7px 10px;font-size:12px}.nxBtn{min-height:34px}#nx select,#nx input,#nxDialog input{font-size:16px}body .wrap>.top{gap:5px;min-height:55px}body .top .hdr-r{gap:5px}.top .liveb span,.top .liveb small{display:none}.top .liveb,.top .mwb,#nxMenu,.nxSearch{padding:7px!important;min-height:34px}.nxRow .nxAv{width:27px;height:27px}.nxRow .nxName{gap:6px}.nxRow .nxName span:last-child{max-width:35vw}.nxLegend{gap:8px}.nxLegend button{font-size:12px}.nxLabel{flex:1 1 124px}.nxGrid .nxBox,.nxGrid .nxTable{max-width:100%}}
+@media(max-width:370px){.nxLeft{gap:4px}#nxTitle{font-size:15px}.nxBtn{font-size:12px}.nxRow .nxAv{display:none}.nxScroll .nxName span:last-child{max-width:25vw}}
+.tsub button.on small{color:#c3b9ff}#tdeck button[data-sec=lineup]{display:none}
+@media(max-width:680px){.td-h{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#tvPick{width:100%;max-width:100%}#tdeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#tdeck button{font-size:12px;padding:8px 3px}.tv-rules>*{width:100%;min-width:0}.tv-rules .tv-pill{min-width:0;font-size:12px;padding:6px 3px}#nxTitle{letter-spacing:-.4px}}
+@media(max-width:355px){.nxSearch{display:none}.nxLeft{min-width:0}body .wrap>.top{min-width:0}.top .hdr-r{min-width:0}#nxTitle{font-size:14px}}
+.nxHistogram{height:250px;display:flex;gap:7px;align-items:end;margin:15px 0 7px;border-bottom:1px solid var(--line)}
+.nxHistogram div{height:100%;display:flex;justify-content:end;align-items:center;flex-direction:column;flex:1;min-width:0;gap:6px;color:var(--fog);font-size:12px}
+.nxHistogram i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(#a494ff,#6956ca)}
+#nxTimeline{width:100%;margin-top:16px;accent-color:var(--lav)}
+#nxField .nxScroll :is(td,th):first-child{max-width:none;position:static}
+#nxField select{max-width:100%;background:#1b1e2b;color:var(--text);border:1px solid var(--line);border-radius:9px;font-size:14px;padding:8px 12px}
+@media(max-width:680px){#tdeck button[data-sec=field]{grid-column:span 2}.nxHistogram{height:190px}}
+
+</style></head>
+<body><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home"><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#7664fa"/><path d="M5 19h5l4-9 5 17 4-13 3 5h5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Motion Radar</a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Explore</a><a href="#media" data-route="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Downloads</a></div><div class="nxGroup"><small>Research</small><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#charts" data-route="charts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-8 5 4 7-10M3 21h18"/></svg>Charts</a><a href="#radar" data-route="radar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9"/></svg>Radar</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Cards</a><a href="#wallets" data-route="wallets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H5a2 2 0 0 1 0-4h12v4M3 4v16h17V6M20 11h-6v4h6"/></svg>Wallets</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournament</a><a href="#tournaments/lineup" data-route="tournaments/lineup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>My lineup</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Draft lab</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="#lineup" aria-label="Motion Radar home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
-    <h1 class="wordmark">Motion Radar</h1>
-  </a>
-  <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
-  <button role="tab" data-v="tour" aria-selected="true"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Tournament</span></button>
-  <button role="tab" data-v="creators" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>Creators &amp; cards</span></button>
-</div></nav>
+<div class="nxLeft"><button id="nxMenu" class="nxBtn" aria-label="Open navigation" aria-expanded="false">☰</button><b id="nxTitle">Overview</b><button class="nxSearch" data-nx="search" aria-label="Search creators"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Find a creator</span><kbd>/</kbd></button></div>
   <div class="hdr-r">
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
   <button class="btn liveb" id="liveB" type="button" title="Refresh: read the current stars and Motion Scores from Motion, and your cards from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
@@ -1360,7 +1427,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 
 
 <main>
-<p class="lede">Motion tournaments, creators and cards: live standings, <span class="hl">your lineup</span>, and what other players hold.</p>
+<section id="nx" hidden></section><dialog id="nxDialog"></dialog>
 <div class="grp" id="gTour">
   <div class="td-h"><div><h2 id="tvTitle">Tournament</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><select class="btn" id="tvPick" aria-label="Tournament"></select></div>
   <div class="tlay" id="tlay">
@@ -1378,7 +1445,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
     <p class="ti-warn" id="tiWarn"></p>
   </article>
   <article class="panel" data-sec="standings">
-    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><button class="btn sm" data-nx="csv" data-arg="tournament">Results CSV</button><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt an-t tv-t" id="tvTable" role="treegrid" aria-label="Standings"></table></div>
@@ -1403,7 +1470,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
     <div class="zrg" id="tvRng" hidden></div>
     <details class="how"><summary>How this works</summary><p class="note">Every creator starts a tournament from 0, so <b>Points</b> climbs from 0 at the start; each dot is a Motion update. <b>Place</b> shows the place at each update, #1 at the top. Add lines with <b>Quick picks</b> or the search box (up to 10 lines, plus your lineup), and remove them from their chips. Pick a time window with <b>24h</b>, <b>2 days</b>, <b>All</b> or <b>All, no start</b> (leaves out the first update, when everyone was still near 0), or drag the time bar under the chart. The arrow on each chip is the places it gained or lost in that window, and <b>Biggest climbers</b> and <b>Biggest fallers</b> are picked for that window: they are picked again when you change it, until you add or remove a line by hand. Point at a line to see everything about it at that update: for a lineup its five cards and what each earned, for a creator its stars and how often it was picked. Your lineup, and under Creators the creators in it, are marked.</p></details>
   </article>
-  <article class="panel" data-sec="analytics">
+  <article id="nxField" data-sec="field"></article><article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
       <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on"><span class="ta-xl">This </span>tournament</button><button data-a="all">All<span class="ta-xl"> tournaments</span></button></div><button class="btn sm" id="taSave" type="button" hidden>Save image or video</button></div></div>
     <div id="taBody"></div>
@@ -1449,7 +1516,6 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
   </div>
 </div>
 <div class="grp" id="gCrea" hidden>
-  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar">Radar</button><button role="tab" data-v="players">Wallets</button></div>
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2><span id="ctH">Leaderboard</span></h2><p class="sub" id="ctSub"></p></div>
@@ -1563,18 +1629,18 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 /* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
 function viewOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a.startsWith('charts')) return 'charts';
   if ((a === 'tournaments' || a === 'tour') && b === 'lineup') return 'value';
-  return {lineup: 'value', value: 'value', creators: 'creators', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
+  return {home:'home',lab:'lab',media:'media',draft:'draft',lineup: 'value', value: 'value', creators: 'creators', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
 /* the Tournament tab is a deck of sections; TSEC is the one open (null: all of them as cards) */
-const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics'];
+const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics', 'field'];
 let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
-const HASHOF = {value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
-const GRP = v => v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
+const HASHOF = {home:'home',lab:'lab',media:'media',draft:'draft',value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
+const GRP = v => ['home','lab','media','draft'].includes(v) ? 'nx' : v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
 function hashOf(v){ if (v === 'creators' && CVIEW === 'cards') return 'cards'; if (v === 'creators' && typeof CEVERY !== 'undefined' && CEVERY) return 'history'; return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
 /* which group, section and panel show: used before the data loads and on every switch */
 function layout(v){
   const id = k => document.getElementById(k), g = GRP(v);
-  id('gTour').hidden = g !== 'tour'; id('gCrea').hidden = g !== 'crea';
+  id('nx').hidden = g !== 'nx'; id('gTour').hidden = g !== 'tour'; id('gCrea').hidden = g !== 'crea';
   ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim'].forEach(k => id('v-' + k).hidden = k !== v);
   if (g === 'tour'){
     if (!TSEC) TSEC = 'overview';
@@ -1582,9 +1648,8 @@ function layout(v){
     document.querySelectorAll('#v-tour > article[data-sec]').forEach(a => a.classList.toggle('secoff', a.dataset.sec !== TSEC));
     document.querySelectorAll('#tdeck [data-sec]').forEach(b => { b.classList.toggle('on', b.dataset.sec === TSEC); b.setAttribute('aria-selected', String(b.dataset.sec === TSEC)); });
   }
-  document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(GRP(b.dataset.v) === g)));
-  const cv = v === 'creators' && typeof CVIEW !== 'undefined' && CVIEW === 'cards' ? 'cards' : v;
-  document.querySelectorAll('#csub button').forEach(b => { b.classList.toggle('on', b.dataset.v === cv); b.setAttribute('aria-selected', String(b.dataset.v === cv)); });
+  const k=v==='creators' && location.hash==='#cards'?'cards':HASHOF[v];
+  document.querySelectorAll('#nxNav [data-route]').forEach(a=>{const on=a.dataset.route===k; if(on){a.setAttribute('aria-current','page');id('nxTitle').textContent=a.textContent}else a.removeAttribute('aria-current')});
 }
 /* before anything else loads: show the tab the address asks for, so a link to #value doesn't open on Radar and then jump.
    Only the tab and its panel are switched here; route() draws the view once the data is in. */
@@ -1592,7 +1657,7 @@ function layout(v){
   try {
     let h = decodeURIComponent(location.hash.slice(1));
     if (!h){ const L = JSON.parse(localStorage.getItem('mr-last') || 'null'); if (L && L.v) h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v; }
-    const v = viewOf(h); TSEC = v === 'value' ? 'lineup' : secOf(h);
+    const v = viewOf(h || 'home'); TSEC = v === 'value' ? 'lineup' : secOf(h);
     layout(v);
   } catch(e) {}
 })();
@@ -1708,7 +1773,7 @@ async function load(){
     ALL_LOADED = true;
   }
   await loadCreators();
-  if (!SNAPS.length){ $('statusText').textContent = 'No data yet. Check back after the next update.'; return; }
+  if (!SNAPS.length){ $('nx').innerHTML='<p class=nxEmpty>Leaderboard unavailable. Reload to try again.</p>'; $('statusText').textContent = 'No data yet. Check back after the next update.'; return; }
   render(); route();
 }
 
@@ -1964,6 +2029,7 @@ function render(){
   if (VIEW === 'creators') creatorsView();
   if (VIEW === 'value') renderValue();
   if (VIEW === 'sim') renderSim();
+  if(GRP(VIEW)==='nx' && DATA) NX.refresh();
   FIRSTPAINT = false;
 }
 
@@ -3900,12 +3966,13 @@ function rewindCard(){
 }
 
 /* ---------- routing & events ---------- */
-let VIEW = 'value';
+let VIEW = 'home';
 function show(v){
   if (v !== 'radar' && REPLAY) stopReplay();
   if (v === 'value') TSEC = 'lineup'; else if (v === 'tour' && (!TSEC || TSEC === 'lineup')) TSEC = 'overview';
   if (GRP(v) === 'crea') LASTC = v;
   VIEW = v; layout(v);
+  if(GRP(v)==='nx' && DATA) NX.open(v);
   if (typeof vStickVis === 'function') vStickVis();
   if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
@@ -3931,7 +3998,7 @@ function route(){
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
     else if (L && L.v){ h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v === 'cards' ? 'cards' : HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
-  const v = viewOf(h);
+  const v = viewOf(h || 'home');
   if (v === 'charts'){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
     const byName = {}; for (const id in DATA.names) byName[DATA.names[id].toLowerCase()] = id;
@@ -3945,12 +4012,6 @@ function route(){
   }
   show(v);
 }
-// the Tournament tab opens on its cards (or on the section open before); a second click goes back to the cards
-document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => {
-  if (GRP(b.dataset.v) === 'tour') go(TSEC === 'lineup' ? 'value' : 'tour');
-  else go(GRP(VIEW) === 'crea' ? VIEW : LASTC);
-});
-document.querySelectorAll('#csub button').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'cards' || v === 'creators') CVIEW = v === 'cards' ? 'cards' : 'now'; go(v === 'cards' ? 'creators' : v); });
 $('tdeck').onclick = e => { const b = e.target.closest('[data-sec]'); if (b) setSec(b.dataset.sec); };
 document.addEventListener('click', e => { if (e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter'){ if (e.target.closest && e.target.closest('[data-pin], select, .vown')) return; const t = e.target.closest && e.target.closest('[data-open]'); if (t) openChart([t.dataset.open]); } });
@@ -4375,9 +4436,9 @@ function curTiers(){ return AN ? TIERS[curEnd()] || null : null; }
 const TIER_COL = ['#ffc23d', '#c9d1e6', '#d0884e', '#00d8f4', '#a78bfa', '#7d8bb0'];
 const tierName = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1];
 function tiersData(){
-  if (!AN) return null;
   // Motion's own standings when the site has them (the same rows as the Standings table), else every lineup read from Fluent
   const I = TOUR.info, off = I && I.src === 'official' && I.rows && I.rows.length && TIERS[I.end] ? I : null, mx = myX(), w = myW();
+  if(!off&&!AN) return null;
   const all = off ? off.rows.map(x => ({w: x.w, ent: {v: x.v, stars: x.w === w && mx && mx.ent ? mx.ent.stars : null}})) : AN.wallets.concat(AN.noCards).filter(x => x.ent);
   const mine = w ? all.find(x => x.w === w) || null : null;
   const end = off ? off.end : curEnd(), T = TIERS[end] || null;
@@ -4392,7 +4453,7 @@ function tiersData(){
   return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end};
 }
 function tiersRender(){
-  const D = tiersData(); if (!D) return;
+  const D = tiersData(); if (!D){$('tiP').hidden=true;return;}
   $('tiSub').textContent = nf(D.n) + ' entered lineups · ' + scoreWord() + (LIVE ? ' · live ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '');
   $('tiWarn').innerHTML = '<b>Not a guarantee.</b> ' + (D.started ? 'Lines move every 4 hours until Friday.' : 'Scores restart from 0 at the start and move every 4 hours.') + (D.lk ? '' : ' Lineups can change until the lock.');
   $('tiP').hidden = false; $('tiSave').disabled = !D.T;
@@ -4947,14 +5008,6 @@ $('anHeld').parentElement.parentElement.addEventListener('keydown', e => { const
 { const w = ANW || MINEW; MINEW = ANW = w; $('vw').value = w; $('vwClear').hidden = !w && !hasMine(); }
 $('vw').addEventListener('input', e => { if (!e.target.value.trim() && MINEW) walletClear(); });
 (function walletWake(){ if (!DATA || !DATA.off) return setTimeout(walletWake, 600); if (MINEW && !MINEHAND) walletLoad(MINEW, 'auto'); })();
-/* the tab bar scrolls on phones: fade the side that has more, and keep the open tab in view */
-(() => {
-  const seg = document.querySelector('.tabs .seg');
-  const edges = () => { const m = seg.scrollWidth - seg.clientWidth; seg.classList.toggle('more-l', m > 1 && seg.scrollLeft > 2); seg.classList.toggle('more-r', m > 1 && seg.scrollLeft < m - 2); };
-  const keep = () => { const b = seg.querySelector('[aria-selected=true]'); if (b && seg.scrollWidth > seg.clientWidth){ const l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16 - seg.clientWidth; if (seg.scrollLeft > l) seg.scrollLeft = l; else if (seg.scrollLeft < r) seg.scrollLeft = r; } edges(); };
-  seg.addEventListener('scroll', edges, {passive: true}); addEventListener('resize', keep);
-  new MutationObserver(keep).observe(seg, {subtree: true, attributes: true, attributeFilter: ['aria-selected']}); keep();
-})();
 /* ---------- share infographics: drawn on the 1600 x 900 share canvas as a function of time, so one drawing gives the live preview, the PNG and the video ---------- */
 const IG_DUR = 2.8, IG_HOLD = 2500;
 const igE = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
@@ -4962,7 +5015,7 @@ const igW = (t, a, d) => igE((t - a) / d);
 let IG = null, IGWALLET = false;
 function igHead(g, title, sub){
   cardHead(g, title, sub, null);
-  sticker(g, uDay(AN.at), uHM(AN.at) + ' UTC, live from Fluent');
+  const at=IG?.at||AN?.at||DATA.tNow; sticker(g, uDay(at), uHM(at) + (['tiers','tchart'].includes(IG?.kind)?' UTC · standings':' UTC · Fluent'));
 }
 function igFoot(g, note){
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
@@ -5395,9 +5448,9 @@ function tourRender(){
     if (ev){ try { tvEvery(stc ? 'C' : 'L'); } catch(e) {} }
     else if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
     if (VIEW === 'value'){ myActive(); try { mcRender(); } catch(e) {} }
-    try { if (AN) tiersRender(); } catch(e) {}
+    try { tiersRender(); } catch(e) {}
     deckRender();
-    if (TSEC === 'analytics') anaRender();
+    if (TSEC === 'analytics') anaRender(); if(TSEC==='field') NX.field();
   }
 }
 function tourRender0(){
@@ -5630,7 +5683,7 @@ async function anaRender(){
   $('taNote').innerHTML = all ? 'Each tournament counts at its last saved update: final once Motion marks it so, <b>live</b> or <b>provisional</b> before that. Places and points are Motion\'s own standings, saved by the site at every update.'
     : 'Points are Motion\'s tournament points so far, from Motion\'s own standings. <b>Per star</b> divides them by the creator\'s stars now. <b>Picked</b> counts the entered lineups with that creator. The 7-day Motion Score comes from the leaderboard update saved just before the lock.';
   TOUR.anaD = null;
-  if (!all){ body.innerHTML = anaOne(); $('taSave').hidden = !TOUR.anaD || !AN; return; }
+  if (!all){ body.innerHTML = anaOne(); $('taSave').hidden = !TOUR.anaD; return; }
   $('taSave').hidden = true;
   if (!TOUR.aall) body.innerHTML = '<div class="an-wait"><i></i>Reading every saved tournament…</div>';
   try { TOUR.aall = await anaAllData(); } catch(e) { body.innerHTML = '<p class="an-none">Could not read the saved tournaments.</p>'; return; }
@@ -5736,7 +5789,7 @@ function deckRender(){
     B('lineup', 'My lineup', I.me ? '#' + I.me.pos : x && x.lineup ? nf(x.lineup) : '') +
     B('standings', 'Standings', last ? nf(I.N) : '') +
     B('chart', 'Chart', I.fr && I.fr.length ? nf(I.fr.length) : '') +
-    B('analytics', 'Analytics', '');
+    B('analytics', 'Analytics', '') + B('field','Field','');
   const a = el.querySelector('.on'); if (a && el.scrollWidth > el.clientWidth + 4) el.scrollLeft = Math.max(0, a.offsetLeft - el.offsetLeft - 12);
 }
 async function tvShowCreator(id, tid){
@@ -6175,11 +6228,11 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
-  if (!AN) return;
+  if (!AN && !['tiers','tchart','ana','raceL','raceC'].includes(kind)) return;
   if (kind === 'wallet' && !(ANW && AN.byW[ANW.toLowerCase()] && AN.byW[ANW.toLowerCase()].lineup)) return;
   if (kind === 'lineup'){ const x = AN.byW[w]; if (!x || !(x.ent || x.picks.length === SIM_PICKS)) return; }
   await cardFonts();
-  IG = {kind, w, t0: performance.now(), raf: 0};
+  IG = {kind, w, at:['ana','tiers','raceL','raceC','tchart'].includes(kind)?(TOUR.info?.last?.t||DATA.tNow):AN?.at, t0: performance.now(), raf: 0};
   if (w && w.fr){ IG.race = w; IG.dur = w.dur; IG.w = null; }
   const tierMe = kind === 'tiers' && (tiersData() || {me: []}).me.length;
   $('igWw').hidden = !(kind === 'wallet' || tierMe); $('igWallet').checked = kind === 'tiers' ? IGME : IGWALLET; $('igM').textContent = '';
@@ -6194,7 +6247,7 @@ function igLoop(){
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
 function igName(ext){ if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
-  return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(AN.at).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
+  return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(IG.at || AN?.at || DATA.tNow).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
 $('igX').onclick = () => $('ig').close();
@@ -6236,6 +6289,604 @@ $('igG').onclick = async () => {
   } catch(e){ $('igM').textContent = 'Could not make the GIF. Check your connection and try again.'; }
   IG.busy = false; btn.disabled = false;
 };
+const NX = (()=>{
+const root=$('nx'),dlg=$('nxDialog')
+const q=s=>document.querySelector(s),num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
+const short=v=>Number.isFinite(v)?Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v):'—'
+const mean=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null
+const median=v=>{const a=v.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?mean(a.slice((a.length-1)>>1,(a.length>>1)+1)):null}
+const diff=(a,b)=>a==null||b==null?null:a-b
+const day=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}),clock=t=>new Date(t).toISOString().slice(11,16),date=t=>t?day(t)+' · '+clock(t)+' UTC':'—'
+const colors=['#a692ff','#50dfc1','#ffb76a','#7fbcff','#f690ca']
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('nx-'+k))??f}catch{return f}}
+const save=(k,v)=>{try{localStorage.setItem('nx-'+k,JSON.stringify(v))}catch{toast('Storage unavailable. Saved for this visit only.')}}
+const glyph={down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
+const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'
+const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
+const tabs=(a,items,sel)=>'<div class="nxTabs">'+Object.entries(items).map(([v,t])=>btn(a,t,v,String(sel)===v?'on':'')).join('')+'</div>'
+const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+const stats=list=>'<div class="nxStats">'+list.map(([k,v,s])=>'<div><span class="nxCap">'+k+'</span><strong>'+v+'</strong><small>'+s+'</small></div>').join('')+'</div>'
+const delta=v=>'<span class="nxTag '+(v>0?'nxUp':v<0?'nxDown':'')+'">'+(v>0?'↑ ':v<0?'↓ ':'')+(v==null?'—':num(Math.abs(v)))+'</span>'
+const periodLabels={day:'24h',week:'7d',fortnight:'14d',all:'All history'},periodHours={day:24,week:168,fortnight:336,all:Infinity}
+const byName=(r,str)=>r.name.toLowerCase().includes(str.toLowerCase().trim())
+const getRow=id=>list.find(r=>r.id===id)
+const pin=r=>btn('pin',icon('star',pins.has(r.id)),r.id,'nxMini '+(pins.has(r.id)?'on':''),(pins.has(r.id)?'Unfollow ':'Follow ')+r.name)
+const person=r=>btn('creator','<span class="nxAv" style="--h:'+r.hue+'">'+esc(initials(r.name))+'</span><span>'+esc(r.name)+'</span>',r.id,'nxName',r.name)
+const dot=i=>'<span class="nxDot" style="background:'+colors[i]+'"></span>'
+const empty=msg=>'<p class="nxEmpty">'+msg+'</p>'
+const header=(a,b,c='')=>'<div class="nxBetween"><div><h2>'+a+'</h2>'+(b?'<p class="nxSub">'+b+'</p>':'')+'</div>'+c+'</div>'
+const sorted=(arr,k,d=-1)=>[...arr].sort((a,b)=>a[k]==null&&b[k]!=null?1:b[k]==null&&a[k]!=null?-1:(a[k]-b[k])*d||a.rank-b.rank)
+const fields={rank:'Rank',score:'Score',move:'Places gained',gain:'Score change',stars:'Stars',value:'Score / star',vol:'Score deviation',avg:'Mean score',floor:'Low',peak:'High',best:'Best rank',swing:'Rank travel',steady:'Top 10 share %',cards:'Minted',held:'With players',holders:'Holders',picks:'Lineups',rate:'Pick rate %',density:'Cards / holder',coverage:'Platforms',t20:'Top 20 finishes',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YT engagements',instagram:'Instagram views',instagramEng:'IG engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements',event:'Tournament points',eventRank:'Tournament rank'}
+const groups={form:['score','move','gain','stars','value','picks'],risk:['avg','vol','floor','peak','best','swing','steady'],supply:['cards','held','holders','density','picks','rate','event','eventRank'],social:['coverage','t20','x','xEng','youtube','youtubeEng','instagram','instagramEng','tiktok','tiktokEng']}
+let list=[],times=[],period='week',compare=read('compare',[]),pins=new Set(read('watch',[])),metric='score',mover='up',segment='form',order='rank',dir=1,watch=false,filter='',maxStars=8,focusId='',draft=read('draft',[]),lab='scatter',xKey='rate',yKey='value',heatKey='rank',snap=-1,detailMetric='score',archiveKey=null
+const choices={score:'Score',rank:'Rank',stars:'Stars',value:'Score / star',gain:'Score change'}
+function collect(){
+ if(!DATA)return
+ const start=DATA.tNow-periodHours[period]*H
+ times=SNAPS.map(s=>Date.parse(s.asOf)).filter(t=>t>=start)
+ list=DATA.rows.map(r=>{
+ const hist=new Map(r.p.filter(p=>!p.d&&p.t>=start).map(p=>[p.t,p]))
+ const path=times.map(t=>hist.get(t)?.r??null),points=times.map(t=>hist.get(t)?.s??null),cost=times.map(t=>hist.get(t)?.st??null)
+ const ranks=path.filter(Number.isFinite),values=points.filter(Number.isFinite),avg=mean(values)
+ const cards=chCards(r.id),picks=chPicks(r.id),c=CR?.c?.[r.id],social={}
+ for(const [k,,a,b] of PLAT){social[k]=c?.m?.[k]?.[a]?.[1];social[k+'Eng']=c?.m?.[k]?.[b]?.[1]}
+ const score=points.at(-1),stars=cost.at(-1)??r.stars
+ return {id:r.id,name:r.name,rank:r.rank,stars,score,path,points,cost,hue:parseInt(r.id.slice(0,5),16)%360,
+ move:diff(path[0],r.rank),gain:diff(score,points[0]),value:stars&&score!=null?score/stars:null,
+ avg,peak:values.length?Math.max(...values):null,floor:values.length?Math.min(...values):null,
+ vol:values.length>1?Math.sqrt(mean(values.map(a=>(a-avg)**2))):null,best:Math.min(...ranks),
+ swing:path.reduce((a,v,i)=>a+(v==null||path[i-1]==null?0:Math.abs(v-path[i-1])),0),
+ steady:ranks.length?100*ranks.filter(v=>v<=10).length/ranks.length:null,
+ cards:cards?.[0],held:cards?.[2],holders:cards?.[3],density:cards?.[3]?cards[2]/cards[3]:null,
+ picks,rate:picks!=null&&CHN?.lineups?.n?100*picks/CHN.lineups.n:null,coverage:c?.cv?.[0],t20:c?.t20,profile:c,...social,
+ event:TSC?.m?.get(r.id),eventRank:TSC?.rk?.get(r.id)}
+ })
+ compare=compare.filter(getRow).slice(0,5)
+ if(!compare.length)compare=sorted(list,'move').slice(0,3).map(r=>r.id)
+ draft=draft.filter(p=>getRow(p.id)&&RARITY[p.j]).slice(0,5)
+ archiveKey=DATA
+}
+const series=(r,k)=>k==='rank'?r.path:k==='stars'?r.cost:k==='value'?r.points.map((v,i)=>v!=null&&r.cost[i]?v/r.cost[i]:null):k==='gain'?r.points.map(v=>diff(v,r.points[0])):r.points
+const subset=()=>list.filter(r=>r.stars<=maxStars&&(!watch||pins.has(r.id))&&byName(r,filter))
+const visible=()=>sorted(subset(),order,dir)
+const picks=()=>compare.map(getRow).filter(Boolean)
+function spark(arr,rank=false){
+ const v=arr.filter(Number.isFinite),min=Math.min(...v),max=Math.max(...v)
+ if(!v.length)return '—'
+ let path=''
+ arr.forEach((y,i)=>{if(y!=null)path+=(arr[i-1]==null?'M':'L')+(2+72*i/Math.max(1,arr.length-1)).toFixed(1)+' '+(max===min?15:3+24*(rank?y-min:max-y)/(max-min)).toFixed(1)})
+ const sign=(v.at(-1)-v[0])*(rank?-1:1)
+ return '<svg class="nxSpark" viewBox="0 0 76 30" aria-hidden="true"><path d="'+path+'" stroke="'+(sign<0?'#ff8f84':sign>0?'#60dfb1':'#999bb4')+'" fill="none" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+}
+const plots=new Map()
+function plot(id,rows,k){
+ plots.set(id,{rows,k})
+ return '<div class="nxPlot" id="'+id+'"></div>'
+}
+function draw(){
+ for(const [id,{rows,k}] of plots){
+ const el=$(id);if(!el)continue
+ const w=el.clientWidth||600,h=w<480?214:260,l=44,b=h-30,t=14,end=w-15
+ const values=rows.flatMap(r=>series(r,k)).filter(Number.isFinite),rank=k==='rank'
+ if(!values.length){el.innerHTML=empty('No observations in this period.');continue}
+ let lo=Math.floor(Math.min(...values)),hi=Math.ceil(Math.max(...values))
+ const step=Math.max(1,Math.ceil((hi-lo)/4))
+ hi=lo+step*4
+ const x=i=>l+(end-l)*(times[i]-times[0])/Math.max(1,times.at(-1)-times[0])
+ const y=v=>t+(b-t)*(rank?v-lo:hi-v)/(hi-lo)
+ let s='<svg role="img" aria-label="'+esc(rows.map(d=>d.name).join(', '))+' '+fields[k]+' history" viewBox="0 0 '+w+' '+h+'">'
+ for(let i=0;i<5;i++){
+ const v=lo+i*step
+ s+='<path stroke="#303442" d="M'+l+' '+y(v)+'H'+end+'" stroke-dasharray="3 4"/><text x="'+(l-9)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(rank?'#':'')+short(v)+'</text>'
+ }
+ const n=Math.min(times.length-1,w<470?3:6)
+ for(let j=0;j<=n;j++){
+ const i=Math.round(j*(times.length-1)/Math.max(n,1))
+ s+='<text x="'+x(i)+'" y="'+(h-5)+'" text-anchor="'+(j===n?'end':j===0?'start':'middle')+'">'+(period==='day'?clock(times[i]):day(times[i]))+'</text>'
+ }
+ rows.forEach((r,j)=>{
+ const v=series(r,k);let d=''
+ v.forEach((a,i)=>{if(a!=null)d+=(v[i-1]==null||times[i]-times[i-1]>6*H?'M':'L')+x(i).toFixed(2)+' '+y(a).toFixed(2)})
+ s+='<path d="'+d+'" stroke="'+colors[j]+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none"/>'
+ if(v.at(-1)!=null)s+='<circle cx="'+x(v.length-1)+'" cy="'+y(v.at(-1))+'" r="4.5" stroke="#131620" stroke-width="2" fill="'+colors[j]+'"/>'
+ })
+ el.innerHTML=s+'<path class="nxGuide" stroke="#9499b4" stroke-dasharray="4 3"/></svg><div class="nxTip" hidden></div>'
+ const tip=el.querySelector('.nxTip'),guide=el.querySelector('.nxGuide')
+ el.onpointermove=e=>{
+ const px=e.clientX-el.getBoundingClientRect().left
+ const i=times.reduce((a,_,j)=>Math.abs(x(j)-px)<Math.abs(x(a)-px)?j:a,0)
+ guide.setAttribute('d','M'+x(i)+' '+t+'V'+b)
+ tip.hidden=false;tip.innerHTML='<small>'+date(times[i])+'</small>'+rows.map((r,j)=>'<div class="nxBetween"><span>'+dot(j)+esc(r.name)+'</span><b>'+(rank?'#':'')+num(series(r,k)[i])+'</b></div>').join('')
+ tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)+(x(i)>w/2?-tip.offsetWidth-9:9)))+'px'
+ }
+ el.onpointerleave=()=>{tip.hidden=true;guide.removeAttribute('d')}
+ }
+ if($('nxScatter'))scatterplot()
+}
+
+const exportBtn=(mode='trend',label='Export')=>btn('export',icon('down')+label,mode)
+const csvBtn=(mode='table')=>btn('csv',icon('down')+' CSV',mode)
+const timebar=()=>tabs('period',periodLabels,period)
+function intro(title,subtitle,actions=timebar()){
+ return '<div class="nxIntro">'+header(title,subtitle,actions)+'</div>'
+}
+function graph(){
+ const rows=picks()
+ return '<section class="nxBox">'+header('Creator trends','','<div class="nxBtns">'+tabs('metric',{score:'Score',rank:'Rank'},metric)+btn('compare',icon('edit')+' Edit')+'</div>')+
+ '<div class="nxLegend">'+rows.map((r,j)=>btn('creator',dot(j)+esc(r.name)+' <b>'+(metric==='rank'?'#':'')+num(series(r,metric).at(-1))+'</b>',r.id,'nxPlain')).join('')+'</div>'+
+ plot('nxTrend',rows,metric)+'<div class="nxBetween nxGap">'+btn('fullChart','Advanced chart '+icon('go'),'','nxBtn flat')+'<div class="nxBtns">'+csvBtn('history')+exportBtn('trend','Image / video')+'</div></div></section>'
+}
+function movers(){
+ const rows=sorted(list,'move',mover==='up'?-1:1).filter(r=>mover==='up'?r.move>0:r.move<0)
+ return '<section class="nxBox">'+header('Rank movers','',tabs('mover',{up:'Rising',down:'Falling'},mover))+'<div class="nxGap">'+(rows.slice(0,5).map(r=>'<div class="nxRow"><div class="nxGrow">'+person(r)+'</div>'+spark(r.path,true)+'<small class="nxSmall">#'+r.rank+'</small>'+delta(r.move)+'</div>').join('')||empty('No moves during this period.'))+'</div><div class="nxBetween nxGap"><a class="nxBtn flat" href="#radar">Open radar '+icon('go')+'</a>'+exportBtn('movers')+'</div></section>'
+}
+const anchors=()=>'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
+const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
+const sortHead=(k,label)=>btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
+function table(drafting=false){
+ const rows=visible(),keys=drafting?['stars','score','value']:groups[segment]
+ if(!rows.length)return empty((watch&&!pins.size?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
+ return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,fields[k])+'</th>').join('')+(drafting?'':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
+}
+function board(drafting=false){
+ const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?'Choose creators':'Leaderboard','',controls())+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<a href="#creators" class="nxBtn flat">Full history '+icon('go')+'</a></div><p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+}
+function dashboard(){
+ const rise=list.filter(r=>r.move>0).length,fall=list.filter(r=>r.move<0).length,best=sorted(list,'value')[0]
+ return intro('Leaderboard overview',date(DATA.tNow)+' · '+times.length+' saved updates · '+list.length+' creators')+
+ stats([['Rank breadth',rise+' ↑ &nbsp; '+fall+' ↓','Creators moving up and down'],['Median score',num(median(list.map(r=>r.score))),'Latest saved Motion Score'],['Best score / star',num(best.value),esc(best.name)+' · '+best.stars+' ★'],['Lineups',num(CHN?.lineups?.n),'Tournament entries · '+(CHN?.asOf?day(CHN.asOf):'unavailable')]])+
+ '<div class="nxGrid">'+graph()+movers()+'</div>'+board()
+}
+const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
+function scatterplot(){
+ const el=$('nxScatter'),rows=subset().filter(r=>Number.isFinite(r[xKey])&&Number.isFinite(r[yKey]))
+ if(!rows.length){el.innerHTML=empty('No paired observations for these filters.');return}
+ const W=el.clientWidth||620,h=W<500?310:376,l=W<500?49:66,w=W-l-24,b=h-42
+ const axes=[xKey,yKey].map(k=>{
+ const a=rows.map(r=>r[k]),min=Math.min(...a),max=Math.max(...a),m=mean(a)
+ return {a,min,max,m,median:median(a),span:max-min||1,ss:a.reduce((s,v)=>s+(v-m)**2,0)}
+ })
+ const [X,Y]=axes,x=v=>l+w*(v-X.min)/X.span,y=v=>b-(b-25)*(v-Y.min)/Y.span
+ const cor=X.ss&&Y.ss?rows.reduce((s,r)=>s+(r[xKey]-X.m)*(r[yKey]-Y.m),0)/Math.sqrt(X.ss*Y.ss):null
+ let s='<svg viewBox="0 0 '+W+' '+h+'" aria-label="Scatter plot of '+fields[xKey]+' and '+fields[yKey]+'">'
+ const steps=W<480?3:5
+ for(let i=0;i<=steps;i++){
+ const a=X.min+X.span*i/steps,c=Y.min+Y.span*i/steps
+ s+='<path stroke="#282d3c" d="M'+x(a)+' 25V'+b+'M'+l+' '+y(c)+'h'+w+'"/><text x="'+x(a)+'" y="'+(b+21)+'" text-anchor="middle">'+short(a)+'</text><text x="'+(l-12)+'" y="'+(y(c)+4)+'" text-anchor="end">'+short(c)+'</text>'
+ }
+ s+='<path stroke="#838ba5" stroke-dasharray="4 5" d="M'+x(X.median)+' 25V'+b+'M'+l+' '+y(Y.median)+'h'+w+'"/>'
+ for(const r of rows){
+ const cx=x(r[xKey]),cy=y(r[yKey])
+ s+='<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+(pins.has(r.id)?7:5.5)+'" stroke="'+(pins.has(r.id)?'white':'#111320')+'" fill="'+(r.move>0?colors[1]:r.move<0?'#fe908c':colors[0])+'" opacity=".9" style="cursor:pointer"><title>'+esc(r.name)+' · '+num(r[xKey])+' / '+num(r[yKey])+'</title></circle>'
+ }
+ el.innerHTML=s+'</svg><div class="nxBetween nxSmall"><span>↑ '+fields[yKey]+' &nbsp; · &nbsp; '+fields[xKey]+' →</span><span>'+rows.length+' creators · Pearson r = '+num(cor,2)+'</span></div><div class="nxTip" hidden></div>'
+ const tip=el.querySelector('.nxTip')
+ el.onpointermove=e=>{const r=getRow(e.target.dataset.arg);tip.hidden=!r;if(!r)return;tip.innerHTML='<b>'+esc(r.name)+'</b><br>'+fields[xKey]+' · '+num(r[xKey])+'<br>'+fields[yKey]+' · '+num(r[yKey]);tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,e.clientX-el.getBoundingClientRect().left+8))+'px';tip.style.top=Math.max(0,e.clientY-el.getBoundingClientRect().top-82)+'px'}
+ el.onpointerleave=()=>tip.hidden=true
+}
+function heatmap(){
+ const a=visible(),n=Math.min(14,times.length),idx=Array.from({length:n},(_,i)=>Math.round(i*(times.length-1)/Math.max(1,n-1)))
+ const all=a.flatMap(r=>series(r,heatKey)).filter(Number.isFinite),min=Math.min(...all),max=Math.max(...all)
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header('History heatmap','Brighter cells mark stronger results across '+n+' sampled updates. Hover for UTC times.',tabs('heat',{rank:'Rank',score:'Score',gain:'Change'},heatKey))+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th>'+idx.map(i=>'<th class="nxHeatHead">'+day(times[i])+'<br>'+clock(times[i])+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr><td>'+person(r)+'</td>'+idx.map(i=>{const v=series(r,heatKey)[i],f=v==null?0:(heatKey==='rank'?max-v:v-min)/(max-min||1);return '<td class="nxHeat"><div title="'+date(times[i])+'" style="background:rgba('+(heatKey==='gain'&&v<0?'240,96,115,'+(0.15+0.65*Math.abs(v)/(Math.abs(min)||1)):'111,85,242,'+(0.06+f*.86))+')">'+num(v,0)+'</div></td>'}).join('')+'</tr>').join('')+'</tbody></table></div></section>'
+}
+function bars(title,desc,rows,k){
+ const max=Math.max(1,...rows.map(r=>Math.abs(r[k]||0)))
+ return '<section class="nxBox">'+header(title,desc)+rows.map(r=>'<div class="nxGap"><div class="nxBetween">'+person(r)+'<b>'+num(r[k])+'</b></div><div class="nxBar"><i style="width:'+100*Math.abs(r[k]||0)/max+'%;background:'+(r[k]<0?'#fb918a':colors[0])+'"></i></div></div>').join('')+'</section>'
+}
+function research(){
+ const a=subset(),ranked=k=>sorted(a.filter(r=>r[k]!=null),k).slice(0,6)
+ const opts=available()
+ let v=''
+ if(!a.length)v=empty('No matches. '+btn('reset','Clear filters'))
+ else if(lab==='scatter')v='<section class="nxBox">'+header('Compare two metrics','Dashes mark medians. Green gained rank, coral fell, purple was flat or unobserved.')+'<div class="nxBtns nxGap">'+select('x',opts,xKey,'Horizontal axis')+select('y',opts,yKey,'Vertical axis')+btn('swap','Swap axes')+exportBtn('scatter')+'</div><div class="nxPlot" id="nxScatter"></div></section>'
+ else if(lab==='heat')v=heatmap()
+ else if(lab==='cohort')v=cohorts(a)
+ else v='<div class="nxGrid even">'+bars('Strong floors','Highest minimum score in the period.',ranked('floor'),'floor')+bars('Largest swings','Standard deviation of archived scores.',ranked('vol'),'vol')+bars('Most rank movement','Total places travelled in either direction.',ranked('swing'),'swing')+bars('Top 10 staying power','Percentage of observed updates in the top 10.',ranked('steady'),'steady')+'</div>'
+ return intro('Explore the field','Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{scatter:'Scatter',heat:'Heatmap',cohort:'Star tiers',risk:'Consistency'},lab)+controls()+'</div>'+v
+}
+function cohorts(a){
+ const tiers=Array.from({length:8},(_,i)=>a.filter(r=>r.stars===8-i)).filter(g=>g.length)
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header('What a star buys','Median results within each star tier. Bars show the range from lowest to highest score.')+'</div><div class="nxScroll"><table><thead><tr><th>Tier</th><th>Creators</th><th>Score range</th><th>Median</th><th>Score / ★</th><th>Pick rate</th><th>Deviation</th><th>Top score</th></tr></thead><tbody>'+tiers.map(g=>{
+ const scores=g.map(r=>r.score).filter(Number.isFinite),lo=Math.min(...scores),hi=Math.max(...scores)
+ return '<tr><td>'+g[0].stars+' ★</td><td>'+g.length+'</td><td style="min-width:170px">'+num(lo)+' – '+num(hi)+'<div class="nxBar"><i style="margin-left:'+lo/10+'%;width:'+Math.max(.5,(hi-lo)/10)+'%;background:#a692ff"></i></div></td>'+['score','value','rate','vol'].map(k=>'<td>'+num(median(g.map(r=>r[k])))+'</td>').join('')+'<td>'+person(sorted(g,'score')[0])+'</td></tr>'
+ }).join('')+'</tbody></table></div></section>'
+}
+function modal(title,body){
+ dlg.innerHTML=header(esc(title),'',btn('close',icon('close'),'','nxMini','Close'))+'<div class="nxGap">'+body+'</div>'
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0;draw()
+}
+function detail(r){
+ focusId=r.id
+ const social=v=>'<td>'+num(v?.[1])+' '+(v?.[2]!=null?'<small class="'+(v[2]>=0?'nxUp':'nxDown')+'">'+(v[2]>0?'+':'')+num(v[2]*100)+'%</small>':'')+'</td>'
+ modal(r.name,'<div class="nxStack"><div class="nxBetween"><div class="nxBtns">'+pin(r)+btn('compareOne','Compare',r.id)+pickBtn(r,true)+'</div>'+exportBtn('profile','Image / video')+'</div>'+stats([['Rank','#'+r.rank,delta(r.move)],['Score',num(r.score),'7-day score'],['Stars',num(r.stars),'Current cost'],['Per star',num(r.value),'Score / ★']])+header('Trends',periodLabels[period]+' · '+times.length+' updates',tabs('detail',{score:'Score',rank:'Rank',value:'Value',stars:'Stars'},detailMetric))+plot('nxProfile',[r],detailMetric)+
+ '<div class="nxData">'+['gain','vol','best','swing','t20','steady','cards','held','holders','picks','event','eventRank'].map(k=>'<div class="nxRow"><span class="nxSmall">'+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div><div>'+header('Platform activity','Daily average over three days vs. the previous three. X uses impressions and likes.')+'<div class="nxScroll nxGap"><table><thead><tr><th>Platform</th><th>Views</th><th>Engagements</th></tr></thead><tbody>'+PLAT.map(([k,label,a,b])=>'<tr><td>'+label+'</td>'+social(r.profile?.m?.[k]?.[a])+social(r.profile?.m?.[k]?.[b])+'</tr>').join('')+'</tbody></table></div></div><div class="nxBetween">'+btn('singleChart','Advanced chart '+icon('go'),r.id,'nxBtn flat')+csvBtn('profile')+'</div></div>')
+}
+function matches(str,edit){
+ return list.filter(r=>byName(r,str)).map(r=>'<div class="nxRow"><div class="nxGrow">'+(edit?btn('track',esc(r.name),r.id,'nxName','',!compare.includes(r.id)&&compare.length>=5):person(r))+'</div><small class="nxSmall">#'+r.rank+'</small>'+(edit?btn('track',icon(compare.includes(r.id)?'check':'plus'),r.id,'nxMini','Toggle '+r.name):pin(r))+'</div>').join('')||empty('No results')
+}
+function finder(edit,str=''){
+ modal(edit?'Compare up to five creators':'Find a creator',(edit?'<div class="nxBtns">'+picks().map((r,j)=>btn('track',dot(j)+esc(r.name)+icon('close'),r.id)).join('')+'</div>':'')+'<input id="nxFind" data-edit="'+Number(edit)+'" class="nxGap" type="search" placeholder="Search by name" value="'+esc(str)+'"><div class="nxScroll" id="nxMatches">'+matches(str,edit)+'</div>'+(edit?btn('close','Done','','nxBtn primary nxGap'):''))
+ $('nxFind').focus()
+}
+const pickBtn=(r,long=false)=>{
+ const chosen=draft.some(p=>p.id===r.id)
+ return btn('pick',long?(chosen?'Remove pick':'Draft'):(chosen?icon('check'):icon('plus')),r.id,long?'nxBtn':'nxMini '+(chosen?'on':''),(chosen?'Remove ':'Draft ')+r.name)
+}
+let goal='score'
+function draftRows(){
+ return draft.map(p=>{const r=getRow(p.id),multi=RARITY[p.j][1];return {...r,j:p.j,multi,points:r.points.map(v=>v==null?null:v*multi),score:r.score==null?null:r.score*multi}})
+}
+function draftView(){
+ const team=draftRows(),cost=team.reduce((s,r)=>s+r.stars,0),banned=RARITY.findIndex((_,j)=>team.filter(r=>r.j===j).length>BOOST_CAP[j])
+ const totals=times.map((_,i)=>team.every(r=>r.points[i]!=null)?team.reduce((s,r)=>s+r.points[i],0):null),ok=totals.filter(Number.isFinite)
+ const issue=cost>STAR_CAP?'Over the cap by '+(cost-STAR_CAP)+' stars':banned>=0?'Too many '+RARITY[banned][0]+' cards':team.length===5?'Within star and rarity limits':'Choose five different creators'
+ return intro('Draft lab','Test hypothetical lineups against saved Motion Scores. This does not submit an entry.')+
+ '<div class="nxGrid even"><section class="nxBox">'+header('Your picks · '+team.length+'/5',cost+' / '+STAR_CAP+' stars · '+BOOST_CAP.slice(1).join(' / ')+' Rare, Epic, Legendary limits',btn('clearDraft','Clear'))+
+ team.map(r=>'<div class="nxRow"><div class="nxGrow">'+person(r)+'<span class="nxSmall">'+r.stars+' ★ · '+num(r.score)+' pts</span></div>'+select('rarity-'+r.id,RARITY.map(([n,v])=>n+' ×'+v),r.j,'')+pickBtn(r)+'</div>').join('')+
+ '<p class="nxSub">'+issue+'</p><div class="nxBtns nxGap">'+select('goal',{score:'Latest score',avg:'Average score',floor:'Minimum score'},goal,'Optimize for')+btn('best','Best common draft','','nxBtn primary')+'</div><p class="nxSub">Replaces picks with the five Common cards that maximize the sum of the selected metric under the cap.</p><a class="nxBtn flat nxGap" href="#tournaments/lineup">Build with owned cards '+icon('go')+'</a></section>'+
+ '<section class="nxBox">'+header('Draft history','Saved scores × current rarity multipliers',team.length?exportBtn('draft'):'')+(team.length?'<div class="nxGap">'+plot('nxDraft',[{name:'Draft total',points:totals}],'score')+'</div><div class="nxData">'+[['Latest',totals.at(-1)],['Mean',mean(ok)],['Low',Math.min(...ok)],['High',Math.max(...ok)]].map(([n,v])=>'<div class="nxRow">'+n+'<b>'+num(v)+'</b></div>').join('')+'</div>':empty('Add picks or generate a draft to see its score history.'))+'</section></div>'+board(true)
+}
+
+let fieldAt=-1,fieldId='',pairMode='count',pairFilter=''
+function fieldData(){
+ const I=TOUR.info,fr=I?.fr?.filter(f=>f.L?.length&&f.C?.length)||[]
+ if(!fr.length)return null
+ if(fieldId!==TOUR.sel){fieldAt=-1;fieldId=TOUR.sel;pairFilter=''}
+ const i=fieldAt<0?fr.length-1:Math.min(fieldAt,fr.length-1),frame=fr[i],entries=sorted(frame.L,'v')
+ const scores=entries.map(e=>e.v),n=entries.length
+ const pickMap=new Map(),pairs=new Map(),combinations=new Set(),topCount=Math.max(1,Math.ceil(n/10))
+ let complete=0
+ entries.forEach((e,index)=>{
+ const ids=[...new Set((e.p||[]).map(p=>p[0]))].sort()
+ if(ids.length!==5)return
+ complete++;combinations.add(ids.join('/'))
+ for(const [j,id] of ids.entries()){
+ const m=pickMap.get(id)||{id,count:0,top:0,sum:0}
+ m.count++;m.sum+=e.v;if(index<topCount)m.top++
+ pickMap.set(id,m)
+ for(const id2 of ids.slice(j+1)){
+ const key=id+'/'+id2,s=pairs.get(key)||{first:id,second:id2,count:0,sum:0,top:0}
+ s.count++;s.sum+=e.v;if(index<topCount)s.top++
+ pairs.set(key,s)
+ }
+ }
+ })
+ const avg=mean(scores),max=scores[0],min=scores.at(-1),bins=Array(10).fill(0)
+ for(const v of scores)bins[Math.min(9,Math.floor((v-min)/(max-min||1)*10))]++
+ const calc=m=>({...m,avg:m.sum/m.count,gap:m.sum/m.count-avg,share:100*m.count/complete})
+ const groups=[...pairs.values()].map(calc).map(m=>({...m,lift:m.count*complete/(pickMap.get(m.first).count*pickMap.get(m.second).count)}))
+ const previous=i?new Set(sorted(fr[i-1].L,'v').slice(0,topCount).map(e=>e.w)):null
+ return {fr,i,frame,entries,n,avg,max,min,bins,topCount,median:median(scores),complete,unique:combinations.size,pairs:groups,
+ movers:previous?entries.slice(0,topCount).filter(e=>!previous.has(e.w)).length:null,
+ picked:[...pickMap.values()].map(calc),threshold:scores[topCount-1]}
+}
+function fieldTable(d){
+ const name=id=>DATA.names[id]||TOUR.names[id]||'Unknown'
+ const a=sorted(d.pairs.filter(p=>p.count>=2&&(!pairFilter||p.first===pairFilter||p.second===pairFilter)),pairMode)
+ const label=id=>'<button class="nxPlain" data-tvc="'+esc(id)+'" data-tid="'+esc(TOUR.sel)+'">'+esc(name(id))+'</button>'
+ if(!a.length)return empty('No pairs appear together in two or more lineups.')
+ return '<div class="nxScroll"><table><thead><tr><th>Creator pair</th><th>Entries</th><th>Top '+d.topCount+'</th><th>Lift</th><th>Mean points</th><th>vs. field</th></tr></thead><tbody>'+a.map(p=>'<tr><td>'+label(p.first)+' <span class="nxSmall"> + </span> '+label(p.second)+'</td><td>'+num(p.count)+'</td><td>'+p.top+'</td><td>'+num(p.lift,2)+'×</td><td>'+num(p.avg)+'</td><td>'+delta(p.gap)+'</td></tr>').join('')+'</tbody></table></div>'
+}
+function field(){
+ const host=$('nxField');if(!host||TSEC!=='field')return
+ const d=fieldData()
+ if(!d){host.innerHTML=empty('Field analysis needs at least one standings update.');return}
+ const {fr,i,frame,n,complete,topCount,max,min}=d,peak=Math.max(...d.bins)
+ const title=TOUR.info.src==='official'?'Saved standings':'Estimated standings'
+ const y=sorted(d.picked,'count').slice(0,6)
+ const opts=Object.fromEntries([['','All creators'],...d.picked.map(p=>[p.id,DATA.names[p.id]||TOUR.names[p.id]||'Unknown']).sort((a,b)=>a[1].localeCompare(b[1]))])
+ host.innerHTML='<div class="nxStack"><div class="nxBox">'+header('Field analysis',title+' · '+date(frame.t)+' · Update '+(i+1)+' of '+fr.length,'<div class="nxBtns">'+btn('fieldAt','‹',i-1,'nxBtn','Previous update',!i)+btn('fieldAt','›',i+1,'nxBtn','Next update',i===fr.length-1)+btn('fieldAt','Latest',-1)+btn('csv',icon('down')+' Results CSV','tournament')+'</div>')+'<input id="nxTimeline" type="range" min="0" max="'+(fr.length-1)+'" value="'+i+'" aria-label="Standings update"></div>'+
+ stats([['Median points',num(d.median),n+' entries'],['Top 10% cutoff',num(d.threshold),'Score at place '+topCount],['New in top '+topCount,num(d.movers),'Since previous update'],['Unique rosters',complete?d.unique:'—',complete+' complete lineups · ignores rarity']])+
+ '<div class="nxGrid even"><section class="nxBox">'+header('Lineup scores','Entries per points interval · lowest to highest')+'<div class="nxHistogram">'+d.bins.map((v,j)=>'<div title="'+num(min+(max-min)*j/10)+' – '+num(min+(max-min)*(j+1)/10)+' points"><b>'+v+'</b><i style="height:'+Math.max(1,v/peak*86)+'%"></i></div>').join('')+'</div><div class="nxBetween nxSmall"><span>'+num(min)+'</span><span>'+num((max+min)/2)+'</span><span>'+num(max)+'</span></div></section><section class="nxBox">'+header('Most selected','Share of complete lineups · top '+topCount+' appearances')+y.map(p=>'<div class="nxRow"><div class="nxGrow"><button class="nxPlain" data-tvc="'+p.id+'" data-tid="'+TOUR.sel+'">'+esc(opts[p.id])+'</button><div class="nxBar"><i style="width:'+p.share+'%;background:#61d9c1"></i></div></div><b>'+num(p.share)+'%</b><small class="nxSmall">'+p.top+' / '+topCount+'</small></div>').join('')+'</section></div>'+
+ '<section class="nxBox nxTable"><div class="nxPad">'+header('Who gets picked together?','Lift compares how often two creators appear together with the rate expected from their individual popularity. A lift of 2× means twice as often. Results include all five cards and do not isolate the pair’s effect.')+
+ '<div class="nxBetween nxGap">'+select('pair',opts,pairFilter,'')+tabs('pairMode',{count:'Frequency',lift:'Lift',avg:'Mean points',top:'Top finishes'},pairMode)+btn('csv',icon('down')+' Pairs CSV','pairs')+'</div></div>'+fieldTable(d)+'</section></div>'
+}
+
+const templates={trend:'Creator comparison',profile:'Creator spotlight',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Draft breakdown'}
+const layouts={wide:'Landscape · 1920 × 1080',square:'Square · 1080 × 1080',tall:'Story · 1080 × 1920'}
+let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false
+const fileName=k=>'motion-radar-'+k+'-'+new Date(DATA.tNow).toISOString().slice(0,10)
+function csv(kind){
+ let rows=[]
+ if(kind==='pairs'){
+ const d=fieldData()
+ if(!d)return
+ rows=[['UTC','Creator 1','Creator 2','Co-occurrences','Top group size','Top appearances','Lift','Mean points','vs field'],...sorted(d.pairs.filter(p=>p.count>=2&&(!pairFilter||p.first===pairFilter||p.second===pairFilter)),pairMode).map(p=>[new Date(d.frame.t).toISOString(),DATA.names[p.first]||p.first,DATA.names[p.second]||p.second,p.count,d.topCount,p.top,p.lift,p.avg,p.gap])]
+ }else if(kind==='history'||kind==='profile'||kind==='archive'){
+ const group=kind==='profile'?[getRow(focusId)||list[0]]:kind==='history'?picks():subset()
+ rows=[['UTC','Creator ID','Creator','Rank','Motion Score','Stars','Score per star'],...times.flatMap((t,i)=>group.map(r=>[new Date(t).toISOString(),r.id,r.name,r.path[i],r.points[i],r.cost[i],series(r,'value')[i]]))]
+ }else if(kind==='draft'){
+ rows=[['Creator','Rarity','Multiplier','Stars','Boosted score'],...draftRows().map(r=>[r.name,RARITY[r.j][0],r.multi,r.stars,r.score])]
+ }else if(kind==='tournament'){
+ const ev=TOUR.list?.find(t=>t.tournamentId===TOUR.sel)
+ if(!ev){toast('Choose a tournament first');return}
+ const frames=tourFrames(ev,TOUR.docs[TOUR.sel]).frames
+ rows=[['Tournament','UTC','Type','ID','Name','Points'],...frames.flatMap(f=>[...f.C.map(r=>[ev.tournamentId,new Date(f.t).toISOString(),'Creator',r.id,DATA.names[r.id]||TOUR.names[r.id],r.v]),...f.L.map(r=>[ev.tournamentId,new Date(f.t).toISOString(),'Lineup',r.w,'',r.v])])]
+ }else rows=[['Creator ID','Creator','From UTC','To UTC',...Object.values(fields)],...visible().map(r=>[r.id,r.name,new Date(times[0]).toISOString(),new Date(times.at(-1)).toISOString(),...Object.keys(fields).map(k=>r[k])])]
+ if(rows.length<=1){toast('No observations to download');return}
+ const encode=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+ saveBlob(new Blob(['\ufeff'+rows.map(a=>a.map(encode).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName(kind)+'.csv')
+}
+function model(){
+ const kind=template,k=kind==='profile'?detailMetric:metric
+ const rows=kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
+ return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
+ sub:kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'Archived Motion Score × card rarity':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
+}
+function paint(c,m,progress){
+ const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
+ g.setTransform(U,0,0,U,0,0)
+ const bg=g.createLinearGradient(0,0,1080,h);bg.addColorStop(0,'#1c1c38');bg.addColorStop(.6,'#0e1221');bg.addColorStop(1,'#10141e');g.fillStyle=bg;g.fillRect(0,0,1080,h)
+ const txt=(a,x,y,size,color='#f7f8ff',weight=550,align='left',max=970)=>{g.fillStyle=color;g.textAlign=align;g.font=weight+' '+size+'px Archivo,Arial,sans-serif';g.fillText(String(a),x,y,max)}
+ const rect=(x,y,w,h,fill,r=8)=>{g.fillStyle=fill;g.beginPath();g.roundRect(x,y,Math.max(1,w),h,r);g.fill()}
+ const stroke=(x,y,X,Y,col,w=1)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+ const {kind,rows,dates,k}=m,last=dates.length-1,idx=Math.max(0,Math.min(last,Math.round(progress*last))),p=1-(1-progress)**3,muted='#a9b1cc'
+ const top=wide?45:tall?134:75,head=wide?145:tall?390:250,base=h-(wide?54:tall?188:105)
+ rect(48,top-23,30,30,'#806aff',9)
+ stroke(53,top-7,59,top-7,'white',2);stroke(59,top-7,63,top-15,'white',2);stroke(63,top-15,68,top,'white',2);stroke(68,top,73,top-10,'white',2)
+ txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(dates[kind==='race'?idx:last]),1030,top,wide?16:23,muted,500,'right')
+ txt(m.title,48,top+(wide?50:tall?120:82),wide?37:56,'white',750)
+ txt(m.sub,49,top+(wide?80:tall?180:130),wide?18:27,muted,450)
+ if(!rows.length){txt('No matching creators',48,h/2,36);return}
+ if(kind==='trend'||kind==='profile'){
+ const data=rows.map(r=>series(r,k)),all=data.flat().filter(Number.isFinite)
+ if(!all.length){txt('No observations',48,h/2,30);return}
+ const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(wide?87:tall?465:260),x=i=>113+880*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
+ for(let j=0;j<=4;j++){
+ const v=lo+(hi-lo)*j/4
+ stroke(112,y(v),1005,y(v),'#33384d');txt((k==='rank'?'#':'')+num(v,0),94,y(v)+6,wide?15:23,muted,500,'right',84)
+ }
+ for(let j=0;j<=4;j++){
+ const i=Math.round(last*j/4)
+ txt(dates[last]-dates[0]<=24*H?clock(dates[i]):day(dates[i]),x(i),bottom+(wide?26:44),wide?16:22,muted,450,'center')
+ }
+ data.forEach((v,j)=>{
+ g.lineWidth=wide?3.5:6;g.strokeStyle=colors[j];g.lineJoin='round';g.beginPath()
+ for(let i=0;i<=idx;i++)if(v[i]!=null){if(i===0||v[i-1]==null||dates[i]-dates[i-1]>6*H)g.moveTo(x(i),y(v[i]));else g.lineTo(x(i),y(v[i]))}
+ g.stroke()
+ if(v[idx]!=null){g.beginPath();g.fillStyle=colors[j];g.arc(x(idx),y(v[idx]),wide?5:9,0,Math.PI*2);g.fill()}
+ const bw=wide?980/rows.length:980,l=wide?48+j*bw:48,a=bottom+(wide?62:tall?130:82)+(wide?0:j*(tall?67:42))
+ rect(l,a-13,12,12,colors[j],4);txt(rows[j].name,l+21,a,wide?16:tall?31:24,'white',600,'left',bw-(wide?95:230));txt(num(v[idx]),l+bw-16,a,wide?17:tall?31:24,colors[j],750,'right',wide?76:190)
+ })
+ if(kind==='profile'&&!wide){
+ const r=rows[0]
+ ;[['Current rank','#'+r.rank],['Score per star',num(r.value)],['In lineups',num(r.picks)]].forEach(([a,b],i)=>{const l=48+i*328;rect(l,base-(tall?190:114),310,tall?165:102,'#21263c',14);txt(a,l+18,base-(tall?135:80),tall?27:21,muted);txt(b,l+18,base-(tall?67:32),tall?48:32)})
+ }
+ }else if(kind==='scatter'){
+ const [a,b]=m.axis,extent=k=>[Math.min(...rows.map(r=>r[k])),Math.max(...rows.map(r=>r[k]))],X=extent(a),Y=extent(b)
+ const xx=v=>130+842*(v-X[0])/(X[1]-X[0]||1),yy=v=>head+25+(base-head-108)*(Y[1]-v)/(Y[1]-Y[0]||1)
+ for(let i=0;i<=4;i++){const u=X[0]+(X[1]-X[0])*i/4,v=Y[0]+(Y[1]-Y[0])*i/4
+ stroke(xx(u),head+25,xx(u),base-83,'#33384d');stroke(130,yy(v),972,yy(v),'#33384d')
+ txt(short(u),xx(u),base-52,wide?15:22,muted,500,'center');txt(short(v),108,yy(v)+5,wide?15:22,muted,500,'right')}
+ rows.forEach(r=>{g.fillStyle=r.move>0?colors[1]:r.move<0?'#ff8b89':colors[0];g.beginPath();g.arc(xx(r[a]),yy(r[b]),(wide?6:9)*p,0,Math.PI*2);g.fill()})
+ txt(fields[a]+' →',970,base-12,wide?16:24,muted,500,'right');txt('↑ '+fields[b],50,base-12,wide?16:24,muted)
+ }else{
+ const race=kind==='race',pos=progress*last,ia=Math.floor(pos),ib=Math.min(last,ia+1),f=pos-ia
+ const value=(r,i)=>race?r.points[i]:kind==='movers'?r.move:r.score
+ const ordered=i=>rows.filter(r=>value(r,i)!=null).sort((a,b)=>Math.abs(value(b,i))-Math.abs(value(a,i)))
+ const A=ordered(ia),B=ordered(ib),n=Math.min(8,Math.max(1,rows.length)),step=(base-head)/n,L=wide?272:48,R=wide?916:1028
+ const high=Math.max(1,...A.concat(B).flatMap(r=>[Math.abs(value(r,ia)||0),Math.abs(value(r,ib)||0)]))
+ g.save();g.beginPath();g.rect(0,head,1080,base-head);g.clip()
+ for(const r of new Set([...A.slice(0,n+1),...B.slice(0,n+1)])){
+ const before=A.indexOf(r),after=B.indexOf(r),rank=(before<0?n:before)*(1-f)+(after<0?n:after)*f
+ const v=(value(r,ia)??0)*(1-f)+(value(r,ib)??0)*f,yy=head+step*(rank+.5),th=wide?Math.min(24,step*.57):step*.26
+ const label=r.name+(kind==='draft'?' ×'+r.multi:'')
+ txt(label,48,yy+(wide?6:-step*.10),wide?17:tall?32:25,'#eff0ff',600,'left',wide?210:760)
+ const by=wide?yy-th/2:yy+step*.055
+ rect(L,by,R-L,th,'#242a3d',6);rect(L,by,(R-L)*Math.abs(v)/high*(race?1:p),th,v<0?'#ff9388':colors[r.rank%colors.length],6)
+ txt((kind==='movers'&&v>0?'+':'')+num(v),1028,yy+(wide?6:-step*.10),wide?18:tall?33:26,'white',700,'right',wide?100:180)
+ }
+ g.restore()
+ }
+ stroke(48,base+6,1030,base+6,'#34394f')
+ txt('Motion leaderboard   /   '+day(dates[0])+' – '+day(dates[last]),48,base+(wide?34:60),wide?14:22,muted)
+ txt('Independent fan project',1030,base+(wide?34:60),wide?14:22,muted,450,'right')
+}
+function createCanvas(){
+ const c=document.createElement('canvas');c.width=layoutMode==='wide'?1920:1080;c.height=layoutMode==='tall'?1920:1080;return c
+}
+function showSample(){
+ const c=$('nxSample');if(!c)return
+ const d=createCanvas();c.width=d.width;c.height=d.height;paint(c,model(),1)
+}
+function replay(){
+ cancelAnimationFrame(anim)
+ const c=$('nxSample'),m=model(),t0=performance.now()
+ function loop(t){if(!c.isConnected)return;const f=Math.min(1,(t-t0)/(seconds*1000));paint(c,m,f);if(f<1)anim=requestAnimationFrame(loop)}
+ anim=requestAnimationFrame(loop)
+}
+function studioBox(){
+ const current=Object.fromEntries(list.map(r=>[r.id,r.name]).sort((a,b)=>a[1].localeCompare(b[1])))
+ const settings=template==='profile'?select('profile',current,focusId||list[0].id,'Creator')+select('detailMetric',choices,detailMetric,'Metric'):template==='trend'?select('metric',choices,metric,'Metric')+btn('compare','Edit creators'):template==='movers'?select('move',{up:'Climbers',down:'Fallers'},mover,'Direction'):template==='scatter'?select('x',available(),xKey,'Horizontal')+select('y',available(),yKey,'Vertical'):''
+ const blank=!model().rows.length
+ return '<div class="nxGrid"><section class="nxBox">'+header('Preview','',btn('replay','Play animation'))+'<canvas class="nxGap" aria-label="Export preview" id="nxSample"></canvas></section><section class="nxBox nxStack" style="align-content:start">'+header('Export settings')+select('template',templates,template,'Design')+(settings?'<div class="nxBtns">'+settings+'</div>':'')+select('size',layouts,layoutMode,'Frame')+select('seconds',{3:'3 seconds',6:'6 seconds',12:'12 seconds'},seconds,'Animation duration')+
+ '<div class="nxBtns">'+btn('png',icon('down')+' PNG','','nxBtn primary','Download PNG',blank)+btn('video',icon('down')+' Video','','nxBtn primary','Download video',blank)+btn('gif','GIF','','nxBtn','Download animated GIF',blank)+csvBtn(template==='trend'?'history':template==='profile'?'profile':template==='draft'?'draft':template==='race'?'archive':'table')+'</div><p class="nxSub" id="nxProgress" role="status">'+(blank?'No matching creators. Change the selection first.':'Video uses MP4 when supported and WebM otherwise. GIF uses a smaller frame size.')+'</p></section></div>'
+}
+const library=[
+ ['tournaments','ovSave','Tournament overview','Schedule, field and leading entries'],
+ ['tournaments/standings','tvTop','Top 10','Standings at the selected update'],
+ ['tournaments/standings','tvRaceL','Lineup race','Wallet positions through time'],
+ ['tournaments/standings','tvRaceC','Creator race','Changes in tournament rank'],
+ ['tournaments/chart','tvSave','Tournament chart','Points or place for selected entries'],
+ ['tournaments/analytics','taSave','Tournament analytics','Picks, scores and tournament results'],
+ ['tournaments','tiSave','Prize tiers','Cutoffs and rewards by tier'],
+ ['charts','rplB','Chart replay','Animate the visible chart range'],
+ ['radar','saveR','Movement radar','Share the current radar as an image'],
+ ['cards','csSave','Card supply','Cards in circulation and listed'],
+ ['wallets','anSaveM','Market overview','Supply, rarity and wallet counts'],
+ ['wallets','anSaveT','Top wallets','Leading lineups and their cards'],
+ ['creators','anSaveC','Crowd and value','Holdings compared with scores'],
+ ['tournaments/lineup','anSaveW','My collection','Wallet performance and holdings']
+]
+function mediaView(){
+ return intro('Downloads','Create a graphic, replay a ranking or export the underlying data.')+studioBox()+
+ '<section class="nxBox">'+header('Data files','CSV files include the selected time window. Leaderboard filters apply to the roster and archive.','<div class="nxBtns">'+btn('csv','Roster CSV','table')+btn('csv','Full series CSV','archive')+btn('csv','Comparison CSV','history')+'</div>')+'</section>'+
+ header('More graphics','Open the source view to choose the tournament, wallet or chart settings. Wallet graphics require Fluent data.')+
+ '<div class="nxCards">'+library.map(([route,id,title,desc],i)=>'<section class="nxBox"><span class="nxCap">'+route.split('/')[0]+'</span><h3>'+title+'</h3><p class="nxSub">'+desc+'</p>'+btn('source','Open view '+icon('go'),i,'nxBtn flat')+'</section>').join('')+'</div>'
+}
+function mediaChange(k,v){
+ if(k==='template')template=v
+ if(k==='profile')focusId=v
+ if(k==='metric')metric=v
+ if(k==='detailMetric')detailMetric=v
+ if(k==='size')layoutMode=v
+ if(k==='seconds')seconds=+v
+ if(k==='move')mover=v
+ refresh()
+}
+async function webMovie(c,m,duration,progress){
+ const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>window.MediaRecorder?.isTypeSupported(t))
+ if(!type||!c.captureStream)throw Error('Use GIF in this browser')
+ const stream=c.captureStream(30),chunks=[],rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:7000000})
+ const done=new Promise((res,rej)=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=res;rec.onerror=rej})
+ try{
+ paint(c,m,0);rec.start()
+ const start=performance.now()
+ while(true){
+ const t=Math.min(1,(performance.now()-start)/(duration*1000))
+ paint(c,m,t);progress(t)
+ if(t>=1)break
+ await new Promise(r=>setTimeout(r,33))
+ }
+ await new Promise(r=>setTimeout(r,360));rec.stop();await done
+ if(!chunks.length)throw Error('No frames received')
+ return new Blob(chunks,{type:'video/webm'})
+ }finally{stream.getTracks().forEach(t=>t.stop())}
+}
+async function animated(c,m,duration,progress){
+ const {GIFEncoder,quantize,applyPalette}=await importVerified(GIFENC)
+ c.width=Math.floor(c.width/2);c.height=Math.floor(c.height/2)
+ const g=c.getContext('2d',{willReadFrequently:true}),n=duration*12
+ const read=i=>{paint(c,m,i/n);return g.getImageData(0,0,c.width,c.height).data}
+ const enc=GIFEncoder(),pal=quantize(read(n),192)
+ for(let i=0;i<=n;i++){
+ enc.writeFrame(applyPalette(read(i),pal),c.width,c.height,i?{delay:i===n?1000:83}:{palette:pal,delay:83,repeat:0})
+ if(i%3===0){progress(i/n);await new Promise(r=>setTimeout(r,1))}
+ }
+ enc.finish();return new Blob([enc.bytes()],{type:'image/gif'})
+}
+async function download(mode){
+ if(encoding)return
+ const c=createCanvas(),m=model(),duration=seconds
+ const note=$('nxProgress'),buttons=[...root.querySelectorAll('[data-nx="video"],[data-nx="png"],[data-nx="gif"]')]
+ const status=s=>{if(note.isConnected)note.textContent=s;else if($('nxProgress'))$('nxProgress').textContent=s}
+ const progress=f=>status('Rendering '+Math.round(100*f)+'% · Keep this tab open')
+ encoding=true;buttons.forEach(b=>b.disabled=true);progress(0)
+ try{
+ let blob,ext=mode
+ if(mode==='png'){paint(c,m,1);blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))}
+ if(mode==='gif')blob=await animated(c,m,duration,progress)
+ if(mode==='video'){
+ const count=duration*30
+ try{blob=await makeMp4(c.width,c.height,count,.45,i=>{paint(c,m,i/count);return c},progress)}catch{}
+ if(blob)ext='mp4'
+ else{blob=await webMovie(c,m,duration,progress);ext='webm'}
+ }
+ if(!blob?.size)throw Error('Empty download')
+ saveBlob(blob,fileName(m.kind)+'.'+ext);status(ext.toUpperCase()+' · '+mbTxt(blob)+' · Download started')
+ }catch{status('Export failed. Try another format or a shorter animation.')}
+ finally{encoding=false;buttons.forEach(b=>b.disabled=false)}
+}
+async function handleMedia(a,v){
+ if(a==='export'){template=v;dlg.close();go('media');scrollTo(0,0)}
+ if(a==='csv')csv(v)
+ if(a==='replay')replay()
+ if(['png','video','gif'].includes(a))await download(a)
+ if(a==='source'){
+ const [route,id]=library[+v];location.hash=route
+ const start=Date.now()
+ const look=()=>{const el=$(id);if(location.hash!=='#'+route)return
+ if(el&&el.getClientRects().length&&!el.disabled){el.scrollIntoView({block:'center'});el.focus({preventScroll:true});el.animate([{boxShadow:'0 0 0 4px #aa9aff'},{boxShadow:'none'}],{duration:1800});return}
+ if(Date.now()-start<5500)setTimeout(look,250);else toast('No graphic is ready for this selection yet.')}
+ setTimeout(look,180)
+ }
+}
+
+function refresh(){
+ if(!DATA||GRP(VIEW)!=='nx')return
+ if(archiveKey!==DATA)collect()
+ root.innerHTML='<div class="nxStack">'+({home:dashboard,lab:research,media:mediaView,draft:draftView}[VIEW])()+'</div>'
+ draw()
+ if(VIEW==='media')showSample()
+}
+function open(v){
+ if(v==='draft'){filter='';watch=false;maxStars=8}
+ refresh()
+}
+function menu(on){
+ $('nxNav').classList.toggle('open',on);$('nxShade').hidden=!on;$('nxMenu').setAttribute('aria-expanded',String(on))
+}
+$('nxMenu').onclick=()=>menu(!$('nxNav').classList.contains('open'))
+$('nxShade').onclick=()=>menu(false)
+$('nxNav').onclick=e=>{if(e.target.closest('a')){menu(false);scrollTo(0,0)}}
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.target.matches('input,select,textarea')&&DATA){e.preventDefault();collect();finder(false)}})
+addEventListener('resize',()=>{if(innerWidth>1040)menu(false);draw()})
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-nx]');if(!b||!DATA)return
+ const {nx:a,arg:v}=b.dataset,r=getRow(v)
+ switch(a){
+ case 'search':collect();finder(false);return
+ case 'close':dlg.close();return
+ case 'creator':detail(r);return
+ case 'period':period=v;if(v==='all')await loadAll();collect();break
+ case 'metric':metric=v;break
+ case 'detail':detailMetric=v;detail(getRow(focusId));return
+ case 'mover':mover=v;break
+ case 'pin':if(pins.has(v))pins.delete(v);else pins.add(v);save('watch',[...pins]);b.outerHTML=pin(r);break
+ case 'compare':finder(true);return
+ case 'track':if(compare.includes(v)){if(compare.length<=1)return;compare=compare.filter(id=>id!==v)}else{if(compare.length>=5)return;compare.push(v)}save('compare',compare);refresh();finder(true,$('nxFind').value);return
+ case 'compareOne':compare=[v,...compare.filter(id=>id!==v)].slice(0,5);save('compare',compare);dlg.close();go('home');scrollTo(0,0);return
+ case 'fullChart':openChart(compare);return
+ case 'singleChart':dlg.close();openChart([v]);return
+ case 'sort':dir=order===v?-dir:['rank','avgRank','best','eventRank'].includes(v)?1:-1;order=v;break
+ case 'watch':watch=!watch;break
+ case 'reset':watch=false;filter='';maxStars=8;break
+ case 'segment':segment=v;order='rank';dir=1;break
+ case 'lab':lab=v;break
+ case 'heat':heatKey=v;break
+ case 'fieldAt':fieldAt=+v;field();return
+ case 'pairMode':pairMode=v;field();return
+ case 'swap':[xKey,yKey]=[yKey,xKey];break
+ case 'pick':{
+ const exists=draft.some(p=>p.id===v)
+ if(!exists&&draft.length===5){if(dlg.open)dlg.close();toast('Remove a pick first.');return}
+ draft=exists?draft.filter(p=>p.id!==v):[...draft,{id:v,j:0}]
+ save('draft',draft);const scroll=q('#nxResults .nxScroll')?.scrollTop||0
+ refresh();if(q('#nxResults .nxScroll'))q('#nxResults .nxScroll').scrollTop=scroll
+ if(dlg.open)detail(r);return}
+ case 'clearDraft':draft=[];save('draft',draft);break
+ case 'best':{const best=bestPick(list.filter(r=>r[goal]!=null).map(r=>({id:r.id,st:r.stars,j:0,v:r[goal]})),5);draft=best.ids.map(id=>({id,j:0}));save('draft',draft);break}
+ default:await handleMedia(a,v,b);return
+ }
+ refresh()
+})
+document.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='nxFilter'){
+ filter=t.value
+ if(VIEW==='lab'){const i=t.selectionStart;refresh();$('nxFilter').focus();$('nxFilter').setSelectionRange(i,i)}
+ else $('nxResults').innerHTML=table(VIEW==='draft')
+ }
+ if(t.id==='nxFind')$('nxMatches').innerHTML=matches(t.value,t.dataset.edit==='1')
+})
+document.addEventListener('change',e=>{
+ const t=e.target,k=t.dataset.change,v=t.value
+ if(t.id==='nxTimeline'){fieldAt=+v;field();$('nxTimeline')?.focus();return}
+ if(k==='pair'){pairFilter=v;field();return}
+ if(!k)return
+ if(k==='max')maxStars=+v
+ else if(k==='x')xKey=v
+ else if(k==='y')yKey=v
+ else if(k==='goal')goal=v
+ else if(k.startsWith('rarity-')){draft.find(p=>p.id===k.slice(7)).j=+v;save('draft',draft)}
+ else return mediaChange(k,v)
+ refresh()
+})
+return {open,refresh,field}
+
+})();
 load();
 /* ---------- My creators: one card for each card in the wallet (front and back), a lineup built by hand or picked best,
    and a bigger chart per creator. Form, value, swing and spikes come from Motion's 4-hour updates saved here; X and
