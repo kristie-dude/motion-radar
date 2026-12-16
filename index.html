@@ -1409,6 +1409,12 @@ body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:
 #nxField .nxScroll :is(td,th):first-child{max-width:none;position:static}
 #nxField select{max-width:100%;background:#1b1e2b;color:var(--text);border:1px solid var(--line);border-radius:9px;font-size:14px;padding:8px 12px}
 @media(max-width:680px){#tdeck button[data-sec=field]{grid-column:span 2}.nxHistogram{height:190px}}
+#ctCards:has(#nxSupply:not([hidden]))>:not(#nxSupply),#v-creators:has(#ctCards:not([hidden]) #nxSupply:not([hidden])) #crowdP,#v-players:has(#nxEntries:not([hidden])) .an-two,#v-players:has(#nxEntries:not([hidden])) article:nth-of-type(2){display:none}
+#nxWalletRows td:last-child{text-align:left}
+#nxEntries{margin-top:16px}
+body .wrap footer{margin-top:35px;font-size:12px;line-height:1.55}
+body .wrap footer .hand,body .wrap footer .playrw{display:none}
+#nxDialog[open] .nxStats .nxTag{display:inline}
 
 </style></head>
 <body><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home"><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#7664fa"/><path d="M5 19h5l4-9 5 17 4-13 3 5h5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Motion Radar</a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Explore</a><a href="#media" data-route="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Downloads</a></div><div class="nxGroup"><small>Research</small><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#charts" data-route="charts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-8 5 4 7-10M3 21h18"/></svg>Charts</a><a href="#radar" data-route="radar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9"/></svg>Radar</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Cards</a><a href="#wallets" data-route="wallets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H5a2 2 0 0 1 0-4h12v4M3 4v16h17V6M20 11h-6v4h6"/></svg>Wallets</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournament</a><a href="#tournaments/lineup" data-route="tournaments/lineup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>My lineup</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Draft lab</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
@@ -1528,8 +1534,8 @@ body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:
     <div class="scroll cts"><table class="vt ct" id="cbTable"></table></div>
     <details class="how"><summary>How this works</summary><p class="note" id="cbNote"></p></details>
     </div>
-    <div id="ctCards" hidden>
-    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Save image</button></div>
+    <div id="ctCards" hidden><div id="nxSupply" hidden></div>
+    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Image / video</button><button class="btn sm" data-nx="csv" data-arg="market">Market CSV</button></div>
     <div id="csKpi" class="an-kpi cs-kpi"></div>
     <h3 class="cs-h">Where every card is</h3>
     <div id="csWhere" class="cs-where"></div>
@@ -1605,7 +1611,7 @@ body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:
   <article class="panel">
     <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, from Fluent.</p></div>
       <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
-    <div id="anKpi" class="an-kpi"></div>
+    <div id="anKpi" class="an-kpi"></div><div id="nxEntries" hidden></div>
     <div class="an-two">
       <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
       <div><h3>Cards per wallet</h3><div id="anDist"></div></div>
@@ -1613,7 +1619,7 @@ body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Save top 3 image</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
+      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Top 3 image / video</button><button class="btn sm" data-nx="csv" data-arg="wallets">Wallets CSV</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable" role="treegrid" aria-label="Top wallets"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="sub an-go">Entered lineups, with their places and points, are in <a href="#tournaments/standings" data-go="tournaments/standings">Tournament, Standings</a>.</p>
@@ -2529,7 +2535,7 @@ function creatorsView(){
   $('ppsP').hidden = cards || ev; $('crowdP').hidden = !cards;
   $('ctSub').textContent = cards ? 'Every Motion card, from Fluent' : ev ? 'Motion\'s 7-day leaderboard · place at every update since ' + new Date(DATA.first).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : 'Motion\'s 7-day leaderboard';
   if (ev){ HQ = $('cq').value; matrix(); return; }
-  if (cards){ if (AN){ try { cardsRender(); } catch(e) {} anCrowdUI(); } else anOpen(); }
+  if (cards){ NX.archivedCards(); if (AN){ try { cardsRender(); } catch(e) {} anCrowdUI(); } else anOpen(); }
   else { creatorsTable(); renderPPS(); }
 }
 document.querySelectorAll('#cview button').forEach(b => b.onclick = () => { CVIEW = b.dataset.c; CPICKED = true; creatorsView(); });
@@ -3978,7 +3984,7 @@ function show(v){
   if (v === 'charts') refreshCharts();
   if (v === 'creators' && DATA) creatorsView();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
-  if (v === 'players' && DATA) anOpen();
+  if (v === 'players' && DATA){ NX.archivePlayers(); anOpen(); }
   if ((v === 'tour' || v === 'value') && DATA){ deckRender(); tourOpen(); }
   if (v === 'sim') renderSim();
   remember();
@@ -4375,7 +4381,7 @@ async function anOpen(force){
   })();
   return ANBUSY;
 }
-function anRender(play){
+function anRender(play){ if(AN) $("nxEntries").hidden=true;
   const A = AN; if (!A) return;
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', N = A.wallets.length, me = ANW ? A.byW[ANW.toLowerCase()] : null;
   $('anSub').textContent = 'From Fluent at ' + dayf(A.at) + ' ' + hhmm(A.at) + ' · block ' + nf(A.head);
@@ -4595,7 +4601,7 @@ function cardsData(){
   CD = {key, rows, byR, tot, unk, holders: holders.size, at: ANRAW.at, mkt: MKT ? MKT.at : null, entrants: AN.wallets.concat(AN.noCards).filter(x => x.ent).length};
   return CD;
 }
-function cardsRender(){
+function cardsRender(){ if(AN) $("nxSupply").hidden=true;
   const D = cardsData(); if (!D || !$('csKpi')) return;
   const T = D.tot, pc = (a, b) => b ? (a / b * 100).toFixed(a / b < .1 ? 1 : 0) + '%' : '–';
   $('csSub').textContent = 'Fluent ' + hhmm(D.at) + (D.mkt ? ' · marketplace ' + hhmm(D.mkt) : ' · marketplace not reachable just now') + ' · updates every 3 minutes';
@@ -6584,13 +6590,62 @@ function field(){
  '<div class="nxBetween nxGap">'+select('pair',opts,pairFilter,'')+tabs('pairMode',{count:'Frequency',lift:'Lift',avg:'Mean points',top:'Top finishes'},pairMode)+btn('csv',icon('down')+' Pairs CSV','pairs')+'</div></div>'+fieldTable(d)+'</section></div>'
 }
 
+function archivedCards(){
+ const host=$('nxSupply')
+ if(!host)return
+ host.hidden=!!AN
+ if(AN)return
+ collect()
+ const inventory=sorted(list.filter(r=>r.cards!=null),'holders')
+ if(!inventory.length){host.innerHTML=empty('No card snapshot available.');return}
+ host.innerHTML='<div class="nxStack nxGap">'+header('Saved card balances','Fluent · '+date(CHN.asOf)+' · Live listings and rarity detail require a fresh connection.','<div class="nxBtns">'+btn('reloadCards','Refresh')+btn('csv','Balances CSV','inventory')+'</div>')+
+ '<div class="nxGrid even">'+bars('Most holders','Distinct wallets per creator.',inventory.slice(0,5),'holders')+bars('Most cards per holder','Copies held by players divided by holders.',sorted(inventory.filter(r=>r.density!=null),'density').slice(0,5),'density')+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th><th>Minted</th><th>With players</th><th>Holders</th><th>Cards / holder</th><th>Lineups</th></tr></thead><tbody>'+inventory.map(r=>'<tr><td>'+person(r)+'</td>'+['cards','held','holders','density','picks'].map(k=>'<td>'+num(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
+}
+async function archivePlayers(){
+ const host=$('nxEntries')
+ host.hidden=!!AN
+ if(AN)return
+ host.innerHTML=empty('Loading saved tournament entries…')
+ try{
+ await tourLoad()
+ const t=TOUR.list.find(x=>x.tournamentId===CHN?.lineups?.tournament)||TOUR.list.find(x=>Date.parse(x.startsAt)<=Date.now())
+ if(!t)throw Error('Missing tournament')
+ const doc=await tourDoc(t.tournamentId),last=doc?.snaps?.filter(s=>s.users?.length).at(-1)
+ if(!last||AN)throw Error('No results')
+ const entries=last.users.map(tourRow).filter(Boolean).sort((a,b)=>b.v-a.v)
+ const renderEntries=filter=>{
+ const rows=entries.filter(e=>e.w.includes(filter.toLowerCase().trim()))
+ $('nxWalletRows').innerHTML=rows.length?'<table><thead><tr><th>Wallet</th><th>Points</th><th>Creators</th></tr></thead><tbody>'+rows.map(e=>'<tr><td><button class="nxPlain" data-nx="walletView" data-arg="'+e.w+'" title="'+e.w+'">'+anShort(e.w)+'</button></td><td>'+num(e.v)+'</td><td>'+esc((e.p||[]).map(([id])=>DATA.names[id]||'—').join(' · '))+'</td></tr>').join('')+'</tbody></table>':empty('No entries match this wallet.')
+ }
+ host.innerHTML=header(esc(tourName(t))+' · saved entries',date(last.asOf||last.at)+' · '+entries.length+' submitted lineups. These are tournament results, not current balances.')+'<input type="search" class="search nxGap" aria-label="Find entered wallet" placeholder="Search wallet address" id="nxWalletSearch"><div id="nxWalletRows" class="nxScroll nxGap"></div>'
+ $('nxWalletSearch').oninput=e=>renderEntries(e.target.value)
+ host.onclick=e=>{
+ const x=e.target.closest('[data-nx="walletView"]')
+ if(!x)return
+ const item=entries.find(r=>r.w===x.dataset.arg)
+ if(!item)return
+ modal('Submitted lineup','<p style="overflow-wrap:anywhere" class="nxSub">'+esc(item.w)+'</p>'+header(num(item.v)+' points',date(last.asOf||last.at))+(item.p||[]).map(([id,v])=>'<div class="nxRow"><div class="nxGrow">'+(getRow(id)?person(getRow(id)):esc(DATA.names[id]||'Unknown'))+'</div><b>'+num(v)+'</b></div>').join(''))
+ }
+ renderEntries('')
+ }catch{host.innerHTML=empty('Saved wallet entries are unavailable.')}
+}
+
 const templates={trend:'Creator comparison',profile:'Creator spotlight',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Draft breakdown'}
 const layouts={wide:'Landscape · 1920 × 1080',square:'Square · 1080 × 1080',tall:'Story · 1080 × 1920'}
 let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false
 const fileName=k=>'motion-radar-'+k+'-'+new Date(DATA.tNow).toISOString().slice(0,10)
 function csv(kind){
  let rows=[]
- if(kind==='pairs'){
+ if(kind==='inventory'){
+ rows=[['Snapshot UTC','Creator','Cards','With players','Holders','Picks'],...list.map(r=>[CHN?.asOf,r.name,r.cards,r.held,r.holders,r.picks])]
+ }else if(kind==='market'){
+ const d=cardsData()
+ if(!d)return toast('Waiting for live card data')
+ rows=[['UTC','Creator','Rarity','Minted','Burned','With players','Lineups','Listed','Floor USDnr'],...d.rows.flatMap(r=>r.r.map((v,j)=>[new Date(d.at).toISOString(),r.name,RARITY[j][0],v.m,v.b,v.pl,v.lu,d.mkt?v.ls:null,d.mkt?v.fl:null]))]
+ }else if(kind==='wallets'){
+ if(!AN)return toast('Waiting for balances')
+ rows=[['UTC','Wallet','Cards','Creators','Power','Best lineup','Entered points'],...AN.wallets.concat(AN.noCards).map(r=>[new Date(AN.at).toISOString(),r.w,r.n,r.creators,r.power,r.lineup,r.ent?.v])]
+ }else if(kind==='pairs'){
  const d=fieldData()
  if(!d)return
  rows=[['UTC','Creator 1','Creator 2','Co-occurrences','Top group size','Top appearances','Lift','Mean points','vs field'],...sorted(d.pairs.filter(p=>p.count>=2&&(!pairFilter||p.first===pairFilter||p.second===pairFilter)),pairMode).map(p=>[new Date(d.frame.t).toISOString(),DATA.names[p.first]||p.first,DATA.names[p.second]||p.second,p.count,d.topCount,p.top,p.lift,p.avg,p.gap])]
@@ -6827,6 +6882,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-nx]');if(!b||!DATA)return
  const {nx:a,arg:v}=b.dataset,r=getRow(v)
  switch(a){
+ case 'reloadCards':await anOpen(true);return
  case 'search':collect();finder(false);return
  case 'close':dlg.close();return
  case 'creator':detail(r);return
@@ -6884,7 +6940,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {open,refresh,field}
+return {open,refresh,field,archivePlayers,archivedCards}
 
 })();
 load();
