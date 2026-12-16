@@ -1415,9 +1415,59 @@ body .panel h2,.td-h h2,.nxBox h2,#nxDialog h2{font-family:inherit;font-stretch:
 body .wrap footer{margin-top:35px;font-size:12px;line-height:1.55}
 body .wrap footer .hand,body .wrap footer .playrw{display:none}
 #nxDialog[open] .nxStats .nxTag{display:inline}
+#nxNav .wordmark{font-size:clamp(15px,1.3vw,18px);font-stretch:normal;letter-spacing:-.7px}
+.nxPhoto,.av .nxPhoto{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av{display:inline-flex!important;flex:none;vertical-align:middle}
+.nxName,.nxGrow,.nxFlex,.nxRow>*{min-width:0}
+.nxScroll .nxFlex,.nxRow,.nxName,.cw,.who,td .nm,.nxScroll td,.nxScroll th{white-space:nowrap;flex-wrap:nowrap}
+.nxScroll .nxFlex{width:274px}.nxScroll .nxFlex .nxName{flex:1}
+.nxName span:last-child,.cw .nm,.who .nm,.nm,.mc-who .nm,.cand .nm,.slot .nm,.vc .nm{white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.nxScroll .nxName{max-width:230px}.nxMini,.nxTag,.nxSpark{flex:none}.nxBtns:has(.nxLabel),.tools:has(label){align-items:flex-end}
+#nx .nxBtns :is(select,input,.nxBtn),#nxDialog .nxBtns .nxBtn{height:38px;min-height:38px}
+.nxLegend .nxPlain,.mint{display:inline-flex;align-items:center;gap:8px}
+.nxHint{width:16px;height:16px;border:1px solid #555e78;color:#b8c5e1;border-radius:50%;font:600 10px/14px system-ui;background:none;cursor:help;vertical-align:middle;padding:0;margin-right:5px}
+.nxHint:hover,.nxHint:focus{border-color:var(--cyan);color:var(--cyan)}
+.metricTip{position:fixed;z-index:9999;max-width:min(275px,90vw);border-radius:11px;background:#eef2ff;color:#111629;padding:12px 15px;box-shadow:0 6px 25px #0006;font-size:13px;line-height:1.55;pointer-events:none}
+.guide p{padding:10px 0;border-bottom:1px solid var(--line);color:var(--fog);line-height:1.5}.guide b{color:white}
+.nxDeck{padding:0 16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}
+.playerCard,.pulseBox{border:1px solid var(--line);padding:16px;border-radius:16px;background:radial-gradient(ellipse at 85% -25%,#47357c66,transparent 58%),#121520;min-width:0}
+.playerCard{background:radial-gradient(ellipse at 10% -30%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 65%),#191c2a;box-shadow:inset 0 2px var(--accent)}
+.playerCard:hover{border-color:var(--accent)}
+.faceLink{display:flex;align-items:center;gap:14px;background:none;border:none;padding:10px 0 15px;color:white;width:100%;cursor:pointer;text-align:left}
+.faceLink strong{font:730 18px/1.2 Archivo,sans-serif;letter-spacing:-.5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.faceLink img{width:62px;height:62px;flex:none;outline:2px solid var(--accent);outline-offset:3px}
+.cardFacts{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:12px 0;padding:14px 0;border-block:1px solid #ffffff15}
+.cardFacts small,.signal small,#mintFeed small{color:var(--fog);font-size:12px}.cardFacts b{display:block;margin-top:3px;font-size:17px}
+.signalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px;margin:14px 0}.signal{min-width:0}.signal .nxRow{justify-content:space-between}
+#mintFeed{border-top:1px solid var(--line);padding-top:8px}.mint{font-size:12px}
+.flow{overflow:auto}.flow svg{display:block;min-width:570px;width:100%}.flow text{fill:var(--fog);font-size:12px}.trace{cursor:pointer;stroke-linejoin:round}.trace:hover{stroke-width:6}
+.breadth{position:relative;display:flex;gap:3px;height:180px;margin-block:16px;background:linear-gradient(transparent 49.5%,#8690b3 50%,transparent 50.5%)}
+.breadth>div{flex:1;position:relative}.breadth i,.breadth b{position:absolute;width:100%;bottom:50%;background:#48d6b1;border-radius:4px 4px 0 0}.breadth b{top:50%;background:#ff808d;border-radius:0 0 4px 4px}
+@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:1;animation:drawpath 1.65s both}.breadth>div{animation:scaleBars .7s both}@keyframes drawpath{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes scaleBars{from{transform:scaleY(0)}}}
+body :is(.panel,.an-kpi>div,.tv-kpi>div,.vc,.cand,.slot,.mc-card,.td-h,.ta-l,.tc-g>div,.an-oc,.an-xd,.how,.tvp-l,.an-cr-r){background-color:var(--panel);border-color:var(--line);border-radius:13px;box-shadow:none}
+body :is(.panel,.td-h,.an-xd,.how,.ta-l,.an-oc,.vc,.slot,.cand){background-image:none}
+body :is(.panel,.td-h,.how,.seg,.btn,.an-kpi,.ta-l,.mc-card,.sticker,.tc-h,.vc,.slot) :is(h2,h3,small,b,button,.nm),body :is(.sticker,.btn,.how,.seg button,.panel h2,.panel h3){font-family:Archivo,system-ui,sans-serif;letter-spacing:normal;transform:none}
+body .seg{background:#0d1019;border-radius:10px;border:1px solid var(--line);padding:3px}body .seg button{border-radius:7px;min-height:31px}
+body .seg :is(button.on,button[aria-selected=true],button[aria-pressed=true]),body :is(.cand.on,.slot.fresh){background:#302d49;color:#e3ddff;border-color:#9381f9}
+body :is(.panel,.ta-l) table th{background-color:#191d2b;color:var(--fog)}
+body .panel table td{border-color:var(--line-soft)}
+@media(max-width:820px){.nxScroll .nxFlex{width:42vw}.nxScroll .nxName{max-width:39vw}.nxScroll .av,.nxRow .av{width:25px!important;height:25px!important}.nxScroll .nxFlex .nxMini{width:22px;padding:0}.nxDeck{padding:0 10px 12px}.signalGrid{gap:12px}.nxRow .nxSpark{max-width:13vw}.nxBtns{min-width:0;max-width:100%}}
+.nxAxis{font-size:12px;color:var(--fog);display:grid;gap:5px;min-width:0}.nxAxis .nxHint{margin-left:5px}.nxAxis .nxLabel{display:block}
+body .panel a:not(.btn){color:var(--lav)}
+.nxDeck{grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr))}
+.playerCard .cardFacts small[data-help]{border-bottom:1px dotted #687088;cursor:help}
+.playerCard .cardFacts>div{min-width:0;overflow:hidden}
+body .panel .ct .c0{background-color:#141824}
+body .panel .ct tr:hover .c0{background-color:#202437}
+body .panel .ct .c0 .nm{white-space:nowrap;display:inline-block;text-overflow:ellipsis;overflow:hidden}
+.nxLegend .nxPlain{max-width:100%}
+.nxLegend .nxPlain .nxTag{min-width:auto}
 
 </style></head>
-<body><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home"><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#7664fa"/><path d="M5 19h5l4-9 5 17 4-13 3 5h5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Motion Radar</a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Explore</a><a href="#media" data-route="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Downloads</a></div><div class="nxGroup"><small>Research</small><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#charts" data-route="charts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-8 5 4 7-10M3 21h18"/></svg>Charts</a><a href="#radar" data-route="radar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9"/></svg>Radar</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Cards</a><a href="#wallets" data-route="wallets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H5a2 2 0 0 1 0-4h12v4M3 4v16h17V6M20 11h-6v4h6"/></svg>Wallets</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournament</a><a href="#tournaments/lineup" data-route="tournaments/lineup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>My lineup</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Draft lab</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
+<body><script src="/portraits.js"></script><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
+    <h1 class="wordmark">Motion Radar</h1>
+  </a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Explore</a><a href="#media" data-route="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Downloads</a></div><div class="nxGroup"><small>Research</small><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#charts" data-route="charts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-8 5 4 7-10M3 21h18"/></svg>Charts</a><a href="#radar" data-route="radar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9"/></svg>Radar</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Cards</a><a href="#wallets" data-route="wallets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H5a2 2 0 0 1 0-4h12v4M3 4v16h17V6M20 11h-6v4h6"/></svg>Wallets</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournament</a><a href="#tournaments/lineup" data-route="tournaments/lineup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>My lineup</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Draft lab</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
 <div class="wrap">
 <header class="top">
 <div class="nxLeft"><button id="nxMenu" class="nxBtn" aria-label="Open navigation" aria-expanded="false">☰</button><b id="nxTitle">Overview</b><button class="nxSearch" data-nx="search" aria-label="Search creators"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Find a creator</span><kbd>/</kbd></button></div>
@@ -1451,7 +1501,7 @@ body .wrap footer .hand,body .wrap footer .playrw{display:none}
     <p class="ti-warn" id="tiWarn"></p>
   </article>
   <article class="panel" data-sec="standings">
-    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><button class="btn sm" data-nx="csv" data-arg="tournament">Results CSV</button><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt an-t tv-t" id="tvTable" role="treegrid" aria-label="Standings"></table></div>
@@ -1535,7 +1585,7 @@ body .wrap footer .hand,body .wrap footer .playrw{display:none}
     <details class="how"><summary>How this works</summary><p class="note" id="cbNote"></p></details>
     </div>
     <div id="ctCards" hidden><div id="nxSupply" hidden></div>
-    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Image / video</button><button class="btn sm" data-nx="csv" data-arg="market">Market CSV</button></div>
+    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Image / video</button></div>
     <div id="csKpi" class="an-kpi cs-kpi"></div>
     <h3 class="cs-h">Where every card is</h3>
     <div id="csWhere" class="cs-where"></div>
@@ -1619,7 +1669,7 @@ body .wrap footer .hand,body .wrap footer .playrw{display:none}
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Top 3 image / video</button><button class="btn sm" data-nx="csv" data-arg="wallets">Wallets CSV</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
+      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Top 3 image / video</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable" role="treegrid" aria-label="Top wallets"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="sub an-go">Entered lineups, with their places and points, are in <a href="#tournaments/standings" data-go="tournaments/standings">Tournament, Standings</a>.</p>
@@ -1860,11 +1910,22 @@ function spark(p, N, w = 56, h = 18){
 }
 const AVBG = [['#a8235a', '#4f0f30'], ['#08758e', '#0a3349'], ['#5a3dc0', '#251a5c'], ['#862a83', '#291f5e'], ['#0c7a6d', '#0b383f'], ['#46378f', '#6b1b4c']];
 function initials(n){ const w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
+const faces=new Map(),fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#242942"/><circle cx="50" cy="38" r="20" fill="#818cab"/><circle cx="50" cy="101" r="38" fill="#818cab"/></svg>')
+for(const [name,url] of Object.entries(window.RADAR_FACES||{})){
+ const im=new Image(); im.src=url;faces.set(name,im)
+}
+function portrait(name){return faces.get(name)?.src||fallback}
+function faceTag(name){return '<img class="nxPhoto" alt="" src="'+portrait(name)+'">'}
+function facePaint(g,name,x,y,r){
+ const im=faces.get(name);if(!im?.naturalWidth)return
+ g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();g.drawImage(im,x-r,y-r,2*r,2*r);g.restore()
+}
+
 function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
   const [a, b] = AVBG[h % AVBG.length], ring = move > 0 ? UP : move < 0 ? DOWN : null;
   return '<span class="av" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
-    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + '</span>';
+    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + faceTag(n) + '</span>';
 }
 const WINS = {4: ['4h', 'the last 4 hours'], 24: ['24h', 'the last 24 hours'], 48: ['2 days', 'the last 2 days'], 72: ['3 days', 'the last 3 days'], 168: ['1 week', 'the last week'], 0: ['All', 'all saved history']};
 const winLabel = () => WIN ? (WINS[WIN] || [WIN + 'h'])[0] : 'all saved';
@@ -2798,21 +2859,26 @@ function cardBase(){
   const g = c.getContext('2d'); g.scale(CS, CS); cardBg(g);
   return [c, g];
 }
-function cardBg(g){
-  g.fillStyle = INK; g.fillRect(0, 0, CW, CH);
-  let r = g.createRadialGradient(CW * .86, -80, 0, CW * .86, -80, 900); r.addColorStop(0, 'rgba(0,216,244,.14)'); r.addColorStop(1, 'rgba(0,216,244,0)'); g.fillStyle = r; g.fillRect(0, 0, CW, CH);
-  r = g.createRadialGradient(-60, 140, 0, -60, 140, 760); r.addColorStop(0, 'rgba(255,56,119,.12)'); r.addColorStop(1, 'rgba(255,56,119,0)'); g.fillStyle = r; g.fillRect(0, 0, CW, CH);
-  g.strokeStyle = 'rgba(144,161,185,.05)'; g.lineWidth = 1; g.beginPath();
-  for (let x = 40.5; x < CW; x += 40){ g.moveTo(x, 0); g.lineTo(x, CH); } for (let y = 40.5; y < CH; y += 40){ g.moveTo(0, y); g.lineTo(CW, y); } g.stroke();
+function radarArt(g,w,h,t=1){
+ g.save()
+ const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#242049');bg.addColorStop(.49,'#0b1021');bg.addColorStop(1,'#0a1f33');g.fillStyle=bg;g.fillRect(0,0,w,h)
+ const x=w*.83,y=h*.04,r=w*.36
+ const glow=g.createRadialGradient(x,y,0,x,y,r);glow.addColorStop(0,'#6538fb72');glow.addColorStop(1,'#753afb00');g.fillStyle=glow;g.fillRect(0,0,w,h)
+ g.translate(x,y)
+ for(let i=1;i<=7;i++){g.beginPath();g.strokeStyle='#c2b9ff24';g.lineWidth=1;g.arc(0,0,r*i/7,0,7);g.stroke()}
+ g.rotate(t*2.6-.4)
+ const sweep=g.createLinearGradient(0,0,r,0);sweep.addColorStop(0,'#ff458e55');sweep.addColorStop(1,'#ff458e00')
+ g.beginPath();g.moveTo(0,0);g.arc(0,0,r,0,.68);g.fillStyle=sweep;g.fill()
+ for(let i=1;i<=5;i++){g.beginPath();g.arc(Math.cos(i*1.7)*r*i/7,Math.sin(i*1.7)*r*i/7,4,0,7);g.fillStyle=i%2?'#6cdeff':'#fe548b';g.fill()}
+ g.restore()
+ const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#ff3877');gr.addColorStop(.48,'#995bff');gr.addColorStop(1,'#00d8f4');g.fillStyle=gr;g.fillRect(0,0,w,6)
 }
-function sticker(g, l1, l2){
-  fnt(g, 400, 27, '"Permanent Marker", Archivo'); const w1 = g.measureText(l1).width; fnt(g, 600, 15); const w2 = g.measureText(l2).width;
-  const sw = Math.max(w1, w2) + 40, sh = 78, sx = CW - PAD - sw - 6, sy = 34;
-  g.save(); g.translate(sx + sw / 2, sy + sh / 2); g.rotate(2.5 * Math.PI / 180);
-  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(-sw / 2 + 5, -sh / 2 + 7, sw, sh); g.fillStyle = '#00d8f4'; g.fillRect(-sw / 2, -sh / 2, sw, sh);
-  g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 400, 27, '"Permanent Marker", Archivo'); g.fillText(l1, -sw / 2 + 20, -sh / 2 + 38);
-  fnt(g, 600, 15); g.fillText(l2, -sw / 2 + 20, -sh / 2 + 62); g.restore();
-  return sw;
+function cardBg(g){radarArt(g,CW,CH)}
+function sticker(g,l1,l2){
+ g.save();fnt(g,600,17);const sw=Math.max(230,g.measureText(l2).width+44),x=CW-PAD-sw
+ rr(g,x,36,sw,78,15);g.fillStyle='#11172ddd';g.fill();g.strokeStyle='#8098fa88';g.lineWidth=1.5;g.stroke()
+ g.textAlign='right';g.textBaseline='alphabetic';fnt(g,800,26);g.fillStyle='#74f2e3';g.fillText(l1,CW-PAD-20,69,sw-40)
+ fnt(g,600,17);g.fillStyle='#c0c6e0';g.fillText(l2,CW-PAD-20,95,sw-40);g.restore();return sw
 }
 let CARDLIVE = false;   // the image's stars and Motion Scores were read live from Motion, not from the 4-hourly update
 function cardHead(g, title, sub, t, live){
@@ -2825,13 +2891,13 @@ function cardHead(g, title, sub, t, live){
   // the cyan sticker carries the time of the update, in UTC so it reads the same everywhere
   const sw = t == null ? 300 : sticker(g, uDay(t), uHM(t) + (live ? ' UTC, live from Motion' : ' UTC update'));
   g.textBaseline = 'alphabetic'; g.fillStyle = TXT; fnt(g, 750, 46, null, 'semi-expanded'); g.fillText(fit(g, title, CW - PAD * 2 - sw - 40), PAD, 178);
-  fnt(g, 700, 32, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText(sub, PAD + 2, 216);
+  fnt(g, 550, 23); g.fillStyle='#a7c7ec';g.fillText(sub,PAD+2,216,CW-PAD*2);
 }
 function cardFoot(g){
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
   fnt(g, 500, 15); g.fillStyle = '#5d6a8c'; g.textAlign = 'right'; g.fillText(CARDLIVE ? 'Unofficial. Stars and Motion Scores read live from the public Motion leaderboard.' : 'Unofficial. Data from the public Motion leaderboard, saved every 4 hours.', CW - PAD, CH - 40); g.textAlign = 'left';
 }
-function cardPanel(g, x, y, w, h){ rr(g, x, y, w, h, 22); g.fillStyle = 'rgba(11,16,41,.9)'; g.fill(); g.strokeStyle = 'rgba(38,48,94,.85)'; g.lineWidth = 1; g.stroke(); }
+function cardPanel(g, x, y, w, h){ rr(g, x, y, w, h, 22); g.fillStyle = 'rgba(16,21,41,.89)'; g.fill(); g.strokeStyle = 'rgba(38,48,94,.85)'; g.lineWidth = 1; g.stroke(); }
 const mvTxt = d => d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '0';
 const mvCol = d => d > 0 ? UP : d < 0 ? DOWN : FOG;
 
@@ -3632,7 +3698,7 @@ function cardAvatar(g, name, x, y, r, ring){
   const [a, b] = avCols(name), gr = g.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, a); gr.addColorStop(1, b);
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill();
   g.lineWidth = 2.5; g.strokeStyle = ring || '#2a3462'; g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.stroke();
-  fnt(g, 800, Math.round(r * .66)); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(initials(name), x, y + 1);
+  fnt(g, 800, Math.round(r * .66)); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; facePaint(g,name,x,y,r);
 }
 function cardScoreBlock(g, P, label, value, unit){
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
@@ -3834,7 +3900,7 @@ function rwRaceUI(done){
   for (let h = 0; h <= 24; h += 4){ const x = X(t0 + h * H); g += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (HH - m.b) + '" stroke="#121a3d"/><text x="' + x.toFixed(1) + '" y="' + (HH - 14) + '" text-anchor="middle" fill="#5d6a8c" font-size="13">+' + h + 'h</text>'; }
   g += '<text x="' + (m.l + 8) + '" y="' + (m.t + 14) + '" fill="#8e9bb8" font-size="12" font-weight="700">Points per update, #1 earns 1,000</text>';
   const lines = P.map(p => '<polyline points="' + fr.map((s, j) => X(s.t).toFixed(1) + ',' + Y(p.pv[j]).toFixed(1)).join(' ') + '" fill="none" stroke="' + p.col + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#rwClip)"/>').join('');
-  const heads = P.map(p => '<g class="rw-head" id="rwH' + p.i + '" transform="translate(' + X(t0).toFixed(1) + ',' + Y(p.pv[0]).toFixed(1) + ')"><circle r="16" fill="' + p.col + '" stroke="#0b1029" stroke-width="3"/><text y="5" text-anchor="middle" font-size="11" font-weight="800" fill="#050812">' + esc(initials(p.name)) + '</text></g>').join('');
+  const heads = P.map(p => '<g class="rw-head" id="rwH' + p.i + '" transform="translate(' + X(t0).toFixed(1) + ',' + Y(p.pv[0]).toFixed(1) + ')"><circle r="16" fill="' + p.col + '" stroke="#0b1029" stroke-width="3"/><image x="-15" y="-15" width="30" height="30" style="clip-path:circle(15px at center)" href="' + portrait(p.name) + '"/></g>').join('');
   const side = P.map(p => '<div class="rr"><i style="background:' + p.col + '"></i><span class="nm">' + esc(p.name) + '<small id="rwR' + p.i + '">#' + p.r0 + ', ★' + p.st + '</small></span><b class="pts sc" id="rwP' + p.i + '">0</b></div>').join('');
   $('rwBox').innerHTML = rwTop('<div class="rw-time" id="rwT">' + (done ? '+24h' : '+0h') + '</div>') +
     '<div class="race"><svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="Points of your picks at each update over the next 24 hours"><defs><clipPath id="rwClip"><rect id="rwClipR" x="0" y="0" width="' + m.l + '" height="' + HH + '"/></clipPath></defs>' + g + lines + heads + '</svg>' +
@@ -4278,14 +4344,14 @@ function cardSet(x){ const o = {}; if (x) for (const id in x.own) x.own[id].forE
 /* balances from every transfer, then each wallet's cards, rarity and best lineup */
 function anCompute(raw){
   const W = d => { const h = d.slice(2), o = []; for (let i = 0; i < h.length; i += 64) o.push(BigInt('0x' + h.slice(i, i + 64))); return o; };
-  const bal = {}, moves = {}; let minted = 0, burned = 0;
+  const mintLog=[];const bal = {}, moves = {}; let minted = 0, burned = 0;
   for (const x of raw.cards){
     const from = '0x' + x.topics[2].slice(26), to = '0x' + x.topics[3].slice(26), w = W(x.data), blk = parseInt(x.blockNumber, 16); let pairs;
     if (x.topics[0] === AN_SINGLE) pairs = [[w[0], w[1]]];
     else { const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32, n = Number(w[o1]); pairs = []; for (let i = 0; i < n; i++) pairs.push([w[o1 + 1 + i], w[o2 + 1 + i]]); }
     for (const [tok, v] of pairs){
       const k = tok.toString(16).padStart(64, '0'), n = Number(v);
-      if (from === AN_ZERO) minted += n; if (to === AN_ZERO) burned += n;
+      if (from === AN_ZERO){minted+=n;if(n&&raw.meta[k])mintLog.push({block:blk,tx:x.transactionHash,n,name:raw.meta[k][0],rarity:raw.meta[k][1]})} if (to === AN_ZERO) burned += n;
       const b = bal[to] || (bal[to] = {}); b[k] = (b[k] || 0) + n;
       const c = bal[from] || (bal[from] = {}); c[k] = (c[k] || 0) - n;
       (moves[to] || (moves[to] = [])).push([blk, k, n]); (moves[from] || (moves[from] = [])).push([blk, k, -n]);
@@ -4349,7 +4415,7 @@ function anCompute(raw){
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
-  return {head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
+  queueMicrotask(()=>NX.updateMints());return {mintLog:mintLog.sort((a,b)=>b.block-a.block),head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
     tour, entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, pickCheck, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
 }
 const AN_KEYS = {entered: x => x.ent ? x.ent.v : -1, lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
@@ -5029,11 +5095,11 @@ function igFoot(g, note){
 }
 function igBar(g, x, y, w, h, p, col){
   rr(g, x, y, w, h, h / 2); g.fillStyle = '#151d42'; g.fill();
-  if (p > 0){ rr(g, x, y, Math.max(h, w * p), h, h / 2); g.fillStyle = col; g.fill(); }
+  if (p > 0){ rr(g, x, y, Math.max(h, w * p), h, h / 2); const grad=g.createLinearGradient(x,0,x+w*p,0);grad.addColorStop(0,'#6147d7');grad.addColorStop(1,col);g.fillStyle=grad;g.fill(); }
 }
 function igTitle(g, x, y, t, sub){
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(t, x, y);
-  if (sub){ fnt(g, 700, 26, 'Caveat, cursive'); g.fillStyle = PINK; g.fillText(sub, x, y + 32); }
+  if (sub){ fnt(g, 550, 20); g.fillStyle='#a4c7f7';g.fillText(sub, x, y + 32); }
 }
 /* the market: four counters, the rarity split and wallets by size */
 function igMarket(g, t){
@@ -6149,7 +6215,7 @@ function raceSetup(kind){
 }
 function igRace(g, tm){
   const S = IG.race; if (!S) return;
-  const n = S.fr.length, p = Math.max(0, tm - RACE_LEAD) / RACE_STEP, i = Math.min(n - 1, Math.floor(p)), u = i >= n - 1 ? 0 : igE(p - i), A = S.fr[i], B = S.fr[Math.min(n - 1, i + 1)];
+  const n = S.fr.length, p = Math.max(0, tm - RACE_LEAD) / RACE_STEP, i = Math.min(n - 1, Math.floor(p)), u = i >= n - 1 ? 0 : (p-i), A = S.fr[i], B = S.fr[Math.min(n - 1, i + 1)];
   const keys = new Set(); [A, B].forEach(f => f.r.forEach((rk, k) => { if (rk <= RACE_N + 1) keys.add(k); }));
   const items = [...keys].map(k => { const ra = A.r.get(k) || RACE_N + 3, rb = B.r.get(k) || RACE_N + 3, va = A.m.get(k) || 0, vb = B.m.get(k) || 0; return {k, rk: ra + (rb - ra) * u, v: va + (vb - va) * u}; }).filter(x => x.rk <= RACE_N + 1.5);
   const mx = Math.max(1, ...items.map(x => x.v)), tNow = A.t + (B.t - A.t) * u, me = myW();
@@ -6172,7 +6238,7 @@ function igRace(g, tm){
   g.restore();
   // the clock and the leader
   g.textAlign = 'right'; g.textBaseline = 'alphabetic';
-  fnt(g, 400, 54, '"Permanent Marker", Archivo'); g.fillStyle = PINK; g.fillText(uDay(tNow), CW - PAD, 300);
+  fnt(g, 830, 48); g.fillStyle = PINK; g.fillText(uDay(tNow), CW - PAD, 300);
   fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(uHM(Math.round(tNow / 6e5) * 6e5) + ' UTC', CW - PAD, 352);
   // the leader and the biggest jump: each on its own card, the name shrinks to fit and the move number gets its own line
   const nm = k => S.kind === 'L' ? anShort(k) : S.names(k), cx = CW - PAD - 372, cwid = 372, tx = CW - PAD - 22, tw = cwid - 44;
@@ -6204,7 +6270,7 @@ async function raceOpen(kind){
 }
 $('tvRaceL').onclick = () => raceOpen('L');
 $('tvRaceC').onclick = () => raceOpen('C');
-function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); cardBg(g); IG_KINDS[IG.kind][0](g, t); return g; }
+function igPaint(c, sc, t){ const g = c.getContext('2d', {willReadFrequently: true}); g.setTransform(sc, 0, 0, sc, 0, 0); radarArt(g,CW,CH,t/(IG.dur||IG_DUR)); IG_KINDS[IG.kind][0](g, t); return g; }
 /* a chart from the page as a picture: the SVG with the site's font, ready to draw on the share card */
 async function svgImage(svg){
   const c = svg.cloneNode(true), vb = svg.viewBox.baseVal;
@@ -6308,7 +6374,7 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('nx-'+k))??f}catch
 const save=(k,v)=>{try{localStorage.setItem('nx-'+k,JSON.stringify(v))}catch{toast('Storage unavailable. Saved for this visit only.')}}
 const glyph={down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
 const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'
-const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
+const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
 const tabs=(a,items,sel)=>'<div class="nxTabs">'+Object.entries(items).map(([v,t])=>btn(a,t,v,String(sel)===v?'on':'')).join('')+'</div>'
 const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
 const stats=list=>'<div class="nxStats">'+list.map(([k,v,s])=>'<div><span class="nxCap">'+k+'</span><strong>'+v+'</strong><small>'+s+'</small></div>').join('')+'</div>'
@@ -6317,7 +6383,7 @@ const periodLabels={day:'24h',week:'7d',fortnight:'14d',all:'All history'},perio
 const byName=(r,str)=>r.name.toLowerCase().includes(str.toLowerCase().trim())
 const getRow=id=>list.find(r=>r.id===id)
 const pin=r=>btn('pin',icon('star',pins.has(r.id)),r.id,'nxMini '+(pins.has(r.id)?'on':''),(pins.has(r.id)?'Unfollow ':'Follow ')+r.name)
-const person=r=>btn('creator','<span class="nxAv" style="--h:'+r.hue+'">'+esc(initials(r.name))+'</span><span>'+esc(r.name)+'</span>',r.id,'nxName',r.name)
+const person=r=>btn('creator',avatar(r.name,32)+'<span>'+esc(r.name)+'</span>',r.id,'nxName',r.name)
 const dot=i=>'<span class="nxDot" style="background:'+colors[i]+'"></span>'
 const empty=msg=>'<p class="nxEmpty">'+msg+'</p>'
 const header=(a,b,c='')=>'<div class="nxBetween"><div><h2>'+a+'</h2>'+(b?'<p class="nxSub">'+b+'</p>':'')+'</div>'+c+'</div>'
@@ -6419,7 +6485,7 @@ function intro(title,subtitle,actions=timebar()){
 function graph(){
  const rows=picks()
  return '<section class="nxBox">'+header('Creator trends','','<div class="nxBtns">'+tabs('metric',{score:'Score',rank:'Rank'},metric)+btn('compare',icon('edit')+' Edit')+'</div>')+
- '<div class="nxLegend">'+rows.map((r,j)=>btn('creator',dot(j)+esc(r.name)+' <b>'+(metric==='rank'?'#':'')+num(series(r,metric).at(-1))+'</b>',r.id,'nxPlain')).join('')+'</div>'+
+ '<div class="nxLegend">'+rows.map((r,j)=>btn('creator',dot(j)+avatar(r.name,22)+esc(r.name)+' <b>'+(metric==='rank'?'#':'')+num(series(r,metric).at(-1))+'</b>',r.id,'nxPlain')).join('')+'</div>'+
  plot('nxTrend',rows,metric)+'<div class="nxBetween nxGap">'+btn('fullChart','Advanced chart '+icon('go'),'','nxBtn flat')+'<div class="nxBtns">'+csvBtn('history')+exportBtn('trend','Image / video')+'</div></div></section>'
 }
 function movers(){
@@ -6428,21 +6494,22 @@ function movers(){
 }
 const anchors=()=>'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
 const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
-const sortHead=(k,label)=>btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
+const sortHead=(k,label)=>helpBtn(k)+btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
 function table(drafting=false){
+ if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment]
  if(!rows.length)return empty((watch&&!pins.size?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
  return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,fields[k])+'</th>').join('')+(drafting?'':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
 }
 function board(drafting=false){
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
- return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?'Choose creators':'Leaderboard','',controls())+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<a href="#creators" class="nxBtn flat">Full history '+icon('go')+'</a></div><p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?'Choose creators':'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<a href="#creators" class="nxBtn flat">Full history '+icon('go')+'</a></div><p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 function dashboard(){
  const rise=list.filter(r=>r.move>0).length,fall=list.filter(r=>r.move<0).length,best=sorted(list,'value')[0]
  return intro('Leaderboard overview',date(DATA.tNow)+' · '+times.length+' saved updates · '+list.length+' creators')+
  stats([['Rank breadth',rise+' ↑ &nbsp; '+fall+' ↓','Creators moving up and down'],['Median score',num(median(list.map(r=>r.score))),'Latest saved Motion Score'],['Best score / star',num(best.value),esc(best.name)+' · '+best.stars+' ★'],['Lineups',num(CHN?.lineups?.n),'Tournament entries · '+(CHN?.asOf?day(CHN.asOf):'unavailable')]])+
- '<div class="nxGrid">'+graph()+movers()+'</div>'+board()
+ signals()+'<div class="nxGrid">'+graph()+movers()+'</div>'+board()
 }
 const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
 function scatterplot(){
@@ -6466,15 +6533,15 @@ function scatterplot(){
  const cx=x(r[xKey]),cy=y(r[yKey])
  s+='<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+(pins.has(r.id)?7:5.5)+'" stroke="'+(pins.has(r.id)?'white':'#111320')+'" fill="'+(r.move>0?colors[1]:r.move<0?'#fe908c':colors[0])+'" opacity=".9" style="cursor:pointer"><title>'+esc(r.name)+' · '+num(r[xKey])+' / '+num(r[yKey])+'</title></circle>'
  }
- el.innerHTML=s+'</svg><div class="nxBetween nxSmall"><span>↑ '+fields[yKey]+' &nbsp; · &nbsp; '+fields[xKey]+' →</span><span>'+rows.length+' creators · Pearson r = '+num(cor,2)+'</span></div><div class="nxTip" hidden></div>'
+ el.innerHTML=s+'</svg><div class="nxBetween nxSmall"><span>↑ '+fields[yKey]+' &nbsp; · &nbsp; '+fields[xKey]+' →</span><span data-help="Pearson correlation measures the strength of a linear relationship. +1 rises together, −1 moves in opposite directions and 0 means no linear relationship." tabindex="0">'+rows.length+' creators · Pearson r = '+num(cor,2)+'</span></div><div class="nxTip" hidden></div>'
  const tip=el.querySelector('.nxTip')
- el.onpointermove=e=>{const r=getRow(e.target.dataset.arg);tip.hidden=!r;if(!r)return;tip.innerHTML='<b>'+esc(r.name)+'</b><br>'+fields[xKey]+' · '+num(r[xKey])+'<br>'+fields[yKey]+' · '+num(r[yKey]);tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,e.clientX-el.getBoundingClientRect().left+8))+'px';tip.style.top=Math.max(0,e.clientY-el.getBoundingClientRect().top-82)+'px'}
+ el.onpointermove=e=>{const r=getRow(e.target.dataset.arg);tip.hidden=!r;if(!r)return;tip.innerHTML=avatar(r.name,30)+' &nbsp; <b>'+esc(r.name)+'</b><br>'+fields[xKey]+' · '+num(r[xKey])+'<br>'+fields[yKey]+' · '+num(r[yKey]);tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,e.clientX-el.getBoundingClientRect().left+8))+'px';tip.style.top=Math.max(0,e.clientY-el.getBoundingClientRect().top-82)+'px'}
  el.onpointerleave=()=>tip.hidden=true
 }
 function heatmap(){
  const a=visible(),n=Math.min(14,times.length),idx=Array.from({length:n},(_,i)=>Math.round(i*(times.length-1)/Math.max(1,n-1)))
  const all=a.flatMap(r=>series(r,heatKey)).filter(Number.isFinite),min=Math.min(...all),max=Math.max(...all)
- return '<section class="nxBox nxTable"><div class="nxPad">'+header('History heatmap','Brighter cells mark stronger results across '+n+' sampled updates. Hover for UTC times.',tabs('heat',{rank:'Rank',score:'Score',gain:'Change'},heatKey))+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th>'+idx.map(i=>'<th class="nxHeatHead">'+day(times[i])+'<br>'+clock(times[i])+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr><td>'+person(r)+'</td>'+idx.map(i=>{const v=series(r,heatKey)[i],f=v==null?0:(heatKey==='rank'?max-v:v-min)/(max-min||1);return '<td class="nxHeat"><div title="'+date(times[i])+'" style="background:rgba('+(heatKey==='gain'&&v<0?'240,96,115,'+(0.15+0.65*Math.abs(v)/(Math.abs(min)||1)):'111,85,242,'+(0.06+f*.86))+')">'+num(v,0)+'</div></td>'}).join('')+'</tr>').join('')+'</tbody></table></div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header('History heatmap','From the previous column · <b class=nxUp>↑ Rise</b> &nbsp; <b class=nxDown>↓ Fall</b> &nbsp; Grey = flat or baseline. Deeper colour means a larger move.',tabs('heat',{rank:'Rank',score:'Score',gain:'Change'},heatKey))+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th>'+idx.map(i=>'<th class="nxHeatHead">'+day(times[i])+'<br>'+clock(times[i])+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr><td>'+person(r)+'</td>'+idx.map((i,j)=>heatCell(r,i,idx[j-1])).join('')+'</tr>').join('')+'</tbody></table></div></section>'
 }
 function bars(title,desc,rows,k){
  const max=Math.max(1,...rows.map(r=>Math.abs(r[k]||0)))
@@ -6485,11 +6552,12 @@ function research(){
  const opts=available()
  let v=''
  if(!a.length)v=empty('No matches. '+btn('reset','Clear filters'))
- else if(lab==='scatter')v='<section class="nxBox">'+header('Compare two metrics','Dashes mark medians. Green gained rank, coral fell, purple was flat or unobserved.')+'<div class="nxBtns nxGap">'+select('x',opts,xKey,'Horizontal axis')+select('y',opts,yKey,'Vertical axis')+btn('swap','Swap axes')+exportBtn('scatter')+'</div><div class="nxPlot" id="nxScatter"></div></section>'
+ else if(lab==='scatter')v='<section class="nxBox">'+header('Compare two metrics','Dashes mark medians. Green gained rank, coral fell, purple was flat or unobserved.')+'<div class="nxBtns nxGap">'+axisPicker('x',opts,xKey,'Horizontal axis')+axisPicker('y',opts,yKey,'Vertical axis')+btn('swap','Swap axes')+exportBtn('scatter')+'</div><div class="nxPlot" id="nxScatter"></div></section>'
+ else if(lab==='flow')v=flow(a)
  else if(lab==='heat')v=heatmap()
  else if(lab==='cohort')v=cohorts(a)
  else v='<div class="nxGrid even">'+bars('Strong floors','Highest minimum score in the period.',ranked('floor'),'floor')+bars('Largest swings','Standard deviation of archived scores.',ranked('vol'),'vol')+bars('Most rank movement','Total places travelled in either direction.',ranked('swing'),'swing')+bars('Top 10 staying power','Percentage of observed updates in the top 10.',ranked('steady'),'steady')+'</div>'
- return intro('Explore the field','Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{scatter:'Scatter',heat:'Heatmap',cohort:'Star tiers',risk:'Consistency'},lab)+controls()+'</div>'+v
+ return intro('Explore the field','Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{scatter:'Scatter',heat:'Heatmap',flow:'Rank paths',cohort:'Star tiers',risk:'Consistency'},lab)+controls()+'</div>'+v
 }
 function cohorts(a){
  const tiers=Array.from({length:8},(_,i)=>a.filter(r=>r.stars===8-i)).filter(g=>g.length)
@@ -6506,14 +6574,14 @@ function modal(title,body){
 function detail(r){
  focusId=r.id
  const social=v=>'<td>'+num(v?.[1])+' '+(v?.[2]!=null?'<small class="'+(v[2]>=0?'nxUp':'nxDown')+'">'+(v[2]>0?'+':'')+num(v[2]*100)+'%</small>':'')+'</td>'
- modal(r.name,'<div class="nxStack"><div class="nxBetween"><div class="nxBtns">'+pin(r)+btn('compareOne','Compare',r.id)+pickBtn(r,true)+'</div>'+exportBtn('profile','Image / video')+'</div>'+stats([['Rank','#'+r.rank,delta(r.move)],['Score',num(r.score),'7-day score'],['Stars',num(r.stars),'Current cost'],['Per star',num(r.value),'Score / ★']])+header('Trends',periodLabels[period]+' · '+times.length+' updates',tabs('detail',{score:'Score',rank:'Rank',value:'Value',stars:'Stars'},detailMetric))+plot('nxProfile',[r],detailMetric)+
- '<div class="nxData">'+['gain','vol','best','swing','t20','steady','cards','held','holders','picks','event','eventRank'].map(k=>'<div class="nxRow"><span class="nxSmall">'+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div><div>'+header('Platform activity','Daily average over three days vs. the previous three. X uses impressions and likes.')+'<div class="nxScroll nxGap"><table><thead><tr><th>Platform</th><th>Views</th><th>Engagements</th></tr></thead><tbody>'+PLAT.map(([k,label,a,b])=>'<tr><td>'+label+'</td>'+social(r.profile?.m?.[k]?.[a])+social(r.profile?.m?.[k]?.[b])+'</tr>').join('')+'</tbody></table></div></div><div class="nxBetween">'+btn('singleChart','Advanced chart '+icon('go'),r.id,'nxBtn flat')+csvBtn('profile')+'</div></div>')
+ modal(r.name,'<div class="nxStack">'+profileCard(r)+'<div class="nxBetween"><div class="nxBtns">'+pin(r)+btn('compareOne','Compare',r.id)+pickBtn(r,true)+'</div>'+exportBtn('profile','Image / video')+'</div>'+stats([['Rank','#'+r.rank,delta(r.move)],['Score',num(r.score),'7-day score'],['Stars',num(r.stars),'Current cost'],['Per star',num(r.value),'Score / ★']])+header('Trends',periodLabels[period]+' · '+times.length+' updates',tabs('detail',{score:'Score',rank:'Rank',value:'Value',stars:'Stars'},detailMetric))+plot('nxProfile',[r],detailMetric)+
+ '<div class="nxData">'+['gain','vol','best','swing','t20','steady','cards','held','holders','picks','event','eventRank'].map(k=>'<div class="nxRow"><span class="nxSmall">'+helpBtn(k)+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div><div>'+header('Platform activity','Daily average over three days vs. the previous three. X uses impressions and likes.')+'<div class="nxScroll nxGap"><table><thead><tr><th>Platform</th><th>Views</th><th>Engagements</th></tr></thead><tbody>'+PLAT.map(([k,label,a,b])=>'<tr><td>'+label+'</td>'+social(r.profile?.m?.[k]?.[a])+social(r.profile?.m?.[k]?.[b])+'</tr>').join('')+'</tbody></table></div></div><div class="nxBetween">'+btn('singleChart','Advanced chart '+icon('go'),r.id,'nxBtn flat')+csvBtn('profile')+'</div></div>')
 }
 function matches(str,edit){
- return list.filter(r=>byName(r,str)).map(r=>'<div class="nxRow"><div class="nxGrow">'+(edit?btn('track',esc(r.name),r.id,'nxName','',!compare.includes(r.id)&&compare.length>=5):person(r))+'</div><small class="nxSmall">#'+r.rank+'</small>'+(edit?btn('track',icon(compare.includes(r.id)?'check':'plus'),r.id,'nxMini','Toggle '+r.name):pin(r))+'</div>').join('')||empty('No results')
+ return list.filter(r=>byName(r,str)).map(r=>'<div class="nxRow"><div class="nxGrow">'+(edit?btn('track',avatar(r.name,26)+'<span>'+esc(r.name)+'</span>',r.id,'nxName','',!compare.includes(r.id)&&compare.length>=5):person(r))+'</div><small class="nxSmall">#'+r.rank+'</small>'+(edit?btn('track',icon(compare.includes(r.id)?'check':'plus'),r.id,'nxMini','Toggle '+r.name):pin(r))+'</div>').join('')||empty('No results')
 }
 function finder(edit,str=''){
- modal(edit?'Compare up to five creators':'Find a creator',(edit?'<div class="nxBtns">'+picks().map((r,j)=>btn('track',dot(j)+esc(r.name)+icon('close'),r.id)).join('')+'</div>':'')+'<input id="nxFind" data-edit="'+Number(edit)+'" class="nxGap" type="search" placeholder="Search by name" value="'+esc(str)+'"><div class="nxScroll" id="nxMatches">'+matches(str,edit)+'</div>'+(edit?btn('close','Done','','nxBtn primary nxGap'):''))
+ modal(edit?'Compare up to five creators':'Find a creator',(edit?'<div class="nxBtns">'+picks().map((r,j)=>btn('track',dot(j)+avatar(r.name,22)+esc(r.name)+icon('close'),r.id)).join('')+'</div>':'')+'<input id="nxFind" data-edit="'+Number(edit)+'" class="nxGap" type="search" placeholder="Search by name" value="'+esc(str)+'"><div class="nxScroll" id="nxMatches">'+matches(str,edit)+'</div>'+(edit?btn('close','Done','','nxBtn primary nxGap'):''))
  $('nxFind').focus()
 }
 const pickBtn=(r,long=false)=>{
@@ -6630,7 +6698,63 @@ async function archivePlayers(){
  }catch{host.innerHTML=empty('Saved wallet entries are unavailable.')}
 }
 
-const templates={trend:'Creator comparison',profile:'Creator spotlight',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Draft breakdown'}
+let deck=read('deck',true)
+const defs={rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',cards:'Total copies minted across all rarities.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
+for(const k of groups.social.slice(2))defs[k]='Daily average of '+fields[k]+' over the three days in the latest platform snapshot.'
+const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
+const hint=document.createElement('div')
+hint.className='metricTip';hint.hidden=true
+function explain(el){
+ if(!el)return
+ const d=el.getBoundingClientRect()
+ ;(el.closest('dialog')||document.body).append(hint)
+ hint.textContent=el.dataset.help;hint.hidden=false
+ hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,d.left-12))+'px'
+ hint.style.top=(d.bottom+hint.offsetHeight+12<innerHeight?d.bottom+7:d.top-hint.offsetHeight-7)+'px'
+}
+for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el)explain(el);else if(type==='click')hint.hidden=true})
+for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{if(e.target.closest('[data-help]'))hint.hidden=true})
+document.addEventListener('scroll',()=>hint.hidden=true,true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hint.hidden=true})
+function heatCell(r,i,prev){
+ const a=series(r,heatKey),v=a[i],d=diff(v,a[prev]),delta=d==null?null:heatKey==='rank'?-d:d
+ const col=!delta?'#23283b':'rgba('+(delta>0?'0,185,142,':'235,75,103,')+(.21+.55*Math.tanh(Math.abs(delta)/(heatKey==='rank'?6:40)))+')'
+ const tip=date(times[i])+' · '+r.name+' · '+fields[heatKey]+' '+num(v)+(delta==null?'':delta?' · '+(delta>0?'up ':'down ')+num(Math.abs(delta)):' · unchanged')
+ return '<td class="nxHeat"><div data-help="'+esc(tip)+'" style="background:'+col+'">'+(delta>0?'↑':delta<0?'↓':'')+num(v,0)+'</div></td>'
+}
+function axisPicker(k,opts,key,label){
+ return '<div class="nxAxis"><div>'+label+' '+helpBtn(key)+'</div>'+select(k,opts,key,'').replace('<select ','<select aria-label="'+label+'" ')+'</div>'
+}
+function profileCard(r){
+ const facts=dlg.open||segment==='form'?[['Score','score'],['Per star','value'],['Pick rate','rate'],['Last update','last']]:groups[segment].map(k=>[fields[k],k])
+
+ const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
+ return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="nxBetween">'+delta(r.move)+spark(r.path,true)+'<span class=nxSmall>'+periodLabels[period]+'</span></div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?delta(diff(r.path.at(-2),r.rank)):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
+}
+function signals(){
+ const a=list.filter(r=>r.path.at(-2)!=null).map(r=>({...r,step:diff(r.path.at(-2),r.rank),drop:diff(r.rank,r.path.at(-2)),surge:diff(r.score,r.points.at(-2))}))
+ const lead=(key,label,test)=>{const r=sorted(a.filter(test),key)[0];return r?'<div class="signal"><small>'+label+'</small><div class="nxRow">'+person(r)+delta(key==='drop'?-r[key]:r[key])+'</div></div>':''}
+ return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update',btn('guide','Metric guide'))+'<div class="signalGrid">'+lead('step','Biggest climb · places',r=>r.step>0)+lead('surge','Biggest score gain',r=>r.surge>0)+(lead('step','Entered the top 10',r=>r.rank<=10&&r.path.at(-2)>10)||lead('drop','Biggest fall · places',r=>r.step<0))+'</div><div id="mintFeed"></div></section>'
+}
+function updateMints(failed=false){
+ const el=$('mintFeed');if(!el)return
+ const log=AN?.mintLog||[],tx=log[0]?.tx
+ const rows=tx?log.filter(e=>e.tx===tx):log.slice(0,1)
+ el.innerHTML='<div class="nxBetween"><div class="nxBtns"><small>'+(rows.length?'Latest mint · Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Fluent unavailable · retry to check new cards':'Fluent card activity')+'</small>'+rows.slice(0,9).map(e=>'<span class="mint">'+avatar(e.name,22)+esc(e.name)+' · '+esc(e.rarity)+' ×'+e.n+'</span>').join('')+(rows.length>9?' +'+(rows.length-9):'')+'</div>'+btn('mint',AN?'Refresh':'Check latest mints','','nxBtn flat')+'</div>'
+}
+function flow(a){
+ const rows=sorted(a.filter(r=>r.path[0]!=null),'move').slice(0,8),n=times.length-1
+ if(n<1||!rows.length)return empty('Two observations are needed.')
+ const H=360,W=780,x=i=>40+690*i/n,low=Math.max(2,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
+ const palette=[...colors,'#fe6b90','#d4e586','#72d3fe']
+ return '<section class="nxBox">'+header('Rank paths','The eight strongest net moves by places gained. Select a line for details or export the leading five.',exportBtn('paths','Animate top 5'))+'<div class="nxLegend">'+rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+palette[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M40 '+y(k)+'h690"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+rows.map((r,j)=>'<path data-nx="creator" data-arg="'+r.id+'" pathLength="1" class="trace" fill="none" stroke="'+palette[j]+'" stroke-width="3" d="'+r.path.map((v,i)=>v==null?'':(r.path[i-1]==null?'M':'L')+x(i)+' '+y(v)).join('')+'"><title>'+esc(r.name)+' · #'+r.path[0]+' → #'+r.rank+'</title></path>').join('')+'<text x="40" y="350">'+date(times[0])+'</text><text x="730" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
+}
+function breadth(a){
+ const start=Math.max(1,times.length-42),cols=times.slice(start).map((t,j)=>{const i=start+j,d=a.map(r=>diff(r.path[i-1],r.path[i])),u=d.filter(v=>v>0).length,f=d.filter(v=>v<0).length;return '<div data-help="'+date(t)+' · '+u+' climbed · '+f+' fell"><i style="height:'+u*50/a.length+'%"></i><b style="height:'+f*50/a.length+'%"></b></div>'})
+ return '<section class="nxBox">'+header('Movement by update','Share of the filtered field climbing above the line and falling below. Last '+cols.length+' updates.')+'<div class="breadth">'+cols.join('')+'</div><div class="nxBetween nxSmall">'+date(times[start])+'<span>'+date(times.at(-1))+'</span></div></section>'
+}
+
+const templates={paths:'Rank paths',trend:'Creator comparison',profile:'Creator spotlight',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Draft breakdown'}
 const layouts={wide:'Landscape · 1920 × 1080',square:'Square · 1080 × 1080',tall:'Story · 1080 × 1920'}
 let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false
 const fileName=k=>'motion-radar-'+k+'-'+new Date(DATA.tNow).toISOString().slice(0,10)
@@ -6665,27 +6789,32 @@ function csv(kind){
  saveBlob(new Blob(['\ufeff'+rows.map(a=>a.map(encode).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName(kind)+'.csv')
 }
 function model(){
- const kind=template,k=kind==='profile'?detailMetric:metric
- const rows=kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
+ const kind=template,k=kind==='paths'?'rank':kind==='profile'?detailMetric:metric
+ const rows=kind==='paths'?sorted(subset().filter(r=>r.path[0]!=null),'move').slice(0,5):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
  return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
- sub:kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'Archived Motion Score × card rarity':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
+ sub:kind==='paths'?'Rank history · ordered by places gained':kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'Archived Motion Score × card rarity':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
 }
 function paint(c,m,progress){
  const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
  g.setTransform(U,0,0,U,0,0)
- const bg=g.createLinearGradient(0,0,1080,h);bg.addColorStop(0,'#1c1c38');bg.addColorStop(.6,'#0e1221');bg.addColorStop(1,'#10141e');g.fillStyle=bg;g.fillRect(0,0,1080,h)
+ radarArt(g,1080,h,progress)
  const txt=(a,x,y,size,color='#f7f8ff',weight=550,align='left',max=970)=>{g.fillStyle=color;g.textAlign=align;g.font=weight+' '+size+'px Archivo,Arial,sans-serif';g.fillText(String(a),x,y,max)}
  const rect=(x,y,w,h,fill,r=8)=>{g.fillStyle=fill;g.beginPath();g.roundRect(x,y,Math.max(1,w),h,r);g.fill()}
  const stroke=(x,y,X,Y,col,w=1)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
- const {kind,rows,dates,k}=m,last=dates.length-1,idx=Math.max(0,Math.min(last,Math.round(progress*last))),p=1-(1-progress)**3,muted='#a9b1cc'
+ const {kind,rows,dates,k}=m,last=dates.length-1,idx=Math.max(0,Math.min(last,Math.floor(progress*last))),p=1-(1-progress)**3,muted='#a9b1cc'
  const top=wide?45:tall?134:75,head=wide?145:tall?390:250,base=h-(wide?54:tall?188:105)
- rect(48,top-23,30,30,'#806aff',9)
- stroke(53,top-7,59,top-7,'white',2);stroke(59,top-7,63,top-15,'white',2);stroke(63,top-15,68,top,'white',2);stroke(68,top,73,top-10,'white',2)
- txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(dates[kind==='race'?idx:last]),1030,top,wide?16:23,muted,500,'right')
- txt(m.title,48,top+(wide?50:tall?120:82),wide?37:56,'white',750)
- txt(m.sub,49,top+(wide?80:tall?180:130),wide?18:27,muted,450)
+ const frame=progress*last,frac=frame-idx,next=Math.min(last,idx+1),at=dates[idx]+(dates[next]-dates[idx])*frac
+ g.save();g.translate(63,top-9);g.strokeStyle='#91a5e0';g.lineWidth=1.6
+ for(const radius of [15.5,9]){g.beginPath();g.arc(0,0,radius,0,7);g.stroke()}
+ g.fillStyle='#ff3877';g.beginPath();g.moveTo(0,0);g.arc(0,0,15.5,-Math.PI/2,0);g.fill();g.beginPath();g.arc(8,-7,3,0,7);g.fillStyle='#00d8f4';g.fill();g.restore()
+ txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(['trend','race','profile','paths'].includes(kind)?at:dates[last]),1030,top,wide?16:23,muted,500,'right')
+ const hero=kind==='profile',pad=hero?(wide?84:132):0
+ if(hero){g.save();cardAvatar(g,rows[0].name,48+pad*.4,top+(wide?52:tall?124:91),pad*.38,'#5cf5d2');g.restore()}
+ txt(m.title,48+pad,top+(wide?50:tall?120:82),wide?41:64,'white',850,'left',962-pad)
+ txt(m.sub,49+pad,top+(wide?80:tall?180:130),wide?18:27,'#c4c6ee',450,'left',960-pad)
+ g.save();rect(27,head-8,1026,base-head+6,'rgba(9,14,30,.72)',22);g.restore()
  if(!rows.length){txt('No matching creators',48,h/2,36);return}
- if(kind==='trend'||kind==='profile'){
+ if(kind==='trend'||kind==='profile'||kind==='paths'){
  const data=rows.map(r=>series(r,k)),all=data.flat().filter(Number.isFinite)
  if(!all.length){txt('No observations',48,h/2,30);return}
  const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(wide?87:tall?465:260),x=i=>113+880*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
@@ -6700,10 +6829,22 @@ function paint(c,m,progress){
  data.forEach((v,j)=>{
  g.lineWidth=wide?3.5:6;g.strokeStyle=colors[j];g.lineJoin='round';g.beginPath()
  for(let i=0;i<=idx;i++)if(v[i]!=null){if(i===0||v[i-1]==null||dates[i]-dates[i-1]>6*H)g.moveTo(x(i),y(v[i]));else g.lineTo(x(i),y(v[i]))}
- g.stroke()
- if(v[idx]!=null){g.beginPath();g.fillStyle=colors[j];g.arc(x(idx),y(v[idx]),wide?5:9,0,Math.PI*2);g.fill()}
+ const join=v[idx]!=null&&v[next]!=null&&dates[next]-dates[idx]<=6*H
+ const value=join?v[idx]+(v[next]-v[idx])*frac:v[idx],cx=join?x(idx)+(x(next)-x(idx))*frac:x(idx)
+ if(join)g.lineTo(cx,y(value))
+ g.save();g.shadowColor=colors[j];g.shadowBlur=10;g.stroke();g.restore()
+ if(kind==='paths'&&value!=null){
+ const prev=v[0]-value
+ g.save();txt((prev>0?'+':'')+num(prev,0),Math.min(1030,cx+15),y(value)-10,wide?15:23,colors[j],800,cx>942?'right':'left');g.restore()
+ }
+ if(value!=null){
+ g.save();g.fillStyle=colors[j];g.globalAlpha=.21;g.beginPath();g.arc(cx,y(value),wide?14:20,0,7);g.fill();g.restore()
+ g.beginPath();g.fillStyle=colors[j];g.arc(cx,y(value),wide?6:9,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke()
+ }
  const bw=wide?980/rows.length:980,l=wide?48+j*bw:48,a=bottom+(wide?62:tall?130:82)+(wide?0:j*(tall?67:42))
- rect(l,a-13,12,12,colors[j],4);txt(rows[j].name,l+21,a,wide?16:tall?31:24,'white',600,'left',bw-(wide?95:230));txt(num(v[idx]),l+bw-16,a,wide?17:tall?31:24,colors[j],750,'right',wide?76:190)
+ const rad=wide?12:tall?23:15
+ g.save();cardAvatar(g,rows[j].name,l+rad+6,a-(wide?5:tall?10:7),rad,colors[j]);g.restore()
+ txt(rows[j].name,l+rad*2+18,a,wide?16:tall?31:24,'white',650,'left',bw-(wide?112:260));txt(num(value,k==='rank'?0:1),l+bw-11,a,wide?17:tall?31:24,colors[j],750,'right',wide?64:190)
  })
  if(kind==='profile'&&!wide){
  const r=rows[0]
@@ -6715,27 +6856,33 @@ function paint(c,m,progress){
  for(let i=0;i<=4;i++){const u=X[0]+(X[1]-X[0])*i/4,v=Y[0]+(Y[1]-Y[0])*i/4
  stroke(xx(u),head+25,xx(u),base-83,'#33384d');stroke(130,yy(v),972,yy(v),'#33384d')
  txt(short(u),xx(u),base-52,wide?15:22,muted,500,'center');txt(short(v),108,yy(v)+5,wide?15:22,muted,500,'right')}
- rows.forEach(r=>{g.fillStyle=r.move>0?colors[1]:r.move<0?'#ff8b89':colors[0];g.beginPath();g.arc(xx(r[a]),yy(r[b]),(wide?6:9)*p,0,Math.PI*2);g.fill()})
+ rows.forEach((r,j)=>{g.fillStyle=r.move>0?colors[1]:r.move<0?'#ff8b89':colors[0];g.beginPath();const cy=base-83+(yy(r[b])-base+83)*(1-(1-Math.min(1,Math.max(0,(progress-.3*j/rows.length)/.7)))**3);g.arc(xx(r[a]),cy,(wide?6:9)*p,0,Math.PI*2);g.fill();if(r.rank<=5&&p){g.save();cardAvatar(g,r.name,xx(r[a]),cy,(wide?11:19)*p,g.fillStyle);g.restore()}})
  txt(fields[a]+' →',970,base-12,wide?16:24,muted,500,'right');txt('↑ '+fields[b],50,base-12,wide?16:24,muted)
  }else{
  const race=kind==='race',pos=progress*last,ia=Math.floor(pos),ib=Math.min(last,ia+1),f=pos-ia
  const value=(r,i)=>race?r.points[i]:kind==='movers'?r.move:r.score
  const ordered=i=>rows.filter(r=>value(r,i)!=null).sort((a,b)=>Math.abs(value(b,i))-Math.abs(value(a,i)))
  const A=ordered(ia),B=ordered(ib),n=Math.min(8,Math.max(1,rows.length)),step=(base-head)/n,L=wide?272:48,R=wide?916:1028
- const high=Math.max(1,...A.concat(B).flatMap(r=>[Math.abs(value(r,ia)||0),Math.abs(value(r,ib)||0)]))
+ const high=Math.max(1,Math.abs(A.length&&value(A[0],ia)||0)*(1-f)+Math.abs(B.length&&value(B[0],ib)||0)*f)
  g.save();g.beginPath();g.rect(0,head,1080,base-head);g.clip()
  for(const r of new Set([...A.slice(0,n+1),...B.slice(0,n+1)])){
- const before=A.indexOf(r),after=B.indexOf(r),rank=(before<0?n:before)*(1-f)+(after<0?n:after)*f
+ const before=A.indexOf(r),after=B.indexOf(r),rank=(before<0?n:Math.min(n,before))*(1-f)+(after<0?n:Math.min(n,after))*f
  const v=(value(r,ia)??0)*(1-f)+(value(r,ib)??0)*f,yy=head+step*(rank+.5),th=wide?Math.min(24,step*.57):step*.26
  const label=r.name+(kind==='draft'?' ×'+r.multi:'')
- txt(label,48,yy+(wide?6:-step*.10),wide?17:tall?32:25,'#eff0ff',600,'left',wide?210:760)
+ const radius=wide?14:Math.min(step*.17,tall?32:17),offset=wide?0:-step*.10-(tall?11:8)
+ g.save();cardAvatar(g,r.name,55+radius,yy+offset,radius,colors[r.rank%5]);g.restore()
+ txt(label,72+radius*2,yy+(wide?6:-step*.10),wide?17:tall?32:25,'#eff0ff',600,'left',wide?159:730)
  const by=wide?yy-th/2:yy+step*.055
- rect(L,by,R-L,th,'#242a3d',6);rect(L,by,(R-L)*Math.abs(v)/high*(race?1:p),th,v<0?'#ff9388':colors[r.rank%colors.length],6)
+ const length=(R-L)*Math.abs(v)/high*(race?1:p),gr=g.createLinearGradient(L,0,L+length,0)
+ gr.addColorStop(0,v<0?'#ab3372':'#5840e1');gr.addColorStop(1,v<0?'#ff8b76':colors[r.rank%5])
+ rect(L,by,R-L,th,'#22283f',th/2);rect(L,by,length,th,gr,th/2)
+ if(length>12)rect(L+length-8,by+th*.26,4,th*.48,'#ffffffaa',3)
  txt((kind==='movers'&&v>0?'+':'')+num(v),1028,yy+(wide?6:-step*.10),wide?18:tall?33:26,'white',700,'right',wide?100:180)
  }
  g.restore()
  }
  stroke(48,base+6,1030,base+6,'#34394f')
+ stroke(48,base+6,48+982*progress,base+6,'#70ede6',3)
  txt('Motion leaderboard   /   '+day(dates[0])+' – '+day(dates[last]),48,base+(wide?34:60),wide?14:22,muted)
  txt('Independent fan project',1030,base+(wide?34:60),wide?14:22,muted,450,'right')
 }
@@ -6776,8 +6923,7 @@ const library=[
  ['tournaments/lineup','anSaveW','My collection','Wallet performance and holdings']
 ]
 function mediaView(){
- return intro('Downloads','Create a graphic, replay a ranking or export the underlying data.')+studioBox()+
- '<section class="nxBox">'+header('Data files','CSV files include the selected time window. Leaderboard filters apply to the roster and archive.','<div class="nxBtns">'+btn('csv','Roster CSV','table')+btn('csv','Full series CSV','archive')+btn('csv','Comparison CSV','history')+'</div>')+'</section>'+
+ return intro('Downloads','Create a graphic, replay a ranking or animate a comparison.')+studioBox()+
  header('More graphics','Open the source view to choose the tournament, wallet or chart settings. Wallet graphics require Fluent data.')+
  '<div class="nxCards">'+library.map(([route,id,title,desc],i)=>'<section class="nxBox"><span class="nxCap">'+route.split('/')[0]+'</span><h3>'+title+'</h3><p class="nxSub">'+desc+'</p>'+btn('source','Open view '+icon('go'),i,'nxBtn flat')+'</section>').join('')+'</div>'
 }
@@ -6813,11 +6959,11 @@ async function webMovie(c,m,duration,progress){
 async function animated(c,m,duration,progress){
  const {GIFEncoder,quantize,applyPalette}=await importVerified(GIFENC)
  c.width=Math.floor(c.width/2);c.height=Math.floor(c.height/2)
- const g=c.getContext('2d',{willReadFrequently:true}),n=duration*12
+ const g=c.getContext('2d',{willReadFrequently:true}),n=duration*20
  const read=i=>{paint(c,m,i/n);return g.getImageData(0,0,c.width,c.height).data}
  const enc=GIFEncoder(),pal=quantize(read(n),192)
  for(let i=0;i<=n;i++){
- enc.writeFrame(applyPalette(read(i),pal),c.width,c.height,i?{delay:i===n?1000:83}:{palette:pal,delay:83,repeat:0})
+ enc.writeFrame(applyPalette(read(i),pal),c.width,c.height,i?{delay:i===n?1000:50}:{palette:pal,delay:83,repeat:0})
  if(i%3===0){progress(i/n);await new Promise(r=>setTimeout(r,1))}
  }
  enc.finish();return new Blob([enc.bytes()],{type:'image/gif'})
@@ -6864,7 +7010,7 @@ function refresh(){
  if(archiveKey!==DATA)collect()
  root.innerHTML='<div class="nxStack">'+({home:dashboard,lab:research,media:mediaView,draft:draftView}[VIEW])()+'</div>'
  draw()
- if(VIEW==='media')showSample()
+ if(VIEW==='media')showSample();if(VIEW==='home')updateMints()
 }
 function open(v){
  if(v==='draft'){filter='';watch=false;maxStars=8}
@@ -6882,6 +7028,9 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-nx]');if(!b||!DATA)return
  const {nx:a,arg:v}=b.dataset,r=getRow(v)
  switch(a){
+ case 'deck':deck=v==='cards';save('deck',deck);break
+ case 'mint':b.disabled=true;b.textContent='Checking Fluent…';await anOpen(true);updateMints(!AN);return
+ case 'guide':modal('Metric guide','<div class="guide">'+Object.keys(fields).map(k=>'<p><b>'+fields[k]+'</b><br>'+defs[k]+'</p>').join('')+'</div>');return
  case 'reloadCards':await anOpen(true);return
  case 'search':collect();finder(false);return
  case 'close':dlg.close();return
@@ -6890,7 +7039,7 @@ document.addEventListener('click',async e=>{
  case 'metric':metric=v;break
  case 'detail':detailMetric=v;detail(getRow(focusId));return
  case 'mover':mover=v;break
- case 'pin':if(pins.has(v))pins.delete(v);else pins.add(v);save('watch',[...pins]);b.outerHTML=pin(r);break
+ case 'pin':if(pins.has(v))pins.delete(v);else pins.add(v);save('watch',[...pins]);b.outerHTML=pin(r);if(dlg.open)detail(r);break
  case 'compare':finder(true);return
  case 'track':if(compare.includes(v)){if(compare.length<=1)return;compare=compare.filter(id=>id!==v)}else{if(compare.length>=5)return;compare.push(v)}save('compare',compare);refresh();finder(true,$('nxFind').value);return
  case 'compareOne':compare=[v,...compare.filter(id=>id!==v)].slice(0,5);save('compare',compare);dlg.close();go('home');scrollTo(0,0);return
@@ -6940,7 +7089,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {open,refresh,field,archivePlayers,archivedCards}
+return {open,refresh,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
