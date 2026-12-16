@@ -1516,6 +1516,55 @@ body .wrap .nxTabs .on,.seg button.on{color:#f3eeff;background:#363058}
 #nx .nxIntro .nxTabs{max-width:100%;flex-wrap:wrap}
 @media(max-width:820px){.pickStatus{top:61px;padding:10px;font-size:12px}.pickStatus small{font-size:11px}.nxIntro .nxTabs button{flex:1;padding-inline:8px!important}.nxStack .nxBetween>.nxTabs{flex-wrap:wrap}#win,#win2{max-width:100%;flex-wrap:wrap}}
 @media(max-width:510px){body .wrap .top #nxTitle{max-width:34vw;font-size:14px}.nxStack .sectionTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nxIntro .nxTabs button{padding-inline:6px!important;font-size:12px!important}body .wrap .top .mwb .mwt{display:none!important}body .top #mwb{max-width:88px;overflow:hidden}}
+body:has(#nxDialog.prDialog[open]){overflow:hidden}
+#nxDialog.prDialog{width:min(980px,96vw);padding:0;max-height:94dvh;border:1px solid #363d50;background:#10131e;color:#eef2ff;scrollbar-width:thin;scrollbar-color:#384259 transparent;overscroll-behavior:contain}
+.prHead,.prWho,.prActions,.prTools,.prKey,.prNotes,.prRead,.prAlt,.prSocial,.prEvent,.prFooter{display:flex;align-items:center;gap:12px}
+.prHead,.prTools,.prRead,.prFooter{justify-content:space-between}
+.prHead{padding:20px 26px;background:radial-gradient(ellipse at 2% 5%,#233d41,transparent 58%),#171b2b;border-bottom:1px solid #303748;position:sticky;top:0;z-index:7}
+.prWho{gap:16px;min-width:0}.prWho .nxPhoto{width:58px;height:58px;outline:2px solid #51dab8;outline-offset:3px;flex:none}
+#nxDialog.prDialog h2{font-size:27px;font-weight:745;letter-spacing:-.8px;line-height:1.15;overflow-wrap:anywhere}
+.prDialog small,.prFooter{font-size:12px;color:#a6b0c9;line-height:1.55}.prWho small{display:block;margin-top:5px}
+.prActions .nxMini{width:33px;height:33px}.prActions{gap:8px;flex:none}.prActions .nxBtn{height:36px;font-size:13px}
+.prStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:18px 26px;background:#151926;border-bottom:1px solid #2c3244}
+.prStats>div{border-left:1px solid #34394a;padding-left:22px;display:grid;gap:4px;min-width:0}.prStats>div:first-child{border:0;padding:0}
+.prStats strong{font-size:26px;letter-spacing:-.7px;font-weight:710;line-height:1.13}
+.prStats small{font-weight:550;font-size:12px}.prStats span{font-size:12px;color:#a7b3cd}.prDialog .nxUp{color:#5ce6c2}.prDialog .nxDown{color:#ff929b}
+.prBody{padding:18px 26px 22px}.prTools,.prKey,.prNotes,.prFooter{flex-wrap:wrap}
+.prDialog .nxTabs button{padding:8px 11px}.prDialog .nxTabs button.on{background:#363052;color:#e3ddff}
+.prKey{margin:14px 0 6px;font-size:13px;font-weight:650;gap:14px}.prKey span{display:inline-flex;align-items:center;gap:7px}.prKey i{width:15px;height:3px;border-radius:4px;background:#52e2c0}.prKey .peer i{background:#b79bff}
+#nxDialog #prCompare{max-width:145px;background-color:#1b2031;font-size:12px;min-height:31px;padding:5px 8px;cursor:pointer}
+#prPlay{margin-left:auto;color:#83e5d3}
+#prChart{position:relative;cursor:crosshair;touch-action:pan-y}#prChart svg{display:block;width:100%;font-size:11.5px;font-weight:520;overflow:visible}
+#prTooltip{position:absolute;top:38px;pointer-events:none;max-width:78%;font-size:13px;line-height:1.7;background:#0c101cf5;border:1px solid #3c465e;box-shadow:0 6px 25px #0005;border-radius:10px;padding:10px 14px}
+.prNotes{margin:10px 0 16px;gap:14px;font-size:12px;color:var(--fog)}.prNotes button{background:none;border:0;color:#ffbf70;font:inherit;margin-left:auto;cursor:pointer;padding:0}.prBand:before{content:'';display:inline-block;width:10px;height:10px;background:#3c355e;margin-right:6px;border-radius:2px}
+.prRead{border-radius:11px;background:linear-gradient(98deg,#1b3034,#191d2c 80%);padding:15px 18px;border:1px solid #2b4449;gap:20px}.prRead b{font-size:15px;color:#80ebd3}.prRead p{margin:5px 0 0;font-size:13px;color:#d1d8e6;line-height:1.55}
+.prStrip{padding:18px 0;font-size:13px}.prStrip>div+div{display:flex;gap:3px;margin-top:9px}.prStrip button{height:21px;flex:1;min-width:0;border:none;border-radius:3px;cursor:pointer;padding:0}.prStrip button:hover{outline:1px solid #e3fefa}
+.prTabs{scroll-margin-top:106px;margin:6px 0 16px}.prSplit{display:grid;grid-template-columns:.94fr 1.06fr;gap:14px}
+#prPane section{background:#161b29;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}#prPane section+section{margin-top:12px}#prPane .prSplit section{margin:0}
+#nxDialog #prPane h2{font-size:17px;letter-spacing:-.3px}.prRadar{display:block;width:100%;max-width:390px;margin:14px auto 0;font-size:12px;fill:#bdc6e1}
+.prFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:10px}.prFacts>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #292f41;min-height:44px;font-size:12px;color:#b8c2db}.prFacts b{color:#fff;font-size:14px}
+.prFacts .nxHint{margin-right:4px}
+.prAlt,.prSocial,.prEvent{border-top:1px solid #282f43;padding:13px 0;margin-top:8px;font-size:13px;display:grid;grid-template-columns:minmax(0,2fr) 65px 1fr 1fr 80px}
+.prEvent{grid-template-columns:1.5fr repeat(3,1fr) 100px}.prEvent small{display:block}.prAlt strong,.prEvent strong{color:#79e0ca}
+.prSocial{grid-template-columns:96px 1fr}.prSocial .nxBar{margin-top:8px}.prFooter{margin:14px 0 0}
+@media(max-width:760px){
+ .prHead{flex-wrap:wrap;padding:16px 16px 12px;gap:10px;position:relative}.prBody{padding:13px 14px}.prActions{width:100%;gap:8px}.prActions [data-nx=close]{position:absolute;right:11px;top:16px}.prActions [data-nx=export]{margin-left:auto}.prActions .nxBtn{font-size:12px;padding:6px 9px}
+ .prWho{gap:12px;width:calc(100% - 34px)}.prWho .nxPhoto{width:44px;height:44px}
+ #nxDialog.prDialog h2{font-size:22px}.prWho small{font-size:11px}
+ .prStats{padding:13px 14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 0}.prStats>div{padding-left:10px}.prStats>div:nth-child(4){border:none;padding:0}.prStats strong{font-size:20px}.prStats span,.prStats small{font-size:11px}
+ .prTools{gap:7px}.prDialog .nxTabs{width:100%;max-width:100%;display:flex}.prDialog .nxTabs button{font-size:11.5px;flex:1;padding:8px 4px;white-space:nowrap}.prKey{gap:10px;font-size:12px;margin:8px 0}
+ .prKey .nxBtn.flat{font-size:12px;min-height:26px}.prKey [data-nx=prAdvanced]{display:none}
+ .prNotes{gap:6px 12px;font-size:11px}.prNotes button{margin:0}
+ .prRead{align-items:flex-start;flex-direction:column;gap:5px;padding:12px}.prRead p{font-size:12px}.prRead .nxBtn.flat{min-height:28px}.prStrip>div+div{gap:2px}
+ .prSplit{grid-template-columns:1fr}.prTabs{scroll-margin-top:10px}
+ #prPane section{padding:13px}.prFacts{gap:0 8px}.prFacts>div{font-size:11px;gap:4px}.prFacts b{font-size:12px}
+ .prAlt,.prEvent{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px}.prAlt .nxName,.prEvent>div{grid-column:span 2}.prEvent>div{grid-column:span 2}.prAlt .nxBtn,.prEvent .nxBtn{font-size:12px}
+ .prSocial{grid-template-columns:1fr;gap:4px;font-size:12px}.prSocial .nxBetween{gap:5px}.prFooter{gap:4px}
+}
+@media(max-width:385px){.prDialog .nxTabs button{font-size:10.5px;padding-inline:3px}.prStats>div{padding-left:6px}.prStats span{font-size:10px}.prStats strong{font-size:18px}.prFacts{grid-template-columns:1fr}.prKey{gap:6px}.prActions .nxBtn{padding-inline:7px}}
+.prStats .prDef{background:none;color:#b9c3d9;font-weight:550;font-family:inherit;font-size:12px;padding:0;justify-self:start;border:0;border-bottom:1px dotted #626982;cursor:help}
+@media(min-width:761px){.prStats{grid-template-columns:repeat(6,minmax(0,1fr))}.prStats>div{padding-left:14px}}
+@media(max-width:760px){.prStats .prDef{font-size:11px}}
 
 </style></head>
 <body><script src="/portraits.js"></script><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
@@ -4083,7 +4132,7 @@ function route(){
     else if (L && L.v){ h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v === 'cards' ? 'cards' : HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
   const v = viewOf(h || 'home');
-  if(h==='history'){NX.heatArchive();return}
+  if(h.startsWith('creator=')){NX.profileLink(h.slice(8));return}if(h==='history'){NX.heatArchive();return}
   if (v === 'charts'){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
     const byName = {}; for (const id in DATA.names) byName[DATA.names[id].toLowerCase()] = id;
@@ -6582,15 +6631,10 @@ function cohorts(a){
  }).join('')+'</tbody></table></div></section>'
 }
 function modal(title,body){
+ dlg.classList.remove('prDialog');dlg.removeAttribute('aria-label')
  dlg.innerHTML=header(esc(title),'',btn('close',icon('close'),'','nxMini','Close'))+'<div class="nxGap">'+body+'</div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0;draw()
-}
-function detail(r){
- focusId=r.id
- const social=v=>'<td>'+num(v?.[1])+' '+(v?.[2]!=null?'<small class="'+(v[2]>=0?'nxUp':'nxDown')+'">'+(v[2]>0?'+':'')+num(v[2]*100)+'%</small>':'')+'</td>'
- modal(r.name,'<div class="nxStack">'+profileCard(r)+'<small class=nxSub>Lineup estimates use general scores. Points and ranks can change when the tournament leaderboard goes live.</small>'+fingerprint(r)+'<div class="nxBetween"><div class="nxBtns">'+btn('compareOne','Compare',r.id)+link('draft','View lineup')+'</div>'+exportBtn('profile','Image / video')+'</div>'+stats([['Rank','#'+r.rank,delta(r.move)],['Score',num(r.score),'7-day score'],['Stars',num(r.stars),'Current cost'],['Per star',num(r.value),'Score / ★']])+header('Trends',periodLabels[period]+' · '+times.length+' updates',tabs('detail',{score:'Score',rank:'Rank',value:'Value',stars:'Stars'},detailMetric))+plot('nxProfile',[r],detailMetric)+
- '<div class="nxData">'+['gain','vol','best','swing','t20','steady','cards','held','holders','picks','event','eventRank'].map(k=>'<div class="nxRow"><span class="nxSmall">'+helpBtn(k)+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div><div>'+header('Platform activity','Daily average over three days vs. the previous three. X uses impressions and likes.')+'<div class="nxScroll nxGap"><table><thead><tr><th>Platform</th><th>Views</th><th>Engagements</th></tr></thead><tbody>'+PLAT.map(([k,label,a,b])=>'<tr><td>'+label+'</td>'+social(r.profile?.m?.[k]?.[a])+social(r.profile?.m?.[k]?.[b])+'</tr>').join('')+'</tbody></table></div></div><div class="nxBetween">'+btn('singleChart','Advanced chart '+icon('go'),r.id,'nxBtn flat')+csvBtn('profile')+'</div></div>')
 }
 function matches(str,edit){
  return list.filter(r=>byName(r,str)).map(r=>'<div class="nxRow"><div class="nxGrow">'+(edit?btn('track',avatar(r.name,26)+'<span>'+esc(r.name)+'</span>',r.id,'nxName','',!compare.includes(r.id)&&compare.length>=5):person(r))+'</div><small class="nxSmall">#'+r.rank+'</small>'+(edit?btn('track',icon(compare.includes(r.id)?'check':'plus'),r.id,'nxMini','Toggle '+r.name):pin(r))+'</div>').join('')||empty('No results')
@@ -6932,7 +6976,196 @@ function historyRows(){
  return rows.sort((a,b)=>Number(pins.has(b.id))-Number(pins.has(a.id))||(heatSort==='name'?a.name.localeCompare(b.name):heatSort==='move'?(b.move??-999)-(a.move??-999):a.rank-b.rank))
 }
 
-const templates={paths:'Rank paths',trend:'Creator comparison',profile:'Creator spotlight',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Lineup estimate'}
+let peerId='',profilePlay=0,profileTab='form'
+const metricNames={score:'Score',rank:'Rank',value:'Points / star',stars:'Stars'}
+const pcColors=['#52e2c0','#b79bff']
+function percentile(r,k){
+ const values=list.map(x=>x[k]).filter(Number.isFinite)
+ return !values.length||!Number.isFinite(r[k])?null:Math.round((values.filter(v=>v<r[k]).length+values.filter(v=>v===r[k]).length/2)*100/values.length)
+}
+const pctLabel=v=>v==null?'—':v+((v%100>=11&&v%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[v%10]||'th'))
+function readout(r){
+ const mom=percentile(r,'gain'),eff=percentile(r,'value'),mid=median(list.map(x=>x.value)),pickMid=median(list.map(x=>x.rate)),low=r.rate!=null&&r.rate<pickMid
+ const tag=mom==null?'Latest snapshot':mom>=80&&r.gain>0?'Strong momentum':mom<=20&&r.gain<0?'Losing ground':r.move>0?'Climbing the ranks':r.move<0?'Down in rank':'Steady rank'
+ const text=[r.move!=null?(r.move===0?'Rank held at #'+r.rank:'Rank '+(r.move>0?'rose':'fell')+' '+num(Math.abs(r.move))+' places')+' over '+(period==='all'?'the full history':periodLabels[period])+'.':'',mom!=null?'Score change ranks in the '+pctLabel(mom)+' percentile.':'',eff==null?'':'At '+r.stars+' ★, '+num(r.value)+' points per star is '+(r.value<mid?'below':r.value>mid?'above':'equal to')+' the field median of '+num(mid)+'.']
+ return '<div class="prRead"><div><b>'+tag+(low?' · Low pick rate':'')+'</b><p>'+text.join(' ')+'</p></div>'+btn('prTab','See alternatives →','peers','nxBtn flat')+'</div>'
+}
+function radarFigure(r){
+ const axes=[['score','Score'],['value','Efficiency'],['gain','Momentum'],['floor','Floor'],['steady','Top 10'],['rate','Pick rate']]
+ const pts=axes.map(([k])=>percentile(r,k)),xy=(i,v)=>[172+v*Math.sin(i*Math.PI/3),123-v*Math.cos(i*Math.PI/3)]
+ const polygon=(vals,attr)=>'<polygon points="'+vals.map((v,i)=>xy(i,v).join(',')).join(' ')+'" '+attr+'/>'
+ return '<section>'+header('Creator fingerprint','Percentiles across '+list.length+' creators. The dashed ring marks the median.')+'<svg class="prRadar" role="img" aria-label="Creator percentiles" viewBox="0 0 344 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g><title>'+defs[k]+' · '+num(v)+' percentile</title>'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg></section>'
+}
+function rankStrip(r){
+ const idx=r.path.map((v,i)=>i).slice(-48)
+ return '<div class="prStrip"><div class="nxBetween"><b>Rank movement</b><small>Last '+idx.length+' updates · <span class=nxUp>↑ Rise</span> &nbsp; <span class=nxDown>↓ Fall</span></small></div><div>'+idx.map(i=>{
+ const d=diff(r.path[i-1],r.path[i]),color=d>0?'38,203,159':'246,96,118'
+ return '<button data-prindex="'+i+'" style="background:'+(!d?'#31384c':'rgba('+color+','+(.32+.68*Math.min(1,Math.abs(d)/6))+')')+'" aria-label="'+date(times[i])+' rank '+num(r.path[i])+'" data-help="'+date(times[i])+' · Rank '+num(r.path[i])+' · '+(d==null?'No prior rank':d===0?'Unchanged':(d>0?'Up ':'Down ')+Math.abs(d))+'"></button>'}).join('')+'</div></div>'
+}
+function alternatives(r){
+ const dist=x=>Math.abs(x.score-r.score)/Math.max(1,r.score)+Math.abs(x.rank-r.rank)/list.length+Math.abs(x.stars-r.stars)/16
+ const others=list.filter(x=>x!==r&&x.score!=null&&x.value!=null&&x.id!==r.id)
+ const group=(title,desc,rows)=>'<section>'+header(title,desc)+(rows.length?rows.map(x=>'<div class="prAlt">'+person(x)+'<small>'+x.stars+' ★</small><span>'+num(x.score)+' pts</span><strong>'+num(x.value)+' / ★</strong>'+btn('prPeer','Compare',x.id,'nxBtn flat')+'</div>').join(''):empty('No lower-cost creators in this field.'))+'</section>'
+ return group('Cheaper alternatives','Lower star cost, ordered by score. Compare before choosing a replacement.',sorted(others.filter(x=>x.stars<r.stars),'score').slice(0,5))+group('Similar creators','Closest in relative score, leaderboard position and star cost.',others.sort((a,b)=>dist(a)-dist(b)).slice(0,4))
+}
+function platforms(r){
+ const data=PLAT.map(([k,name,a,b])=>({name,k,v:r.profile?.m?.[k]?.[a],e:r.profile?.m?.[k]?.[b]}))
+ const high=Math.max(1,...data.map(x=>x.v?.[1]||0))
+ const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
+ return '<section>'+header('Platform activity','Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. X reports impressions and likes. Bar length shows reach, not scoring weight.')+data.map(d=>'<div class="prSocial"><b>'+esc(d.name)+'</b><div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
+}
+async function tournamentHistory(r){
+ const el=$('prTournaments');if(!el)return
+ try{
+ await tourLoad()
+ const parts=await Promise.all((TOUR.list||[]).map(async t=>{
+ const doc=await tourDoc(t.tournamentId)
+ const entries=(doc?.snaps||[]).map(s=>({t:Date.parse(s.asOf||s.at),q:s.talents?.find(x=>x.talentId===r.id)})).filter(s=>s.q&&Number.isFinite(s.t)).sort((a,b)=>a.t-b.t)
+ const end=entries.at(-1)
+ if(!end)return ''
+ return '<div class="prEvent"><div><b>'+esc(tourName(t))+'</b><small>'+date(end.t)+'</small></div>'+spark(entries.map(s=>numOr(s.q.talentBaseScore??s.q.score)))+'<b>#'+num(numOr(end.q.rank))+'</b><strong>'+num(numOr(end.q.talentBaseScore??end.q.score))+' pts</strong>'+btn('prTour','Open chart ↗',t.tournamentId,'nxBtn flat')+'</div>'
+ }))
+ if(el.isConnected)el.innerHTML=parts.join('')||empty('No tournament results recorded for this creator.')
+ }catch{el.textContent='Tournament history is unavailable.'}
+}
+function lowerProfile(r){
+ const pane=$('prPane');if(!pane)return
+ let content
+ if(profileTab==='peers')content=alternatives(r)
+ else if(profileTab==='social')content=platforms(r)
+ else if(profileTab==='events')content='<section>'+header('Tournament history','Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
+ else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+helpBtn(k)+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
+ pane.innerHTML=content
+ if(profileTab==='events')tournamentHistory(r)
+}
+function detail(r){
+ if(!r)return
+ const same=dlg.open&&dlg.classList.contains('prDialog')&&focusId===r.id
+ if(!same){peerId='';profileTab='form';detailMetric='score'}
+ focusId=r.id;cancelAnimationFrame(profilePlay);dlg.classList.add('prDialog');dlg.setAttribute('aria-label',r.name+' performance')
+ const last=diff(r.path.at(-2),r.rank),periodText=periodLabels[period],peer=getRow(peerId)
+ const chosen=draft.some(x=>x.id===r.id)
+ const change=d=>d==null?'No baseline':d===0?'Unchanged':(d>0?'↑ ':'↓ ')+num(Math.abs(d))
+ const kpi=(key,title,v,sub,d)=>'<div><button class="prDef" data-help="'+esc(defs[key])+'">'+title+'</button><strong>'+v+'</strong><span class="'+(d>0?'nxUp':d<0?'nxDown':'')+'">'+sub+'</span></div>'
+ const gap=diff(r.value,median(list.map(x=>x.value)))
+ const opts=list.filter(x=>x.id!==r.id).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+esc(x.id)+'" '+(peerId===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')
+ const old=dlg.scrollTop
+ dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>General leaderboard · '+date(DATA.tNow)+'</small></div></div><div class="prActions">'+pin(r)+btn('export',icon('down')+' Report & video','profile')+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
+ '<div class="prStats">'+kpi('rank','Rank','#'+r.rank,change(r.move)+' · '+periodText,r.move)+kpi('score','Motion score',num(r.score),change(r.gain)+' · '+periodText,r.gain)+kpi('value','Points / star',num(r.value),gap==null?'—':(gap>0?'+':'')+num(gap)+' vs median',gap)+kpi('stars','Star cost',num(r.stars)+' ★','Common ×1')+kpi('rate','Pick rate',r.rate==null?'—':num(r.rate)+'%',num(r.picks)+' lineups')+kpi('best','Best rank',r.best==null?'—':'#'+r.best,periodText+' window')+'</div>'+
+ '<div class="prBody"><div class="prTools">'+tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period)+'</div>'+
+ '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
+ '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
+ readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms'},profileTab)+'</div><div id="prPane"></div>'+
+ '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+' places')+'. General scores can change when tournament scoring begins.</span>'+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=same?old:0
+ $('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
+ lowerProfile(r);profilePlot()
+ if(!TOUR.list)tourLoad().then(()=>{if($('prChart')&&dlg.open)profilePlot()}).catch(()=>{})
+}
+function profileLink(name){
+ show('roster')
+ const r=list.find(r=>r.name.toLowerCase()===name.toLowerCase()||r.id===name)
+ if(r)detail(r);else toast('Creator is not on the current leaderboard.')
+}
+dlg.addEventListener('close',()=>{cancelAnimationFrame(profilePlay);dlg.classList.remove('prDialog');dlg.removeAttribute('aria-label');if(location.hash.startsWith('#creator='))history.replaceState(null,'','#creators')})
+function profilePlot(){
+ const el=$('prChart'),r=getRow(focusId)
+ if(!el||!r||!dlg.open)return
+ cancelAnimationFrame(profilePlay)
+ const other=getRow(peerId),rows=[r,other].filter(Boolean),k=detailMetric,rank=k==='rank',curves=rows.map(x=>series(x,k)),values=curves.flat().filter(Number.isFinite)
+ if(!values.length){el.innerHTML=empty('No values in this window.');$('prPlay').disabled=true;return}
+ const W=el.clientWidth||760,small=W<560,h=small?229:258,l=small?37:50,right=W-(small?14:22),top=32,base=h-29,n=times.length-1
+ const min=Math.min(...values),max=Math.max(...values),range=Math.max(max-min,1),inc=[1,2,2.5,5,10].map(v=>v*10**Math.floor(Math.log10(range/4))).find(v=>v>=range/4)
+ const step=rank||k==='stars'?Math.max(1,Math.ceil(inc)):inc,lo=Math.max(rank||k==='stars'?1:0,Math.floor(min/step)*step-(max===min?step:0)),hi=Math.max(lo+step*2,Math.ceil(max/step)*step)
+ const x=t=>l+(right-l)*(t-times[0])/Math.max(1,times[n]-times[0]),y=v=>top+(base-top)*(rank?v-lo:hi-v)/(hi-lo)
+ const fmt=v=>v==null?'—':(rank?'#':'')+num(v,1)+(k==='stars'?'★':'')
+ const line=(X,Y,a,b,style)=>'<path d="M'+X+' '+Y+'L'+a+' '+b+'" '+style+'/>'
+ const txt=(X,Y,msg,anchor='middle',fill='#a8b2c9')=>'<text x="'+X+'" y="'+Y+'" text-anchor="'+anchor+'" fill="'+fill+'">'+esc(String(msg))+'</text>'
+ let s='<svg viewBox="0 0 '+W+' '+h+'" width="'+W+'" height="'+h+'" aria-hidden="true"><defs><linearGradient id="prGlow" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4ddbb9" stop-opacity=".29"/><stop offset="1" stop-color="#4ddbb9" stop-opacity=".015"/></linearGradient><clipPath id="prReveal"><rect id="prMask" width="'+W+'" height="'+h+'"/></clipPath></defs>'
+ for(let tick=lo;tick<=hi+.000001;tick+=step)s+=line(l,y(tick),right,y(tick),'stroke="#30374c" stroke-dasharray="3 4"')+txt(l-7,y(tick)+4,(rank?'#':'')+num(tick,2),'end')
+ const markers=Math.min(n,small?3:6)
+ for(let j=0;j<=markers;j++){
+ const i=Math.round(n*j/(markers||1)),t=times[i]
+ s+=txt(x(t),h-6,times[n]-times[0]<=24*H?clock(t):day(t),j===0?'start':j===markers?'end':'middle')
+ }
+ let bands=0
+ for(const t of TOUR.list||[]){
+ const a=Math.max(times[0],Date.parse(t.startsAt)),b=Math.min(times[n],Date.parse(t.endsAt))
+ if(!(b>a))continue
+ bands++
+ s+='<rect x="'+x(a)+'" width="'+(x(b)-x(a))+'" y="'+top+'" height="'+(base-top)+'" fill="#9277ff" opacity=".085"/>'+line(x(a),top,x(a),base,'stroke="#9277ff70" stroke-dasharray="4 5"')
+ if(x(b)-x(a)>95)s+=txt(x(a)+7,top+15,tourName(t),'start','#ac9be9')
+ }
+ const points=curves[0],peak=points.reduce((best,v,i)=>v==null?best:best<0||(rank?v<points[best]:v>points[best])?i:best,-1)
+ let jump=-1,amount=0
+ for(let i=1;i<=n;i++){
+ if(points[i]==null||points[i-1]==null||times[i]-times[i-1]>6*H)continue
+ const d=(rank?-1:1)*(points[i]-points[i-1])
+ if(d>amount){amount=d;jump=i}
+ }
+ s+='<g clip-path="url(#prReveal)">'
+ curves.forEach((v,j)=>{
+ const c=pcColors[j]
+ let d='',start=0,prev=-1
+ const finish=()=>{if(!d)return
+ if(!j)s+='<path d="'+d+'L'+x(times[prev])+' '+base+'H'+x(times[start])+'Z" fill="url(#prGlow)"/>'
+ s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(j?2:2.7)+'"/>'
+ if(start===prev)s+='<circle cx="'+x(times[start])+'" cy="'+y(v[start])+'" r="3" fill="'+c+'"/>'
+ d=''}
+ v.forEach((val,i)=>{
+ if(val==null){finish();return}
+ if(prev>=0&&times[i]-times[prev]>6*H)finish()
+ if(!d)start=i
+ d+=(d?'L':'M')+x(times[i])+' '+y(val);prev=i
+ })
+ finish()
+ if(v[n]!=null)s+='<circle cx="'+right+'" cy="'+y(v[n])+'" r="8" fill="'+c+'33"/><circle cx="'+right+'" cy="'+y(v[n])+'" r="4" fill="'+c+'" stroke="#0f1320" stroke-width="1.5"/>'
+ })
+ if(peak>=0){
+ const px=x(times[peak]),py=y(points[peak]),label=(rank?'Best ':k==='stars'?'High ':'Peak ')+fmt(points[peak]),bw=label.length*6.8+14,bx=Math.min(right-bw,Math.max(l,px-bw/2))
+ s+=line(px,25,px,py,'stroke="#52e2c090" stroke-dasharray="3 3"')+'<circle cx="'+px+'" cy="'+py+'" r="4" stroke="#52e2c0" stroke-width="2" fill="#121725"/><rect x="'+bx+'" width="'+bw+'" height="22" y="1" rx="6" fill="#1c413e"/>'+txt(bx+bw/2,16,label,'middle','#80f3d9')
+ }
+ if(jump>=0&&jump!==peak)s+='<circle cx="'+x(times[jump])+'" cy="'+y(points[jump])+'" r="4.3" stroke="#111522" stroke-width="2" fill="#ffbf70"/>'
+ el.innerHTML=s+'</g><g id="prCursor"></g></svg><div id="prTooltip" hidden></div>'
+ $('prNotes').innerHTML='<span>UTC · '+times.length+' updates</span>'+(bands?'<span class="prBand">Tournament</span>':'')+(jump>0?'<button data-prindex="'+jump+'">↗ Largest rise &nbsp; +'+num(amount)+(rank?' places':'')+' · '+day(times[jump])+' '+clock(times[jump])+'</button>':'')
+ let index=n,playing=false
+ const tip=$('prTooltip'),cursor=$('prCursor'),play=$('prPlay'),mask=$('prMask')
+ function inspect(i){
+ index=Math.max(0,Math.min(n,i))
+ const px=x(times[index])
+ cursor.innerHTML=line(px,top,px,base,'stroke="#99a9c5" stroke-dasharray="3 4"')+curves.map((v,j)=>v[index]==null?'':'<circle cx="'+px+'" cy="'+y(v[index])+'" r="4.5" stroke="white" fill="'+pcColors[j]+'"/>').join('')
+ tip.innerHTML='<small>'+date(times[index])+'</small>'+rows.map((row,j)=>'<div style="color:'+pcColors[j]+'">'+esc(row.name)+' &nbsp; <b>'+fmt(curves[j][index])+'</b></div>').join('')
+ tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+(px>W/2?-tip.offsetWidth-12:12)))+'px'
+ }
+ function clear(){cursor.innerHTML='';tip.hidden=true}
+ function stop(){cancelAnimationFrame(profilePlay);playing=false;mask.setAttribute('width',W);play.textContent='▷ Replay';clear()}
+ el.onpointermove=el.onpointerdown=e=>{
+ if(playing)return
+ const px=e.clientX-el.getBoundingClientRect().left
+ inspect(times.reduce((a,t,i)=>Math.abs(x(t)-px)<Math.abs(x(times[a])-px)?i:a,0))
+ }
+ el.onpointerleave=()=>{if(!playing)clear()}
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();stop();inspect(e.key==='Home'?0:e.key==='End'?n:index+(e.key==='ArrowRight'?1:-1))}}
+ dlg.querySelectorAll('[data-prindex]').forEach(b=>{b.onclick=()=>{stop();inspect(+b.dataset.prindex);el.focus({preventScroll:true})}})
+ play.textContent='▷ Replay'
+ play.onclick=()=>{
+ if(playing){stop();return}
+ playing=true;play.textContent='■ Stop'
+ const t0=performance.now()
+ const tick=t=>{
+ if(!el.isConnected||!dlg.open)return
+ const f=Math.min(1,(t-t0)/5200),edge=l+(right-l)*f
+ mask.setAttribute('width',edge+1)
+ const i=times.reduce((prev,t,j)=>x(t)<=edge?j:prev,0)
+ if(i!==index||tip.hidden)inspect(i)
+ if(f<1)profilePlay=requestAnimationFrame(tick);else stop()
+ }
+ profilePlay=requestAnimationFrame(tick)
+ }
+}
+
+const templates={paths:'Rank paths',trend:'Creator comparison',profile:'Creator report',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Lineup estimate'}
 const layouts={wide:'Landscape · 1920 × 1080',square:'Square · 1080 × 1080',tall:'Story · 1080 × 1920'}
 let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false
 const fileName=k=>'motion-radar-'+k+'-'+new Date(DATA.tNow).toISOString().slice(0,10)
@@ -6988,45 +7221,68 @@ function paint(c,m,progress){
  txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(['trend','race','profile','paths'].includes(kind)?at:dates[last]),1030,top,wide?16:23,muted,500,'right')
  const hero=kind==='profile',pad=hero?(wide?84:132):0
  if(hero){g.save();cardAvatar(g,rows[0].name,48+pad*.4,top+(wide?52:tall?124:91),pad*.38,'#5cf5d2');g.restore()}
- txt(m.title,48+pad,top+(wide?50:tall?120:82),wide?41:64,'white',850,'left',962-pad)
+ txt(m.title,48+pad,top+(wide?50:tall?120:82),wide?41:64,'white',850,'left',962-pad-(hero?250:0))
  txt(m.sub,49+pad,top+(wide?80:tall?180:130),wide?18:27,'#c4c6ee',450,'left',960-pad)
  g.save();rect(27,head-8,1026,base-head+6,'rgba(9,14,30,.72)',22);g.restore()
  if(!rows.length){txt('No matching creators',48,h/2,36);return}
  if(kind==='trend'||kind==='profile'||kind==='paths'){
  const data=rows.map(r=>series(r,k)),all=data.flat().filter(Number.isFinite)
  if(!all.length){txt('No observations',48,h/2,30);return}
- const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(wide?87:tall?465:260),x=i=>113+880*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
- for(let j=0;j<=4;j++){
- const v=lo+(hi-lo)*j/4
- stroke(112,y(v),1005,y(v),'#33384d');txt((k==='rank'?'#':'')+num(v,0),94,y(v)+6,wide?15:23,muted,500,'right',84)
+ const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(hero?(wide?116:tall?405:246):(wide?87:tall?465:260)),x=i=>113+880*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
+ const steps=['rank','stars'].includes(k)?Math.min(4,hi-lo):4
+ for(let j=0;j<=steps;j++){
+ const v=lo+(hi-lo)*j/steps
+ stroke(112,y(v),1005,y(v),'#33384d');txt((k==='rank'?'#':'')+num(v,hi-lo<4&&steps===4?2:0),94,y(v)+6,wide?15:23,muted,500,'right',84)
  }
- for(let j=0;j<=4;j++){
- const i=Math.round(last*j/4)
+ for(let j=0;j<=Math.min(4,last);j++){
+ const i=Math.round(last*j/Math.max(1,Math.min(last,4)))
  txt(dates[last]-dates[0]<=24*H?clock(dates[i]):day(dates[i]),x(i),bottom+(wide?26:44),wide?16:22,muted,450,'center')
  }
  data.forEach((v,j)=>{
- g.lineWidth=wide?3.5:6;g.strokeStyle=colors[j];g.lineJoin='round';g.beginPath()
+ const ink=hero?'#59ead0':colors[j]
+ if(hero){
+ const shade=g.createLinearGradient(0,chartTop,0,bottom)
+ shade.addColorStop(0,'rgba(75,239,202,.36)');shade.addColorStop(1,'rgba(75,239,202,.01)')
+ g.fillStyle=shade
+ for(let i=1;i<=next;i++){
+ if(v[i]==null||v[i-1]==null||dates[i]-dates[i-1]>6*H)continue
+ const t=i<=idx?1:frac,xx=x(i-1)+(x(i)-x(i-1))*t
+ g.beginPath();g.moveTo(x(i-1),bottom);g.lineTo(x(i-1),y(v[i-1]));g.lineTo(xx,y(v[i-1]+(v[i]-v[i-1])*t));g.lineTo(xx,bottom);g.fill()
+ }
+ }
+ g.lineWidth=wide?3.5:6;g.strokeStyle=ink;g.lineJoin='round';g.beginPath()
  for(let i=0;i<=idx;i++)if(v[i]!=null){if(i===0||v[i-1]==null||dates[i]-dates[i-1]>6*H)g.moveTo(x(i),y(v[i]));else g.lineTo(x(i),y(v[i]))}
  const join=v[idx]!=null&&v[next]!=null&&dates[next]-dates[idx]<=6*H
  const value=join?v[idx]+(v[next]-v[idx])*frac:v[idx],cx=join?x(idx)+(x(next)-x(idx))*frac:x(idx)
  if(join)g.lineTo(cx,y(value))
- g.save();g.shadowColor=colors[j];g.shadowBlur=10;g.stroke();g.restore()
+ g.save();g.shadowColor=ink;g.shadowBlur=10;g.stroke();g.restore()
  if(kind==='paths'&&value!=null){
  const prev=v[0]-value
- g.save();txt((prev>0?'+':'')+num(prev,0),Math.min(1030,cx+15),y(value)-10,wide?15:23,colors[j],800,cx>942?'right':'left');g.restore()
+ g.save();txt((prev>0?'+':'')+num(prev,0),Math.min(1030,cx+15),y(value)-10,wide?15:23,ink,800,cx>942?'right':'left');g.restore()
  }
  if(value!=null){
- g.save();g.fillStyle=colors[j];g.globalAlpha=.21;g.beginPath();g.arc(cx,y(value),wide?14:20,0,7);g.fill();g.restore()
- g.beginPath();g.fillStyle=colors[j];g.arc(cx,y(value),wide?6:9,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke()
+ g.save();g.fillStyle=ink;g.globalAlpha=.21;g.beginPath();g.arc(cx,y(value),wide?14:20,0,7);g.fill();g.restore()
+ g.beginPath();g.fillStyle=ink;g.arc(cx,y(value),wide?6:9,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke()
+ }
+ if(hero){
+ const delta=value==null||v[0]==null?null:(value-v[0])*(k==='rank'?-1:1)
+ txt(value==null?'—':(k==='rank'?'#':'')+num(value,k==='rank'||k==='stars'?0:1),1030,top+(wide?50:tall?120:82),wide?43:67,ink,800,'right',240)
+ if(delta!=null)txt((delta>0?'+':'')+num(delta,k==='rank'||k==='stars'?0:1)+(k==='rank'?' places':' since start'),1030,top+(wide?80:tall?180:130),wide?17:24,delta<0&&k!=='stars'?'#ff92ab':muted,550,'right',285)
+ return
  }
  const bw=wide?980/rows.length:980,l=wide?48+j*bw:48,a=bottom+(wide?62:tall?130:82)+(wide?0:j*(tall?67:42))
  const rad=wide?12:tall?23:15
  g.save();cardAvatar(g,rows[j].name,l+rad+6,a-(wide?5:tall?10:7),rad,colors[j]);g.restore()
  txt(rows[j].name,l+rad*2+18,a,wide?16:tall?31:24,'white',650,'left',bw-(wide?112:260));txt(num(value,k==='rank'?0:1),l+bw-11,a,wide?17:tall?31:24,colors[j],750,'right',wide?64:190)
  })
- if(kind==='profile'&&!wide){
- const r=rows[0]
- ;[['Current rank','#'+r.rank],['Score per star',num(r.value)],['In lineups',num(r.picks)]].forEach(([a,b],i)=>{const l=48+i*328;rect(l,base-(tall?190:114),310,tall?165:102,'#21263c',14);txt(a,l+18,base-(tall?135:80),tall?27:21,muted);txt(b,l+18,base-(tall?67:32),tall?48:32)})
+ if(hero){
+ const r=rows[0],ty=bottom+(wide?39:tall?130:89),th=base-ty-(wide?14:tall?49:25)
+ ;[['Latest rank','#'+r.rank],['Motion score',num(r.score)],['Points / star',num(r.value)],['Pick rate',r.rate==null?'—':num(r.rate)+'%']].forEach(([a,b],i)=>{
+ const l=48+i*249
+ rect(l,ty,237,th,i===2?'#153038':'#1c2236',wide?10:17)
+ txt(a,l+18,ty+th*.35,wide?15:tall?29:22,muted,500,'left',203)
+ txt(b,l+18,ty+th*.8,wide?26:tall?54:39,i===2?'#59ead0':'#fff',750,'left',203)
+ })
  }
  }else if(kind==='scatter'){
  const [a,b]=m.axis,extent=k=>[Math.min(...rows.map(r=>r[k])),Math.max(...rows.map(r=>r[k]))],X=extent(a),Y=extent(b)
@@ -7204,7 +7460,7 @@ $('nxMenu').onclick=()=>menu(!$('nxNav').classList.contains('open'))
 $('nxShade').onclick=()=>menu(false)
 $('nxNav').onclick=e=>{if(e.target.closest('a')){menu(false);scrollTo(0,0)}}
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.target.matches('input,select,textarea')&&DATA){e.preventDefault();collect();finder(false)}})
-addEventListener('resize',()=>{if(innerWidth>1040)menu(false);draw()})
+addEventListener('resize',()=>{if(innerWidth>1040)menu(false);draw();profilePlot()})
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-nx]');if(!b||!DATA)return
  const {nx:a,arg:v}=b.dataset,r=getRow(v)
@@ -7229,9 +7485,16 @@ document.addEventListener('click',async e=>{
  case 'creator':if(!r)collect();if(getRow(v))detail(getRow(v));return
  case 'period':plans=[];period=v;if(v==='all')await loadAll();changePeriod();return
  case 'metric':metric=v;break
+ case 'prTime':{
+ const id=focusId;period=v;if(v==='all')await loadAll();changePeriod();if(dlg.open&&focusId===id)detail(getRow(id));return}
+ case 'prStudio':dlg.close();go('draft');scrollTo(0,0);return
+ case 'prPeer':peerId=v;detail(getRow(focusId));dlg.scrollTop=0;return
+ case 'prTab':profileTab=v;dlg.querySelectorAll('[data-nx=prTab]').forEach(x=>x.classList.toggle('on',x.dataset.arg===v));lowerProfile(getRow(focusId));dlg.querySelector('.prTabs').scrollIntoView({block:'start',behavior:'smooth'});return
+ case 'prAdvanced':dlg.close();openChart([focusId,peerId].filter(Boolean));return
+ case 'prTour':dlg.close();await tvShowCreator(focusId,v);return
  case 'detail':detailMetric=v;detail(getRow(focusId));return
  case 'mover':mover=v;break
- case 'pin':if(pins.has(v))pins.delete(v);else pins.add(v);save('watch',[...pins]);b.outerHTML=pin(r);if(dlg.open)detail(r);break
+ case 'pin':if(pins.has(v))pins.delete(v);else pins.add(v);save('watch',[...pins]);b.outerHTML=pin(r);if(dlg.open&&dlg.classList.contains('prDialog'))detail(r);break
  case 'compare':finder(true);return
  case 'track':if(compare.includes(v)){if(compare.length<=1)return;compare=compare.filter(id=>id!==v)}else{if(compare.length>=5)return;compare.push(v)}save('compare',compare);refresh();finder(true,$('nxFind').value);return
  case 'compareOne':compare=[v,...compare.filter(id=>id!==v)].slice(0,5);save('compare',compare);dlg.close();go('home');scrollTo(0,0);return
@@ -7286,7 +7549,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
