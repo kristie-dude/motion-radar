@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Motion Radar • My dashboard</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#191c33;font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--p:#6246ed;--mut:#646d88;--line:#e6e8f1;--up:#008364;--down:#d44060}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;font-weight:600}button,select,input{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 14px;min-height:40px;max-width:100%}button,a,.flex{display:inline-flex;align-items:center;gap:8px}button:hover,a:hover{color:var(--p);background:#eeeaff}button:disabled{opacity:.45;cursor:default}button{justify-content:center;transition:.16s;font-size:13px}svg{vertical-align:middle;flex-shrink:0}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.wrap{width:min(1320px,93%);margin:auto}.flex{display:flex;flex-wrap:wrap;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}header .flex{min-height:76px;flex-wrap:nowrap}.brand{font-size:21px;letter-spacing:-1px;gap:4px;white-space:nowrap;font-weight:800}.brand svg{margin-right:5px}.brand span,.purple{color:var(--p)}nav{display:flex;gap:3px;margin:auto;overflow:auto;scrollbar-width:none}nav a,.tabs button{padding:10px 13px;border-radius:10px;white-space:nowrap;color:var(--mut);font-size:14px}.active,.tabs .active{color:var(--p);background:#eeeaff}#search,.icon{padding:8px;min-width:36px;border:0;background:transparent;color:var(--mut)}.icon:hover,#search:hover{background:#e8e4ff;color:var(--p)}#wallet{white-space:nowrap}.primary{background:var(--p);color:white;border-color:transparent}.primary:hover{color:white;background:#4928ca}.title{margin:34px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.6px;line-height:1.2}h2{font-size:19px;letter-spacing:-.6px}h3{font-size:16px}p,small,.muted,footer{color:var(--mut)}small,.small{font-size:12px}p{margin:6px 0}.stamp{font-size:13px;margin-top:7px;gap:6px;color:var(--mut);padding:0;min-height:22px;background:none;border:0;font-weight:500}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#eda439;margin-right:3px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.box{grid-column:span 2;background:#fff;border:1px solid #e4e6f0;border-radius:20px;padding:21px 23px;box-shadow:0 3px 7px #24285f04;min-width:0}.wide{grid-column:span 4}.full{grid-column:1/-1}.half{grid-column:span 3}.box>.flex:first-child{margin-bottom:13px}.dark{background:radial-gradient(ellipse at 86% 0%,#39336c 0,transparent 58%),#171a35;color:white;border:0;--mut:#b8bdd9;--line:#ffffff22;--p:#bbaaff}.dark button,.dark select{color:#eaeaff;background:#ffffff0b;border:1px solid #ffffff22}.dark button:hover{background:#ffffff21}.dark option{color:#171a35}.dark .icon{border:none}.chip,.tabs button{padding:7px 11px;font-size:13px;min-height:33px}.tabs{gap:4px}.tabs button{border:0;background:transparent}.tabs{margin:0 0 14px}.chip.active{background:#efebff;color:#593ae1}.icon{min-height:34px;border-radius:9px}.row{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);padding:11px 0;min-width:0}.row:last-child{border:0}.name{padding:0;border:0;background:none;text-align:left;justify-content:start;min-height:30px;font-size:14px;overflow-wrap:anywhere}.avatar{display:inline-grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;font-weight:750;font-size:12px;color:#292344;background:var(--color)}.up{color:var(--up)}.down{color:var(--down)}.delta{font-weight:bold;font-size:13px;padding:4px 8px;border-radius:7px;background:#edf0f7;min-width:46px;text-align:center}.up.delta{background:#e3f8f0}.down.delta{background:#ffedf1}.big{font-size:32px;letter-spacing:-1px;font-weight:750}.metric{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;font-weight:700;color:var(--mut)}.chart{width:100%;display:block;touch-action:pan-y}.legend{gap:15px;font-size:13px}.legend button{background:transparent;border:none;padding:0;min-height:26px}.bar{height:7px;background:#eff0fa;border-radius:8px;margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:var(--p)}.stack{display:grid;gap:15px}.scroll{overflow:auto;max-height:70vh}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:10px;border-bottom:1px solid var(--line)}th{background:#f7f8fc;position:sticky;top:0;font-size:12px;color:var(--mut);z-index:1}td:first-child,th:first-child{text-align:left}th button{border:0;background:none;padding:0;min-height:25px}dialog{border:none;border-radius:22px;width:min(570px,95vw);max-height:90dvh;padding:24px;color:inherit}dialog::backdrop{background:#12162d80;backdrop-filter:blur(4px)}dialog>.flex:first-child{margin-bottom:18px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#181b37;color:#fff;padding:12px 20px;border-radius:14px;z-index:20}#toast:empty{display:none}footer.wrap{padding:24px 0;justify-content:center;font-size:12px}footer button{border:none;background:none}input[type=range]{accent-color:#9983ff;min-height:22px;padding:0;width:100%}input[type=checkbox]{min-height:16px;width:17px;accent-color:var(--p)}.end{text-align:right}.ring{display:grid;place-items:center;height:150px;width:150px;border-radius:50%;margin:12px auto}.ring div{background:white;border-radius:50%;width:116px;height:116px;display:grid;place-content:center;text-align:center}.sub{margin-bottom:16px}.pill{font-size:11px;border-radius:6px;background:#f1eeff;color:#6246ed;padding:4px 8px;font-weight:bold}.pick{display:grid;grid-template-columns:1fr 130px;gap:6px}.pick select{width:100%;min-width:0}.empty{padding:20px 0}#poster{display:block;max-height:49vh;max-width:100%;margin:auto;border-radius:12px}.mini{max-width:21%;width:80px}.grow b{overflow-wrap:anywhere}.event{border-left:3px solid #927cff;padding-left:14px}.center{text-align:center}.lg{font-size:18px}.brand:hover{background:none}.gap{margin:15px 0}
+@media(max-width:1120px){header .flex{flex-wrap:wrap;padding:12px 0 8px;gap:5px}.brand{margin-right:auto}nav{width:100%;order:4;justify-content:start}.grid{gap:12px}.box{padding:16px}.grid>.box:not(.wide,.full){grid-column:span 3}.wide{grid-column:span 6}.grid>.box:last-child:nth-child(even):not(.half){grid-column:span 6}}
+@media(max-width:720px){.grid{display:flex;flex-direction:column}.title{margin:20px 0 15px;gap:14px}.box{border-radius:16px;padding:15px}.brand{font-size:18px}.brand svg{width:31px}nav a{font-size:13px;padding:8px 11px}button,select,input{padding:9px 10px}.legend{gap:8px}.legend button{font-size:11px}.row{gap:8px}.title>.flex{gap:6px}.pick{grid-template-columns:1fr 114px}.wrap{width:94%}dialog{padding:16px}h2{font-size:17px}input,select{font-size:16px}.tabs button{padding:7px 9px}.name{font-size:13px}.avatar{width:30px;height:30px}header .flex{padding-top:8px}.chart{min-height:190px}.chip{padding:6px 8px}}
+#wallet{border-radius:10px;padding:10px 14px}#wallet:hover{background:#462ace;color:white}
+.dark .legend button{border:0}.legend i{width:10px;height:10px;border-radius:50%}.pin{font-size:20px;color:#6850db}.chart text{font:12px Arial;fill:currentColor} .chart path{stroke-linecap:round;stroke-linejoin:round} .row .end{min-width:50px}.chart{min-height:0} .dark h2{font-size:22px}.dark .name{border:0}.dark .legend{margin-top:12px}.chartbox{display:grid;align-content:space-between}.smallcaps{font-size:12px;letter-spacing:1px;color:#b8bdd9}.box h2+p{margin-bottom:14px}.avatar{letter-spacing:-.3px}.dark select{max-width:48%} .activeSort{color:var(--p)}.title{align-items:center} .name:hover,.legend button:hover{background:transparent;text-decoration:underline} .bar i{background:linear-gradient(90deg,#8974ff,#6041dd)} .dot.ok{background:#008364} .row button.icon{padding:4px;min-width:27px} .row .mini{min-width:37px}.stack a{color:var(--p)}.empty{text-align:center}.empty button{margin-top:12px} .scroll{scrollbar-width:thin} .mini{height:30px}
+@media(max-width:480px){#wallet{font-size:12px;padding:9px}.dark .legend{gap:5px 12px}.dark h2{font-size:18px}.dark .legend button{font-size:12px}.title .primary{display:none}.row .name{gap:6px}.dark .chart text{font-size:13px}}
+.toolsNav{display:flex;gap:6px;overflow:auto;scrollbar-width:thin;padding:8px 0}.toolsNav a{white-space:nowrap;padding:6px 11px;font-size:13px;border-radius:8px}.toolsNav a:not(.active){color:var(--mut)}.toolsNav a:hover{color:var(--p)}.toolsNav a:first-child{padding-left:6px}.embed{border:0;width:100%;height:calc(100dvh - 130px);background:#050812;display:block}.wrap.workbench{width:100%;max-width:none}.dashboardRange{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.dashboardRange button{padding:7px 10px}.dashboardRange small{margin-right:8px}.compact{padding:14px 20px}.compact .flex:first-child{margin:0}.compact .row{padding:6px 0}.compact h3{margin:8px 0 2px}.compact a{color:var(--p)}.grid .compact{grid-column:1/-1}.leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:white;z-index:1}.scroll th:first-child{z-index:2;background:#f7f8fc}.scroll td:first-child{box-shadow:1px 0 #e6e8f1}.social td,.social th{padding:8px 5px}.social small{display:block}.grid .box.full{grid-column:1/-1!important}dialog .chart{color:#454b70;background:#191c33;border-radius:12px;color:#fff;padding:6px}.dark .chart{overflow:visible}
+@media(max-width:720px){.leaders{grid-template-columns:1fr;gap:12px}.embed{height:calc(100dvh - 158px)}.scroll td:first-child .avatar{display:none}.scroll td:first-child{max-width:145px;white-space:normal}.scroll td:first-child .name{max-width:86px}.compact{padding:12px}.toolsNav{padding:4px 0}.dashboardRange small{width:100%}}
+summary{cursor:pointer;padding:12px 0;color:var(--p);font-weight:600}details .scroll{max-height:270px}.leaders .row b{font-size:15px}.leaders .row small{width:24px}.dashboardRange .active{border-color:#d6ccff}.compact h3{color:#626884;font-size:13px}
+</style></head>
+<body><header><div class="wrap flex"><a href="#dashboard" class="brand"><svg viewBox="0 0 42 42" width="38"><circle cx="21" cy="21" r="20" fill="#6d50ff"/><path d="M25 8a14 14 0 1 0 9 10M22 14a7 7 0 1 0 6 7M21 21 34 8" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="21" r="3" fill="#b9ff81"/></svg>Motion <span>Radar</span></a><nav aria-label="Main"></nav><button data-a="search" aria-label="Find creator" id="search"></button><a id="wallet" class="primary" href="#lineup">My lineup</a></div><div class="wrap toolsNav"></div></header>
+<main class="wrap"></main><footer class="wrap flex"><span>Motion Radar &nbsp; / &nbsp; Independent fan project</span><button data-a="sources">Data & formulas</button><a href="/" target="_blank" rel="noopener">Classic Radar ↗</a></footer>
+<dialog></dialog><div id="toast" role="status"></div>
+<script>
+// Public Radar 2026-12 and chain archives. Rank observations every four hours.
+const savedAt=Date.parse('2026-12-16T08:00:00Z'),hour=3600000;
+const saved=`Kai Cenat|1000|8|1 1 1 1 1 1 1|69 46 27
+Marques Brownlee|951.1|8|2 2 2 2 2 2 2|64 43 20
+IShowSpeed|930.4|8|3 3 4 3 3 3 3|48 36 22
+Jake Paul|892.1|8|5 5 3 4 4 4 4|65 47 21
+Pat McAfee|876.3|8|4 4 5 5 5 5 5|61 43 18
+Zohran Mamdani|859|8|6 6 6 6 6 6 6|60 37 13
+Shams Charania|797.3|7|9 9 9 9 8 7 7|40 31 12
+Dave Portnoy|789.2|8|7 7 7 7 9 9 8|44 38 18
+Greg Isenberg|787.9|8|8 8 8 8 7 8 9|51 35 17
+Bryan Johnson|780|8|10 11 10 12 10 11 10|53 40 15
+Andrew Huberman|774.9|7|13 13 13 11 11 10 11|50 35 8
+Gary Vaynerchuk|773.5|7|12 12 12 13 13 13 12|56 44 20
+Jake Lucky|770.8|7|11 10 11 10 12 12 13|45 32 16
+Druski|739.4|8|23 23 23 24 14 14 14|56 43 9
+Grimes|684.6|7|37 36 36 35 19 17 15|31 24 3
+Logan Paul|677.4|7|15 15 15 15 15 15 16|57 42 15
+David Senra|662.6|6|17 17 16 16 16 16 17|42 34 6
+Valkyrae|635.8|6|18 18 18 19 18 19 18|65 45 13
+David Sacks|631.3|6|28 28 28 29 29 18 19|31 29 1
+Mark Cuban|587.6|6|21 21 21 21 20 20 20|46 39 9
+Jim Cramer|585.4|7|20 20 20 20 24 22 21|53 34 8
+greg|578.1|6|22 22 22 22 23 23 22|46 36 11
+Mark Rober|576.2|6|24 24 24 25 22 24 23|46 40 8
+Threadguy|575.4|5|27 26 27 26 27 26 24|51 41 11
+xQc|574.2|5|25 25 25 23 21 21 25|37 31 9
+Clemente|569.9|6|19 19 19 17 17 25 26|53 38 12
+Michael Saylor|562.1|7|16 16 17 18 26 27 27|58 42 12
+Garry Tan|554.9|5|26 27 26 27 25 28 28|25 21 6
+Ludwig|539|7|14 14 14 14 28 29 29|48 32 11
+MINHxDYNASTY|534.6|5|31 30 31 28 30 32 30|58 47 13
+Theo Von|528.7|7|29 29 29 30 31 31 31|33 29 9
+Chamath Palihapitiya|517.2|6|32 32 32 36 33 33 32|40 32 3
+AlexFinn|513|5|35 35 35 31 32 30 33|35 31 9
+DogeDesigner|492.9|5|33 33 34 32 35 34 34|46 43 11
+PlaqueBoyMax|489.6|6|50 50 50 50 34 35 35|34 31 8
+Ansem|478.5|5|34 34 33 33 36 36 36|59 48 14
+rasmr|463.7|4|36 37 37 41 46 38 37|41 36 8
+Beff Jezos|441.7|4|38 38 38 37 38 39 38|44 40 11
+Lex Fridman|438.3|4|40 40 40 39 39 40 39|35 27 4
+Kai Trump|437.5|4|39 39 39 38 40 41 40|40 36 10
+Murray Hill Guy|428.9|4|42 42 43 42 43 43 41|34 31 10
+Jason|422.5|4|41 41 41 40 41 44 42|33 27 9
+DJ Akademiks|412.1|6|54 53 53 53 52 45 43|55 40 11
+Bill Ackman|409.7|4|43 43 42 43 42 42 44|31 28 4
+Vitalik Buterin|403.3|4|44 44 44 44 44 46 45|36 32 6
+Paul Graham|396.9|4|45 45 45 45 45 47 46|37 31 8
+Jynxzi|359.8|5|47 46 47 47 47 48 47|35 30 7
+Sir Doge of the Coin|358.5|3|53 49 48 46 48 49 48|28 25 3
+Brian Armstrong|352.1|3|46 47 46 48 49 50 49|36 30 5
+Tim Dillon|344|3|51 51 51 51 51 52 50|29 28 9
+ChooseRich|334.8|3|48 48 49 49 50 51 51|38 33 8
+Roon|313.7|2|49 59 59 55 53 53 52|35 30 7
+Toly|300.9|3|56 56 56 56 54 54 53|25 25 2
+Tarek Mansour|300|3|52 52 52 52 72 55 54|34 34 8
+Martin Shkreli|292.6|5|58 58 58 58 55 56 55|27 26 1
+Flood|281.7|3|65 65 65 59 56 58 56|31 30 5
+Mert Mumtaz|275.3|3|55 54 54 57 57 57 57|38 37 5
+John Coogan|261.2|2|60 60 60 61 59 60 58|23 19 1
+Mike Solana|256.1|3|66 66 66 60 58 59 59|36 31 6
+Haseeb Qureshi|255.1|2|62 62 62 63 62 62 60|31 27 1
+Coffeezilla|252|2|61 61 61 62 60 61 61|40 38 5
+Andrej Karpathy|246.5|2|63 63 63 64 61 63 62|30 29 2
+Jack Butcher|245.5|2|64 64 64 65 63 64 63|24 24 2
+Andy|236.9|2|57 55 55 54 64 66 64|40 37 5
+Palmer Luckey|230.5|2|67 67 67 67 66 67 65|31 29 3
+Naval|225.9|5|30 31 30 34 37 37 66|61 42 11
+Nikita Bier|211.3|3|59 57 57 66 65 65 67|32 29 3
+Vlad Tenev|204.9|1|68 68 68 68 67 68 68|31 27 4
+Aaron Levie|192|2|69 69 69 69 68 69 69|25 24 1
+Brian Chesky|139.5|1|70 70 70 70 69 70 70|27 25 1
+David Holz|128|1|72 71 71 71 70 71 71|29 29 0
+Taiki Maeda|117.3|2|73 72 72 72 71 72 72|36 33 0
+Balaji|0|1|74 73 73 73 73 73 73|31 30 1
+Marc Andreessen|0|1|74 73 73 73 73 73 73|27 19 0
+Jordi Hays|0|1|74 73 73 73 73 73 73|37 31 0
+Cobie|0|1|74 73 73 73 73 73 73|21 21 0
+Dylan Field|0|1|71 73 73 73 73 73 73|25 25 0
+Chris Dixon|0|1|74 73 73 73 73 73 73|32 30 0
+Shayne Coplan|0|1|74 73 73 73 73 73 73|25 24 0`.split('\n').map(l=>{
+ const [name,s,t,path,c]=l.split('|'),[cards,holders,picks]=c.split(' ').map(Number)
+ return {name,score:+s,stars:+t,path:path.split(' ').map(Number),cards,holders,picks}
+})
+
+</script><script>
+const get=async path=>{
+ const r=await fetch('data/'+path+'.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error(path)
+ return r.json()
+}
+const platforms=[['x','X','impressions','likes'],['youtube','YouTube','views','engagements'],['instagram','Instagram','views','engagements'],['tiktok','TikTok','views','engagements']]
+const optional=path=>get(path).catch(()=>null)
+async function loadRadar(){
+ const index=await get('index')
+ const keys=Object.keys(index.months).filter(k=>/^\d{4}-\d{2}$/.test(k)).sort()
+ const [months,chain,profiles,events]=await Promise.all([Promise.all(keys.map(optional)),optional('chain'),optional('creators'),optional('tournaments/index')])
+ const series=months.filter(Boolean).flatMap(m=>m.snapshots.map(s=>({
+   time:Date.parse(s.asOf),entries:new Map(s.rows.map(([i,rank,,,score,stars,coverage])=>[m.ids[i],{name:m.names[i],rank,score,stars,coverage}]))
+ }))).sort((a,b)=>a.time-b.time)
+ const last=series.at(-1)
+ if(!last?.entries.size||!Number.isFinite(last.time)||last.time<savedAt)throw Error('Missing update')
+ const rows=Array.from(last.entries,([id,r])=>{
+   const profile=profiles?.c?.[id],cards=chain?.cards?.[id]
+   const ranks=series.map(s=>s.entries.get(id)?.rank??null)
+   const avg=ranks.filter((rank,i)=>rank!=null&&series[i].time>last.time-336*hour)
+   const social={}
+   for(const [k,,a,b] of platforms){
+     social[k]=profile?.m?.[k]?.[a]?.[1]
+     social[k+'Eng']=profile?.m?.[k]?.[b]?.[1]
+   }
+   return {...r,id,ranks,scores:series.map(s=>s.entries.get(id)?.score??null),
+    cards:cards?.[0],held:cards?.[2],holders:cards?.[3],top20:profile?.t20,
+    covered:profile?.cv?.[0]??(r.coverage==null?null:Math.round(4*r.coverage)),
+    avg:avg.length?avg.reduce((a,b)=>a+b,0)/avg.length:null,profile,...social,
+    picks:chain?.lineups?.n?(chain.lineups.c[id]||0):null}
+ })
+ const event=events?.tournaments?.find(e=>e.tournamentId===chain?.lineups?.tournament)
+ return {rows,allTimes:series.map(s=>s.time),chainTime:chain?.asOf,total:chain?.lineups?.n,event,profileTime:profiles?.asOf,partial:months.includes(null)}
+}
+
+</script><script>
+const colors=['#8af2cf','#b39aff','#ffb278']
+function plot(list,mini=false,score=false){
+ const w=mini?90:Math.max(330,Math.min(innerWidth*.88-34,innerWidth>1120?innerWidth*.6-60:800))
+ const h=mini?32:w<500?220:260
+ const left=mini?4:38,right=mini?4:24,top=mini?4:16,bottom=mini?4:34
+ const values=r=>score?r.points:r.path
+ const ranks=list.flatMap(values).filter(Number.isFinite)
+ if(!ranks.length)return '<p>No observations in this period.</p>' 
+ const low=Math.min(...ranks),high=Math.max(...ranks,low+1)
+ const count=Math.min(4,Math.ceil(high-low))
+ const x=i=>left+(w-left-right)*(times[i]-times[0])/Math.max(1,times.at(-1)-times[0])
+ const y=v=>top+(h-top-bottom)*(score?high-v:v-low)/(high-low)
+ let svg=''
+ if(!mini){
+   for(let j=0;j<=count;j++){
+     const n=low+(high-low)*j/count
+     svg+='<path d="M'+left+' '+y(n)+'H'+(w-right)+'" stroke="currentColor" opacity=".14" stroke-dasharray="4 4"/><text x="0" y="'+(y(n)+4)+'">'+(score?'':'#')+fmt(n)+'</text>'
+   }
+   times.forEach((t,i)=>{if(i===times.length-1||i%Math.ceil((times.length-1||1)/(w>480?6:3))===0&&i<times.length-1-(times.length-1)/10)svg+='<text x="'+x(i)+'" y="'+(h-6)+'" text-anchor="middle">'+(times.length>7?new Date(t).toISOString().slice(5,10):clock(t))+'</text>'})
+ }
+ list.forEach((r,j)=>{
+   const color=mini?(change(r)<0?'#d44060':'#6750ed'):colors[j]
+   let d='',dots=''
+   values(r).forEach((n,i)=>{
+     if(n==null)return
+     d+=(values(r)[i-1]==null||times[i]-times[i-1]>6*hour?'M':'L')+x(i)+' '+y(n)
+     if(!mini||i===times.length-1)dots+='<circle cx="'+x(i)+'" cy="'+y(n)+'" r="'+(mini?3:times.length>50?1.7:times.length>10?2.5:4)+'" fill="'+color+'" stroke="'+(mini?color:'#212241')+'"><title>'+esc(r.name)+' · '+stamp(times[i])+' · '+(score?'':'#')+fmt(n)+'</title></circle>'
+   })
+   svg+='<path d="'+d+'" stroke="'+color+'" fill="none" stroke-width="'+(mini?2:3)+'"/>'+dots
+ })
+ return '<svg class="'+(mini?'mini':'chart')+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(list.map(r=>r.name+(score?' scores ':' ranks ')+values(r).join(', ')).join('. '))+'">'+svg+'</svg>'
+}
+
+</script><script>
+const toolsNav={tournaments:['Tournament','tournaments'],standings:['Standings','tournaments/standings'],trends:['Tournament charts','tournaments/chart'],analytics:['Analytics','tournaments/analytics'],lineup:['My lineup','tournaments/lineup'],leaderboard:['Leaderboard','creators'],history:['History','history'],cards:['Cards','cards'],charts:['Charts','charts'],radar:['Radar','radar'],wallets:['Wallets','wallets'],rewind:['Rewind','rewind']}
+let allTimes=[],range=168,metric='rank',eventData=null,tournament=null,profileTime=null
+function selectRange(){
+ const start=range?allTimes.findIndex(t=>t>=allTimes.at(-1)-range*hour):0
+ times=allTimes.slice(start)
+ for(const r of rows){
+   r.path=r.ranks.slice(start)
+   r.points=r.scores.slice(start)
+   r.gain=r.points[0]!=null&&r.score!=null?r.score-r.points[0]:null
+   r.best=Math.min(...r.path.filter(Number.isFinite))
+ }
+ prepare()
+}
+function controls(){
+ if(!allTimes.length)return ''
+ return '<div class="dashboardRange"><small>'+times.length+' snapshots</small>'+[[24,'24h'],[168,'7d'],[336,'14d'],[0,'All history']].map(([n,t])=>btn('range',t,n,n===range?'active':'')).join('')+'</div>'
+}
+function socialTable(r){
+ if(!r.profile)return ''
+ const cell=a=>'<td>'+fmt(a?.[1])+(a?.[2]==null?'':'<small class="'+(a[2]<0?'down':'up')+'">'+(a[2]>0?'+':'')+fmt(a[2]*100)+'%</small>')+'</td>'
+ return '<h3 class="gap">Platform activity</h3><p>Daily averages over three days and change from the previous three. X uses impressions and likes.</p><table class="social"><thead><tr><th>Platform</th><th>Views</th><th>Engagements</th></tr></thead><tbody>'+platforms.map(([k,label,a,b])=>'<tr><td>'+label+'</td>'+cell(r.profile.m?.[k]?.[a])+cell(r.profile.m?.[k]?.[b])+'</tr>').join('')+'</tbody></table><small>'+esc(stamp(profileTime))+'</small>'
+}
+function tournamentBox(){
+ if(!eventData)return ''
+ const head='<section class="box full compact"><div class="flex between"><h2>Tournament · '+esc(eventData.startsAt.slice(0,10))+'</h2><a href="#standings">All standings →</a></div>'
+ if(!tournament)return head+'<p>'+esc(eventData.status)+' · '+fmt(eventData.constraints?.starCap)+' stars · <a href="#analytics">Open analytics</a></p></section>'
+ const item=(n,label,score)=>'<div class="row"><small>#'+fmt(n)+'</small><span class="grow">'+esc(label)+'</span><b>'+fmt(score)+'</b></div>'
+ return head+'<p>'+stamp(tournament.asOf||tournament.at)+' · '+tournament.users.length+' lineups · '+tournament.talents.length+' creators · '+fmt(eventData.constraints?.starCap)+' stars · '+esc(tournament.users[0]?.resultStatus||eventData.status)+'</p><div class="leaders"><div><h3>Lineup points</h3>'+tournament.users.slice(0,3).map(u=>item(u.lineupTournamentRank,u.walletAddress.slice(0,6)+'…'+u.walletAddress.slice(-4),u.lineupFinalScore)).join('')+'</div><div><h3>Creator points</h3>'+tournament.talents.slice(0,3).map(t=>item(t.rank,t.talentName,t.talentBaseScore)).join('')+'</div></div></section>'
+}
+async function loadTournament(){
+ if(!/^0x[0-9a-f]{64}$/i.test(eventData?.tournamentId))return
+ const doc=await optional('tournaments/'+eventData.tournamentId)
+ tournament=doc?.snaps?.filter(s=>s.users?.length&&s.talents?.length).at(-1)
+ if(page==='dashboard'&&$('#tournament'))$('#tournament').innerHTML=tournamentBox()
+}
+
+</script><script>
+const $=q=>document.querySelector(q),dialog=$('dialog')
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const clock=t=>new Date(t).toISOString().slice(11,16)
+const stamp=t=>new Date(t).toUTCString().slice(5,22)+' UTC'
+const pages={dashboard:'My dashboard',creators:'Creators',watchlist:'Watchlist',compare:'Compare'}
+let rows=saved,times=saved[0].path.map((_,i)=>savedAt-(6-i)*4*hour),status='Loading updates',total=125,chainTime=savedAt
+let pins=[],compare=[],sort='rank',dir=1,query='',mode='Risers',page
+try{pins=JSON.parse(localStorage.getItem('radar-watch-v1')||'[]').filter(v=>typeof v==='string')}catch{}
+const change=r=>r.path[0]==null?null:r.path[0]-r.rank
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:1})
+const delta=r=>'<span class="delta '+(change(r)>0?'up':change(r)<0?'down':'')+'">'+(change(r)>0?'↑ ':change(r)<0?'↓ ':'')+(change(r)==null?'—':Math.abs(change(r)))+'</span>'
+function prepare(){
+ rows.forEach((r,i)=>{r.i=i;r.rank=r.path.at(-1);r.value=r.stars&&r.score!=null?r.score/r.stars:null;r.move=change(r)})
+}
+const by=(key,d=-1)=>[...rows].sort((a,b)=>a[key]==null?1:b[key]==null?-1:d*(a[key]-b[key])||a.rank-b.rank)
+const btn=(a,t,i='',cls='')=>'<button class="'+cls+'" data-a="'+a+'" data-i="'+i+'">'+t+'</button>'
+function nameBtn(r){
+ const initials=r.name.split(' ').map(v=>v[0]).slice(0,2).join('').toUpperCase()
+ return btn('detail','<span class="avatar" style="--color:hsl('+r.i*53+' 78% 89%)">'+esc(initials)+'</span>'+esc(r.name),r.i,'name')
+}
+const pin=r=>'<button class="icon pin" aria-label="Watch '+esc(r.name)+'" aria-pressed="'+pins.includes(r.name)+'" data-a="pin" data-i="'+r.i+'">'+(pins.includes(r.name)?'★':'☆')+'</button>'
+const watched=()=>rows.filter(r=>pins.includes(r.name))
+function line(r,end=delta(r)){
+ return '<div class="row"><span class="grow">'+nameBtn(r)+'</span>'+plot([r],true)+'<b>#'+r.rank+'</b>'+end+'</div>'
+}
+function chart(list,title){
+ return '<section class="box wide dark chartbox"><div class="flex between"><h2>'+(metric==='score'?'Motion Score':title)+'</h2><div class="flex">'+(allTimes.length?btn('metric',metric==='score'?'Show rank':'Show score','','chip'):'')+btn('edit','Compare ↗','','chip')+'</div></div><p class="smallcaps">'+(metric==='score'?'SCORE':'RANK')+' &nbsp; / &nbsp; '+span()+' &nbsp; · &nbsp; UTC</p>'+plot(list,false,metric==='score')+'<div class="flex legend">'+list.map((r,j)=>btn('detail','<i style="background:'+colors[j]+'"></i>'+esc(r.name)+' &nbsp; '+(metric==='score'?fmt(r.score):'#'+r.rank),r.i)).join('')+'</div></section>'
+}
+const span=()=>{const h=(times.at(-1)-times[0])/hour;return h>=48?fmt(h/24)+'d':fmt(h)+'h'}
+const rising=()=>by('move').filter(r=>r.move>0)
+const defaults=()=>[...new Set([...rising(),...rows])].slice(0,3)
+function movers(){
+ const list=mode==='Risers'?rising():by('move',1).filter(r=>r.move<0)
+ return '<section class="box"><div class="flex between"><h2>Biggest moves</h2><small>'+span()+'</small></div><div class="flex tabs">'+['Risers','Fallers'].map(t=>btn('mode',t,t,t===mode?'active':'')).join('')+'</div>'+(list.slice(0,5).map(r=>line(r)).join('')||'<p>No changes in this direction.</p>')+'</section>'
+}
+function leaders(title,desc,key){
+ const list=by(key).filter(r=>r[key]!=null).slice(0,5)
+ return '<section class="box"><h2>'+title+'</h2><p>'+desc+'</p>'+(list.map(r=>'<div class="row"><div class="grow">'+nameBtn(r)+'<div class="bar"><i style="width:'+100*r[key]/Math.max(1,list[0][key])+'%"></i></div></div><b>'+fmt(r[key])+'</b></div>').join('')||'<p>Data unavailable.</p>')+'</section>'
+}
+const empty=()=>'<div class="empty"><p>Use ☆ to follow a creator on this device.</p>'+btn('search','Find a creator','','primary')+'</div>'
+function home(){
+ return chart(defaults(),'Rank trends')+movers()+'<div class="full" id="tournament">'+tournamentBox()+'</div>'+leaders('Top scores','Latest Motion Score','score')+leaders('Value per star','Motion Score divided by stars','value')+leaders('Most picked',total?'Appearances in '+total+' lineups':'Tournament lineups','picks')+
+ '<section class="box full"><div class="flex between"><h2>My watchlist</h2><a class="purple" href="#watchlist">View all →</a></div>'+(watched().slice(0,5).map(r=>line(r,pin(r))).join('')||empty())+'</section>'
+}
+const columns={rank:'Rank',move:'Move',score:'Score',stars:'Stars',value:'Score / ★',cards:'Cards',holders:'Holders',picks:'Picks',gain:'Score change',best:'Best rank',avg:'Avg rank · 14d',top20:'Top 20 finishes',covered:'Platforms',held:'Cards with players',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YouTube engagements',instagram:'Instagram views',instagramEng:'Instagram engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements'}
+let view='Performance'
+const views={
+ Performance:['rank','move','score','gain','stars','value','best','avg','top20','covered'],
+ 'Cards & picks':['rank','score','stars','cards','held','holders','picks','value'],
+ Platforms:['covered','x','xEng','youtube','youtubeEng','instagram','instagramEng','tiktok','tiktokEng'],
+ All:Object.keys(columns)
+}
+function table(list){
+ const keys=views[view]
+ const tabs='<div class="flex tabs">'+Object.keys(views).map(k=>btn('view',k,k,view===k?'active':'')).join('')+'</div>'
+ if(!list.length)return '<p class="empty">No creators match your search.</p>'
+ return tabs+'<div class="scroll"><table><thead><tr><th>Creator</th>'+keys.map(k=>[k,columns[k]]).map(([k,v])=>'<th>'+btn('sort',v+(sort===k?(dir===1?' ↑':' ↓'):''),k,sort===k?'activeSort':'')+'</th>').join('')+'<th>Trend</th></tr></thead><tbody>'+list.map(r=>'<tr><td>'+pin(r)+' '+nameBtn(r)+'</td>'+keys.map(k=>'<td>'+(k==='move'?delta(r):fmt(r[k]))+'</td>').join('')+'<td>'+plot([r],true)+'</td></tr>').join('')+'</tbody></table></div>'
+}
+const filtered=()=>by(sort,dir).filter(r=>(page!=='watchlist'||pins.includes(r.name))&&r.name.toLowerCase().includes(query.toLowerCase()))
+function directory(){
+ return '<section class="box full">'+(page==='watchlist'&&!watched().length?empty():'<div class="flex between"><input id="filter" type="search" aria-label="Filter creators" placeholder="Find a creator…" value="'+esc(query)+'"><small>Rank change over '+span()+' · Platform stats are 3-day daily averages · Select a heading to sort</small></div><div id="results">'+table(filtered())+'</div>')+'</section>'
+}
+function comparison(){
+ const list=compare.map(n=>rows.find(r=>r.name===n)).filter(Boolean)
+ if(!list.length)list.push(...defaults())
+ compare=list.map(r=>r.name)
+ const options=[...rows].sort((a,b)=>a.name.localeCompare(b.name))
+ return chart(list,'Rank comparison')+'<section class="box"><h2>Compare creators</h2><p>Choose up to three creators.</p><div class="stack gap">'+colors.map((c,i)=>'<label><span class="dot" style="background:'+c+'"></span> Creator '+(i+1)+' <select data-slot="'+i+'">'+(i?'<option value="">None</option>':'')+options.map(r=>'<option value="'+r.i+'" '+(r===list[i]?'selected':compare.includes(r.name)?'disabled':'')+'>'+esc(r.name)+'</option>').join('')+'</select></label>').join('')+'</div></section><section class="box full">'+table(by(sort,dir).filter(r=>list.includes(r)))+'</section>'
+}
+function render(){
+ page=(Object.hasOwn(pages,location.hash.slice(1))||Object.hasOwn(toolsNav,location.hash.slice(1)))?location.hash.slice(1):'dashboard'
+ document.title=(pages[page]||toolsNav[page][0])+' · Motion Radar'
+ $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a class="'+(k===page?'active':'')+'" href="#'+k+'">'+v+'</a>').join('')
+ $('.toolsNav').innerHTML=Object.entries(toolsNav).map(([k,[label]])=>'<a class="'+(page===k?'active':'')+'" href="#'+k+'">'+label+'</a>').join('')
+ $('main').className=toolsNav[page]?'wrap workbench':'wrap'
+ if(toolsNav[page]){
+   const [label,hash]=toolsNav[page]
+   if($('main').dataset.view!==page)$('main').innerHTML='<iframe class="embed" title="'+label+'" src="/#'+hash+'"></iframe>'
+   $('main').dataset.view=page
+   return
+ }
+ $('main').dataset.view=''
+ $('main').innerHTML='<div class="title flex between"><div><h1>'+pages[page]+'</h1>'+btn('sources','<span class="dot '+(status==='Archive'?'ok':'')+'"></span>'+status+' · '+stamp(times.at(-1))+' · '+rows.length+' creators','','stamp')+'</div>'+controls()+'</div><div class="grid">'+(page==='dashboard'?home():page==='compare'?comparison():directory())+'</div>'
+}
+function modal(title,body){
+ dialog.innerHTML='<div class="flex between"><h2>'+esc(title)+'</h2><button class="icon lg" data-a="close" aria-label="Close">×</button></div>'+body
+ if(!dialog.open)dialog.showModal()
+}
+function detail(r){
+ modal(r.name,'<div class="flex between"><span class="big">#'+r.rank+'</span>'+delta(r)+pin(r)+'</div><p>Rank over '+span()+' · UTC</p>'+plot([r])+
+ socialTable(r)+Object.keys(columns).slice(2,14).map(k=>'<div class="row between">'+columns[k]+'<b>'+fmt(r[k])+'</b></div>').join('')+(r.scores?'<details><summary>Snapshot history · '+times.length+' updates</summary><div class="scroll"><table><thead><tr><th>UTC</th><th>Rank</th><th>Score</th></tr></thead><tbody>'+times.map((t,i)=>'<tr><td>'+stamp(t).slice(0,-4)+'</td><td>'+fmt(r.path[i])+'</td><td>'+fmt(r.points[i])+'</td></tr>').reverse().join('')+'</tbody></table></div></details>':'')+'<div class="flex between gap">'+btn('compare','Compare',r.i,'primary')+'<a href="/#charts='+encodeURIComponent(r.name)+'">Full history ↗</a></div>')
+}
+function search(){
+ $('#matches').innerHTML=rows.filter(r=>r.name.toLowerCase().includes($('#find').value.toLowerCase())).map(r=>'<div class="row between">'+nameBtn(r)+pin(r)+'</div>').join('')||'<p>No matches</p>'
+}
+$('#search').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>'
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]')
+ if(!b)return
+ const {a,i}=b.dataset,r=rows[i]
+ switch(a){
+ case 'view':view=i;sort=views[i][0];dir=sort==='rank'?1:-1;render();break
+ case 'range':range=Number(i);selectRange();render();break
+ case 'metric':metric=metric==='rank'?'score':'rank';render();break
+ case 'close':dialog.close();break
+ case 'detail':detail(r);break
+ case 'sources':modal('Data & formulas','<div class="stack"><p>Rank and score come from the Motion Radar archive. Arrows show places gained or lost from the first to the last snapshot ('+span()+'). A dash indicates missing data.</p><p>Value per star divides the current score by the creator’s star cost. Cards count minted copies. Holders count distinct owners. Picks count tournament lineups containing the creator.</p><p>Chain snapshot · '+(chainTime?stamp(chainTime):'Unavailable')+'</p><p>Score change and best rank use the selected period. Platform columns show daily averages over three days. X counts impressions and likes. Reload to check for updates. If the archive is unavailable, the dashboard shows a bundled snapshot.</p><a href="/data/index.json">Leaderboard archive ↗</a><a href="/data/chain.json">Chain data ↗</a></div>');break
+ case 'search':modal('Find a creator','<input id="find" type="search" aria-label="Creator name" placeholder="Type a name…" style="width:100%"><div id="matches" style="max-height:53vh;overflow:auto"></div>');search();$('#find').focus();break
+ case 'pin':
+   pins=pins.includes(r.name)?pins.filter(n=>n!==r.name):[...pins,r.name]
+   try{localStorage.setItem('radar-watch-v1',JSON.stringify(pins))}catch{$('#toast').textContent='Saved for this session only'}
+   if(dialog.open)b.outerHTML=pin(r)
+   render();break
+ case 'sort':dir=sort===i?-dir:i==='rank'?1:-1;sort=i;render();break
+ case 'mode':mode=i;render();break
+ case 'compare':case 'edit':
+   dialog.close()
+   if(r)compare=[r.name,...(compare.length?compare:defaults().map(x=>x.name)).filter(n=>n!==r.name)].slice(0,3)
+   location.hash='compare';render();break
+ }
+})
+document.oninput=e=>{
+ if(e.target.id==='filter'){query=e.target.value;$('#results').innerHTML=table(filtered())}
+ if(e.target.id==='find')search()
+}
+document.onchange=e=>{
+ const i=e.target.dataset.slot
+ if(i!=null){compare[i]=rows[e.target.value]?.name;compare=compare.filter(Boolean);render()}
+}
+onhashchange=()=>{dialog.close();query='';render();scrollTo(0,0)}
+prepare();render()
+loadRadar().then(data=>{
+ const selected=dialog.open&&!$('#find')?rows.find(r=>r.name===dialog.querySelector('h2').textContent):null
+ ;({rows,allTimes,total,chainTime,event:eventData,profileTime}=data)
+ status=data.partial?'Partial archive':'Archive';selectRange();render();loadTournament()
+ if($('#find'))search()
+ else if(selected){const current=rows.find(r=>r.name===selected.name);if(current)detail(current);else dialog.close()}
+}).catch(()=>{status='Saved snapshot';render()})
+
+</script></body></html>
