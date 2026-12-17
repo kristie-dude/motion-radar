@@ -1719,6 +1719,31 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 #mintArchive .mintTools input{width:100%}
 @container(max-width:590px){.mintSummary{grid-template-columns:repeat(3,minmax(0,1fr))}.mintSummary div{padding:7px}.mintSummary small{font-size:11px}.mintSummary b{font-size:16px}
 #mintArchive .mintGrid,#mintFeed .mintGrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}.mintTile .mintCopies{top:4px;right:3px}.mintTools select{width:100%}}
+</style><style>.lineupPanel{container-type:inline-size}
+.fiveGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+.fiveGrid .studioPick,.fiveGrid .blankPick{position:relative;display:flex;align-items:center;flex-direction:column;min-width:0;padding:13px;border-radius:15px;gap:10px}
+.fiveGrid .studioPick{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--edge) 27%,transparent),transparent 65%),#151928;border:1px solid color-mix(in srgb,var(--edge) 75%,#141727);box-shadow:inset 0 2px var(--edge);font-variant-numeric:tabular-nums}
+.pickTop{position:absolute;top:7px;left:8px;right:6px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.pickTop span{font-size:13px;color:#ffda87;font-weight:700}.pickTop button{pointer-events:auto;color:#c5cce2}
+.fiveGrid .pickFace{border:0;background:none;color:white;cursor:pointer;min-width:0;width:100%;padding:0;display:grid;justify-items:center;gap:8px}
+.pickFace .nxPhoto{height:clamp(54px,7cqw,82px);width:clamp(54px,7cqw,82px);border:3px solid #131729;outline:2px solid var(--edge)}
+.pickFace b{font:700 15px/18px Archivo,system-ui,sans-serif;overflow-wrap:anywhere;align-content:center;min-height:36px}
+.pickFace:hover b{color:var(--edge)}
+.fiveGrid .nxLabel,.fiveGrid select{width:100%;min-width:0;margin:0}.fiveGrid .nxLabel{margin-top:auto}
+.fiveGrid select{height:36px;padding:0 6px;font-size:13px;color:var(--edge);background-color:#101420;border:1px solid #3c435d;border-radius:8px;cursor:pointer}
+.pickFigures{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;font-size:11px;color:#adb6d1}
+.pickFigures strong{display:block;color:white;font-size:17px;margin-bottom:2px}.pickFigures span+span{border-left:1px solid #3a4155}.pickFigures span+span strong{color:#64e3c3}
+.fiveGrid .blankPick{justify-content:center;cursor:pointer;min-height:115px;border:1px dashed #505773;background:#171b2b;color:#b8c2de;font-size:13px}.blankPick svg{width:24px;height:24px}.fiveGrid .blankPick:hover{border-color:#ad9bff;color:white;background:#242440}
+@container(max-width:930px){.fiveGrid{gap:7px}.fiveGrid .studioPick{padding:10px 7px}.pickFace b{font-size:13px;line-height:16px}.pickFigures strong{font-size:15px}.pickTop span{font-size:12px}.fiveGrid select{font-size:12px}}
+@container(max-width:729px){.fiveGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:469px){.fiveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fiveGrid .studioPick{padding-top:22px}.pickTop{top:3px;left:6px;right:3px}.fiveGrid .blankPick{min-height:70px;padding:8px 3px;gap:4px;font-size:12px}.fiveGrid .blankPick:last-child{grid-column:1/-1;flex-direction:row}.pickFigures strong{font-size:14px}.fiveGrid select{font-size:11px;padding:0 2px}}
+#nx .fiveGrid .nxLabel{flex:none;display:block;height:40px;margin:0;position:relative}
+#nx .fiveGrid .nxLabel select{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer}
+#nx .fiveGrid .nxLabel:focus-within{outline:2px solid #65e1be;border-radius:9px}
+#nx .fiveGrid .rarityText{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--edge);background:#101420;border:1px solid #39415b;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;height:100%;pointer-events:none}
+#nx .fiveGrid .rarityText:after{content:'';height:5px;width:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+@container(max-width:930px){#nx .fiveGrid .rarityText{font-size:11px;gap:4px}}
+@media(pointer:coarse){#nx .fiveGrid .nxLabel{height:44px}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7161,6 +7186,17 @@ function opportunities(team,C){
  swaps.sort((a,b)=>b.d-a.d)
  return '<section class="nxBox">'+header(valid(team,C)?'Single-card swaps':'One-card repairs','Best legal replacement for each slot by estimated points. '+(pool==='owned'?'Uses your collection.':'Keeps each slot’s rarity.'))+(swaps.map(({from,to,d,j},i)=>'<div class="swapChoice"><div class="nxRow swapLine">'+person(from)+' → '+person(to)+'<small>'+RARITY[j][0]+'</small>'+delta(d)+btn('switch','Swap',i)+'</div>'+swapInfo(from,to,j)+'</div>').join('')||empty('No legal replacements.'))+'</section>'
 }
+function fiveCards(team){
+ return '<div class="fiveGrid">'+Array.from({length:5},(_,i)=>{
+ const r=team[i]
+ if(!r)return btn('addSlot',icon('plus')+'<span>Add creator</span>',i,'blankPick','Add creator to lineup')
+ const choices=pool==='owned'?[...new Set([r.j,...allowed(r.id)])]:RARITY.map((_,j)=>j)
+ const selector=select('rarity-'+r.id,Object.fromEntries(choices.map(j=>[j,RARITY[j][0]+' ×'+RARITY[j][1]])),r.j,'')
+ return '<article class="studioPick" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
+ btn('creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
+ '<div class="pickFigures"><span><strong>'+num(r.score)+'</strong>pts</span><span><strong>'+num(r.stars&&r.score!=null?r.score/r.stars:null)+'</strong>pts/★</span></div></article>'
+ }).join('')+'</div>'
+}
 function studio(){
  const team=draftRows(),C=rules(),cost=sum(team,r=>r.stars),total=team.length&&team.every(r=>r.score!=null)?sum(team,r=>r.score):null
  const risk=team.map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
@@ -7170,11 +7206,9 @@ function studio(){
  const title=intro(({build:'Build your five',opt:'Optimize your lineup',test:'Test past results'})[mode],(C.t?esc(eventTitle(C.t))+' rules · ':'')+C.star+' stars · '+C.cap.slice(1).join(' / ')+' Rare, Epic, Legendary limits',timebar())+studioTabs(false)+ruleBox(C,team)+warning()
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=stats([['Est. points',num(total),'General · '+date(DATA.tNow)],['Points / star',num(cost&&total!=null?total/cost:null),'Boosted points ÷ stars used'],['Stars used',cost+' / '+C.star,(C.star-cost)+' remaining'],['Picks',team.length+' / 5',valid(team,C)?'Within limits':'Check selection']])
- const head='<section class="nxBox">'+header('Draft picks','Adding a wallet shows your cards. Choose five or copy an entry. Drafts never submit entries.','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My cards'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
+ const head='<section class="nxBox lineupPanel">'+header('Draft picks','Adding a wallet shows your cards. Choose five or copy an entry. Drafts never submit entries.','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My cards'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
  (pool==='owned'?inventoryInfo():'')+
- (team.length<5?'<div class="slots">'+Array.from({length:5},(_,i)=>team[i]?person(team[i]):'<span>Pick '+(i+1)+'</span>').join('')+'</div>':'')+
- team.map(r=>{const jset=pool==='owned'?[...new Set([r.j,...allowed(r.id)])]:RARITY.map((_,j)=>j)
- return '<div class="nxRow studioPick">'+person(r)+select('rarity-'+r.id,Object.fromEntries(jset.map(j=>[j,RARITY[j][0]+' ×'+RARITY[j][1]])),r.j,'')+'<span>'+r.stars+' ★</span><strong>'+num(r.score)+' pts</strong><span class="eff">'+num(r.stars&&r.score!=null?r.score/r.stars:null)+' pts/★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'}).join('')+
+ fiveCards(team)+
  '<p class="nxSub nxGap">'+esc(issue||'Five eligible picks within the limits.')+'</p>'+(high>C.star&&risk.length?'<p class="riskWarn">Star risk · '+risk.map(x=>esc(x.name)+' +'+x.extra).join(', ')+' at recent highs. That would use '+high+' of '+C.star+' stars.</p>':'')+'</section>'
  if(mode==='opt')return title+lead+head+'<section class="nxBox">'+header('Optimize five picks',pool==='owned'?'Uses only rarities in your collection.':'Uses Common cards for a like-for-like comparison. Points per star can favor cheaper teams with lower totals.')+lockBox(team)+'<div class="nxBtns nxGap">'+select('goal',{score:'Latest points',value:'Points per star',avg:'Mean points',floor:'Sum of individual lows',peak:'Sum of individual highs'},goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div><p class=nxSub>Highs and lows can occur on different dates. Backtest shows the actual combined history.</p>'+plans.map(({team,v},i)=>'<div class="optionLine"><div class="nxBetween"><b>'+(i?'Alternative '+i:'Best match')+' · '+num(v)+(goal==='value'?' pts/★ · '+num(sum(team,p=>getRow(p.id).score*RARITY[p.j][1]))+' pts':' pts')+' · '+sum(team,p=>getRow(p.id).stars)+' ★</b>'+btn('restore','Use lineup',i)+'</div><div class="nxBtns">'+team.map(p=>person(getRow(p.id))+' ×'+RARITY[p.j][1]).join('')+'</div></div>').join('')+'</section>'+opportunities(team,C)
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
@@ -8055,6 +8089,11 @@ document.addEventListener('click',async e=>{
  applyTeam(exists?draft.filter(p=>p.id!==v):[...draft,{id:v,j}])
  refresh();if(q('#nxResults .nxScroll'))q('#nxResults .nxScroll').scrollTop=y
  if(dlg.open)detail(getRow(v));if(!exists&&VIEW!=='draft')toast('Added to Lineup Studio · general scores may change at tournament launch.');return}
+ case 'addSlot':{
+ if(mode!=='build'){mode='build';refresh()}
+ const search=$('nxFilter')
+ if(search){search.scrollIntoView({block:'center'});search.focus({preventScroll:true});search.select()}
+ return}
  case 'clearDraft':applyTeam([]);break
  default:await handleMedia(a,v,b);return
  }
