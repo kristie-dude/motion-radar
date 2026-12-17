@@ -1704,6 +1704,21 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 }
 @container(max-width:300px){.watchStats{grid-template-columns:1fr 1fr}.watchStats>div:last-child{text-align:left}}
 .watchTop path{vector-effect:non-scaling-stroke;stroke-width:1.8}
+</style><style>#nxDialog:has(#mintArchive){width:min(946px,96vw)}
+#mintArchive,#mintFeed{container-type:inline-size}
+#mintArchive .mintGrid,#mintFeed .mintGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(116px,100%),1fr));gap:10px;justify-content:start;margin:10px 0 0}
+#mintArchive .mintTile,#mintFeed .mintTile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:7px;min-width:0;padding:11px 5px 8px;max-width:154px;border-radius:12px;border:1px solid color-mix(in srgb,var(--foil) 76%,#131625);box-shadow:inset 0 2px var(--foil),inset 0 0 0 3px #10132270;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--foil) 33%,transparent),transparent 75%),linear-gradient(145deg,#22273d,#121523 75%);text-align:center}
+.mintTile .mintPortrait{display:grid;place-items:center;width:53px;height:53px;border-radius:50%;border:2px solid #131627;outline:1.5px solid var(--foil);color:var(--foil);background:#121322}
+.mintPortrait img.nxPhoto{width:49px;height:49px}
+.mintTile .mintCopies{position:absolute;top:6px;right:5px;border:1px solid color-mix(in srgb,var(--foil) 45%,transparent);border-radius:6px;background:#111522;color:#f5f6ff;font-size:11px;line-height:18px;padding:0 4px;font-weight:650}
+#mintArchive .mintTile b,#mintFeed .mintTile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;line-height:15px;height:30px;font-size:12px;align-content:center;color:#fff}
+#mintArchive .mintTile small,#mintFeed .mintTile small{color:var(--foil);letter-spacing:.07em;text-transform:uppercase;font-size:10px;font-weight:750;margin:0}
+.mintSummary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.mintSummary div{font-variant-numeric:tabular-nums;background:#1d2132;border-radius:9px;padding:10px}.mintSummary b{display:block;font-size:19px;margin-top:3px}.mintSummary small,.mintBlock small{color:#bac2d9;font-size:12px}
+.mintBlock{display:flex;gap:6px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}.mintBlock details{min-width:0;max-width:100%;font-size:12px;color:#bbaeff}.mintBlock summary{cursor:pointer}.mintBlock details[open]{width:100%}.mintBlock code{display:block;color:#cad2eb;overflow-wrap:anywhere;padding:7px 0;user-select:all;white-space:normal}
+#mintArchive .mintTools input{width:100%}
+@container(max-width:590px){.mintSummary{grid-template-columns:repeat(3,minmax(0,1fr))}.mintSummary div{padding:7px}.mintSummary small{font-size:11px}.mintSummary b{font-size:16px}
+#mintArchive .mintGrid,#mintFeed .mintGrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}.mintTile .mintCopies{top:4px;right:3px}.mintTools select{width:100%}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -2015,12 +2030,12 @@ function cleanIdx(x){
 const LOADED = new Set();
 async function getJSON(u){
   // Preview builds lag the scheduled archive on main. Only request public snapshot paths.
-  if(location.hostname.endsWith('-mfan.vercel.app')&&/^data\/(?:tournaments\/)?(?:index|creators|chain|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
+  if(location.hostname.endsWith('-mfan.vercel.app')&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
     try{
       const latest=await fetch('https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4200)})
       if(latest.ok){
         const j=await latest.json()
-        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/creators.json'?j?.c:(j?.snapshots||j?.snaps)?.length)return j
+        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'?j?.c:(j?.snapshots||j?.snaps)?.length)return j
       }
     }catch{}
   }
@@ -4530,7 +4545,7 @@ async function anFetch(){
     anLogs(CARDS_ADDR, [[AN_SINGLE, AN_BATCH]], P ? P.head + 1 : AN_FROM_CARDS, head),
     anLogs(AN_LINEUPS, [AN_ENTRY], P ? P.head + 1 : AN_FROM_LINEUPS, head),
     anLogs(AN_LINEUPS, [AN_PICK], P ? P.head + 1 : AN_FROM_LINEUPS, head),
-    CARDMETA ? CARDMETA : fetch('data/cards.json?' + Date.now()).then(r => { if (!r.ok) throw new Error('cards'); return r.json(); })]);
+    CARDMETA ? CARDMETA : getJSON('data/cards.json')]);
   if (meta !== CARDMETA){ const m = {}; for (const k in meta || {}){ const v = meta[k]; if (/^[0-9a-f]{1,64}$/i.test(k) && Array.isArray(v) && RARITY.some(r => r[0] === v[1])) m[k] = [nameOf(v[0]), v[1]]; } CARDMETA = m; }
   const cards = P ? P.cards.concat(cards0) : cards0, entries = P ? P.entries.concat(entries0) : entries0, picks = P ? P.picks.concat(picks0) : picks0;
   await anNewCards(cards);
@@ -4630,7 +4645,7 @@ function anCompute(raw){
       const id = nameId[m[0]]; if (id){ per[id] = (per[id] || 0) + v; (own[id] || (own[id] = [0, 0, 0, 0]))[j] += v; if (best[id] == null || j > best[id]) best[id] = j; }
     }
     if (!n && !unknown) continue;
-    if (w === AN_MOTION){ motionHeld = n; continue; }
+    if (w === AN_MOTION){ motionHeld = n + unknown; continue; }
     mix.forEach((c, j) => rar[j] += c);
     for (const id in per){ const q = crowd[id] || (crowd[id] = {w: 0, c: 0}); q.w++; q.c += per[id]; }
     const P = bestOf(own, ent[w]);
@@ -4638,7 +4653,7 @@ function anCompute(raw){
   }
   // wallets that entered a lineup but hold no cards now still show in the table
   const seen = new Set(wallets.map(x => x.w)), noCards = [...entrants].filter(w => !seen.has(w) && w !== AN_MOTION).map(w => { const P = bestOf({}, ent[w]); return {w, n: 0, power: 0, mix: [0, 0, 0, 0], best: {}, own: {}, unknown: 0, creators: 0, lineup: P.v, picks: P.picks, pool: P.pool, ent: ent[w] || null, entered: true}; });
-  const held = wallets.reduce((a, x) => a + x.n, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
+  const held = wallets.reduce((a, x) => a + x.n + x.unknown, 0), sorted = wallets.map(x => x.n).sort((a, b) => b - a);
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
@@ -6615,7 +6630,7 @@ const dot=i=>'<span class="nxDot" style="background:'+colors[i]+'"></span>'
 const empty=msg=>'<p class="nxEmpty">'+msg+'</p>'
 const header=(a,b,c='')=>'<div class="nxBetween"><div><h2>'+a+'</h2>'+(b?'<p class="nxSub">'+b+'</p>':'')+'</div>'+c+'</div>'
 const sorted=(arr,k,d=-1)=>[...arr].sort((a,b)=>a[k]==null&&b[k]!=null?1:b[k]==null&&a[k]!=null?-1:(a[k]-b[k])*d||a.rank-b.rank)
-const fields={myPoints:'My points',move24:'24h move',avgTravel:'Avg. 4h move',rank:'Rank',score:'Score',move:'Places gained',gain:'Score change',stars:'Stars',value:'Points / star',vol:'Score deviation',avg:'Mean score',floor:'Low',peak:'High',best:'Best rank',swing:'Rank travel',steady:'Top 10 share %',cards:'Minted',held:'With players',holders:'Holders',picks:'Lineups',rate:'Pick rate %',density:'Cards / holder',coverage:'Platforms',t20:'Top 20 finishes',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YT engagements',instagram:'Instagram views',instagramEng:'IG engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements',event:'Tournament points',eventRank:'Tournament rank'}
+const fields={myPoints:'My points',move24:'24h move',avgTravel:'Avg. 4h move',rank:'Rank',score:'Score',move:'Places gained',gain:'Score change',stars:'Stars',value:'Points / star',vol:'Score deviation',avg:'Mean score',floor:'Low',peak:'High',best:'Best rank',swing:'Rank travel',steady:'Top 10 share %',cards:'Supply',held:'With players',holders:'Holders',picks:'Lineups',rate:'Pick rate %',density:'Cards / holder',coverage:'Platforms',t20:'Top 20 finishes',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YT engagements',instagram:'Instagram views',instagramEng:'IG engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements',event:'Tournament points',eventRank:'Tournament rank'}
 const groups={form:['score','move','gain','stars','value','picks'],risk:['avgTravel','move24','avg','vol','floor','peak','best','swing','steady'],supply:['myPoints','cards','held','holders','density','picks','rate','event','eventRank'],social:['coverage','t20','x','xEng','youtube','youtubeEng','instagram','instagramEng','tiktok','tiktokEng']}
 let list=[],times=[],period='week',compare=read('compare',[]),pins=new Set(read('watch',[])),metric='score',mover='up',segment='form',order='rank',dir=1,watch=false,filter='',maxStars=8,focusId='',draft=read('draft',[]),lab='ideas',xKey='rate',yKey='value',heatKey='rank',snap=-1,detailMetric='score',archiveKey=null
 const choices={score:'Score',rank:'Rank',stars:'Stars',value:'Points / star',gain:'Score change'}
@@ -6910,7 +6925,7 @@ function archivedCards(){
  const inventory=sorted(list.filter(r=>r.cards!=null),'holders')
  if(!inventory.length){host.innerHTML=empty('No card snapshot available.');return}
  host.innerHTML='<div class="nxStack nxGap">'+header('Saved card balances','Fluent · '+date(CHN.asOf)+' · Live listings and rarity detail require a fresh connection.','<div class="nxBtns">'+btn('reloadCards','Refresh')+btn('csv','Balances CSV','inventory')+'</div>')+
- '<div class="nxGrid even">'+bars('Most holders','Distinct wallets per creator.',inventory.slice(0,5),'holders')+bars('Most cards per holder','Copies held by players divided by holders.',sorted(inventory.filter(r=>r.density!=null),'density').slice(0,5),'density')+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th><th>Minted</th><th>With players</th><th>Holders</th><th>Cards / holder</th><th>Lineups</th></tr></thead><tbody>'+inventory.map(r=>'<tr><td>'+person(r)+'</td>'+['cards','held','holders','density','picks'].map(k=>'<td>'+num(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
+ '<div class="nxGrid even">'+bars('Most holders','Distinct wallets per creator.',inventory.slice(0,5),'holders')+bars('Most cards per holder','Copies held by players divided by holders.',sorted(inventory.filter(r=>r.density!=null),'density').slice(0,5),'density')+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th><th>Supply</th><th>With players</th><th>Holders</th><th>Cards / holder</th><th>Lineups</th></tr></thead><tbody>'+inventory.map(r=>'<tr><td>'+person(r)+'</td>'+['cards','held','holders','density','picks'].map(k=>'<td>'+num(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
 }
 async function archivePlayers(){
  const host=$('nxEntries')
@@ -6942,7 +6957,7 @@ async function archivePlayers(){
 }
 
 let deck=read('deck',!matchMedia('(max-width:760px)').matches)
-const defs={myPoints:'General score multiplied by the rarity of your saved card.',move24:'Change in position over 24 hours. Positive means a climb.',avgTravel:'Average absolute change in position between updates across seven days.',rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',cards:'Total copies minted across all rarities.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
+const defs={myPoints:'General score multiplied by the rarity of your saved card.',move24:'Change in position over 24 hours. Positive means a climb.',avgTravel:'Average absolute change in position between updates across seven days.',rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',cards:'Copies still outstanding across all rarities, including those held by Motion. Burned copies are excluded.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
 for(const k of groups.social.slice(2))defs[k]='Daily average of '+fields[k]+' over the three days in the latest platform snapshot.'
 const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
 const hint=document.createElement('div')
@@ -7012,7 +7027,13 @@ function updateMints(failed=false){
  el.innerHTML='<div class="nxBetween"><div><b>Latest mints</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No mints recorded':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div><div class="nxBtns">'+link('mints','Full mint history ↗')+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div></div>'+(rows.length?'<div class="mintGrid">'+rows.map(mintTile).join('')+'</div>':'')
 }
 function mintTile(e){
- return '<div class="mintTile">'+(e.pending?'<span aria-hidden="true">◇</span>':avatar(e.name,30))+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>'
+ const foil=RCOL[RARITY.findIndex(([label])=>label===e.rarity)]||'#9298ac'
+ return '<div class="mintTile" style="--foil:'+foil+'"><div class="mintPortrait">'+(e.pending?'◇':faceTag(e.name))+'</div><span class="mintCopies">×'+num(e.n)+'</span><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+'</small></div>'
+}
+function mintSummary(a){
+ const supply=a.minted-a.burned
+ const items=[['Minted',a.minted],['Burned',a.burned],['Supply now',supply],['With Motion',a.motionHeld],['With players',a.held]]
+ return '<div class="mintSummary">'+items.map(([l,v])=>'<div><small>'+l+'</small><b>'+num(v)+'</b></div>').join('')+'</div><p class="nxSub">All rarities · Supply now = minted copies minus burned copies.'+(supply>a.motionHeld+a.held?' '+num(supply-a.motionHeld-a.held)+' copies awaiting identification.':'')+'</p>'
 }
 async function mintHistory(){
  modal('Full mint history','<div id="mintArchive"><p>Reading mint events from Fluent…</p></div>')
@@ -7021,7 +7042,7 @@ async function mintHistory(){
  if(!el.isConnected||!dlg.open)return
  if(!AN){el.innerHTML=empty('Fluent is unavailable. Try again to load mint history.')+btn('mintRetry','Retry');return}
  const {mintLog:log,head,at}=AN
- el.innerHTML='<p class="nxSub">Fluent · Blocks '+num(AN_FROM_CARDS)+'–'+num(head)+' · Checked '+date(at)+'</p><div class="mintTools"><input type="text" inputmode="search" aria-label="Search mint history" placeholder="Creator, block or transaction"><select aria-label="Filter rarity"><option value="">All rarities</option>'+RARITY.map(([v])=>'<option>'+v+'</option>').join('')+'<option>Pending</option></select></div><div id="mintPages"></div>'
+ el.innerHTML='<p class="nxSub">Fluent · Blocks '+num(AN_FROM_CARDS)+'–'+num(head)+' · Checked '+date(at)+'</p>'+mintSummary(AN)+'<div class="mintTools"><input type="text" inputmode="search" aria-label="Search mint history" placeholder="Creator, block or transaction"><select aria-label="Filter rarity"><option value="">All rarities</option>'+RARITY.map(([v])=>'<option>'+v+'</option>').join('')+'<option>Pending</option></select></div><div id="mintPages"></div>'
  const query=el.querySelector('input'),rarity=el.querySelector('select'),out=$('mintPages')
  let page=0
  function render(){
@@ -7035,9 +7056,9 @@ async function mintHistory(){
  }
  const pages=Math.ceil(groups.size/15)
  page=Math.max(0,Math.min(page,pages-1))
- out.innerHTML='<div class="nxBetween"><small role="status">'+num(total)+' cards · '+num(groups.size)+' transactions</small>'+(pages>1?'<div class="nxBtns"><button class="nxBtn" data-turn="-1" '+(!page?'disabled':'')+'>Previous</button><small>'+(page+1)+' / '+pages+'</small><button class="nxBtn" data-turn="1" '+(page+1===pages?'disabled':'')+'>Next</button></div>':'')+'</div>'+([...groups.values()].slice(page*15,page*15+15).map(rows=>{
+ out.innerHTML='<div class="nxBetween"><small role="status">'+(term||rarity.value?'Filtered · ':'')+num(total)+' minted '+(total===1?'copy':'copies')+' · '+num(groups.size)+(groups.size===1?' transaction':' transactions')+'</small>'+(pages>1?'<div class="nxBtns"><button class="nxBtn" data-turn="-1" '+(!page?'disabled':'')+'>Previous</button><small>'+(page+1)+' / '+pages+'</small><button class="nxBtn" data-turn="1" '+(page+1===pages?'disabled':'')+'>Next</button></div>':'')+'</div>'+([...groups.values()].slice(page*15,page*15+15).map(rows=>{
  const {tx,block}=rows[0]
- return '<section class="mintGroup"><b>Block '+num(block)+'</b>'+(tx?'<small>'+esc(tx)+'</small>':'')+'<div class="mintGrid">'+rows.map(mintTile).join('')+'</div></section>'
+ return '<section class="mintGroup"><div class="mintBlock"><b>Block '+num(block)+'</b>'+(tx?'<details><summary>Tx '+esc(tx.slice(0,8))+'…'+esc(tx.slice(-6))+'</summary><code>'+esc(tx)+'</code></details>':'')+'</div><div class="mintGrid">'+rows.map(mintTile).join('')+'</div></section>'
  }).join('')||empty(log.length?'No matching mints.':'No mints in the checked blocks.'))
  }
  query.oninput=rarity.onchange=()=>{page=0;render()}
