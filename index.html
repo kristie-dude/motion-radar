@@ -1976,6 +1976,40 @@ svg.pm-instagram{color:transparent;border-radius:26%;background:radial-gradient(
 @container(max-width:1020px){.sigGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:700px){.scanHeader{flex-direction:column;align-items:stretch}.sigGrid{grid-template-columns:1fr}.signalCard{padding:14px}.scanHeader h2{line-height:1.55}}
 @container(max-width:340px){.sigMetrics{gap:4px}.signalCard small{font-size:11px}.sigMetrics b{font-size:15px}.sigMetrics div:first-child b{font-size:18px}.sigFoot{gap:6px}.sigFoot .nxBtn{font-size:12px;padding:6px;flex-shrink:0}.sigWho b{font-size:15px}}
+</style><style>.bxBoards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:16px;margin-top:16px}
+.bxBoards .bxBox{container-type:inline-size;min-width:0;background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 7%,transparent),transparent 42%),#141722;padding:16px}
+.bxBoards h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0}
+.bxBoards h3 span{display:grid;place-items:center;background:color-mix(in srgb,var(--tone) 12%,transparent);color:var(--tone);width:34px;height:34px;border-radius:10px;flex-shrink:0}
+.bxBoards p{min-height:38px;margin:8px 0;color:#bbc2d5;font-size:13px;line-height:19px}
+.bxBoards .bxRow{display:grid;grid-template-columns:40px minmax(0,1fr) 26% 82px;align-items:center;gap:10px;width:100%;margin:0;padding:9px 0;background:none;color:#f6f7ff;border:0;border-top:1px solid #ffffff15;text-align:left;cursor:pointer;font:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.bxRow:hover,.bxRow:focus-visible{background:#ffffff08}
+.bxRow:hover .bxName strong{color:var(--tone)}
+.bxRow .nxPhoto{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.bxRow small,.bxRow strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bxRow small,.bxRate{font-size:12px;color:#bac2d6;margin-top:3px}
+.bxStat{text-align:right}
+.bxStat strong{font-size:18px;color:var(--tone)}
+.bxViz{color:var(--tone);text-align:center;min-width:0;display:grid;justify-items:center}
+.bxRate{margin:0}
+.bxvalue .bxViz svg{height:22px}
+.bxSlots{display:flex;width:100%;gap:3px}
+.bxSlots i{height:18px;flex:1;background:#303749;border-radius:3px}
+.bxSlots .used{background:var(--tone)}
+.bxSlots .extra{background:repeating-linear-gradient(135deg,#ffbf6850 0 3px,#ffbf68 3px 5px)}
+@container(max-width:405px){
+.bxBoards .bxRow{grid-template-columns:36px 1fr 76px;gap:4px 8px}
+.bxRow .nxPhoto{width:36px;height:36px}
+.bxViz{grid-column:2/4;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.bxViz svg{max-width:110px}
+.bxStat{grid-column:3;grid-row:1}
+.bxName{min-width:0}
+.bxSlots{max-width:140px}
+.bxSlots i{height:12px}
+.bxBoards h3{font-size:16px}
+}
+.bxvalue .bxViz svg{height:30px;margin:-4px 0}
+.bxvalue .bxViz svg path:first-child{stroke:#ffffff26}
+@container(max-width:405px){.bxvalue .bxViz svg{width:50%}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7753,12 +7787,48 @@ function highlights(){
 function ideas(a){
  const data=a.map(r=>{const l=r.points.length-1,now=r.points[l],mid=r.points[l-3],prev=r.points[l-6],recent=r.cost.slice(-12).filter(Number.isFinite)
  return {...r,accel:[now,mid,prev].every(Number.isFinite)?now-2*mid+prev:null,starRisk:recent.length?Math.max(...recent)-r.stars:null}})
- const rate=median(data.map(r=>r.rate)),val=median(data.map(r=>r.value))
- const signal=(title,desc,rows,k)=>rows.length?bars(title,desc,sorted(rows,k).slice(0,6),k):'<section class=nxBox>'+header(title,desc)+empty('No qualifying observations.')+'</section>'
- return scanIdeas(data)+'<div class="nxGrid even">'+signal('Accelerating','Score gain in the last three updates minus the gain in the previous three. Positive values mean faster gains.',data.filter(r=>r.accel>0),'accel')+
- signal('Overlooked creators','Above median points per star and below median pick rate. Sorted by points per star.',data.filter(r=>r.rate!=null&&r.rate<rate&&r.value>val),'value')+
- signal('Star risk','Extra stars at the highest cost in the last 12 available updates. A look back, not a forecast.',data.filter(r=>r.starRisk>0),'starRisk')+
- signal('Moving into contention','Places gained by creators currently outside the top ten.',data.filter(r=>r.rank>10&&r.move>0),'move')+'</div>'
+ const rate=median(list.map(r=>r.rate)),val=median(list.map(r=>r.value))
+ const signed=n=>(n>0?'+':'')+num(n)
+ const svg=body=>'<svg width="100%" height="34" viewBox="0 0 110 34" aria-hidden="true" fill="none">'+body+'</svg>'
+ function board(k,title,desc,tone,icon,items){
+ const rows=sorted(items,k).slice(0,6)
+ const max=Math.max(1,...rows.map(r=>r.value))
+ const body=rows.map(r=>{
+ let sub,chart,stat,unit
+ if(k==='accel'){
+ const a=r.points.slice(-7),d=a.slice(1).map((v,i)=>Number.isFinite(v)&&Number.isFinite(a[i])?v-a[i]:null)
+ const scale=15/Math.max(1,...d.map(Math.abs))
+ chart=svg('<path stroke="#ffffff30" d="M0 17H110 M55 0V34" stroke-dasharray="3 2"/>'+d.map((v,i)=>{
+ const h=Math.max(1,Math.abs(v)*scale)
+ return v==null?'':'<rect x="'+(3+i*17+(i>=3?6:0))+'" y="'+(v>0?17-h:17)+'" width="13" height="'+h+'" rx="2" fill="'+(v<0?'#ff8b87':'currentColor')+'" opacity="'+(i<3?.55:1)+'"/>'
+ }).join(''))
+ sub=signed(a[3]-a[0])+' to '+signed(a[6]-a[3])+' pts'
+ stat=signed(r.accel);unit='more pts'
+ }else if(k==='value'){
+ const x=n=>14+92*(n-val)/Math.max(.001,max-val)
+ chart=svg('<path stroke="#ffffff20" stroke-width="5" stroke-linecap="round" d="M4 17H106"/><path stroke="currentColor" stroke-width="5" d="M'+x(val)+' 17H'+x(r.value)+'"/><circle fill="currentColor" cx="'+x(r.value)+'" cy="17" r="4"/><path stroke="#ebe7ff" stroke-width="2" d="M'+x(val)+' 9v16"/>')
+ sub=num(r.score)+' pts · '+r.stars+(r.stars===1?' star':' stars')
+ stat=num(r.value);unit='pts/star'
+ chart='<span class="bxRate">'+num(r.rate)+'% picked</span>'+chart
+ }else if(k==='starRisk'){
+ const high=r.stars+r.starRisk
+ chart='<span class="bxSlots">'+Array.from({length:Math.max(8,high)},(_,i)=>'<i class="'+(i<r.stars?'used':i<high?'extra':'')+'"></i>').join('')+'</span>'
+ sub=r.stars+' now · '+high+' peak';stat='+'+r.starRisk;unit=r.starRisk===1?'star':'stars'
+ }else{
+ const path=r.path,valid=path.filter(Number.isFinite),lo=Math.min(...valid),hi=Math.max(...valid)
+ const y=n=>3+28*(n-lo)/Math.max(1,hi-lo)
+ chart=svg('<path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="'+path.map((v,i)=>Number.isFinite(v)?(Number.isFinite(path[i-1])?'L':'M')+(4+102*i/(path.length-1))+' '+y(v):'').join('')+'"/><circle cx="106" cy="'+y(r.rank)+'" r="3" fill="currentColor"/>')
+ sub='#'+path[0]+' to #'+r.rank;stat='+'+r.move;unit=r.move===1?'place':'places'
+ }
+ return btn('creator',faceTag(r.name)+'<span class="bxName"><strong>'+esc(r.name)+'</strong><small>'+sub+'</small></span><span class="bxViz">'+chart+'</span><span class="bxStat"><strong>'+stat+'</strong><small>'+unit+'</small></span>',r.id,'bxRow')
+ }).join('')
+ return '<section class="nxBox bxBox bx'+k+'" style="--tone:'+tone+'"><h3><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icon+'"/></svg></span>'+title+'</h3><p>'+desc+'</p>'+(body||empty(k==='accel'&&list[0]?.points.length<7?'Choose a window with at least seven updates.':'No creators match these criteria.'))+'</section>'
+ }
+ return scanIdeas(data)+'<div class="bxBoards">'+
+ board('accel','Accelerating','Score change over the previous three updates vs. the latest three. Bars show each update.','#61e4be','M2 17l7-7 4 4 8-9m-6 0h6v6',data.filter(r=>r.accel>0.0001))+
+ board('value','Overlooked creators','Pick rate below '+num(rate,2)+'%. Bars show points per star above the median of '+num(val)+'.','#b6a1ff','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z',data.filter(r=>Number.isFinite(r.rate)&&r.rate<rate&&r.value>val))+
+ board('starRisk','Star risk','Solid blocks show current cost. Stripes show extra stars at the recent peak (up to 12 updates).','#ffbf68','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',data.filter(r=>r.starRisk>0))+
+ board('move','Moving into contention','Places gained outside the current top 10 · '+periodLabels[period]+'. Higher lines mean better ranks.','#63ceff','M4 14l8-7 8 7M4 20l8-7 8 7',data.filter(r=>r.rank>10&&r.move>0))+'</div>'
 }
 function mountValue(){
  if(!$('ppsMount'))return
