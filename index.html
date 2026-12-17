@@ -2066,6 +2066,41 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .rpBox .pathFocus .trace{stroke-width:5}
 .rpBox .flow{margin-top:12px}
 .pathPick select{max-width:100%}
+</style><style>.stPanel{container-type:inline-size}
+.stGrid{margin-top:16px;font-variant-numeric:tabular-nums}
+.stRow{display:grid;grid-template-columns:94px minmax(160px,1fr) 92px 84px 76px 76px minmax(155px,17%);align-items:center;gap:14px;padding:11px 8px;color:#f5f6ff;font-size:14px;font-weight:650;text-align:right;border-top:1px solid #ffffff14;background:linear-gradient(90deg,color-mix(in srgb,var(--st) 6%,transparent),transparent 30%)}
+.stRow:hover{background-color:#ffffff05}
+.stHead{font-size:12px;color:#bdc5de;font-weight:500}
+.stHead>span:first-child,.stHead>span:last-child{text-align:left}
+.stAxis,.stRange{display:flex;justify-content:space-between;margin:0 6px}
+.stTier{text-align:left}
+.stTier strong{display:inline-flex;align-items:center;gap:6px;color:var(--st);background:color-mix(in srgb,var(--st) 11%,transparent);border:1px solid color-mix(in srgb,var(--st) 30%,transparent);padding:3px 9px;border-radius:9px;font-size:16px}
+.stRow small{display:block;color:#b9c3db;font-size:12px;font-weight:450;margin-top:3px}
+.stRange{flex-direction:column;text-align:center;gap:10px;font-size:12px;padding-bottom:5px}
+.stTrack{height:6px;border-radius:5px;background:#30354a;position:relative}
+.stTrack>*{position:absolute;background:var(--st);border-radius:8px;top:50%;transform:translate(-50%,-50%)}
+.stTrack i{height:100%;opacity:.65;transform:translateY(-50%)}
+.stTrack u{width:9px;height:9px;border:1px solid #161a29;box-shadow:0 0 8px color-mix(in srgb,var(--st) 32%,transparent)}
+.stTrack em{width:11px;height:11px;background:white;border-radius:2px;box-shadow:0 0 0 2px #15182a;transform:translate(-50%,-50%) rotate(45deg)}
+.stValue{color:var(--st);font-size:17px}
+.stBest b{display:block;font-size:11px;color:#66ecc9}
+.stWho{display:flex;align-items:center;gap:10px;text-align:left;background:none;color:inherit;border:none;cursor:pointer;font:inherit;width:100%;padding:0}
+.stWho:hover{color:var(--st)}
+.stWho .nxPhoto{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--st);object-fit:cover}
+.stWho span,.stLead{min-width:0}
+.stWho strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stRow .stNum small,.stRow .stValue small{display:none}
+@container(max-width:875px){
+.stHead{display:none}
+.stRow:not(.stHead){grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px;font-size:13px;text-align:left;padding:14px 6px}
+.stTier{grid-column:span 2}
+.stLead{grid-column:3/5;grid-row:1}
+.stRange{grid-column:1/-1}
+.stRow .stNum small,.stRow .stValue small{display:block;font-size:11px;margin:0 0 4px}
+.stValue{font-size:14px}
+.stWho{font-size:12px}
+.stWho .nxPhoto{width:30px;height:30px}
+}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7272,12 +7307,26 @@ function research(){
  else v='<div class="nxGrid even">'+bars('Strong floors','Highest minimum score in the period.',ranked('floor'),'floor')+bars('Largest swings','Standard deviation of archived scores.',ranked('vol'),'vol')+bars('Most rank movement','Total places travelled in either direction.',ranked('swing'),'swing')+bars('Top 10 staying power','Percentage of observed updates in the top 10.',ranked('steady'),'steady')+'</div>'
  return intro('Analytics','Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{ideas:'Signals',scatter:'Scatter',heat:'Heatmap',flow:'Rank paths',cohort:'Star tiers',risk:'Consistency'},lab)+controls()+'</div>'+v
 }
+let tierAxis='score'
 function cohorts(a){
- const tiers=Array.from({length:8},(_,i)=>a.filter(r=>r.stars===8-i)).filter(g=>g.length)
- return '<section class="nxBox nxTable"><div class="nxPad">'+header('What a star buys','Median results within each star tier. Bars show the range from lowest to highest score.')+'</div><div class="nxScroll"><table><thead><tr><th>Tier</th><th>Creators</th><th>Score range</th><th>Median</th><th>Score / ★</th><th>Pick rate</th><th>Deviation</th><th>Top score</th></tr></thead><tbody>'+tiers.map(g=>{
- const scores=g.map(r=>r.score).filter(Number.isFinite),lo=Math.min(...scores),hi=Math.max(...scores)
- return '<tr><td>'+g[0].stars+' ★</td><td>'+g.length+'</td><td style="min-width:170px">'+num(lo)+' – '+num(hi)+'<div class="nxBar"><i style="margin-left:'+lo/10+'%;width:'+Math.max(.5,(hi-lo)/10)+'%;background:#a692ff"></i></div></td>'+['score','value','rate','vol'].map(k=>'<td>'+num(median(g.map(r=>r[k])))+'</td>').join('')+'<td>'+person(sorted(g,'score')[0])+'</td></tr>'
- }).join('')+'</tbody></table></div></section>'
+ const tones=['#ffbf57','#ff8a78','#ff85c9','#bf96ff','#889eff','#5ccaff','#48e8cc','#a4e589']
+ const groups=Array.from({length:8},(_,i)=>{
+ const stars=8-i,g=a.filter(r=>r.stars===stars),mid=k=>median(g.map(r=>r[k]))
+ const values=g.filter(r=>Number.isFinite(r[tierAxis])).sort((a,b)=>a[tierAxis]-b[tierAxis])
+ return {stars,g,values,leader:values.at(-1),score:mid('score'),rate:mid('rate'),vol:mid('vol'),value:mid('value'),tone:tones[i]}
+ }).filter(t=>t.g.length)
+ if(!groups.length)return empty('No star tiers available.')
+ const peak=Math.max(0,...groups.map(t=>t.value)),cap=Math.max(tierAxis==='score'?1000:50,Math.ceil(Math.max(0,...groups.flatMap(t=>t.values.map(r=>r[tierAxis])))/50)*50)
+ const pos=n=>100*n/cap+'%'
+ const key=tierAxis==='score'?'Score':'Points / star'
+ const rows=groups.map(t=>{
+ const {g,values,leader,tone,stars}=t,best=t.value===peak&&peak>0
+ const lo=values[0]?.[tierAxis],hi=leader?.[tierAxis]
+ const plot=leader?'<div class="stRange"><span>'+num(lo)+' – '+num(hi)+'</span><div class="stTrack"><i style="left:'+pos(lo)+';width:'+pos(hi-lo)+'"></i>'+values.map(r=>'<u style="left:'+pos(r[tierAxis])+'"></u>').join('')+'<em style="left:'+pos(t[tierAxis])+'"></em></div></div>':'<div>—</div>'
+ const metric=(label,v)=>'<div class="stNum"><small>'+label+'</small>'+v+'</div>'
+ return '<div class="stRow" style="--st:'+tone+'"><div class="stTier"><strong>'+stars+'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="stars"><path d="M12 1l3.3 7 7.7 1-5.6 5.4 1.4 7.6-6.8-3.7L5.2 22l1.4-7.6L1 9l7.7-1Z"/></svg></strong><small>'+g.length+(g.length===1?' creator':' creators')+'</small></div>'+plot+metric('Median score',num(t.score))+'<div class="stValue '+(best?'stBest':'')+'"><small>Pts / star</small>'+num(t.value)+(best?'<b>Best value</b>':'')+'</div>'+metric('Pick rate',num(t.rate)+(t.rate==null?'':'%'))+metric('Deviation',num(t.vol))+'<div class="stLead">'+(leader?btn('creator',faceTag(leader.name)+'<span><strong>'+esc(leader.name)+'</strong><small>'+num(hi)+(tierAxis==='score'?' pts':' pts/star')+'</small></span>',leader.id,'stWho'):'—')+'</div></div>'
+ }).join('')
+ return '<section class="nxBox stPanel">'+header('What a star buys','Dots show creators. The white diamond marks the median. Best value is the highest median points per star.',tabs('tierAxis',{score:'Score',value:'Points / star'},tierAxis))+'<div class="stGrid"><div class="stRow stHead"><span>Tier</span><span class="stAxis">0 <span>'+key+' range</span> '+num(cap)+'</span><span>Median score</span><span>Pts / star</span><span>Pick rate</span><span>Deviation</span><span>Tier leader</span></div>'+rows+'</div></section>'
 }
 function modal(title,body){
  dlg.classList.remove('prDialog');dlg.removeAttribute('aria-label')
@@ -8969,6 +9018,7 @@ document.addEventListener('click',async e=>{
  case 'pathMode':pathMode=v;break
  case 'pathRemove':manualPaths=manualPaths.filter(id=>id!==v);break
  case 'pathsClear':manualPaths=[];break
+ case 'tierAxis':tierAxis=v;break
  case 'expandScan':scanExpanded=!scanExpanded;break
  case 'lab':lab=v;break
  case 'heat':heatKey=v;break
