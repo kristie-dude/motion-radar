@@ -6569,7 +6569,7 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('nx-'+k))??f}catch
 const save=(k,v)=>{try{localStorage.setItem('nx-'+k,JSON.stringify(v))}catch{toast('Storage unavailable. Saved for this visit only.')}}
 const glyph={down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
 const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'
-const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" data-help="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
+const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'"'+(t.startsWith('<svg')?' data-help="'+esc(label)+'"':''):'')+(off?' disabled':'')+'>'+t+'</button>'
 const tabs=(a,items,sel)=>'<div class="nxTabs">'+Object.entries(items).map(([v,t])=>btn(a,t,v,String(sel)===v?'on':'').replace('<button ','<button aria-pressed="'+(String(sel)===v)+'" ')).join('')+'</div>'
 const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select aria-label="'+esc(label||({max:'Star limit',pair:'Filter pairs by creator',heatSort:'Sort history'}[key]||(key.startsWith('rarity-')?'Rarity for '+(getRow(key.slice(7))?.name||'creator'):key)))+'" data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
 const stats=list=>'<div class="nxStats">'+list.map(([k,v,s])=>'<div><span class="nxCap">'+k+'</span><strong>'+v+'</strong><small>'+s+'</small></div>').join('')+'</div>'
@@ -6904,13 +6904,14 @@ hint.className='metricTip';hint.hidden=true;hint.setAttribute('role','tooltip')
 function adoptHint(e){
  const el=e.target.closest('[title]')
  if(!el||!el.title||typeof el.title!=='string'||el.closest('#tip'))return
- if(!el.dataset.help)el.dataset.help=el.title
+ const shown=el.textContent.trim()
+ if(!el.dataset.help&&(!shown||shown!==el.title.trim()||el.scrollWidth>el.clientWidth+1))el.dataset.help=el.title
  if(!el.hasAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title)
  el.removeAttribute('title')
 }
 for(const type of ['pointerover','focusin','click'])document.addEventListener(type,adoptHint,true)
 function explain(el){
- if(!el)return
+ if(!el||!el.dataset.help?.trim()){hint.hidden=true;return}
  const d=el.getBoundingClientRect()
  ;(el.closest('dialog')||document.body).append(hint)
  const name=el.dataset.who||getRow(el.dataset.tvc||el.dataset.arg)?.name||el.closest('.mc-hd')?.querySelector('.nm')?.textContent||el.closest('.playerCard')?.querySelector('.faceLink strong')?.textContent||el.closest('#nxDialog')?.querySelector('.prWho h2')?.textContent
@@ -6919,7 +6920,7 @@ function explain(el){
  hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,d.left-12))+'px'
  hint.style.top=Math.max(6,d.bottom+hint.offsetHeight+12<innerHeight?d.bottom+7:d.top-hint.offsetHeight-7)+'px'
 }
-for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el)explain(el);else if(type==='click')hint.hidden=true})
+for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el)explain(el);else hint.hidden=true})
 for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{if(e.target.closest('[data-help]'))hint.hidden=true})
 document.addEventListener('scroll',()=>{
  const active=document.querySelector('[data-help]:hover')
@@ -6940,7 +6941,7 @@ function profileCard(r){
  const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[fields[k],k])
 
  const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
- return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" data-who="'+esc(r.name)+'" data-help="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
+ return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" role="group" aria-label="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
 }
 function signals(){
  const a=list.filter(r=>r.path.at(-2)!=null).map(r=>({...r,step:diff(r.path.at(-2),r.rank),drop:diff(r.rank,r.path.at(-2)),surge:diff(r.score,r.points.at(-2))}))
@@ -6957,7 +6958,7 @@ function updateMints(failed=false){
  const el=$('mintFeed');if(!el)return
  const log=AN?.mintLog||[],tx=log[0]?.tx
  const rows=tx?log.filter(e=>e.tx===tx):log.slice(0,1)
- el.innerHTML='<div class="nxBetween"><div><b>Latest mint</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div>'+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div>'+(rows.length?'<div class="mintGrid">'+rows.map(e=>'<div class="mintTile" data-who="'+esc(e.name)+'" data-help="'+esc(e.rarity)+' × '+num(e.n)+'">'+avatar(e.name,30)+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>').join('')+'</div>':'')
+ el.innerHTML='<div class="nxBetween"><div><b>Latest mint</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div>'+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div>'+(rows.length?'<div class="mintGrid">'+rows.map(e=>'<div class="mintTile">'+avatar(e.name,30)+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>').join('')+'</div>':'')
 }
 function flow(a){
  const rows=sorted(a.filter(r=>r.path[0]!=null),'move').slice(0,8),n=times.length-1
