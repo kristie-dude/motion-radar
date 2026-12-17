@@ -1865,6 +1865,31 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .optTier{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .optCard .optNew{font-size:10px}
 }
+</style><style>
+body .stableStandings>.head{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+.stableStandings>.head>.tools{width:100%;margin:0;gap:10px}
+.stableStandings #tvStSub{line-height:20px;min-height:20px}
+.stableStandings #tvTop{margin-left:auto}
+.stableStandings{container-type:inline-size}
+.stableStandings .seg button{font-weight:600}
+@container(max-width:960px){.stableStandings #tvTop{margin-left:0}.stableStandings>.head>.tools{display:grid;grid-template-columns:auto auto 1fr}.stableStandings #tvStV{grid-column:2/-1;justify-self:start}}
+@container(max-width:680px){.stableStandings #tvStSub{min-height:40px}.stableStandings>.head>.tools{display:flex;flex-wrap:wrap;gap:8px}.stableStandings .tools .seg{flex:1 0 auto;justify-content:center}.stableStandings .tools .seg button{flex:1}.stableStandings .tools>.btn{flex:auto}}
+@container(max-width:375px){.stableStandings #tvStSub{min-height:60px}}
+</style><style>
+@container(max-width:680px){
+#tvEvT .c0{min-width:0;width:148px;max-width:148px;overflow:hidden;padding:5px 6px;font-size:12px;white-space:nowrap}
+#tvEvT .c0 .rk{width:30px}
+#tvEvT .c0 .nm{max-width:78px;text-overflow:ellipsis;overflow:hidden}
+#tvEvT .c0 .w{max-width:100px}
+#tvEvT .c0 .pl-you{display:none}
+#tvEvT td.ev-pts{min-width:50px;padding:0 6px}
+#tvEvT thead th:not(.c0){min-width:50px;font-size:11px}
+}
+@container(max-width:290px){
+#tvEvT .c0{max-width:130px;width:130px;padding-inline:4px}
+#tvEvT .c0 .nm{max-width:60px}
+#tvEvT .c0 .w{max-width:86px}
+}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -1902,7 +1927,7 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
     <div id="tiLad" class="pl-g"></div>
     <p class="ti-warn" id="tiWarn"></p>
   </article>
-  <article class="panel" data-sec="standings">
+  <article class="panel stableStandings" data-sec="standings">
     <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
@@ -2174,16 +2199,20 @@ function cleanIdx(x){
   return Object.assign({}, x, {months, creators});
 }
 const LOADED = new Set();
+const archiveFallback=new Set(),archiveReads=new Map();
 async function getJSON(u){
   // Preview builds lag the scheduled archive on main. Only request public snapshot paths.
   if(location.hostname.endsWith('-mfan.vercel.app')&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
     try{
-      const latest=await fetch('https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4200)})
-      if(latest.ok){
-        const j=await latest.json()
-        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'?j?.c:(j?.snapshots||j?.snaps)?.length)return j
+      const url='https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000)
+      if(!archiveReads.has(url))archiveReads.set(url,fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).finally(()=>archiveReads.delete(url)))
+      const latest=await archiveReads.get(url)
+      if(latest){
+        const j=latest
+        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'?j?.c:(j?.snapshots||j?.snaps)?.length){archiveFallback.delete(u);return j}
       }
     }catch{}
+    archiveFallback.add(u)
   }
   const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) throw new Error(r.status); return r.json(); }
 function unpack(m){ return m.snapshots.map(s => ({asOf: s.asOf, rows: s.rows.map(([i, pos, d, n, sc, st, cv]) => [m.ids[i], m.names[i], pos, d, !!n, sc, st, cv])})); }
@@ -5145,7 +5174,7 @@ function igTChart(g, t){
   const C = TOUR.cv; if (!C) return;
   const {S, fr, sel, pts, colOf} = C, mine = new Set(S.mine), lin = S.lin;
   const miss = tvMissing([{t: S.start}].concat(fr.filter(f => !f.zero)));
-  igHead(g, 'Motion ' + tourName(S.t) + ': ' + (lin ? 'lineups' : 'creators'), (pts ? 'points from 0 at the start' : 'place at every update') + ', ' + (fr.length - (fr[0].zero ? 1 : 0)) + ' updates from Motion' + (miss.length ? ' (dashed: ' + (miss.length === 1 ? 'one update' : miss.length + ' updates') + ' not saved)' : ''));
+  igHead(g, 'Motion ' + tourName(S.t) + ': ' + (lin ? 'lineups' : 'creators'), (pts ? 'points from 0 at the start' : 'place at every update') + ', ' + (fr.length - (fr[0].zero ? 1 : 0)) + ' updates from Motion' + (miss.length ? ' (dashed: ' + (miss.length === 1 ? 'one update' : miss.length + ' updates') + ' unavailable)' : ''));
   const x0 = PAD + 78, x1 = CW - PAD - 300, y0 = 250, y1 = 790, t0 = fr[0].t, t1 = fr[fr.length - 1].t;
   const val = (f, k) => f.zero ? 0 : pts ? (f.by.get(k) || {}).v : f.rk.get(k);
   const X = tt => x0 + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (x1 - x0);
@@ -5830,13 +5859,37 @@ async function tourLive(id, doc){
     doc.snaps = doc.snaps.concat([{users, talents, at: new Date().toISOString(), asOf, mode: th.calculationMode, userStatus: uh && uh.calculationStatus, talentStatus: th.calculationStatus, live: true}]);
   } catch(e) { /* the saved history still shows */ }
 }
+function mergeTournamentArchive(old,d){
+  if(!old?.snaps?.length)return d;
+  const times=new Map();
+  for(const s of [...old.snaps,...d.snaps]){
+    const t=Date.parse(s.asOf||s.at);
+    if(!Number.isFinite(t))continue;
+    const prev=times.get(t);
+    if(!prev){times.set(t,s);continue}
+    const best=(!prev.live&&s.live)||(!prev.live&&!s.live&&Date.parse(prev.at)>Date.parse(s.at))?prev:s;
+    const other=best===s?prev:s;
+    times.set(t,{...best,users:best.users?.length?best.users:other.users,talents:best.talents?.length?best.talents:other.talents});
+  }
+  const last=x=>Date.parse(x.snaps.at(-1)?.asOf||x.snaps.at(-1)?.at)||0;
+  return {...(last(old)>last(d)?old:d),snaps:[...times].sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+}
 async function tourDoc(id, fresh){
   if (!id) return null;
   if (TOUR.docs[id] && !fresh) return TOUR.docs[id];
-  /* a refresh swaps the copy only once the new one has arrived, and keeps the old one if the fetch fails */
-  try { const d = await getJSON('data/tournaments/' + id + '.json'); if (d && Array.isArray(d.snaps)){ await tourLive(id, d); TOUR.docs[id] = d; } else if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
-  catch(e) { if (!TOUR.docs[id]) TOUR.docs[id] = {snaps: []}; }
-  return TOUR.docs[id];
+  const path='data/tournaments/'+id+'.json';
+  let d;
+  try {
+    d=await getJSON(path);
+    if(!Array.isArray(d?.snaps)||(d.id&&d.id!==id))throw Error('Invalid tournament archive');
+  }catch{archiveFallback.add(path);d={snaps:[]}}
+  const incoming={...d,snaps:d.snaps.slice()};
+  await tourLive(id,incoming);
+  const old=TOUR.docs[id],merged=mergeTournamentArchive(old,incoming);
+  merged.fallback=archiveFallback.has(path);
+  TOUR.docs[id]=merged;
+  if(old&&VIEW==='tour'&&id===TOUR.sel&&(old.snaps.length!==merged.snaps.length||old.fallback!==merged.fallback||old.snaps.at(-1)?.live!==merged.snaps.at(-1)?.live))tourRender();
+  return merged;
 }
 /* a wallet, a score and a place from one row of Motion's lineup standings, whatever the field names turn out to be */
 function tourRow(u){
@@ -5908,6 +5961,7 @@ function tourRender(){
     $('tvStL').hidden = stc || ev; $('ctTour').hidden = !stc || ev; $('tvEv').hidden = !ev;
     if (ev){ try { tvEvery(stc ? 'C' : 'L'); } catch(e) {} }
     else if (stc){ const r = tourTable($('ttable'), TOUR.sel, '', $('ttNote')); if (r) $('tvStSub').textContent = r.sub; }
+    if(TOUR.docs[TOUR.sel]?.fallback)$('tvStSub').textContent+=' · Archive offline';
     if (VIEW === 'value'){ myActive(); try { mcRender(); } catch(e) {} }
     try { tiersRender(); } catch(e) {}
     deckRender();
@@ -6262,6 +6316,9 @@ $('tvEvRamp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (ti
 /* Standings, every update: one row per lineup (or creator), one column per Motion update, the place in each cell */
 function tvEvery(k){
   const I = TOUR.info, el = $('tvEvT'); if (!el) return;
+  const sc=el.parentElement,key=TOUR.sel+'-'+k,wasRight=sc.scrollWidth-sc.clientWidth-sc.scrollLeft<2;
+  const left=sc.dataset.view===key&&!wasRight?sc.scrollLeft:null;
+  sc.dataset.view=key;
   const fr = I && I.fr ? I.fr.filter(f => (k === 'L' ? f.L : f.C).length) : [];
   if (!fr.length){ el.innerHTML = '<tbody><tr><td class="na" style="padding:16px">Places show after Motion\'s first tournament update.</td></tr></tbody>'; $('tvEvAll').hidden = true; return; }
   const lin = k === 'L', me = myW(), list = f => lin ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(q => ({k: q.id, v: q.v}));
@@ -6272,7 +6329,7 @@ function tvEvery(k){
   const st = typeof I.start === 'number' ? I.start : Date.parse(I.t.startsAt), miss = new Set(tvMissing([{t: st}].concat(fr.map(f => ({t: f.t})))));
   const cols = []; R.forEach((r, i) => { const from = i ? R[i - 1].t : st; for (const u of miss) if (u > from && u < r.t) cols.push({gap: u}); cols.push({i}); });
   const name = q => lin ? anShort(q) : DATA.names[q] || TOUR.names[q] || 'Unknown creator';
-  const head = '<thead><tr><th class="c0">' + (lin ? 'Lineup' : 'Creator') + '</th>' + cols.map(c => c.gap ? '<th class="ev-gap" title="Motion published this update but the site did not save it">' + dayf(c.gap) + '<small>' + hhmm(c.gap) + ' · missing</small></th>' : '<th>' + dayf(R[c.i].t) + '<small>' + hhmm(R[c.i].t) + '</small></th>').join('') + '<th>Points</th></tr></thead>';
+  const head = '<thead><tr><th class="c0">' + (lin ? 'Lineup' : 'Creator') + '</th>' + cols.map(c => c.gap ? '<th class="ev-gap" title="This update is unavailable in the loaded history">' + dayf(c.gap) + '<small>' + hhmm(c.gap) + ' · missing</small></th>' : '<th>' + dayf(R[c.i].t) + '<small>' + hhmm(R[c.i].t) + '</small></th>').join('') + '<th>Points</th></tr></thead>';
   const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" title="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
     cols.map(c => { if (c.gap) return '<td class="cell na ev-gap">·</td>'; const r = R[c.i], p = r.rk.get(q); if (p == null) return '<td class="cell na">–</td>'; const pr = c.i ? R[c.i - 1].rk.get(q) : null, d = pr == null ? 0 : pr - p;
       return '<td class="cell" style="' + tint(d) + '" data-ek="' + esc(q) + '" data-ei="' + c.i + '">' + p + '</td>'; }).join('') +
@@ -6280,8 +6337,8 @@ function tvEvery(k){
   el.innerHTML = head + '<tbody>' + keys.slice(0, top).map(row).join('') + (show.length > top ? '<tr class="gap"><td colspan="' + (cols.length + 2) + '">⋯</td></tr>' + show.slice(top).map(row).join('') : '') + '</tbody>';
   TOUR.ev = {R, lin, name};
   $('tvEvAll').hidden = keys.length <= 25; $('tvEvAll').textContent = all ? 'Show the top 25' : 'Show all ' + nf(keys.length) + (lin ? ' lineups' : ' creators');
-  $('tvStSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · place at every Motion update · ' + R.length + ' updates' + (miss.size ? ' · ' + miss.size + ' not saved' : '');
-  const sc = el.parentElement; requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+  $('tvStSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · place at every Motion update · ' + R.length + ' updates' + (miss.size ? ' · ' + miss.size + ' unavailable' : '');
+  sc.scrollLeft=left??sc.scrollWidth;
 }
 $('tvEvAll').onclick = () => { TOUR.evAll = !TOUR.evAll; tvEvery(TOUR.stk === 'C' ? 'C' : 'L'); };
 $('tvEvT').onmousemove = e => {
@@ -6461,7 +6518,7 @@ function tourChart(){
   $('tvSave').disabled = !sel.length || S.fr.length < 1;
   const miss = S.fr.length ? tvMissing([{t: S.start}].concat(S.fr)) : [];
   $('tvChSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · ' + (pts ? 'points from 0 at the start' : 'place, #1 at the top') + ' · ' + nf(S.fr.length) + (S.fr.length === 1 ? ' update' : ' updates') + (S.F.src === 'official' ? '' : ' (estimate)') +
-    (miss.length ? ' · dashed: ' + (miss.length === 1 ? 'the ' + dayf(miss[0]) + ', ' + hhmm(miss[0]) + ' update was' : miss.length + ' updates were') + ' not saved' : '');
+    (miss.length ? ' · dashed: ' + (miss.length === 1 ? 'the ' + dayf(miss[0]) + ', ' + hhmm(miss[0]) + ' update was' : miss.length + ' updates were') + ' unavailable' : '');
   let fr = S.fr.slice();
   if (pts && fr.length && fr[0].t > S.start) fr = [{t: S.start, list: [], rk: new Map(), by: new Map(), zero: true}].concat(fr);   // every creator starts the tournament from 0
   if (!sel.length){ el.innerHTML = '<div class="blank">Pick lineups or creators with Quick picks or the search box.</div>'; return; }
