@@ -2028,6 +2028,15 @@ svg.pm-instagram{color:transparent;border-radius:26%;background:radial-gradient(
 .bxWarn{color:#ffbf68;flex-basis:100%}
 .bxaccel .bxViz svg{height:42px}
 @container(max-width:405px){.bxaccel .bxViz svg{max-width:156px}.bxaccel .bxName small{gap:3px 6px}}
+</style><style>body :is(#itip,#tip,.metricTip,.nxTip,#prTooltip,.mc-tip){
+ background:#202439!important;color:#eef1fc!important;border:1px solid #40465f!important;border-radius:12px!important;font-size:13px!important;line-height:1.55!important;box-shadow:0 12px 30px #0007!important;padding:12px 14px!important;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body #itip{width:326px;max-height:min(65vh,440px);overflow:auto;z-index:10001}
+body #itip p{color:#d1d7ec}
+body #itip p b,body #tip p b{display:inline;margin:0;font:inherit;font-weight:650;color:white}
+body #itip> b{margin-bottom:5px}
+body .info.textHelp,body button.fieldHelp{display:inline-block;width:auto;height:auto;min-width:0;min-height:0;border:none;background:none;color:inherit;opacity:1;padding:0;margin:0;font:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted #9da8c0;text-underline-offset:4px;text-decoration-thickness:1px;border-radius:3px}
+body .info.textHelp:is(:hover,:focus-visible),body button.fieldHelp:is(:hover,:focus-visible){color:#72e6cd}
+body .metricTip{max-width:min(326px,92vw)}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -4760,8 +4769,9 @@ let ITIP = null;
 const ibtn = (title, html) => ' <button class="info h-i" type="button" aria-label="What is this?" data-it="' + esc(title) + '" data-ix="' + esc(html) + '"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
 /* what an (i) explains: a fixed entry, its own text, and for a panel heading the "How this works" notes of what is showing */
 function infoContent(b){
+  if(b.querySelector('#ctH')?.textContent.trim()==='Cards')return ['Cards','<b>Cards now</b> = all cards minted minus all cards burned. Players and Motion hold the remaining cards.','<b>For sale</b> counts active listings, including Motion’s. <b>Cheapest</b> is the lowest asking price in USDnr.','<b>In lineups</b> counts picks in the current tournament. These cards still belong to their owners.']
   if (b.dataset.info && INFO[b.dataset.info]) return INFO[b.dataset.info];
-  const h = b.closest('h1, h2, h3'), t = b.dataset.it || (h ? [...h.childNodes].filter(n => n.nodeType === 3 || n.id === 'ctH').map(n => n.textContent).join('').trim() : ''), ps = b.dataset.ix ? b.dataset.ix.split('\n') : [];
+  const h = b.closest('h1, h2, h3'), t = b.dataset.it || b.querySelector('#ctH')?.textContent || (h ? [...h.childNodes].filter(n => n.nodeType === 3 || n.id === 'ctH').map(n => n.textContent).join('').trim() : ''), ps = b.dataset.ix ? b.dataset.ix.split('\n') : [];
   if (b.hasAttribute('data-auto')){ const a = b.closest('article, .panel'); if (a) a.querySelectorAll('details.how').forEach(d => { if (!d.parentElement.closest('[hidden]')){ const n = d.querySelector('.note'); if (n && n.innerHTML.trim()) ps.push(n.innerHTML); } }); }
   return ps.length ? [t].concat(ps) : null;
 }
@@ -4773,7 +4783,7 @@ function infoShow(b, pin){
   const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
   let x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12), y = r.bottom + 10;
   if (y + h > innerHeight - 12) y = r.top - h - 10;
-  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.left = x + 'px'; el.style.top = Math.max(10,y) + 'px';
   if (ITIP && ITIP !== b) ITIP.setAttribute('aria-expanded', 'false');
   ITIP = pin ? b : null; b.setAttribute('aria-expanded', pin ? 'true' : 'false');
 }
@@ -4792,6 +4802,18 @@ function howInfo(){
     const h = a.querySelector('.head h2, h2'); if (!h) return;
     const lb = h.querySelector('.lb7'); (lb || h).insertAdjacentHTML(lb ? 'beforebegin' : 'beforeend', ' <button class="info h-i" type="button" aria-label="How this works" data-auto><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>');
     a.classList.add('has-i');
+  });
+  document.querySelectorAll('button.info.h-i:not(.textHelp)').forEach(b=>{
+    const host=b.parentElement
+    if(!host.matches('h1,h2,h3,small,.mc-tag,.mc-sec,.mc-mh,.mc-t .h'))return
+    const node=host.querySelector(':scope > #ctH')||Array.from(host.childNodes).find(n=>n.nodeType===3&&n.textContent.trim())
+    if(!node)return
+    if(!b.dataset.it&&!node.id)b.dataset.it=node.textContent.trim()
+    b.classList.add('textHelp')
+    b.removeAttribute('aria-label')
+    b.setAttribute('aria-controls','itip')
+    b.replaceChildren(node)
+    host.prepend(b)
   });
 }
 howInfo();
@@ -7347,12 +7369,13 @@ async function archivePlayers(){
 let deck=read('deck',!matchMedia('(max-width:760px)').matches)
 const defs={myPoints:'General score multiplied by the rarity of your saved card.',move24:'Change in position over 24 hours. Positive means a climb.',avgTravel:'Average absolute change in position between updates across seven days.',rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',cards:'Copies still outstanding across all rarities, including those held by Motion. Burned copies are excluded.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
 for(const k of groups.social.slice(2))defs[k]='Daily average of '+fields[k]+' over the three days in the latest platform snapshot.'
+const fieldHelp=(k,label)=>'<button type="button" class="fieldHelp" data-help="'+esc(fields[k]+' · '+defs[k])+'">'+esc(label)+'</button>'
 const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
 const hint=document.createElement('div')
 hint.className='metricTip';hint.hidden=true;hint.setAttribute('role','tooltip')
 function adoptHint(e){
  const el=e.target.closest('[title]')
- if(!el||!el.title||typeof el.title!=='string'||el.closest('#tip'))return
+ if(!el||el.closest('.info')||!el.title||typeof el.title!=='string'||el.closest('#tip'))return
  const shown=el.textContent.trim()
  if(!el.dataset.help&&(!shown||shown!==el.title.trim()||el.scrollWidth>el.clientWidth+1))el.dataset.help=el.title
  if(!el.hasAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title)
@@ -7369,11 +7392,11 @@ function explain(el){
  hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,d.left-12))+'px'
  hint.style.top=Math.max(6,d.bottom+hint.offsetHeight+12<innerHeight?d.bottom+7:d.top-hint.offsetHeight-7)+'px'
 }
-for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el)explain(el);else hint.hidden=true})
+for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el&&!el.closest('.info')){infoHide();explain(el)}else if(type!=='pointerover'||!document.activeElement?.matches('[data-help]:focus')||e.target.closest('.info'))hint.hidden=true})
 for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{if(e.target.closest('[data-help]'))hint.hidden=true})
 document.addEventListener('scroll',()=>{
- const active=document.querySelector('[data-help]:hover')
- if(active&&!hint.hidden)explain(active);else hint.hidden=true
+ const active=document.querySelector('[data-help]:focus')||document.querySelector('[data-help]:hover')
+ if(active&&active.getBoundingClientRect().bottom>0&&active.getBoundingClientRect().top<innerHeight&&!hint.hidden)explain(active);else hint.hidden=true
 },true)
 document.addEventListener('pointermove',e=>{if(hint.hidden&&e.pointerType==='mouse'){const el=e.target.closest('[data-help]');if(el)explain(el)}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hint.hidden=true})
@@ -7384,7 +7407,7 @@ function heatCell(r,i,prev){
  return '<td class="nxHeat"><div data-who="'+esc(r.name)+'" data-help="'+esc(tip)+'" style="background:'+col+'">'+(delta>0?'↑':delta<0?'↓':'')+num(v,0)+'</div></td>'
 }
 function axisPicker(k,opts,key,label){
- return '<div class="nxAxis"><div>'+label+' '+helpBtn(key)+'</div>'+select(k,opts,key,'').replace('<select ','<select aria-label="'+label+'" ')+'</div>'
+ return '<div class="nxAxis"><div>'+fieldHelp(key,label)+'</div>'+select(k,opts,key,'').replace('<select ','<select aria-label="'+label+'" ')+'</div>'
 }
 function profileCard(r){
  const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[socialLabel(k,fields[k]),k])
@@ -7474,7 +7497,11 @@ function subnav(v){
  const k=v==='creators'?(location.hash==='#cards'?'cards':'history'):HASHOF[v]
  const items=[['lab','Explore'],['charts','Charts'],['radar','Radar']]
  const links=['lab','charts','radar','history'].includes(k)?items:k==='cards'||k==='wallets'?[['cards','Card supply'],['wallets','Wallets']]:[]
- $('sectionNav').innerHTML=links.length?'<div class="sectionTabs">'+links.map(([r,t])=>link(r,t,k===r||k==='history'&&r==='lab')).join('')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
+ $('sectionNav').innerHTML=links.length?'<div class="sectionTabs">'+links.map(([r,t])=>{
+ const note={cards:'Compare card supply, listings and tournament demand by creator and rarity.',wallets:'Explore player holdings and how cards are distributed across wallets.',lab:'Find creator trends, compare metrics and explore rank history.',charts:'Compare creator scores and ranks over time.',radar:'Track changes across the creator leaderboard.'}[r]
+ const tab=link(r,t,k===r||k==='history'&&r==='lab')
+ return note?tab.replace('<a ','<a data-help="'+note+'" '):tab
+}).join('')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
  $('analysisNav').innerHTML=v==='tour'&&['analytics','field'].includes(TSEC)?'<div class="sectionTabs">'+link('tournaments/analytics','Performance',TSEC==='analytics')+link('tournaments/field','Field & pairs',TSEC==='field')+'</div>':''
 }
 const studioTabs=entered=>'<div class="sectionTabs">'+Object.entries({mine:'My tournaments',build:'Builder',opt:'Optimizer',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
@@ -7950,7 +7977,7 @@ function lowerProfile(r){
  if(profileTab==='peers')content=alternatives(r)
  else if(profileTab==='social')content=platforms(r)
  else if(profileTab==='events')content='<section>'+header('Tournament history','Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
- else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+helpBtn(k)+fields[k]+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
+ else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+fieldHelp(k,fields[k])+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
  pane.innerHTML=content
  if(profileTab==='events')tournamentHistory(r)
 }
