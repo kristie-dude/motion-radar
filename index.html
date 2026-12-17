@@ -1797,6 +1797,74 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .mtEntry .nxBtns{column-gap:18px;row-gap:10px}
 .mtList .mtRow h3{overflow-wrap:anywhere}
 .lineupPanel .mtSwitch .nxBtn.active{background:#39335d;border-color:#9389ed;color:white}.lineupPanel .mtSwitch .nxBtn{display:grid;height:auto;gap:4px;padding:10px 15px}
+</style><style>.optView{container-type:inline-size}
+.optTools{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.optTools .nxBtn,.optTools select{height:42px}
+.optTools .nxLabel{min-width:0}
+.optResults{display:grid;gap:12px;margin-top:18px;font-variant-numeric:tabular-nums}
+.optResults .optMatch{display:grid;grid-template-columns:196px minmax(0,1fr);align-items:stretch;gap:16px;margin:0;padding:14px;border:1px solid #343748;border-radius:16px;background:#191c29}
+.optMatch:first-child{border-color:#7765c3;background:linear-gradient(105deg,#2c254d,#191c2b 45%)}
+.optSummary{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:2px 3px}
+.optSummary h3{margin:0;color:#d4d7e7;font-size:15px}
+.optMatch:first-child h3{color:#c6bbff}
+.optMain{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.optMain strong{font-size:26px;letter-spacing:-.7px;line-height:1.1;color:#74e6c6}
+.optMain span,.optFacts small{color:#bfc3d7;font-size:12px}
+.optFacts{display:flex;gap:16px;flex-wrap:wrap;row-gap:6px}
+.optFacts div{display:grid;gap:3px}
+.optFacts b{font-size:16px}
+.optSummary .nxBtn{min-height:36px;padding:6px 12px}
+.optFive{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.optView .optCard{display:grid;position:relative;min-width:0;justify-items:center;align-content:center;gap:5px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tier) 53%,#222634);border-top:2px solid var(--tier);background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--tier) 21%,transparent),transparent 80%),#121521;color:#f6f7ff;padding:12px 6px;font:inherit;cursor:pointer}
+.optCard:hover,.optCard:focus-visible{outline:2px solid var(--tier);outline-offset:1px}
+.optCard .nxPhoto{height:48px;width:48px;border-radius:50%;border:2px solid #131722;outline:2px solid var(--tier);margin:4px 0}
+.optCost,.optNew{position:absolute;top:8px;font-size:12px;font-weight:700}
+.optCost{left:8px;color:#ffda8b}
+.optNew{right:7px;color:#8af5d6;font-size:11px}
+.optName{display:grid;align-items:center;text-align:center;min-height:34px;font-size:14px;line-height:17px;overflow-wrap:anywhere}
+.optTier{color:var(--tier);font-size:12px;font-weight:600}
+.optPts{font-size:12px;color:#b9c1d9}
+.optPts b{font-size:16px;color:#fff}
+@container(max-width:940px){
+.optResults .optMatch{grid-template-columns:1fr;gap:12px}
+.optSummary{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:20px;row-gap:4px}
+.optFacts,.optSummary .nxBtn{grid-row:1/3;grid-column:2}
+.optSummary .nxBtn{grid-column:3}
+.optMain{grid-column:1}
+}
+@container(max-width:760px){
+.optFive{gap:6px}
+.optView .optCard{padding-top:20px}
+.optName{font-size:13px}
+}
+@container(max-width:600px){
+.optResults .optMatch{padding:10px;gap:10px}
+.optSummary{grid-template-columns:1fr auto;gap:6px}
+.optSummary .nxBtn{grid-column:2;font-size:13px}
+.optFacts{grid-column:1/-1;grid-row:auto;gap:12px}
+.optFacts div{display:flex;gap:5px;align-items:baseline}
+.optFacts b{font-size:14px}
+.optMain strong{font-size:22px}
+.optFive{grid-template-columns:1fr}
+.optView .optCard{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;justify-items:start;padding:7px 9px;gap:3px 10px;border-width:1px;border-left:3px solid var(--tier);background:linear-gradient(95deg,color-mix(in srgb,var(--tier) 15%,transparent),transparent),#121521}
+.optCard .nxPhoto{grid-row:1/3;grid-column:1;width:36px;height:36px;margin:0}
+.optName{min-height:0;grid-column:2;grid-row:1;text-align:left}
+.optCost,.optNew{position:static}
+.optCost{grid-column:3;grid-row:2;justify-self:end}
+.optTier{grid-column:2;grid-row:2}
+.optNew{grid-column:2;grid-row:2;justify-self:end}
+.optPts{grid-column:3;grid-row:1;justify-self:end}
+.optPts b{font-size:14px}
+.optTools{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;gap:6px}
+.optTools select{max-width:100%;width:100%}
+}
+@container(max-width:335px){.optNew{grid-column:2;grid-row:3;justify-self:start}.optTools .nxBtn{font-size:12px;padding:4px 8px}}
+.optCost{display:inline-flex;align-items:center;gap:3px}
+.optCost svg{width:13px;height:13px}
+@container(max-width:600px){
+.optTier{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.optCard .optNew{font-size:10px}
+}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7364,6 +7432,37 @@ function fiveCards(team){
  '<div class="pickFigures"><span><strong>'+num(r.score)+'</strong>pts</span><span><strong>'+num(r.stars&&r.score!=null?r.score/r.stars:null)+'</strong>pts/★</span></div></article>'
  }).join('')+'</div>'
 }
+const objectiveNames={score:'Latest points',value:'Points per star',avg:'Mean points',floor:'Sum of lows',peak:'Sum of highs'}
+function optCard(p,changed){
+ const r=getRow(p.id),[tier,m]=RARITY[p.j],pts=r.score==null?null:r.score*m
+ return '<button type="button" class="optCard" data-nx="creator" data-arg="'+esc(p.id)+'" data-tier="'+p.j+'" style="--tier:'+RCOL[p.j]+'">'+
+ '<span class="optCost">'+r.stars+' <svg role="img" aria-label="stars" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5 15.2 8.3 22.8 9.3 17.3 14.5 18.7 22 12 18.4 5.3 22 6.7 14.5 1.2 9.3 8.8 8.3Z"/></svg></span>'+faceTag(r.name)+
+ '<b class="optName">'+esc(r.name)+'</b><span class="optTier">'+tier+' ×'+m+(changed?'<span class="optNew">New</span>':'')+'</span>'+
+ '<span class="optPts"><b>'+num(pts)+'</b> pts</span></button>'
+}
+function optMatch({team,v},i){
+ const ref=plans[0].team,byId=new Map(team.map(p=>[p.id,p]))
+ const extras=team.filter(p=>!ref.some(q=>q.id===p.id))
+ const cards=ref.map(q=>{const p=byId.get(q.id)||extras.shift();return optCard(p,q.id!==p.id||q.j!==p.j)}).join('')
+ const stars=sum(team,p=>getRow(p.id).stars)
+ const total=team.every(p=>Number.isFinite(getRow(p.id).score))?sum(team,p=>getRow(p.id).score*RARITY[p.j][1]):null
+ const stat=(l,x)=>'<div><small>'+l+'</small><b>'+x+'</b></div>'
+ const side=goal==='value'?'Est. points':'Pts / star'
+ const heading=i?'Alternative '+i:'Best match'
+ return '<article class="optionLine optMatch"><div class="optSummary"><h3>'+heading+'</h3>'+
+ '<div class="optMain"><strong>'+num(v)+'</strong><span>'+objectiveNames[goal]+'</span></div>'+
+ '<div class="optFacts">'+stat(side,num(goal==='value'?total:total==null?null:total/stars))+stat('Stars',stars+' / '+rules().star)+
+ (goal!=='score'&&goal!=='value'?stat('Est. points',num(total)):'')+'</div>'+
+ btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+'</div><div class="optFive">'+cards+'</div></article>'
+}
+function optimizerView(team){
+ const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div>'
+ const note=(goal==='floor'||goal==='peak')?'Individual highs and lows can occur on different dates. Use Backtest for combined history.':''
+ return '<section class="nxBox optView">'+header('Optimize five picks',pool==='owned'?'Uses the rarities in your collection.':'New picks use Common cards.',controls)+lockBox(team)+
+ (note?'<p class="nxSub">'+note+'</p>':'')+
+ (plans.length?'<div class="optResults">'+plans.map(optMatch).join('')+'</div>':'')+'</section>'
+}
+
 function studio(){
  if(mode==='mine')return tournamentDesk()
  if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio','')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
@@ -7381,7 +7480,7 @@ function studio(){
  (issue&&!issue.startsWith('Choose ')?'<p class="lineNote">'+esc(issue)+'</p>':team.length===5&&valid(team,C)?'<p class="nxUp">Lineup complete · Within tournament limits</p>':'')+
  (high>C.star&&risk.length?'<p class="lineNote">At recent star costs, these picks could use '+high+' of '+C.star+' stars.</p>':'')+
  '</section>'
- if(mode==='opt')return title+lead+head+'<section class="nxBox">'+header('Optimize five picks',pool==='owned'?'Uses only rarities in your collection.':'Uses Common cards for a like-for-like comparison. Points per star can favor cheaper teams with lower totals.')+lockBox(team)+'<div class="nxBtns nxGap">'+select('goal',{score:'Latest points',value:'Points per star',avg:'Mean points',floor:'Sum of individual lows',peak:'Sum of individual highs'},goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div><p class=nxSub>Highs and lows can occur on different dates. Backtest shows the actual combined history.</p>'+plans.map(({team,v},i)=>'<div class="optionLine"><div class="nxBetween"><b>'+(i?'Alternative '+i:'Best match')+' · '+num(v)+(goal==='value'?' pts/★ · '+num(sum(team,p=>getRow(p.id).score*RARITY[p.j][1]))+' pts':' pts')+' · '+sum(team,p=>getRow(p.id).stars)+' ★</b>'+btn('restore','Use lineup',i)+'</div><div class="nxBtns">'+team.map(p=>person(getRow(p.id))+' ×'+RARITY[p.j][1]).join('')+'</div></div>').join('')+'</section>'+opportunities(team,C)
+ if(mode==='opt')return title+lead+head+optimizerView(team)+opportunities(team,C)
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
  return title+lead+head+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
 }
@@ -8340,7 +8439,7 @@ document.addEventListener('click',async e=>{
  case 'hold':if(locks.has(v))locks.delete(v);else locks.add(v);plans=[];break
  case 'findPlan':goal='score';mode='opt';optimize();break
  case 'morePairs':showPairs=!showPairs;field();return
- case 'restore':if(!plans[+v]||!valid(plans[+v].team))return toast('Refresh these suggestions first.');applyTeam(plans[+v]?.team);mode='build';break
+ case 'restore':if(!plans[+v]||!valid(plans[+v].team))return toast('Refresh these suggestions first.');if(applyTeam(plans[+v].team)){mode='build';requestAnimationFrame(()=>scrollTo(0,0))}break
  case 'switch':if(!swaps[+v]||!valid(swaps[+v].team))return toast('Recheck draft rules.');applyTeam(swaps[+v].team);break
  case 'optimize':optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
