@@ -2037,6 +2037,17 @@ body #itip> b{margin-bottom:5px}
 body .info.textHelp,body button.fieldHelp{display:inline-block;width:auto;height:auto;min-width:0;min-height:0;border:none;background:none;color:inherit;opacity:1;padding:0;margin:0;font:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted #9da8c0;text-underline-offset:4px;text-decoration-thickness:1px;border-radius:3px}
 body .info.textHelp:is(:hover,:focus-visible),body button.fieldHelp:is(:hover,:focus-visible){color:#72e6cd}
 body .metricTip{max-width:min(326px,92vw)}
+body #tip{width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:thin}
+#tip .tc-g,#tip .tc-g>div,#tip .tc-x{background:transparent!important;border-radius:0!important;box-shadow:none!important;border:none!important}
+#tip .tc-g{gap:0;column-gap:16px}
+#tip .tc-g>div{padding:6px 0!important;border-top:1px solid #ffffff19!important}
+#tip .tc-g small,#tip .tc-sp small,#tip .tc-pl small{color:#bdc6dd}
+#tip [data-x]:hover small{color:#78edd2}
+#tip .tc-h{padding:2px 0 11px}
+#tip .tc-pl,#tip .tc-sp,#tip .tc-x{padding:8px 0!important;border-top:1px solid #ffffff20!important;border-bottom:none}
+#tip .tc-x{min-height:0;padding-bottom:0!important;color:#c5cee4}
+#tip .tc-sp svg{width:100%;display:block}
+#tip .tc-h>div:nth-child(2){min-width:0}
 </style><style>
 .scopeButtons{max-width:100%;min-width:0}
 .scopeButtons .nxTabs{max-width:100%;flex-wrap:wrap}
