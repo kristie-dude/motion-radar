@@ -2037,6 +2037,13 @@ body #itip> b{margin-bottom:5px}
 body .info.textHelp,body button.fieldHelp{display:inline-block;width:auto;height:auto;min-width:0;min-height:0;border:none;background:none;color:inherit;opacity:1;padding:0;margin:0;font:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted #9da8c0;text-underline-offset:4px;text-decoration-thickness:1px;border-radius:3px}
 body .info.textHelp:is(:hover,:focus-visible),body button.fieldHelp:is(:hover,:focus-visible){color:#72e6cd}
 body .metricTip{max-width:min(326px,92vw)}
+</style><style>
+.scopeButtons{max-width:100%;min-width:0}
+.scopeButtons .nxTabs{max-width:100%;flex-wrap:wrap}
+.compactRoster .scopeButtons{margin:10px 0}
+.compactRoster .scopeButtons .nxTabs{display:flex;width:100%;gap:2px;justify-content:center}
+.compactRoster .scopeButtons .nxTabs button{flex:auto;font-size:12px;padding:8px 5px}
+@media(max-width:415px){.compactRoster .scopeButtons .nxTabs button{font-size:11px;padding:8px 2px}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7068,7 +7075,10 @@ function collect(){
  archiveKey=DATA
 }
 const series=(r,k)=>k==='rank'?r.path:k==='stars'?r.cost:k==='value'?r.points.map((v,i)=>v!=null&&r.cost[i]?v/r.cost[i]:null):k==='gain'?r.points.map(v=>diff(v,r.points[0])):r.points
-const subset=()=>list.filter(r=>(VIEW!=='draft'||pool!=='owned'||allowed(r.id).length)&&r.stars<=maxStars&&(!watch||pins.has(r.id))&&byName(r,filter))
+let rosterScope='all'
+const ownsCreator=r=>myOpts(r.id).length>0
+const rosterFilters=()=>'<div class="scopeButtons">'+tabs('rosterScope',{all:'All · '+list.length,mine:'My creators · '+list.filter(ownsCreator).length,following:'Following · '+list.filter(r=>pins.has(r.id)).length},rosterScope)+'</div>'
+const subset=()=>list.filter(r=>(VIEW!=='roster'||rosterScope==='all'||(rosterScope==='mine'?ownsCreator(r):pins.has(r.id)))&&(VIEW!=='draft'||pool!=='owned'||allowed(r.id).length)&&r.stars<=maxStars&&(!watch||pins.has(r.id))&&byName(r,filter))
 const visible=()=>sorted(subset(),order,dir)
 const picks=()=>compare.map(getRow).filter(Boolean)
 function spark(arr,rank=false){
@@ -7151,7 +7161,7 @@ function movers(){
  const rows=sorted(list,'move',mover==='up'?-1:1).filter(r=>mover==='up'?r.move>0:r.move<0)
  return '<section class="nxBox">'+header('Rank movers','',tabs('mover',{up:'Rising',down:'Falling'},mover))+'<div class="nxGap">'+(rows.slice(0,5).map(r=>'<div class="nxRow"><div class="nxGrow">'+person(r)+'</div>'+spark(r.path,true)+'<small class="nxSmall">#'+r.rank+'</small>'+delta(r.move)+'</div>').join('')||empty('No moves during this period.'))+'</div><div class="nxBetween nxGap"><a class="nxBtn flat" href="#radar">Open radar '+icon('go')+'</a>'+exportBtn('movers')+'</div></section>'
 }
-const anchors=()=>'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
+const anchors=()=>VIEW==='roster'?(matchMedia('(max-width:760px)').matches?'':rosterFilters()):'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
 const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
 function socialLabel(k,label){
  const key=k.replace(/Eng$/,'')
@@ -7162,14 +7172,15 @@ function table(drafting=false){
  if(drafting&&pool==='owned')return walletGrid()
  if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
- if(!rows.length)return empty((watch&&!pins.size?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
+ if(!rows.length&&VIEW==='roster'&&rosterScope==='mine'&&!list.some(ownsCreator))return empty('Load a wallet or set My card in Table → Ownership. '+btn('reset','Show all creators','','nxBtn flat'))
+ if(!rows.length)return empty(((watch&&!pins.size||VIEW==='roster'&&rosterScope==='following'&&!list.some(r=>pins.has(r.id)))?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
  return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,socialLabel(k,fields[k]))+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
 }
 let filtersOpen=false
 function board(drafting=false){
  if(!drafting&&matchMedia('(max-width:760px)').matches){
  const active=Number(watch)+Number(maxStars<8)
- return '<section class="nxBox nxTable compactRoster"><div class="nxPad"><div class="nxBetween">'+tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list')+btn('filters',(filtersOpen?'Close':'Filters')+(active?' · '+active:''))+'</div><div class="compactTools '+(filtersOpen?'expanded':'')+'">'+controls()+'</div><div class="nxBetween">'+select('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment,'View')+btn('heatlink','History ↗','','nxBtn flat')+'</div>'+(filtersOpen&&!deck?btn('cols','Columns')+columns():'')+'</div><div id="nxResults">'+table()+'</div></section>'
+ return '<section class="nxBox nxTable compactRoster"><div class="nxPad"><div class="nxBetween">'+tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list')+btn('filters',(filtersOpen?'Close':'Filters')+(active?' · '+active:''))+'</div>'+rosterFilters()+'<div class="compactTools '+(filtersOpen?'expanded':'')+'">'+controls()+'</div><div class="nxBetween">'+select('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment,'View')+btn('heatlink','History ↗','','nxBtn flat')+'</div>'+(filtersOpen&&!deck?btn('cols','Columns')+columns():'')+'</div><div id="nxResults">'+table()+'</div></section>'
  }
 
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
@@ -8750,7 +8761,7 @@ function refresh(){
 }
 function open(v){
  if(v!=='home'||!location.hash.startsWith('#layout='))shared=null
- if(prior!==v){if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
+ if(prior!==v){rosterScope='all';if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
  if(v==='draft')mode=location.hash==='#draft/mine'?'mine':'build'
  refresh()
 }
@@ -8858,7 +8869,8 @@ document.addEventListener('click',async e=>{
  case 'singleChart':dlg.close();openChart([v]);return
  case 'sort':dir=order===v?-dir:['rank','avgRank','best','eventRank'].includes(v)?1:-1;order=v;break
  case 'watch':watch=!watch;break
- case 'reset':watch=false;filter='';maxStars=8;break
+ case 'rosterScope':rosterScope=v;break
+ case 'reset':rosterScope='all';watch=false;filter='';maxStars=8;break
  case 'segment':segment=v;order='rank';dir=1;break
  case 'momentum':momentumMode=v;break
  case 'expandScan':scanExpanded=!scanExpanded;break
