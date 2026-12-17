@@ -1777,6 +1777,7 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .wcCard .blockedPick:disabled,.lineupPanel .blockedPick:disabled{opacity:1;color:#c7cde0;background:#222638;font-size:12px;padding:7px;line-height:1.3}
 #nxResults .nxMini.blockedPick{font-size:11px;width:86px;padding:4px;line-height:1.25;color:#cad2ea;opacity:1}
 @container(max-width:670px){.lineNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}.lineNumbers small{font-size:12px}.lineCaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}.lineCaps span:first-child{grid-column:1/-1}.lineCaps span{gap:4px;flex-wrap:wrap;white-space:normal}.slotHint{font-size:12px}.lineupPanel .nxBtns{gap:6px}.lineupPanel .ruleBox .nxLabel{white-space:normal}.lineupPanel .ruleBox select{width:auto;flex:1}}
+.lineupPanel .fiveGrid .laterPick,.lineupPanel .fiveGrid .laterPick:hover{cursor:default;color:#9da6bd;background:transparent;border-color:#393e52}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7225,23 +7226,15 @@ function limits(){
 function slotHint(){
  const {ready,rows,reason}=limits()
  if(!ready)return 'Waiting for tournament rules'
- const seen=new Set(draft.map(p=>p.id)),stars=RARITY.map(()=>new Set())
- let all=true
+ const seen=new Set(draft.map(p=>p.id)),max=RARITY.map(()=>0)
  for(const r of rows)if(!seen.has(r.id))for(const j of r.opts){
- if(reason(r.id,j))all=false
- else stars[j].add(r.stars)
+ if(r.stars>max[j]&&!reason(r.id,j))max[j]=r.stars
  }
- const ranges=values=>{
- const a=[...values].sort((a,b)=>a-b),parts=[]
- for(let i=0;i<a.length;i++){const start=a[i];while(a[i+1]===a[i]+1)i++;parts.push(start===a[i]?start:start+'–'+a[i])}
- return parts.join(', ')+' ★'
- }
- const types=stars.map((v,j)=>v.size?j:-1).filter(j=>j>=0)
+ const types=max.map((v,j)=>v?j:-1).filter(j=>j>=0)
  if(!types.length)return draft.length?'Change or remove a pick first':pool==='owned'?'Try All creators':'No cards fit'
- const same=types.every(j=>ranges(stars[j])===ranges(stars[types[0]]))
- if(all&&types.length===4&&same)return '<b>Any card</b><span>'+ranges(stars[0])+'</span>'
- if(same&&types.length===4)return '<b>Any rarity</b><span>'+ranges(stars[0])+'</span>'
- return types.map(j=>'<span style="color:'+RCOL[j]+'">'+RARITY[j][0]+(same?'':' · '+ranges(stars[j]))+'</span>').join('')+(same?'<b>'+ranges(stars[types[0]])+'</b>':'')
+ const label=n=>'max '+n+' ★'
+ if(types.length===RARITY.length&&max.every(n=>n===max[0]))return '<b>Any rarity</b><span>'+label(max[0])+'</span>'
+ return types.map(j=>'<span style="color:'+RCOL[j]+'">'+RARITY[j][0]+' · '+label(max[j])+'</span>').join('')
 }
 function lineupSummary(team,C,total,cost){
  const left=C.star-cost
@@ -7339,7 +7332,8 @@ function fiveCards(team){
  const help=team.length<5?slotHint():''
  return '<div class="fiveGrid">'+Array.from({length:5},(_,i)=>{
  const r=team[i]
- if(!r)return btn('addSlot',icon('plus')+'<span class="slotHint">'+help+'</span><span class="slotAct">Add creator</span>',i,'blankPick')
+ if(!r&&i>team.length)return '<div class="blankPick laterPick">Pick '+(i+1)+'</div>'
+ if(!r)return btn('addSlot',icon('plus')+'<span class="slotAct">Next pick</span><span class="slotHint">'+help+'</span>',i,'blankPick')
  const choices=pool==='owned'?[...new Set([r.j,...allowed(r.id)])]:RARITY.map((_,j)=>j)
  const selector='<label class="nxLabel"><select aria-label="Rarity for '+esc(r.name)+'" data-change="rarity-'+esc(r.id)+'">'+choices.map(j=>{
  const why=j===r.j?'':limits().reason(r.id,j)
