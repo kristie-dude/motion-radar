@@ -1890,6 +1890,57 @@ body .stableStandings>.head{display:grid;grid-template-columns:minmax(0,1fr);ali
 #tvEvT .c0 .nm{max-width:60px}
 #tvEvT .c0 .w{max-width:86px}
 }
+</style><style>#hubEvent{container-type:inline-size}
+.pulseTabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.pulseTabs .nxBtn{flex:none;padding:6px 12px;min-height:32px}
+.prizeBar{margin:15px 64px 0;height:35px;font-size:13px;font-variant-numeric:tabular-nums}
+.prizeBar.hasEntry{margin-top:30px}
+.prizeTrack{position:relative;height:7px;border-radius:9px;background:linear-gradient(90deg,#515f86,#627ee4 33%,#19d8e6 67%,#ffb630)}
+.prizeTick,.prizePin{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.prizeTick{width:3px;height:13px;background:#d7dfef;border-radius:2px;box-shadow:0 0 0 1px #0e102660}
+.prizeTick b,.prizeTick span,.prizeTick strong{position:absolute;top:17px;white-space:nowrap;line-height:16px}
+.prizeTick b{right:7px;color:#fafbff}
+.prizeTick span{left:2px;color:#cbd2e9}
+.prizeTick strong{color:#66e8c1;left:2px;top:34px;font-size:12px}
+.prizePin{z-index:1;width:15px;height:15px;border-radius:50%;background:#ff3877;border:3px solid #121521}
+.prizePin b{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:15px;padding:3px 9px;background:#d71755;color:white;font-size:12px}
+.prizePin.outside{background:#ffbe61}
+.prizeBar{margin-inline:64px 100px;height:53px}
+.hubLegend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.hubLegend b{display:flex;align-items:center;gap:6px}
+.hubLegend i{width:22px;border-top:2px dashed currentColor}
+.hubLegend .player i{border-top:3px solid}
+@container(max-width:720px){
+.prizeBar{margin-inline:46px;height:71px;font-size:12px}
+.prizeTick b,.prizeTick span,.prizeTick strong{left:50%;right:auto;transform:translateX(-50%)}
+.prizeTick span{top:34px}.prizeTick strong{top:51px;font-size:11px}
+}
+@container(max-width:410px){
+.prizeBar{margin-inline:32px;font-size:11px}
+.prizeTick strong{font-size:10px}
+.prizeTick:first-of-type strong{left:-30px;transform:none}
+.prizeTick:last-child strong{left:auto;right:-30px;transform:none}
+}
+@container(min-width:721px){
+.prizeBar{margin-inline:60px 110px}
+.prizeTick strong{left:0;transform:translateX(-22%)}
+.prizeTick b{right:5px}
+}
+@container(max-width:410px){
+.prizeTick .currency{display:none}
+.prizeTick strong,.prizeTick:first-of-type strong,.prizeTick:last-child strong{left:50%;right:auto;transform:translateX(-50%)}
+.prizeTick span{font-size:10px}
+.prizePin b{font-size:10px;padding:3px 6px}
+}
+.pulseTabs .nxBtn[aria-pressed=true]{background:#39335d;border-color:#9389ed;color:white}
+.prizeBar.belowCut .prizeTrack:before{content:"";position:absolute;right:100%;width:40px;height:7px;background:#484f68;border-radius:4px 0 0 4px}
+.prizeBar.belowCut .prizePin{margin-left:-40px}
+.prizeBar.belowCut .prizePin b{background:#ffbf62;color:#241e19;transform:translateX(-22%)}
+@container(max-width:720px){
+.prizeBar.belowCut .prizePin{margin-left:-26px}
+.prizeBar.belowCut .prizePin b{transform:translateX(-6%)}
+.prizeBar.belowCut .prizeTrack:before{width:26px}
+}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -6687,31 +6738,60 @@ function igRace(g, tm){
   fnt(g, 830, 48); g.fillStyle = PINK; g.fillText(uDay(tNow), CW - PAD, 300);
   fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(uHM(Math.round(tNow / 6e5) * 6e5) + ' UTC', CW - PAD, 352);
   // the leader and the biggest jump: each on its own card, the name shrinks to fit and the move number gets its own line
-  const nm = k => S.kind === 'L' ? anShort(k) : S.names(k), cx = CW - PAD - 372, cwid = 372, tx = CW - PAD - 22, tw = cwid - 44;
+  const nm = k => S.kind === 'L' ? anShort(k) : S.names(k), cx = CW - PAD - 372, cwid = 372;
   const card = (y, h, col) => { const gr = g.createLinearGradient(cx, 0, cx + cwid, 0); gr.addColorStop(0, col + '24'); gr.addColorStop(1, 'rgba(255,255,255,.04)'); rr(g, cx, y, cwid, h, 16); g.fillStyle = gr; g.fill(); g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; };
-  const big = (txt, y, w0, s0, min, col) => { let s = s0; for (; s > min; s -= 2){ fnt(g, w0, s, null, 'semi-expanded'); if (g.measureText(txt).width <= tw) break; } fnt(g, w0, s, null, 'semi-expanded'); g.fillStyle = col; g.fillText(fit(g, txt, tw), tx, y); };
-  const lead = [...B.r].find(([, rk]) => rk === 1);
-  if (lead){
-    card(392, 156, PINK);
-    fnt(g, 700, 20); g.fillStyle = PINK; g.fillText('Leading', tx, 428);
-    big(nm(lead[0]), 482, 850, 42, 26, TXT);
-    fnt(g, 700, 24); g.fillStyle = FOG; g.fillText(nf(B.m.get(lead[0]) || 0) + ' pts', tx, 526);
-  }
-  if (i < n - 1){
-    let best = null; B.r.forEach((rk, k) => { const d = (A.r.get(k) || 999) - rk; if (A.r.has(k) && d > 0 && (!best || d > best.d)) best = {k, d}; });
-    if (best){
-      card(572, 176, UP);
-      fnt(g, 700, 20); g.fillStyle = UP; g.fillText('Biggest jump', tx, 608);
-      big(nm(best.k), 660, 850, 38, 24, TXT);
-      fnt(g, 900, 46, null, 'semi-expanded'); g.fillStyle = UP; g.fillText('▲ ' + best.d + (best.d === 1 ? ' place' : ' places'), tx, 724);
+  function racePanel(key, y, color, label, value){
+    const name=nm(key), photo=S.kind==='C'&&faces.get(name);
+    const side=128, h=164, px=cx+18, py=y+18;
+    const show=photo?.complete&&photo.naturalWidth>0;
+    const x=show?px+side+16:cx+20, width=cx+cwid-16-x;
+    card(y,h,color);
+    g.save();
+    if(show){
+      const size=Math.min(photo.naturalWidth,photo.naturalHeight);
+      g.save();
+      rr(g,px,py,side,side,16);g.clip();
+      g.drawImage(photo,(photo.naturalWidth-size)/2,(photo.naturalHeight-size)/2,size,size,px,py,side,side);
+      g.restore();
+      rr(g,px-1,py-1,side+2,side+2,17);g.strokeStyle=color;g.lineWidth=2;g.stroke();
     }
+    g.textAlign='left';g.textBaseline='middle';
+    fnt(g,750,20);g.fillStyle=color;g.fillText(label,x,y+30,width);
+    g.fillStyle=TXT;
+    let font=show?32:40;
+    const measure=t=>g.measureText(t).width;
+    for(;font>25;font--){fnt(g,850,font);if(measure(name)<=width)break}
+    fnt(g,850,font);
+    const words=name.split(' ');
+    if(measure(name)>width&&words.length>1){
+      let lines=[name,''],best=Infinity;
+      for(let j=1;j<words.length;j++){
+        const pair=[words.slice(0,j).join(' '),words.slice(j).join(' ')];
+        const widest=Math.max(...pair.map(measure));
+        if(widest<best){best=widest;lines=pair}
+      }
+      fnt(g,850,Math.max(20,Math.min(28,Math.floor(font*width/best))));
+      lines.forEach((s,j)=>g.fillText(s,x,y+65+30*j,width));
+    }else g.fillText(name,x,y+80,width);
+    fnt(g,820,show?27:32);g.fillStyle=color;g.fillText(value,x,y+132,width);
+    g.restore();
   }
+  const lead = [...B.r].find(([, rk]) => rk === 1);
+  if(lead)racePanel(lead[0],392,PINK,'Leading',nf(B.m.get(lead[0])||0)+' pts');
+  const previous=i===n-1?S.fr[i-1]:A;
+  let best=null;
+  B.r.forEach((rank,key)=>{
+    const gain=previous.r.get(key)-rank;
+    if(gain>0&&(!best||gain>best.gain))best={key,gain};
+  });
+  if(best)racePanel(best.key,576,UP,'Biggest jump','▲ '+best.gain+(best.gain===1?' place':' places'));
   g.textAlign = 'left'; igFoot(g, S.src === 'official' ? 'Unofficial. Scores from Motion\'s tournament standings, saved by Motion Radar at every update.' : undefined);
 }
 IG_KINDS.raceL = [igRace, 'Lineup race'];
 IG_KINDS.raceC = [igRace, 'Creator race'];
 async function raceOpen(kind){
   const S = raceSetup(kind); if (!S){ toast('The race needs at least 2 updates.'); return; }
+  if(kind==='C')await Promise.allSettled([...faces.values()].filter(im=>!im.complete).map(im=>im.decode()));
   await igOpen('race' + kind, S);
 }
 $('tvRaceL').onclick = () => raceOpen('L');
@@ -7885,27 +7965,36 @@ function dashboard(){
  const up=list.filter(r=>r.move>0).length,down=list.filter(r=>r.move<0).length
  return intro('Creator pulse',date(DATA.tNow)+' · '+list.length+' creators · '+up+' up, '+down+' down','<div class="nxBtns">'+timebar()+btn('prefs',editHub?'Done':'Customize')+'</div>')+(shared?.length?'<div class="nxBtns">Layout preview'+btn('useLayout','Save layout')+btn('leaveLayout','Discard')+'</div>':editHub?preferences():'')+active.map(k=>(shared?.length?previewSizes:compactPanels).includes(k)?'<div class="hubCompact">'+renderers[k]()+'</div>':renderers[k]()).join('')
 }
+function eventTiers(t){
+ const end=Date.parse(t.endsAt)
+ const schedule=TIERS[t.tournamentId]
+ if(schedule)return schedule
+ const known={'2026-12-11':'0x2e245b27e731d78053b54212a72cee16198573cd1db3d9b902e3a96bc64268d7','2026-12-18':'0xf6276d9ac1828f83b687358553c46f563dd7298eb0bd77c8082c7f062493e104'}
+ const id=known[String(t.endsAt).slice(0,10)]
+ const unique=eventList().filter(e=>Date.parse(e.endsAt)===end).length===1
+ return (id?id===t.tournamentId:unique)?TIERS[end]||[]:[]
+}
 function eventFacts(t,doc){
  const frames=(doc?.snaps||[]).filter(s=>s.users?.length).map(s=>({t:Date.parse(s.asOf||s.at),rows:s.users.map(tourRow).filter(Boolean).sort((a,b)=>b.v-a.v),creators:(s.talents||[]).map(q=>({id:q.talentId,v:numOr(q.talentBaseScore??q.score)})).filter(q=>q.v!=null).sort((a,b)=>b.v-a.v)})).filter(f=>f.rows.length&&Number.isFinite(f.t)).sort((a,b)=>a.t-b.t)
- const f=frames.at(-1),tiers=TIERS[Date.parse(t.endsAt)]||[],me=f?.rows.find(x=>x.w===myW()),pos=me?f.rows.indexOf(me)+1:null,prev=frames.at(-2)?.rows.findIndex(x=>x.w===myW()),tier=tiers.find(q=>pos>=q[0]&&pos<=q[1]),next=tiers.filter(q=>q[1]<pos).at(-1),cut=f?.rows[next?.[1]-1]?.v
+ const f=frames.at(-1),tiers=eventTiers(t),me=f?.rows.find(x=>x.w===myW()),pos=me?f.rows.indexOf(me)+1:null,prev=frames.at(-2)?.rows.findIndex(x=>x.w===myW()),tier=tiers.find(q=>pos>=q[0]&&pos<=q[1]),next=tiers.filter(q=>q[1]<pos).at(-1),cut=f?.rows[next?.[1]-1]?.v
  const gap=diff(cut,me?.v),ids=me?.p?.map(x=>x[0])||[]
  return {t,frames,f,tiers,me,pos,prev,tier,next,gap,ids}
 }
 function eventStrip(d){
  const {t,f,me,pos,prev,tier,next,gap}=d,now=Date.now(),lock=Date.parse(t.lineupLocksAt),end=Date.parse(t.endsAt)
- const title=esc(tourName(t))+' · '+(now<lock?'Locks '+date(lock):now< Date.parse(t.startsAt)?'Locked':now<end?'Ends '+date(end):'Finished')
+ const title=esc(eventTitle(t))+' · '+(now<lock?'Locks '+date(lock):now< Date.parse(t.startsAt)?'Locked':now<end?'Ends '+date(end):'Finished')
  const note=f?'Official snapshot · '+date(f.t)+' · '+f.rows.length+' entries':'Waiting for the first standings update'
- return '<div class="hubStatus"><div><b>'+title+'</b><p class="nxSub">'+note+'</p></div>'+(me?'<div><strong>#'+pos+' '+(prev>=0?delta(prev+1-pos):'')+'</strong> · '+num(me.v)+' pts<p class="nxSub">'+(tier?'Provisional '+esc(tier[2])+' USDnr':'Outside prize tiers')+(gap!=null?' · '+num(gap,2)+' pts to match '+tierName(next)+' cutoff':'')+'</p></div>':myW()&&f?'<span>No entry in this snapshot</span>':'')+'<div class="nxBtns">'+(myW()?link('tournaments/lineup','My entry'):'')+link('tournaments','Tournament ↗')+'</div></div>'
+ return '<div class="hubStatus"><div><b>'+title+'</b><p class="nxSub">'+note+'</p></div>'+(me?'<div><strong>#'+pos+' '+(prev>=0?delta(prev+1-pos):'')+'</strong> · '+num(me.v)+' pts<p class="nxSub">'+(tier?'Provisional '+esc(tier[2])+' USDnr':d.tiers.length?'Outside prize tiers':'Prizes pending')+(gap!=null?' · '+num(gap,2)+' pts to match '+tierName(next)+' cutoff':'')+'</p></div>':myW()&&f?'<span>No entry in this snapshot</span>':'')+'<div class="nxBtns">'+(myW()?link('draft/mine','My tournaments'):'')+btn('pulseOpen','Tournament ↗',t.tournamentId)+'</div></div>'
 }
 function racePanel(d){
  const {f,frames,tiers,me,pos}=d
  if(!f||!tiers.length)return empty('Prize thresholds are unavailable for this event.')
- const cuts=tiers.filter(q=>f.rows.length>=q[1]),chosen=cuts.filter((q,i)=>me?i===cuts.findIndex(c=>c[1]>=pos)||q===d.next:[1,10,25,50].includes(q[1]))
- const lines=chosen.map((q,i)=>({name:'#'+q[1],get:a=>a.rows[q[1]-1]?.v,color:['#ffc579','#b9a2ff','#70c6ff','#82a0b7'][i%4]}))
- if(me)lines.push({name:'You',color:'#53efc7',get:a=>a.rows.find(v=>v.w===me.w)?.v})
+ const cuts=tiers.filter(q=>f.rows.length>=q[1]),chosen=prizeStops(d)
+ const lines=chosen.map((q,i)=>({name:'#'+q[1],get:a=>a.rows[q[1]-1]?.v,color:['#ffc04e','#23d7ec','#899bff','#96a1c2'][i]}))
+ if(me)lines.push({name:'You',color:'#ff3877',player:true,get:a=>a.rows.find(v=>v.w===me.w)?.v})
  const hi=Math.max(1,...frames.flatMap(a=>lines.map(l=>l.get(a)||0))),x=a=>42+550*(a.t-frames[0].t)/Math.max(1,f.t-frames[0].t),y=v=>176-v*150/hi
- const graph=lines.map(l=>'<path fill="none" stroke="'+l.color+'" stroke-width="3" d="'+frames.map((a,i)=>l.get(a)==null?'':(i&&l.get(frames[i-1])!=null&&a.t-frames[i-1].t<=6*H?'L':'M')+x(a)+' '+y(l.get(a))).join(' ')+'"/>').join('')
- return header('Prize race','Official points · '+date(f.t)+' · Matching the cutoff may still leave a tie.')+'<div class="hubCuts">'+cuts.map(q=>'<div class="'+(q===d.tier?'mine':'')+'"><small>'+tierName(q)+'</small><b>'+num(f.rows[q[1]-1].v,2)+'</b><small>'+esc(q[2])+' USDnr</small></div>').join('')+'</div>'+(frames.length>1?'<svg class="hubRaceChart" viewBox="0 0 640 210" role="img" aria-label="Points needed at each payout boundary"><path d="M42 26H600M42 101H600M42 176H600" stroke="#3b425b"/><text x="0" y="27">'+short(hi)+'</text><text x="0" y="176">0</text>'+graph+'<text x="42" y="202">'+day(frames[0].t)+'</text><text x="590" text-anchor="end" y="202">'+day(f.t)+'</text></svg><div class="nxBtns">'+lines.map(l=>'<b style="color:'+l.color+'">'+l.name+' · '+num(l.get(f))+'</b>').join('')+'</div><details><summary>All updates</summary><div class="hubList">'+frames.map(a=>'<p>'+date(a.t)+' · '+lines.map(l=>l.name+' '+num(l.get(a))).join(' / ')+'</p>').join('')+'</div></details>':'')
+ const graph=lines.map(l=>'<path fill="none" stroke="'+l.color+'" '+(l.player?'stroke-width="3.5"':'stroke-width="2" stroke-dasharray="5 5"')+' d="'+frames.map((a,i)=>l.get(a)==null?'':(i&&l.get(frames[i-1])!=null&&a.t-frames[i-1].t<=6*H?'L':'M')+x(a)+' '+y(l.get(a))).join(' ')+'"/>').join('')
+ return header('Prize race','Official points · '+date(f.t)+' · Matching the cutoff may still leave a tie.')+'<div class="hubCuts">'+cuts.map(q=>'<div class="'+(q===d.tier?'mine':'')+'"><small>'+tierName(q)+'</small><b>'+num(f.rows[q[1]-1].v,2)+'</b><small>'+esc(q[2])+' USDnr</small></div>').join('')+'</div>'+(frames.length>1?'<svg class="hubRaceChart" viewBox="0 0 640 210" role="img" aria-label="Points needed at each payout boundary"><path d="M42 26H600M42 101H600M42 176H600" stroke="#3b425b"/><text x="0" y="27">'+short(hi)+'</text><text x="0" y="176">0</text>'+graph+'<text x="42" y="202">'+day(frames[0].t)+'</text><text x="590" text-anchor="end" y="202">'+day(f.t)+'</text></svg><div class="hubLegend">'+lines.map(l=>'<b class="'+(l.player?'player':'')+'" style="color:'+l.color+'"><i></i>'+l.name+' · '+num(l.get(f))+'</b>').join('')+'</div><details><summary>All updates</summary><div class="hubList">'+frames.map(a=>'<p>'+date(a.t)+' · '+lines.map(l=>l.name+' '+num(l.get(a))).join(' / ')+'</p>').join('')+'</div></details>':'')
 }
 function leaders(d){
  if(!d.f?.creators.length)return ''
@@ -7917,17 +8006,52 @@ function myGrid(d){
  const frames=d.frames.slice(-12)
  return personalReplay(d)+'<h3>My picks · tournament ranks</h3>'+d.ids.map(id=>'<div class="hubHeat"><b>'+esc(DATA.names[id]||'Creator')+'</b>'+frames.map((a,i)=>{const j=a.creators.findIndex(x=>x.id===id),p=frames[i-1]?.creators.findIndex(x=>x.id===id),v=p>=0&&j>=0?p-j:0;return '<span data-who="'+esc(DATA.names[id]||'Creator')+'" data-help="'+date(a.t)+' · Rank '+(j<0?'unavailable':j+1)+'" class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'↑':v<0?'↓':'')+(j<0?'—':j+1)+'</span>'}).join('')+'</div>').join('')
 }
+let pulseId='',pulseRequest=0
+function prizeStops(d){
+ const cuts=d.tiers.filter(q=>q[1]<=d.f.rows.length)
+ if(cuts.length<=4)return cuts
+ const core=cuts.filter(q=>[1,10,25,50].includes(q[1]))
+ return core.length===4?core:[cuts[0],...cuts.slice(-3)]
+}
+function prizeBar(d){
+ if(!d.f)return ''
+ const stops=prizeStops(d).slice().reverse()
+ if(!stops.length)return ''
+ const outside=d.pos>stops[0][1]
+ const place=i=>stops.length===1?50:100*i/(stops.length-1)
+ let pin=''
+ if(d.me){
+ let p=0
+ if(stops.length===1)p=50
+ else if(!outside){
+ const i=stops.findIndex(q=>q[1]<=d.pos)
+ if(i<0)p=100
+ else if(i>0)p=place(i-1)+(place(i)-place(i-1))*(stops[i-1][1]-d.pos)/(stops[i-1][1]-stops[i][1])
+ }
+ pin='<span class="prizePin'+(outside?' outside':'')+'" style="left:'+p+'%"><b>'+'You #'+d.pos+'</b></span>'
+ }
+ return '<div class="prizeBar'+(d.me?' hasEntry':'')+(outside?' belowCut':'')+'" aria-label="Prize cutoffs by rank"><div class="prizeTrack">'+pin+stops.map((q,i)=>'<div class="prizeTick" style="left:'+place(i)+'%"><b>#'+q[1]+'</b><span>'+num(d.f.rows[q[1]-1].v,0)+' pts</span><strong>'+esc(q[2])+'<em class="currency" style="font-style:normal"> USDnr</em></strong></div>').join('')+'</div></div>'
+}
+function pulseTabs(events,t){
+ return events.length<2?'':'<div class="pulseTabs">'+events.map(e=>btn('pulseEvent',esc(eventTitle(e)),e.tournamentId,'nxBtn'+(e===t?' active':'')).replace('<button ','<button aria-pressed="'+(e===t)+'" ')).join('')+'</div>'
+}
 async function loadHub(){
+ const ticket=++pulseRequest
  if($('hubSupply'))$('hubSupply').innerHTML=inventoryInfo()+btn('toCollection','Open collection ↗')
  const el=$('hubEvent'),race=$('hubRace');if(!el&&!race)return
  try{
  await tourLoad()
- const a=TOUR.list||[],t=a.find(t=>Date.parse(t.startsAt)<=Date.now()&&Date.parse(t.endsAt)>Date.now())||a[0]
+ if(ticket!==pulseRequest)return
+ const now=Date.now(),a=TOUR.list||[],active=a.filter(t=>Date.parse(t.endsAt)>now).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))
+ const events=active.length?active:a.slice().sort((a,b)=>Date.parse(b.endsAt)-Date.parse(a.endsAt)).slice(0,1)
+ const t=events.find(t=>t.tournamentId===pulseId)||events[0]
  if(!t)throw Error()
  const d=eventFacts(t,await tourDoc(t.tournamentId))
- if(el?.isConnected)el.innerHTML=eventStrip(d)
- if(race?.isConnected)race.innerHTML=racePanel(d)+leaders(d)+myGrid(d)
- }catch{for(const n of [el,race])if(n?.isConnected)n.textContent='Tournament data unavailable.'}
+ if(ticket!==pulseRequest)return
+ const tabs=pulseTabs(events,t)
+ if(el?.isConnected)el.innerHTML=tabs+eventStrip(d)+prizeBar(d)
+ if(race?.isConnected)race.innerHTML=(el?'':tabs)+racePanel(d)+leaders(d)+myGrid(d)
+ }catch{if(ticket===pulseRequest)for(const n of [el,race])if(n?.isConnected)n.textContent='Tournament data unavailable.'}
 }
 function showRace(){
  const e=$('raceMount'),t=TOUR.info?.t
@@ -8454,6 +8578,11 @@ document.addEventListener('click',async e=>{
  switch(a){
  case 'compactPanel':compactPanels=compactPanels.includes(v)?compactPanels.filter(x=>x!==v):[...compactPanels,v];save('compactPanels',compactPanels);break
  case 'toCollection':pool='owned';save('pool',pool);go('draft');scrollTo(0,0);return
+ case 'pulseEvent':pulseId=v;loadHub();return
+ case 'pulseOpen':{
+ if(!(TOUR.list||[]).some(t=>t.tournamentId===v))return
+ if(TOUR.sel!==v){TOUR.sel=v;TOUR.pick={L:null,C:null};TOUR.qp={L:[],C:[]};TOUR.open.clear()}
+ setSec('overview');scrollTo(0,0);return}
  case 'prefs':editHub=!editHub;break
  case 'climb':climb=v;break
  case 'traces':traces=!traces;break
