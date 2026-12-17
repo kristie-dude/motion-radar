@@ -1778,6 +1778,25 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 #nxResults .nxMini.blockedPick{font-size:11px;width:86px;padding:4px;line-height:1.25;color:#cad2ea;opacity:1}
 @container(max-width:670px){.lineNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}.lineNumbers small{font-size:12px}.lineCaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}.lineCaps span:first-child{grid-column:1/-1}.lineCaps span{gap:4px;flex-wrap:wrap;white-space:normal}.slotHint{font-size:12px}.lineupPanel .nxBtns{gap:6px}.lineupPanel .ruleBox .nxLabel{white-space:normal}.lineupPanel .ruleBox select{width:auto;flex:1}}
 .lineupPanel .fiveGrid .laterPick,.lineupPanel .fiveGrid .laterPick:hover{cursor:default;color:#9da6bd;background:transparent;border-color:#393e52}
+</style><style>.mtList{padding:20px}
+.mtRow{display:grid;grid-template-columns:1.35fr 1.15fr .7fr auto;align-items:center;gap:14px;padding:22px 0;border-top:1px solid #ffffff19}
+.mtRow:last-child{padding-bottom:2px}
+.mtRow h3{margin:0 0 5px;font-size:18px}
+.mtRow small{display:inline-block;color:#b9aaff;font-size:12px;margin-left:6px}
+.mtRow .nxSub{margin:4px 0 0;line-height:1.5}
+.mtResult{grid-column:1/-1}
+.mtResult:empty{display:none}
+.mtEntry{display:grid;gap:8px;color:#75dec3}
+.mtEntry .nxBtns{gap:16px}
+.mtRow>.nxBtn{min-width:120px}
+@media(max-width:980px){.mtRow{grid-template-columns:1fr 1fr}.mtRow>.nxBtn{justify-self:end}}
+@media(max-width:560px){.mtRow{grid-template-columns:minmax(0,1fr) auto;gap:12px 6px}.mtRow>div:first-child,.mtRow>div:nth-child(2){grid-column:1/-1}.mtRow>.nxBtn{min-width:0}.mtList{padding:14px}.mtEntry .nxBtns{gap:6px}}
+.mtSwitch{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.mtSwitch .nxBtn{height:auto;flex:none;display:grid;gap:4px;text-align:left;padding:9px 14px}
+.mtSwitch span{font-size:12px;font-weight:500;color:#d4d7ed}
+.mtEntry .nxBtns{column-gap:18px;row-gap:10px}
+.mtList .mtRow h3{overflow-wrap:anywhere}
+.lineupPanel .mtSwitch .nxBtn.active{background:#39335d;border-color:#9389ed;color:white}.lineupPanel .mtSwitch .nxBtn{display:grid;height:auto;gap:4px;padding:10px 15px}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -4367,6 +4386,7 @@ function route(){
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
     else if (L && L.v){ h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v === 'cards' ? 'cards' : HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
+  if(h==='draft/mine'){show('draft');return}
   const v = viewOf(h || 'home');
   if(h==='mints'){if(VIEW!=='home')show('home');NX.mintHistory();return}
   if($('mintArchive')&&$('nxDialog').open)$('nxDialog').close()
@@ -7146,11 +7166,11 @@ function subnav(v){
  const k=v==='creators'?(location.hash==='#cards'?'cards':'history'):HASHOF[v]
  const items=[['lab','Explore'],['charts','Charts'],['radar','Radar']]
  const links=['lab','charts','radar','history'].includes(k)?items:k==='cards'||k==='wallets'?[['cards','Card supply'],['wallets','Wallets']]:[]
- $('sectionNav').innerHTML=links.length?'<div class="sectionTabs">'+links.map(([r,t])=>link(r,t,k===r||k==='history'&&r==='lab')).join('')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true)+warning():''
+ $('sectionNav').innerHTML=links.length?'<div class="sectionTabs">'+links.map(([r,t])=>link(r,t,k===r||k==='history'&&r==='lab')).join('')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
  $('analysisNav').innerHTML=v==='tour'&&['analytics','field'].includes(TSEC)?'<div class="sectionTabs">'+link('tournaments/analytics','Performance',TSEC==='analytics')+link('tournaments/field','Field & pairs',TSEC==='field')+'</div>':''
 }
-const studioTabs=entered=>'<div class="sectionTabs">'+link('tournaments/lineup','Entered',entered)+Object.entries({build:'Builder',opt:'Optimizer',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
-const allowed=id=>myOpts(id).slice().sort((a,b)=>a-b)
+const studioTabs=entered=>'<div class="sectionTabs">'+Object.entries({mine:'My tournaments',build:'Builder',opt:'Optimizer',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
+const allowed=id=>myOpts(id).filter(j=>!walletInventory()||availableCopies(id,j)>0).sort((a,b)=>a-b)
 let planCache=null
 function limits(){
  if(planCache)return planCache
@@ -7241,7 +7261,7 @@ function lineupSummary(team,C,total,cost){
  const stat=(l,v)=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>'
  return '<div class="room" role="status"><div class="lineNumbers">'+stat('Est. points',num(total))+stat('Points / star',num(cost&&total!=null?total/cost:null))+stat('Stars used',cost+' / '+C.star)+stat('Stars left',left<0?-left+' over':left)+stat('Picks',team.length+' / 5')+'</div><div class="lineCaps"><span>Rarity used / limit</span>'+RARITY.map(([name],j)=>{
  const n=team.filter(p=>p.j===j).length,limit=j?C.cap[j]:5
- return '<span style="--tier:'+RCOL[j]+'"><i></i>'+name+' <b>'+n+' / '+limit+'</b>'+(n===limit&&j?' · full':'')+'</span>'
+ return '<span style="--tier:'+RCOL[j]+'"><i></i>'+name+' <b>'+n+' / '+limit+'</b>'+(limit===0?' · unavailable':n===limit&&j?' · full':'')+'</span>'
  }).join('')+'</div></div>'
 }
 function guardedPick(a,t,v,cl,label,off){
@@ -7260,7 +7280,7 @@ function applyTeam(team){
  const err=removal?'':limits().check(team)
  if(err){toast(err+' · Check the remaining stars and rarity limits.');return false}
  planCache=null
- locks=new Set([...locks].filter(id=>team.some(x=>x.id===id)));draft=team.map(({id,j})=>({id,j}));save('draft',draft);plans=[];return true
+ locks=new Set([...locks].filter(id=>team.some(x=>x.id===id)));draft=team.map(({id,j})=>({id,j}));persistTeam();plans=[];return true
 }
 function collectionPick(k){
  collect()
@@ -7345,6 +7365,8 @@ function fiveCards(team){
  }).join('')+'</div>'
 }
 function studio(){
+ if(mode==='mine')return tournamentDesk()
+ if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio','')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
  const team=draftRows(),C=rules(),cost=sum(team,r=>r.stars),total=team.length&&team.every(r=>r.score!=null)?sum(team,r=>r.score):null
  const risk=team.map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
  const high=cost+sum(risk,x=>x.extra)
@@ -7358,7 +7380,7 @@ function studio(){
  '<p class="lineNote">Estimates use general leaderboard scores. Tournament points and ranks can change. Drafts are never submitted. <small>'+date(DATA.tNow)+'</small></p>'+
  (issue&&!issue.startsWith('Choose ')?'<p class="lineNote">'+esc(issue)+'</p>':team.length===5&&valid(team,C)?'<p class="nxUp">Lineup complete · Within tournament limits</p>':'')+
  (high>C.star&&risk.length?'<p class="lineNote">At recent star costs, these picks could use '+high+' of '+C.star+' stars.</p>':'')+
- (pool==='owned'?inventoryInfo():'')+'</section>'
+ '</section>'
  if(mode==='opt')return title+lead+head+'<section class="nxBox">'+header('Optimize five picks',pool==='owned'?'Uses only rarities in your collection.':'Uses Common cards for a like-for-like comparison. Points per star can favor cheaper teams with lower totals.')+lockBox(team)+'<div class="nxBtns nxGap">'+select('goal',{score:'Latest points',value:'Points per star',avg:'Mean points',floor:'Sum of individual lows',peak:'Sum of individual highs'},goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div><p class=nxSub>Highs and lows can occur on different dates. Backtest shows the actual combined history.</p>'+plans.map(({team,v},i)=>'<div class="optionLine"><div class="nxBetween"><b>'+(i?'Alternative '+i:'Best match')+' · '+num(v)+(goal==='value'?' pts/★ · '+num(sum(team,p=>getRow(p.id).score*RARITY[p.j][1]))+' pts':' pts')+' · '+sum(team,p=>getRow(p.id).stars)+' ★</b>'+btn('restore','Use lineup',i)+'</div><div class="nxBtns">'+team.map(p=>person(getRow(p.id))+' ×'+RARITY[p.j][1]).join('')+'</div></div>').join('')+'</section>'+opportunities(team,C)
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
  return title+lead+head+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
@@ -7400,7 +7422,7 @@ function walletUpdate(selectOwned){
  const x=myX()
  if(AN&&myW()&&!MINEHAND&&walletState!=='loading'){
  const picks=x?.ent?.picks?.map(({id,j})=>({id,j}))||[]
- save('walletCards',{w:myW(),at:AN.at,own:x?.own||{},pool:x?.pool||x?.own||{},unknown:x?.unknown||0,ent:picks.length?{picks}:null})
+ save('walletCards',{w:myW(),tour:AN.tour,at:AN.at,own:x?.own||{},pool:x?.pool||x?.own||{},unknown:x?.unknown||0,ent:picks.length?{picks}:null})
  }
  plans=[]
  if(VIEW==='draft'&&DATA){collect();refresh()}
@@ -7412,7 +7434,7 @@ function inventoryInfo(){
  const source=MINEHAND?'Manual collection':w?esc(anShort(w)):'My cards'
  const title=source+' · '+(n==null?'':num(n)+' available incl. entry'+' · ')+items.length+' eligible creator'+(items.length===1?'':'s')
  const status=[x?.own?num(Object.values(x.own).flat().reduce((s,v)=>s+v,0))+' held':'',walletState==='loading'?'Refreshing wallet…':walletState==='failed'?'Refresh failed. Retry to check balances.':'',live?'Fluent · '+date(AN.at):x?'Saved balances · '+date(x.at):w&&!MINEHAND&&items.length?'Saved rarities only':'',x?.unknown?num(x.unknown)+' cards awaiting identification':'',unavailable?unavailable+' creators outside the current leaderboard':''].filter(Boolean).join(' · ')
- const picks=x?.ent?.picks||[],copyError=limits().check(picks),canCopy=picks.length===5&&!copyError&&picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j))
+ const picks=entryFor(targetId),copyError=limits().check(picks),canCopy=picks.length===5&&!copyError&&picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j))
  const copy=picks.length?'<div class="wcEntry"><div><b>'+(live?'Entered lineup':'Last saved entry')+'</b><div class="nxBtns">'+picks.map(p=>getRow(p.id)?person(getRow(p.id)):'Unavailable').join('')+'</div></div>'+btn('wcCopy',copyError|| (draft.length?'Replace draft with entry':'Copy to draft'),'','nxBtn',copyError||'Copy the five cards into this draft',!canCopy)+'</div>':''
  return '<div class="wcInfo" role="status"><div class="nxBetween"><div><b>'+title+'</b><div class="nxSub">'+status+'</div></div><div class="nxBtns">'+(mode==='build'&&items.length?btn('wcJump','View cards ↓','','nxBtn primary'):'')+btn('wcLoad',w?(MINEHAND?'Use wallet':'Refresh cards'):'Add wallet','','nxBtn','',walletState==='loading')+'</div></div>'+copy+'</div>'
 }
@@ -7420,8 +7442,8 @@ function walletGrid(){
  const x=walletInventory(),counts=x?.pool||x?.own
  const cards=visible().flatMap(r=>allowed(r.id).reverse().map(j=>{
  const selected=draft.find(p=>p.id===r.id),on=selected?.j===j,n=counts?.[r.id]?.[j],pts=r.score==null?null:r.score*RARITY[j][1]
- const entered=x?.ent?.picks.some(p=>p.id===r.id&&p.j===j)
- return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(x?.own?.[r.id]?.[j]?num(x.own[r.id][j])+' held':entered?'In entry':'Saved')+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
+ const entered=entryFor(targetId).some(p=>p.id===r.id&&p.j===j)
+ return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(x?.own?.[r.id]?.[j]?num(availableCopies(r.id,j))+' available':entered?'In entry':'Saved')+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
  }))
  if(cards.length)return '<div class="wcGrid">'+cards.join('')+'</div>'
  if(list.some(r=>allowed(r.id).length))return empty('No cards match these filters.')+btn('wcReset','Clear filters')
@@ -7770,6 +7792,127 @@ function personalReplay(d){
 document.addEventListener('input',e=>{if(e.target.matches('.ownReplay input'))e.target.parentElement.querySelectorAll(':scope>div').forEach((el,i)=>el.hidden=i!==+e.target.value)})
 
 let targetId=read('target',''),futureEvents=[],fetchPlans=null,locks=new Set(),showPairs=false
+function tournamentLabel(t){
+ if(!t)return 'General'
+ const all=eventList().reverse()
+ const named=futureEvents.find(e=>e.tournamentId===t.tournamentId)?.name
+ const n=all.findIndex(e=>e.tournamentId===t.tournamentId)+1
+ return named|| (tourNo(t.tournamentId)?tourName(t):'Upcoming event · '+day(Date.parse(t.startsAt))+(all.some(e=>e!==t&&day(Date.parse(e.startsAt))===day(Date.parse(t.startsAt)))?' · #'+n:''))
+}
+function parallelEvents(C){
+ if(!C.t)return ''
+ const rows=eventList().filter(t=>eventStatus(t)[0]!=='Finished'&&(t.tournamentId===C.t.tournamentId||overlaps(t,C.t)))
+ if(rows.length<2)return ''
+ return '<div class="mtSwitch">'+rows.map(t=>{
+ const id=t.tournamentId
+ return btn('setEvent','<b>'+esc(eventTitle(t))+'</b><span>'+caps(t).star+' ★ · '+eventStatus(t)[0]+' · '+readTeam(id).length+'/5</span>',id,id===targetId?'nxBtn active':'nxBtn')
+ }).join('')+'</div>'
+}
+setInterval(()=>{
+ if(document.hidden||VIEW!=='draft'||!DATA)return
+ if(mode==='mine'&&!document.querySelector('dialog[open]')&&!root.contains(document.activeElement))refresh()
+ else if($('mtTime')&&rules().t)$('mtTime').textContent=ruleStatus(rules().t)
+},60000)
+const ruleStatus=t=>eventTime(t)+(Date.now()>=Date.parse(t.lineupLocksAt||t.startsAt)?' · Simulation only':'')
+const draftKey=id=>'draft:'+id
+const sessionDrafts=new Map()
+function readTeam(id){
+ const team=sessionDrafts.get(id)??read(draftKey(id),[])
+ return Array.isArray(team)?team.filter(p=>p&&getRow(p.id)&&Number.isInteger(p.j)&&RARITY[p.j]).slice(0,5):[]
+}
+function persistTeam(){
+ if(!targetId)return
+ sessionDrafts.set(targetId,draft)
+ save(draftKey(targetId),draft)
+}
+let loadedTarget=''
+function syncTarget(id=targetId||rules().t?.tournamentId){
+ if(!id||loadedTarget===id)return
+ targetId=loadedTarget=id
+ save('target',id)
+ if(!read('draftMigrated',false)){
+ if(read(draftKey(id),null)===null)persistTeam()
+ save('draftMigrated',true)
+ }
+ draft=readTeam(id)
+ locks.clear();plans=[];swaps=[];planCache=null
+}
+function chooseEvent(id){
+ if(!eventList().some(t=>t.tournamentId===id))return
+ syncTarget()
+ syncTarget(id)
+ filter='';watch=false;maxStars=8
+}
+function entryFor(id){
+ const w=myW()
+ if(!w||!id)return []
+ const x=walletInventory()
+ return tourEnt(id)[w]||((AN?.tour||x?.tour)===id?x?.ent?.picks:null)||[]
+}
+function overlaps(a,b){
+ const start=t=>Date.parse(t.lineupLocksAt||t.startsAt)
+ return start(a)<Date.parse(b.endsAt)&&start(b)<Date.parse(a.endsAt)
+}
+// Only an explicit exclusivity rule reserves copies in other overlapping entries.
+function availableCopies(id,j,t=rules().t){
+ const x=walletInventory()
+ let n=Number((x?.pool||x?.own)?.[id]?.[j]||0)
+ if(!t||!x)return n
+ for(const other of eventList()){
+ if(other.tournamentId===t.tournamentId||!overlaps(t,other))continue
+ if(![t,other].some(e=>e.constraints?.cardReuse==='exclusive'))continue
+ n-=entryFor(other.tournamentId).filter(p=>p.id===id&&p.j===j).length
+ }
+ return Math.max(n,0)
+}
+function eventStatus(t){
+ const now=Date.now(),open=Date.parse(t.lineupOpensAt),lock=Date.parse(t.lineupLocksAt||t.startsAt),start=Date.parse(t.startsAt),end=Date.parse(t.endsAt)
+ if(now>=end)return ['Finished','Ended',end]
+ if(now>=start)return ['Live','Ends',end]
+ if(now>=lock)return ['Locked','Starts',start]
+ if(now<open)return ['Upcoming','Opens',open]
+ return ['Open','Locks',lock]
+}
+function eventTime(t){
+ const [state,label,at]=eventStatus(t)
+ const mins=Math.ceil((at-Date.now())/60000)
+ return (state==='Finished'?'':state+' · ')+label+' '+date(at)+(mins>0&&mins<1440?' ('+(mins>=60?Math.floor(mins/60)+'h ':'')+mins%60+'m)':'')
+}
+function myResult(t){
+ const id=t.tournamentId,w=myW(),picks=entryFor(id)
+ const snap=(TOUR.docs[id]?.snaps||[]).filter(s=>s.users?.length).sort((a,b)=>Date.parse(b.asOf||b.at)-Date.parse(a.asOf||a.at))[0]
+ const ranks=(snap?.users||[]).map(tourRow).filter(Boolean),me=ranks.find(r=>r.w===w)
+ const cards=picks.length?picks:me?.p?.map(([id])=>({id}))||[]
+ if(!cards.length&&!me)return ''
+ return '<div class="mtEntry"><strong>Entered'+(me?' · #'+(1+ranks.filter(r=>r.v>me.v).length)+' · '+num(me.v)+' pts':'')+'</strong><div class="nxBtns">'+cards.map(p=>getRow(p.id)?person(getRow(p.id)):esc(p.name||DATA.names[p.id]||'Unknown creator')).join('')+'</div></div>'
+}
+function eventRow(t){
+ const id=t.tournamentId,C=caps(t),team=id===targetId?draft:readTeam(id),stars=sum(team,p=>getRow(p.id).stars)
+ const done=team.length===5&&stars<=C.star&&C.cap.every((n,j)=>team.filter(p=>p.j===j).length<=n)
+ const current=id===targetId
+ return '<article class="mtRow"><div><h3>'+esc(eventTitle(t))+(current?' <small>Selected</small>':'')+'</h3><span class="nxSub">'+eventTime(t)+'</span></div>'+
+ '<div><b>'+C.star+'-star cap</b><div class="nxSub">'+C.cap.slice(1).map((v,i)=>v+' '+RARITY[i+1][0]).join(' · ')+'</div></div>'+
+ '<div><b>'+(team.length?(done?'Full draft':'Draft · '+team.length+'/5'):'No draft')+'</b><div class="nxSub">'+stars+' / '+C.star+' stars used</div></div>'+
+ btn('editEvent',team.length?'View draft':['Live','Finished','Locked'].includes(eventStatus(t)[0])?'Simulate':'Build lineup',id,current?'nxBtn primary':'nxBtn')+'<div class="mtResult" id="entry-'+id+'">'+myResult(t)+'</div>'+'</article>'
+}
+function tournamentDesk(){
+ const events=eventList(),next=events.filter(t=>eventStatus(t)[0]!=='Finished').reverse(),past=events.filter(t=>eventStatus(t)[0]==='Finished')
+ const group=(title,rows)=>rows.length?'<section class="nxBox mtList">'+header(title,'')+rows.map(eventRow).join('')+'</section>':''
+ return intro('My tournaments','Drafts are saved on this browser. Only confirmed entries count.',myW()?link('tournaments/lineup','Wallet details'):btn('wcLoad','Add wallet'))+studioTabs(false)+
+ (events.length?group('Active & upcoming',next)+group('Past tournaments',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
+}
+async function loadResults(){
+ if(!myW())return
+ for(const t of eventList()){
+ if(VIEW!=='draft'||mode!=='mine')return
+ const id=t.tournamentId
+ if(Date.parse(t.startsAt)>Date.now())continue
+ await tourDoc(id)
+ const el=$('entry-'+id)
+ if(el)el.innerHTML=myResult(t)
+ }
+}
+
 async function upcoming(){
  if(fetchPlans)return
  fetchPlans=getJSON('data/tournaments/index.json').then(doc=>{
@@ -7786,11 +7929,15 @@ function rules(){
  const t=eventList().find(t=>t.tournamentId===targetId)
  const def=mcCaps();return t?caps(t):def.t?def:futureEvents.length?caps(futureEvents[0]):def
 }
-const eventTitle=t=>t?(tourNo(t.tournamentId)?tourName(t):'Upcoming '+day(Date.parse(t.startsAt))):'General'
+const eventTitle=tournamentLabel
 function ruleBox(C,team){
  const options=Object.fromEntries(eventList().map(t=>[t.tournamentId,eventTitle(t)+' · '+caps(t).star+' ★']))
- const status=targetId&&targetId!==C.t?.tournamentId?'Selected event unavailable · showing default rules':!C.t?'Rules pending':Date.now()<Date.parse(C.t.lineupOpensAt)?'Planning only · opens '+date(Date.parse(C.t.lineupOpensAt)):Date.now()<Date.parse(C.t.lineupLocksAt)?'Locks '+date(Date.parse(C.t.lineupLocksAt)):'Locked · simulation only'
- return '<div class="ruleBox">'+select('target',Object.keys(options).length?options:{'':'Loading events'},C.t?.tournamentId||'','Target event')+'<span>'+status+'</span>'+(mode==='build'?btn('findPlan','Find best lineup','','nxBtn primary'):'')+'</div>'
+ const missing=targetId&&targetId!==C.t?.tournamentId
+ if(missing)options[targetId]='Saved event unavailable'
+ const status=missing?'Choose an available tournament':!C.t?'Rules pending':ruleStatus(C.t)
+ const selector=Object.keys(options).length===1&&!missing?'<b>'+esc(Object.values(options)[0])+'</b>':select('target',Object.keys(options).length?options:{'':'Loading events'},targetId||C.t?.tournamentId||'','Target event')
+ const quick=missing?'':parallelEvents(C)
+ return quick+'<div class="ruleBox">'+(quick&&eventList().every(t=>t===C.t||eventStatus(t)[0]!=='Finished'&&overlaps(t,C.t))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+(mode==='build'?btn('findPlan','Find best lineup','','nxBtn primary','',!C.t||missing):'')+'</div>'
 }
 function lockBox(team){
  return team.length?'<div class="nxBtns nxGap"><span class="nxSub">Keep in optimizer</span>'+team.map(x=>btn('hold',(locks.has(x.id)?'✓ ':'+ ')+esc(x.name),x.id,locks.has(x.id)?'nxBtn active':'nxBtn')).join('')+'</div>':''
@@ -8113,16 +8260,17 @@ function refresh(){
  planCache=null
  if(!DATA||GRP(VIEW)!=='nx')return
  if(archiveKey!==DATA){plans=[];collect()}
+ syncTarget()
  if($('ppsMount')?.contains($('ppsP')))$('v-creators').append($('ppsP'))
  plots.clear()
  root.innerHTML='<div class="nxStack">'+({home:dashboard,roster:rosterView,lab:research,media:mediaView,draft:studio}[VIEW])()+'</div>'
  draw()
- if(!fetchPlans&&!limits().ready)upcoming();if(VIEW==='roster')mountValue();if(VIEW==='draft'){upcoming();if(mode==='test')pastField()};if(VIEW==='media')showSample();if(VIEW==='home'){updateMints();loadHub()}
+ if(!fetchPlans&&!limits().ready)upcoming();if(VIEW==='roster')mountValue();if(VIEW==='draft'){upcoming();if(mode==='test')pastField();if(mode==='mine')loadResults()};if(VIEW==='media')showSample();if(VIEW==='home'){updateMints();loadHub()}
 }
 function open(v){
  if(v!=='home'||!location.hash.startsWith('#layout='))shared=null
  if(prior!==v){if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
- if(v==='draft'&&location.hash==='#draft')mode='build'
+ if(v==='draft')mode=location.hash==='#draft/mine'?'mine':'build'
  refresh()
 }
 function menu(on){
@@ -8159,12 +8307,14 @@ document.addEventListener('click',async e=>{
  case 'undoPanels':setPanels(safeLayout(read('previous',setups.Player)));break
  case 'shareLayout':{const u=location.origin+location.pathname+'#layout='+panels.join(',')+'~'+compactPanels.filter(k=>panels.includes(k)).join(',');try{await navigator.clipboard.writeText(u);toast('Layout link copied')}catch{prompt('Copy layout link',u)}return}
  case 'useLayout':case 'leaveLayout':if(a==='useLayout'){compactPanels=previewSizes;save('compactPanels',compactPanels);setPanels(shared)}shared=null;history.replaceState(null,'','#home');break
- case 'mode':mode=v;if(VIEW!=='draft'){go('draft');mode=v;scrollTo(0,0)}break
+ case 'setEvent':chooseEvent(v);break
+ case 'editEvent':history.replaceState(null,'','#draft');chooseEvent(v);mode='build';scrollTo(0,0);break
+ case 'mode':mode=v;if(VIEW!=='draft'){go('draft');mode=v;scrollTo(0,0)}history.replaceState(null,'',v==='mine'?'#draft/mine':'#draft');break
  case 'wcJump':if(VIEW!=='draft'){pool='owned';go('draft')}$('nxResults')?.closest('section')?.scrollIntoView({block:'start'});return
  case 'wcLoad':if(myW())await walletLoad(myW(),'builder');else mwToggle(true);return
  case 'wcReset':filter='';watch=false;maxStars=8;break
  case 'wcCopy':{
- const picks=walletInventory()?.ent?.picks||[]
+ const picks=entryFor(targetId)
  if(picks.length!==5||!picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j)))return
  if(draft.length&&!confirm('Replace your current draft with the entered lineup?'))return
  if(!applyTeam(picks))return;if(VIEW!=='draft'){pool='owned';go('draft')}break}
@@ -8266,7 +8416,7 @@ document.addEventListener('change',e=>{
  if(t.hasAttribute('data-mine')&&!t.closest('#ctable')){if(!t.value)delete MINE[t.dataset.mine];else MINE[t.dataset.mine]=+t.value;MINEHAND=true;saveMine();ownChanged();collect();refresh();return}
  if(k==='pair'){pairFilter=v;field();return}
  if(!k)return
- if(k==='target'){targetId=v;save('target',v);plans=[]}
+ if(k==='target'){chooseEvent(v)}
  else if(k==='segment'){segment=v;order='rank';dir=1}
  else if(k==='heatSort')heatSort=v
  else if(k==='max')maxStars=+v
