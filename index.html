@@ -2055,6 +2055,13 @@ body #tip{width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 20px);ove
 .compactRoster .scopeButtons .nxTabs{display:flex;width:100%;gap:2px;justify-content:center}
 .compactRoster .scopeButtons .nxTabs button{flex:auto;font-size:12px;padding:8px 5px}
 @media(max-width:415px){.compactRoster .scopeButtons .nxTabs button{font-size:11px;padding:8px 2px}}
+</style><style>
+.rpTabs .nxTabs{flex-wrap:wrap}
+.rpTabs,.pathPick{margin:12px 0}
+.rpBox [data-nx=creator]{cursor:pointer;transition:opacity .13s}
+.rpBox .pathFocus .trace{stroke-width:5}
+.rpBox .flow{margin-top:12px}
+.pathPick select{max-width:100%}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -7252,7 +7259,7 @@ function research(){
  const a=subset(),ranked=k=>sorted(a.filter(r=>r[k]!=null),k).slice(0,6)
  const opts=available()
  let v=''
- if(!a.length&&lab!=='heat')v=empty('No matches. '+btn('reset','Clear filters'))
+ if(!a.length&&lab!=='heat'&&lab!=='flow')v=empty('No matches. '+btn('reset','Clear filters'))
  else if(lab==='ideas')v=ideas(a)
  else if(lab==='scatter')v='<section class="nxBox">'+header('Compare two metrics','Dashes mark medians. Green gained rank, coral fell, purple was flat or unobserved.')+'<div class="nxBtns nxGap">'+axisPicker('x',opts,xKey,'Horizontal axis')+axisPicker('y',opts,yKey,'Vertical axis')+btn('swap','Swap axes')+exportBtn('scatter')+'</div><div class="nxPlot" id="nxScatter"></div></section>'
  else if(lab==='flow')v=flow(a)
@@ -7498,13 +7505,41 @@ async function mintHistory(){
  out.onclick=e=>{const t=e.target.dataset.turn;if(t){page+=Number(t);render();dlg.scrollTop=0;out.querySelector('button:not(:disabled)')?.focus({preventScroll:true})}}
  render()
 }
-function flow(a){
- const rows=sorted(a.filter(r=>r.path[0]!=null),'move').slice(0,8),n=times.length-1
- if(n<1||!rows.length)return empty('Two observations are needed.')
- const H=360,W=780,x=i=>40+690*i/n,low=Math.max(2,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
- const palette=[...colors,'#fe6b90','#d4e586','#72d3fe']
- return '<section class="nxBox">'+header('Rank paths','The eight strongest net moves by places gained. Select a line for details or export the leading five.',exportBtn('paths','Animate top 5'))+'<div class="nxLegend">'+rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+palette[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M40 '+y(k)+'h690"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+rows.map((r,j)=>'<path data-nx="creator" data-arg="'+r.id+'" pathLength="1" class="trace" fill="none" stroke="'+palette[j]+'" stroke-width="3" d="'+r.path.map((v,i)=>v==null?'':(r.path[i-1]==null?'M':'L')+x(i)+' '+y(v)).join('')+'" data-help="Rank #'+r.path[0]+' → #'+r.rank+'"></path>').join('')+'<text x="40" y="350">'+date(times[0])+'</text><text x="730" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
+let pathMode='up',manualPaths=[],exportPaths=null
+const pathModes={up:'Biggest risers',down:'Biggest fallers',top:'Top ranked',mine:'My creators',follow:'Following',team:'My lineup',custom:'Custom'}
+const pathColors=[...colors,'#fe6b90','#d4e586','#72d3fe']
+function pathRows(a){
+ const eligible=a.filter(r=>r.path[0]!=null&&r.path.at(-1)!=null)
+ if(pathMode==='custom')return manualPaths.map(id=>eligible.find(r=>r.id===id)).filter(Boolean)
+ return eligible.filter(r=>({up:r.move>0,down:r.move<0,top:true,mine:ownsCreator(r),follow:pins.has(r.id),team:draft.some(p=>p.id===r.id)})[pathMode]).sort((a,b)=>(pathMode==='up'?b.move-a.move:pathMode==='down'?a.move-b.move:0)||a.rank-b.rank).slice(0,8)
 }
+function flow(a){
+ const rows=pathRows(a),n=times.length-1
+ const custom=pathMode==='custom'
+ const options=list.filter(r=>!manualPaths.includes(r.id)&&r.path[0]!=null&&r.path.at(-1)!=null).sort((a,b)=>a.name.localeCompare(b.name))
+ const picker=custom?'<div class="nxBtns pathPick">'+(manualPaths.length<8?'<select aria-label="Add creator" data-change="pathAdd"><option value="">Add creator ('+manualPaths.length+'/8)</option>'+options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('')+'</select>':'')+manualPaths.map(id=>btn('pathRemove',esc(getRow(id).name)+' ×',id,'nxBtn','Remove '+getRow(id).name)).join('')+(manualPaths.length?btn('pathsClear','Clear'):'')+'</div>':''
+ const start='<section class="nxBox rpBox">'+header('Rank paths',({up:'Largest net rank gains',down:'Largest net rank losses',team:'Current Lineup Studio draft',custom:'Choose up to eight creators',mine:'Highest ranked in your collection',follow:'Highest ranked bookmarks',top:'Highest current ranks'})[pathMode]+' · '+periodLabels[period],rows.length&&n>0?exportBtn('paths','Animate '+rows.length):'')+'<div class="rpTabs">'+tabs('pathMode',pathModes,pathMode)+'</div>'+picker
+ if(n<1||!rows.length)return start+empty(n<1?'Select a longer period.':custom&&!manualPaths.length?'Choose a creator to start comparing.':pathMode==='team'&&!draft.length?'Add picks in Lineup Studio to see their paths.':pathMode==='follow'&&!pins.size?'Bookmark a creator to follow their rank.':pathMode==='mine'&&!list.some(ownsCreator)?'Load a wallet or mark cards as owned in Creators.':'No matches with ranks at both ends of this period. '+btn('reset','Clear filters'))+'</section>'
+ const x=i=>44+620*i/n,low=Math.max(3,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
+ const order=rows.slice().sort((a,b)=>a.rank-b.rank)
+ let edge=-20
+ const labels=order.map((r,i)=>edge=Math.min(322-(order.length-1-i)*37,Math.max(edge+37,y(r.rank))))
+ const legend=rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+pathColors[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')
+ const paths=rows.map((r,j)=>{
+ const c=pathColors[j],z=labels[order.indexOf(r)],d=r.path.map((v,i)=>v==null?'':(r.path[i-1]==null||times[i]-times[i-1]>6*H?'M':'L')+x(i)+' '+y(v)).join('')
+ return '<g data-nx="creator" data-arg="'+r.id+'"><path class="trace" pathLength="1" stroke="'+c+'" stroke-width="3" fill="none" d="'+d+'"/><path stroke="transparent" stroke-width="10" fill="none" d="'+d+'"/><path d="M664 '+y(r.rank)+' L699 '+z+'" stroke="'+c+'" stroke-width="1.5"/><circle cx="664" cy="'+y(r.rank)+'" r="3" fill="'+c+'"/><circle cx="715" cy="'+z+'" r="16" fill="'+c+'"/><image href="'+esc(portrait(r.name))+'" x="701" y="'+(z-14)+'" width="28" height="28" style="clip-path:circle(50%)" preserveAspectRatio="xMidYMid slice"/><text x="736" y="'+(z+5)+'" style="fill:'+c+';font-weight:700;font-size:14px">#'+r.rank+'</text></g>'
+ }).join('')
+ return start+'<div class="nxLegend">'+legend+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M44 '+y(k)+'h620"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+paths+'<text x="44" y="350">'+date(times[0])+'</text><text x="664" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
+}
+for(const type of ['pointerover','pointerout','focusin','focusout'])document.addEventListener(type,e=>{
+ const t=e.target.closest('.rpBox [data-nx="creator"]')
+ if(!t||t.contains(e.relatedTarget))return
+ const id=type.endsWith('out')?'':t.dataset.arg
+ t.closest('.rpBox').querySelectorAll('[data-nx="creator"]').forEach(el=>{
+ el.style.opacity=id&&el.dataset.arg!==id?'.18':'1'
+ el.classList.toggle('pathFocus',el.dataset.arg===id)
+ })
+})
 function breadth(a){
  const start=Math.max(1,times.length-42),cols=times.slice(start).map((t,j)=>{const i=start+j,d=a.map(r=>diff(r.path[i-1],r.path[i])),u=d.filter(v=>v>0).length,f=d.filter(v=>v<0).length;return '<div data-help="'+date(t)+' · '+u+' climbed · '+f+' fell"><i style="height:'+u*50/a.length+'%"></i><b style="height:'+f*50/a.length+'%"></b></div>'})
  return '<section class="nxBox">'+header('Movement by update','Share of the filtered field climbing above the line and falling below. Last '+cols.length+' updates.')+'<div class="breadth">'+cols.join('')+'</div><div class="nxBetween nxSmall">'+date(times[start])+'<span>'+date(times.at(-1))+'</span></div></section>'
@@ -8507,9 +8542,9 @@ function csv(kind){
 }
 function model(){
  const kind=template,k=kind==='paths'?'rank':kind==='profile'?detailMetric:metric
- const rows=kind==='paths'?sorted(subset().filter(r=>r.path[0]!=null),'move').slice(0,5):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
+ const rows=kind==='paths'?(exportPaths?exportPaths.map(getRow).filter(Boolean):pathRows(subset())):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
  return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
- sub:kind==='paths'?'Rank history · ordered by places gained':kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
+ sub:kind==='paths'?'Rank history · '+pathModes[pathMode]+' · Rank and net places gained':kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
 }
 function paint(c,m,progress){
  const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
@@ -8537,18 +8572,18 @@ function paint(c,m,progress){
  if(kind==='trend'||kind==='profile'||kind==='paths'){
  const data=rows.map(r=>series(r,k)),all=data.flat().filter(Number.isFinite)
  if(!all.length){txt('No observations',48,h/2,30);return}
- const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(hero?(wide?116:tall?405:246):(wide?87:tall?465:260)),x=i=>113+880*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
+ const lo=Math.min(...all),hi=Math.max(...all,lo+1),chartTop=head+26,bottom=base-(kind==='paths'?(wide?50:90):hero?(wide?116:tall?405:246):(wide?87:tall?465:260)),x=i=>113+(kind==='paths'?569:880)*(dates[i]-dates[0])/Math.max(1,dates[last]-dates[0]),y=v=>chartTop+(bottom-chartTop)*(k==='rank'?v-lo:hi-v)/(hi-lo)
  const steps=['rank','stars'].includes(k)?Math.min(4,hi-lo):4
  for(let j=0;j<=steps;j++){
  const v=lo+(hi-lo)*j/steps
- stroke(112,y(v),1005,y(v),'#33384d');txt((k==='rank'?'#':'')+num(v,hi-lo<4&&steps===4?2:0),94,y(v)+6,wide?15:23,muted,500,'right',84)
+ stroke(112,y(v),kind==='paths'?682:1005,y(v),'#33384d');txt((k==='rank'?'#':'')+num(v,hi-lo<4&&steps===4?2:0),94,y(v)+6,wide?15:23,muted,500,'right',84)
  }
  for(let j=0;j<=Math.min(4,last);j++){
  const i=Math.round(last*j/Math.max(1,Math.min(last,4)))
  txt(dates[last]-dates[0]<=24*H?clock(dates[i]):day(dates[i]),x(i),bottom+(wide?26:44),wide?16:22,muted,450,'center')
  }
  data.forEach((v,j)=>{
- const ink=hero?'#59ead0':colors[j]
+ const ink=hero?'#59ead0':pathColors[j]
  if(hero){
  const shade=g.createLinearGradient(0,chartTop,0,bottom)
  shade.addColorStop(0,'rgba(75,239,202,.36)');shade.addColorStop(1,'rgba(75,239,202,.01)')
@@ -8565,9 +8600,20 @@ function paint(c,m,progress){
  const value=join?v[idx]+(v[next]-v[idx])*frac:v[idx],cx=join?x(idx)+(x(next)-x(idx))*frac:x(idx)
  if(join)g.lineTo(cx,y(value))
  g.save();g.shadowColor=ink;g.shadowBlur=10;g.stroke();g.restore()
- if(kind==='paths'&&value!=null){
- const prev=v[0]-value
- g.save();txt((prev>0?'+':'')+num(prev,0),Math.min(1030,cx+15),y(value)-10,wide?15:23,ink,800,cx>942?'right':'left');g.restore()
+ if(kind==='paths'){
+ const position=rows.slice().sort((a,b)=>a.rank-b.rank).indexOf(rows[j])
+ const dy=Math.min((bottom-chartTop)/(Math.max(1,rows.length-1)),wide?62:tall?126:88)
+ const cy=(chartTop+bottom)/2+(position-(rows.length-1)/2)*dy
+ const rad=wide?16:21
+ if(value!=null){
+ g.save();g.globalAlpha=.72;g.setLineDash([4,5]);stroke(cx,y(value),682,y(value),ink,1.5);g.restore()
+ stroke(682,y(value),737-rad,cy,ink,2)
+ }
+ g.save();cardAvatar(g,rows[j].name,737,cy,rad,ink);g.restore()
+ txt(rows[j].name,767,cy+(wide?6:8),wide?18:22,'white',700,'left',143)
+ txt(value==null?'—':'#'+Math.round(value),969,cy+(wide?6:8),wide?19:23,ink,800,'right',54)
+ const change=value==null||v[0]==null?null:v[0]-Math.round(value)
+ txt(change==null?'—':(change>0?'+':'')+change,1035,cy+(wide?6:8),wide?17:21,muted,650,'right',54)
  }
  if(value!=null){
  g.save();g.fillStyle=ink;g.globalAlpha=.21;g.beginPath();g.arc(cx,y(value),wide?14:20,0,7);g.fill();g.restore()
@@ -8579,6 +8625,7 @@ function paint(c,m,progress){
  if(delta!=null)txt((delta>0?'+':'')+num(delta,k==='rank'||k==='stars'?0:1)+(k==='rank'?' places':' since start'),1030,top+(wide?80:tall?180:130),wide?17:24,delta<0&&k!=='stars'?'#ff92ab':muted,550,'right',285)
  return
  }
+ if(kind==='paths')return
  const bw=wide?980/rows.length:980,l=wide?48+j*bw:48,a=bottom+(wide?62:tall?130:82)+(wide?0:j*(tall?67:42))
  const rad=wide?12:tall?23:15
  g.save();cardAvatar(g,rows[j].name,l+rad+6,a-(wide?5:tall?10:7),rad,colors[j]);g.restore()
@@ -8745,7 +8792,7 @@ async function download(mode){
  finally{cancel.hidden=true;encoding=false;buttons.forEach(b=>b.disabled=false)}
 }
 async function handleMedia(a,v){
- if(a==='export'){template=v;dlg.close();go('media');scrollTo(0,0)}
+ if(a==='export'){if(v==='paths')exportPaths=pathRows(subset()).map(r=>r.id);template=v;dlg.close();go('media');scrollTo(0,0)}
  if(a==='csv')csv(v)
  if(a==='replay')replay()
  if(['png','video','gif'].includes(a))await download(a)
@@ -8884,6 +8931,9 @@ document.addEventListener('click',async e=>{
  case 'reset':rosterScope='all';watch=false;filter='';maxStars=8;break
  case 'segment':segment=v;order='rank';dir=1;break
  case 'momentum':momentumMode=v;break
+ case 'pathMode':pathMode=v;break
+ case 'pathRemove':manualPaths=manualPaths.filter(id=>id!==v);break
+ case 'pathsClear':manualPaths=[];break
  case 'expandScan':scanExpanded=!scanExpanded;break
  case 'lab':lab=v;break
  case 'heat':heatKey=v;break
@@ -8928,6 +8978,7 @@ document.addEventListener('change',e=>{
  if(k==='pair'){pairFilter=v;field();return}
  if(!k)return
  if(k==='target'){chooseEvent(v)}
+ else if(k==='pathAdd'){if(v&&getRow(v)&&manualPaths.length<8&&!manualPaths.includes(v))manualPaths.push(v)}
  else if(k==='scanSort'){scanSort=v}
  else if(k==='segment'){segment=v;order='rank';dir=1}
  else if(k==='heatSort')heatSort=v
