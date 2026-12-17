@@ -5215,7 +5215,7 @@ function anTable(){
   const rankOf = x => L.filter(y => f(y) > f(x)).length + 1;
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
   const row = x => { const E = x.ent, open = ANOPEN.has(x.w);
-    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + (ANSORT === 'entered' && !E ? '–' : rankOf(x)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + (ANSORT === 'entered' && !E ? '–' : rankOf(x)) + '</td><td class="c0"><span class="w" data-copy-wallet="' + x.w + '">' + anShort(x.w) + '</span></td>' +
     '<td>' + nf(x.n) + '</td><td class="hide-s"><span class="an-mix" aria-label="' + RARITY.map((r, j) => x.mix[j] + ' ' + r[0]).join(', ') + '">' + x.mix.map((c, j) => '<span' + (c ? ' style="color:' + RCOL[j] + '"' : ' class="z"') + '>' + (c || '·') + '</span>').join('') + '</span></td>' +
     '<td>' + (E ? '<b>' + nf(E.v) + '</b>' : '<span class="an-out">' + (x.entered ? 'Entered' : 'Not entered') + '</span>') + '</td>' +
     '<td class="c0 hide-s"><span class="an-av" title="' + (E ? esc(E.picks.map(p => p.name + ' ' + RARITY[p.j][0]).join(', ')) : '') + '">' + (E ? E.picks.map(p => ring(p.name, p.j)).join('') : '') + '</span></td>' +
@@ -5661,7 +5661,7 @@ function mwRender(){
     const x = myX();
     const head = x ? nf(x.n) + (x.n === 1 ? ' card' : ' cards') + ', ' + x.creators + (x.creators === 1 ? ' creator' : ' creators') + (x.ent ? ', lineup entered' : ', no lineup entered yet') : walletState==='failed'?'Wallet refresh failed. Retry in Lineup Studio.':AN ? 'No Motion cards in this wallet right now' : 'Reading your cards from Fluent…';
     const it = (k, t, sub, dis) => '<button class="mwi" type="button" data-mw="' + k + '"' + (dis ? ' disabled' : '') + '><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
-    m.innerHTML = '<div class="mw-h"><b title="' + esc(w) + '">' + anShort(w) + '</b><span>' + head + '</span></div>' +
+    m.innerHTML = '<div class="mw-h"><b data-copy-wallet="' + esc(w) + '">' + anShort(w) + '</b><span>' + head + '</span></div>' +
       it('best','Lineup Studio','General leaderboard estimates') +
       it('entered', x && x.ent ? (isLocked(x.ent) ? 'My locked lineup' : 'My entered lineup') : 'My lineup in the tournament', x ? (x.ent ? nf(x.ent.v) + ' pts' : 'not entered') : '') +
       it('stand', 'Where my cards stand', x && x.lineup ? '#' + (AN.wallets.filter(y => y.lineup > x.lineup).length + 1) + ' of ' + nf(AN.wallets.length) : '') +
@@ -6251,7 +6251,7 @@ function tourRender0(){
   const ring = (name, j) => '<span class="an-rg" style="--c:' + RCOL[j] + '">' + avatar(name, 22) + '</span>';
   const mv = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
   const row = x => { const pos = R.get(x.w), E = tourPicks(x, Cm), tr = tierOf(pos), open = TOUR.open.has(x.w), st = E ? E.reduce((a, p) => a + (p.st || 0), 0) : null;
-    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + pos + '</td><td>' + mv(mvOf(x.w)) + '</td><td class="c0"><span class="w" title="' + x.w + '">' + anShort(x.w) + '</span></td>' +
+    return '<tr class="an-row' + (x.w === me ? ' you' : '') + (open ? ' open' : '') + '" data-w="' + x.w + '" tabindex="0" aria-level="1" aria-expanded="' + open + '"><td class="rkc">' + pos + '</td><td>' + mv(mvOf(x.w)) + '</td><td class="c0"><span class="w" data-copy-wallet="' + x.w + '">' + anShort(x.w) + '</span></td>' +
       '<td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td class="tc-st">' + (st ? '★' + st : '–') + '</td><td><b>' + nf(x.v) + '</b></td><td class="hide-s">' + (st ? nf(x.v / st) : '–') + '</td>' +
       '<td class="tv-pz">' + (tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '<span class="na">–</span>') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? tourDetail(x, pos, E, st, rows, T, mvOf(x.w)) : ''); };
   const cutAt = {};
@@ -6265,7 +6265,7 @@ function tourRender0(){
   if (P){
     const ch = rows.map(x => ({w: x.w, d: mvOf(x.w)})).filter(x => x.d);
     const up = ch.slice().sort((a, b) => b.d - a.d).slice(0, 3).filter(x => x.d > 0), dn = ch.slice().sort((a, b) => a.d - b.d).slice(0, 3).filter(x => x.d < 0);
-    const chip = x => '<span class="tv-c ' + (x.d > 0 ? 'up' : 'down') + '">' + anShort(x.w) + ' <b>' + (x.d > 0 ? '▲' + x.d : '▼' + (-x.d)) + '</b></span>';
+    const chip = x => '<span data-copy-wallet="' + esc(x.w) + '" class="tv-c ' + (x.d > 0 ? 'up' : 'down') + '">' + anShort(x.w) + ' <b>' + (x.d > 0 ? '▲' + x.d : '▼' + (-x.d)) + '</b></span>';
     $('tvMovers').innerHTML = up.length || dn.length ? '<span class="lbl">Biggest moves since the update before</span>' + up.map(chip).join('') + dn.map(chip).join('') : '';
   } else $('tvMovers').innerHTML = '';
 }
@@ -6408,7 +6408,7 @@ function anaAll(A){
   h += '<div class="an-kpi ta-kpi">' + rec.map(r => '<div class="an-k"><small>' + r[0] + '</small><b>' + r[1] + '</b><span>' + esc(r[2]) + '</span></div>').join('') + '</div>';
   // players
   const mi = players.findIndex(p => p.w === me), topN = allP ? players.length : 25;
-  const prow = (p, i) => '<tr' + (p.w === me ? ' class="you"' : '') + '><td class="rkc">' + (i + 1) + '</td><td class="c0"><span class="w" title="' + p.w + '">' + anShort(p.w) + '</span>' + (p.w === me ? ' <span class="pl-you">you</span>' : '') + '</td>' +
+  const prow = (p, i) => '<tr' + (p.w === me ? ' class="you"' : '') + '><td class="rkc">' + (i + 1) + '</td><td class="c0"><span class="w" data-copy-wallet="' + p.w + '">' + anShort(p.w) + '</span>' + (p.w === me ? ' <span class="pl-you">you</span>' : '') + '</td>' +
     A.map((T, j) => { const q = p.by[j]; return '<td>' + (q ? '<b>#' + q.pl + '</b> <small class="na">' + nf(q.v) + '</small>' : '<span class="na">–</span>') + '</td>'; }).join('') +
     '<td><b>' + nf(p.tot) + '</b></td><td class="hide-s">#' + p.best + '</td><td class="hide-s">#' + (p.avg % 1 ? p.avg.toFixed(1) : p.avg) + '</td><td class="hide-s">' + p.top10 + '</td></tr>';
   h += '<h3 class="cs-h">Players' + ibtn('Players', 'Every wallet that entered, by total points across tournaments. Each tournament shows the place and points at its last saved update.') + '</h3>' +
@@ -6566,7 +6566,7 @@ function tvEvery(k){
   const cols = []; R.forEach((r, i) => { const from = i ? R[i - 1].t : st; for (const u of miss) if (u > from && u < r.t) cols.push({gap: u}); cols.push({i}); });
   const name = q => lin ? anShort(q) : DATA.names[q] || TOUR.names[q] || 'Unknown creator';
   const head = '<thead><tr><th class="c0">' + (lin ? 'Lineup' : 'Creator') + '</th>' + cols.map(c => c.gap ? '<th class="ev-gap" title="This update is unavailable in the loaded history">' + dayf(c.gap) + '<small>' + hhmm(c.gap) + ' · missing</small></th>' : '<th>' + dayf(R[c.i].t) + '<small>' + hhmm(R[c.i].t) + '</small></th>').join('') + '<th>Points</th></tr></thead>';
-  const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" title="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
+  const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" data-copy-wallet="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
     cols.map(c => { if (c.gap) return '<td class="cell na ev-gap">·</td>'; const r = R[c.i], p = r.rk.get(q); if (p == null) return '<td class="cell na">–</td>'; const pr = c.i ? R[c.i - 1].rk.get(q) : null, d = pr == null ? 0 : pr - p;
       return '<td class="cell" style="' + tint(d) + '" data-ek="' + esc(q) + '" data-ei="' + c.i + '">' + p + '</td>'; }).join('') +
     '<td class="cell ev-pts"><b>' + nf(lastR.v.get(q)) + '</b></td></tr>';
@@ -6617,7 +6617,7 @@ function tourDetail(x, pos, E, st, rows, T, d){
     S('Per star', st ? nf(x.v / st) : '–', st ? 'points for each of its ★' + st : '') +
     S(nt ? 'To ' + tierName(nt) : 'Next place', gap ? '+' + nf(gap) : pos === 1 ? 'Top' : '–', gap ? 'points, about +' + nf(Math.ceil(gap / STAR_CAP)) + ' per star' : pos === 1 ? 'leading right now' : '') +
     '</div>';
-  return '<tr class="an-x"><td colspan="9"><div class="an-xd"><div><div class="an-xh"><h3>Lineup <span class="sub">' + anShort(x.w) + '</span></h3>' + (AN && AN.byW[x.w] && AN.byW[x.w].ent ? '<button class="btn sm" type="button" data-igw="' + esc(x.w) + '">Save image or video</button>' : '') + '</div>' + lu + '</div><div><h3>Where it stands' + ibtn('Where it stands', 'Place, prize and gap at Motion\'s latest update. Not a guarantee: places can change at every update until the finish.') + '</h3>' + side + '</div></div></td></tr>';
+  return '<tr class="an-x"><td colspan="9"><div class="an-xd"><div><div class="an-xh"><h3>Lineup <span class="sub" data-copy-wallet="' + esc(x.w) + '">' + anShort(x.w) + '</span></h3>' + (AN && AN.byW[x.w] && AN.byW[x.w].ent ? '<button class="btn sm" type="button" data-igw="' + esc(x.w) + '">Save image or video</button>' : '') + '</div>' + lu + '</div><div><h3>Where it stands' + ibtn('Where it stands', 'Place, prize and gap at Motion\'s latest update. Not a guarantee: places can change at every update until the finish.') + '</h3>' + side + '</div></div></td></tr>';
 }
 /* the tournament chart, built like the Charts tab: quick picks, a chip for every line, search to add more,
    and an info panel for the line under the pointer. Lineups or creators; points (from 0 at the start, as Motion scores
@@ -7454,7 +7454,7 @@ async function archivePlayers(){
  const entries=last.users.map(tourRow).filter(Boolean).sort((a,b)=>b.v-a.v)
  const renderEntries=filter=>{
  const rows=entries.filter(e=>e.w.includes(filter.toLowerCase().trim()))
- $('nxWalletRows').innerHTML=rows.length?'<table><thead><tr><th>Wallet</th><th>Points</th><th>Creators</th></tr></thead><tbody>'+rows.map(e=>'<tr><td><button class="nxPlain" data-nx="walletView" data-arg="'+e.w+'" title="'+e.w+'">'+anShort(e.w)+'</button></td><td>'+num(e.v)+'</td><td>'+esc((e.p||[]).map(([id])=>DATA.names[id]||'—').join(' · '))+'</td></tr>').join('')+'</tbody></table>':empty('No entries match this wallet.')
+ $('nxWalletRows').innerHTML=rows.length?'<table><thead><tr><th>Wallet</th><th>Points</th><th>Creators</th></tr></thead><tbody>'+rows.map(e=>'<tr><td><button class="nxPlain" data-nx="walletView" data-arg="'+e.w+'" data-copy-wallet="'+e.w+'">'+anShort(e.w)+'</button></td><td>'+num(e.v)+'</td><td>'+esc((e.p||[]).map(([id])=>DATA.names[id]||'—').join(' · '))+'</td></tr>').join('')+'</tbody></table>':empty('No entries match this wallet.')
  }
  host.innerHTML=header(esc(tourName(t))+' · saved entries',date(last.asOf||last.at)+' · '+entries.length+' submitted lineups. These are tournament results, not current balances.')+'<input type="search" class="search nxGap" aria-label="Find entered wallet" placeholder="Search wallet address" id="nxWalletSearch"><div id="nxWalletRows" class="nxScroll nxGap"></div>'
  $('nxWalletSearch').oninput=e=>renderEntries(e.target.value)
@@ -7476,6 +7476,18 @@ const fieldHelp=(k,label)=>'<button type="button" class="fieldHelp" data-help="'
 const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
 const hint=document.createElement('div')
 hint.className='metricTip';hint.hidden=true;hint.setAttribute('role','tooltip')
+document.addEventListener('contextmenu',async e=>{
+ const address=e.target.closest('[data-copy-wallet]')?.dataset.copyWallet
+ if(!/^0x[0-9a-f]{40}$/i.test(address||''))return
+ e.preventDefault()
+ try{
+  await navigator.clipboard.writeText(address)
+  toast('Wallet address copied')
+ }catch{
+  window.prompt('Copy wallet address',address)
+ }
+})
+
 function adoptHint(e){
  const el=e.target.closest('[title]')
  if(!el||el.closest('.info')||!el.title||typeof el.title!=='string'||el.closest('#tip'))return
