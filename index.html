@@ -1674,7 +1674,17 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .tipWho{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:6px}
 .metricTip .av,#prTooltip .av,.nxTip .av{display:inline-flex;vertical-align:middle;margin:4px 2px}
 .mintGrid{grid-template-columns:repeat(auto-fit,minmax(min(max(202px,23%),100%),1fr))}
-</style><style>#nxDialog .fpLine{grid-template-columns:1fr .8fr 1fr}#nxDialog .fpLine strong{white-space:nowrap;font-size:clamp(11px,3.5vw,13px)}</style></head>
+</style><style>#nxDialog .fpLine{grid-template-columns:1fr .8fr 1fr}#nxDialog .fpLine strong{white-space:nowrap;font-size:clamp(11px,3.5vw,13px)}</style><style>#shiftPlot{container-type:inline-size}
+.shiftChart{margin:18px auto;max-width:1020px;--tail:180px;position:relative;font-variant-numeric:tabular-nums}
+.shiftChart:before{content:"";position:absolute;inset:0 auto 0 calc((100% - var(--tail))/2);width:1px;background:#464961;pointer-events:none}
+.shiftRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) calc(var(--tail) - 74px) 74px;align-items:center;width:100%;padding:0;border:0;background:none;color:#f1f3ff;font:inherit;font-weight:650;min-height:44px;text-align:right;border-radius:8px;--hue:#55e2b2}
+.shiftRow.fall{--hue:#ff886f}.shiftRow.rise+.fall{margin-top:10px}
+.shiftRow:is(:hover,:focus-visible){background:#ffffff08}.shiftName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 12px}.fall .shiftName{text-align:left}
+.shiftRow b{color:var(--hue);padding-right:5px}.shiftRow small{color:#b4bdd7;font-weight:500;white-space:nowrap}
+.shiftBar{display:flex;align-items:center;padding:0 40px 0 6px;gap:6px;min-width:0}.shiftBar i{height:12px;background:linear-gradient(90deg,#159579,var(--hue));border-radius:3px 8px 8px 3px;flex:none;min-width:2px}.shiftBar .av{flex:none}.fall .shiftBar{flex-direction:row-reverse;padding:0 6px 0 40px}.fall .shiftBar i{background:linear-gradient(90deg,var(--hue),#e85865);border-radius:8px 3px 3px 8px}
+.mintTools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.mintTools input{flex:1 1 210px;min-width:0}.mintGroup{margin:16px 0;border-top:1px solid #34394b;padding-top:14px}.mintGroup small{display:block;overflow-wrap:anywhere;color:#b5bed8;margin-top:5px;font-size:12px}.mintGroup .mintGrid{margin-top:10px}
+@container(max-width:620px){.shiftChart{--tail:60px}.shiftRow{grid-template-columns:repeat(2,minmax(0,1fr)) var(--tail);font-size:13px}.shiftRow small{display:none}.shiftName{white-space:normal;overflow-wrap:anywhere;padding:0 6px;line-height:1.15}.shiftBar i{height:9px}}
+</style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
     <h1 class="wordmark">Motion Radar</h1>
@@ -4264,6 +4274,8 @@ function route(){
     else if (L && L.v){ h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v === 'cards' ? 'cards' : HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
   const v = viewOf(h || 'home');
+  if(h==='mints'){if(VIEW!=='home')show('home');NX.mintHistory();return}
+  if($('mintArchive')&&$('nxDialog').open)$('nxDialog').close()
   if(h.startsWith('layout=')){NX.previewLayout(h.slice(7));return}if(h.startsWith('creator=')){NX.profileLink(h.slice(8));return}if(h==='history'){NX.heatArchive();return}
   if (v === 'charts'){
     const want = h.indexOf('=') > 0 ? h.slice(h.indexOf('=') + 1).split(',') : [];
@@ -4546,7 +4558,7 @@ function anCompute(raw){
     else { const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32, n = Number(w[o1]); pairs = []; for (let i = 0; i < n; i++) pairs.push([w[o1 + 1 + i], w[o2 + 1 + i]]); }
     for (const [tok, v] of pairs){
       const k = tok.toString(16).padStart(64, '0'), n = Number(v);
-      if (from === AN_ZERO){minted+=n;if(n&&raw.meta[k])mintLog.push({block:blk,tx:x.transactionHash,n,name:raw.meta[k][0],rarity:raw.meta[k][1]})} if (to === AN_ZERO) burned += n;
+      if (from === AN_ZERO){minted+=n;if(n)mintLog.push({block:blk,idx:Number(x.logIndex||0),tx:x.transactionHash,n,token:k,pending:!raw.meta[k],name:raw.meta[k]?.[0]||'Token …'+k.slice(-8),rarity:raw.meta[k]?.[1]||'Pending'})} if (to === AN_ZERO) burned += n;
       const b = bal[to] || (bal[to] = {}); b[k] = (b[k] || 0) + n;
       const c = bal[from] || (bal[from] = {}); c[k] = (c[k] || 0) - n;
       (moves[to] || (moves[to] = [])).push([blk, k, n]); (moves[from] || (moves[from] = [])).push([blk, k, -n]);
@@ -4610,7 +4622,7 @@ function anCompute(raw){
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
   const top10 = sorted.slice(0, 10).reduce((a, x) => a + x, 0);
   const holdersIn = wallets.filter(x => x.entered).length;
-  queueMicrotask(()=>NX.updateMints());return {mintLog:mintLog.sort((a,b)=>b.block-a.block),head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
+  queueMicrotask(()=>NX.updateMints());return {mintLog:mintLog.sort((a,b)=>b.block-a.block||b.idx-a.idx),head: raw.head, at: raw.at, wallets, minted, burned, motionHeld, held, rar, median, top10, max: sorted[0] || 0,
     tour, entrants, tourEntries: tourEntries.length, holdersIn, crowd, noCards, pickCheck, byW: Object.fromEntries(wallets.concat(noCards).map(x => [x.w, x]))};
 }
 const AN_KEYS = {entered: x => x.ent ? x.ent.v : -1, lineup: x => x.lineup, cards: x => x.n, power: x => x.power};
@@ -6943,22 +6955,60 @@ function profileCard(r){
  const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
  return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" role="group" aria-label="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
 }
+let shiftMetric='rank'
 function signals(){
- const a=list.filter(r=>r.path.at(-2)!=null).map(r=>({...r,step:diff(r.path.at(-2),r.rank),drop:diff(r.rank,r.path.at(-2)),surge:diff(r.score,r.points.at(-2))}))
- const wins=new Map()
- for(const [k,l] of [['step','Biggest climb'],['surge','Score gain'],['drop','Biggest fall']]){
- const best=sorted(a.filter(r=>r[k]>0),k)[0];if(!best)continue
- const tied=a.filter(r=>Math.abs(best[k]-r[k])<1e-8)
- if(!wins.has(best.id))wins.set(best.id,{r:best,items:[]})
- wins.get(best.id).items.push('<div class="mvStat"><span>'+l+(tied.length>1?' · tied '+tied.length:'')+'</span><b class="'+(k==='drop'?'nxDown':'nxUp')+'">'+(k==='drop'?'↓ ':k==='step'?'↑ ':'+')+num(best[k])+(k==='surge'?' pts':' places')+'</b></div>')
- }
- return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update',link('radar','All movers ↗'))+'<div class="mvGrid">'+([...wins.values()].map(({r,items})=>'<div class="mvTile"><div class="nxBetween">'+person(r)+'<small>#'+r.path.at(-2)+' → #'+r.rank+'</small></div>'+items.join('')+'</div>').join('')||empty(a.length?'No climbs, falls or score gains.':'Waiting for two comparable updates.'))+'</div><div id="mintFeed"></div></section>'
+ return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update','<div class="nxBtns">'+tabs('shift',{rank:'Rank',score:'Score'},shiftMetric)+link('radar','All movers ↗')+'</div>')+'<div id="shiftPlot">'+shiftPlot()+'</div><div id="mintFeed"></div></section>'
+}
+function shiftPlot(){
+ const rank=shiftMetric==='rank'
+ const a=list.map(r=>{const first=(rank?r.path:r.points).at(-2),last=rank?r.rank:r.score,v=rank?diff(first,last):diff(last,first);return {r,first,last,v:v==null?null:Math.round(v*1e8)/1e8}}).filter(x=>x.v)
+ const rows=[1,-1].flatMap(d=>a.filter(x=>x.v*d>0).sort((a,b)=>d*(b.v-a.v)||a.r.rank-b.r.rank).slice(0,3))
+ if(!rows.length)return empty('No recorded '+shiftMetric+' changes between the last two updates.')
+ const max=Math.max(...rows.map(x=>Math.abs(x.v))),fmt=v=>(rank?'#':'')+num(v)
+ return '<div class="shiftChart">'+rows.map(({r,v,first,last})=>{
+ const positive=v>0,change=(positive?'+':'−')+(Math.abs(v)<.1?num(Math.abs(v),4):num(Math.abs(v))),range=fmt(first)+' → '+fmt(last)
+ const name='<span class="shiftName">'+esc(r.name)+'</span>',bar='<span class="shiftBar"><i style="width:'+100*Math.abs(v)/max+'%"></i>'+avatar(r.name,28)+'</span>'
+ return '<button class="shiftRow '+(positive?'rise':'fall')+'" data-nx="creator" data-arg="'+esc(r.id)+'" aria-label="'+esc(r.name)+' · '+shiftMetric+' '+range+' · '+change+'">'+(positive?name+bar:bar+name)+'<small>'+range+'</small><b>'+change+'</b></button>'
+ }).join('')+'</div>'
 }
 function updateMints(failed=false){
  const el=$('mintFeed');if(!el)return
  const log=AN?.mintLog||[],tx=log[0]?.tx
  const rows=tx?log.filter(e=>e.tx===tx):log.slice(0,1)
- el.innerHTML='<div class="nxBetween"><div><b>Latest mint</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div>'+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div>'+(rows.length?'<div class="mintGrid">'+rows.map(e=>'<div class="mintTile">'+avatar(e.name,30)+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>').join('')+'</div>':'')
+ el.innerHTML='<div class="nxBetween"><div><b>Latest mints</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No mints recorded':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div><div class="nxBtns">'+link('mints','Full mint history ↗')+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div></div>'+(rows.length?'<div class="mintGrid">'+rows.map(mintTile).join('')+'</div>':'')
+}
+function mintTile(e){
+ return '<div class="mintTile">'+(e.pending?'<span aria-hidden="true">◇</span>':avatar(e.name,30))+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>'
+}
+async function mintHistory(){
+ modal('Full mint history','<div id="mintArchive"><p>Reading mint events from Fluent…</p></div>')
+ const el=$('mintArchive')
+ if(!AN)await anOpen(true)
+ if(!el.isConnected||!dlg.open)return
+ if(!AN){el.innerHTML=empty('Fluent is unavailable. Try again to load mint history.')+btn('mintRetry','Retry');return}
+ const {mintLog:log,head,at}=AN
+ el.innerHTML='<p class="nxSub">Fluent · Blocks '+num(AN_FROM_CARDS)+'–'+num(head)+' · Checked '+date(at)+'</p><div class="mintTools"><input type="text" inputmode="search" aria-label="Search mint history" placeholder="Creator, block or transaction"><select aria-label="Filter rarity"><option value="">All rarities</option>'+RARITY.map(([v])=>'<option>'+v+'</option>').join('')+'<option>Pending</option></select></div><div id="mintPages"></div>'
+ const query=el.querySelector('input'),rarity=el.querySelector('select'),out=$('mintPages')
+ let page=0
+ function render(){
+ const groups=new Map(),term=query.value.trim().toLowerCase()
+ let total=0
+ for(const e of log){
+ if(rarity.value&&e.rarity!==rarity.value||term&&!(e.name+' '+e.block+' '+(e.tx||'')+' '+(e.token||'')).toLowerCase().includes(term))continue
+ const key=e.tx||e
+ if(!groups.has(key))groups.set(key,[])
+ groups.get(key).push(e);total+=e.n
+ }
+ const pages=Math.ceil(groups.size/15)
+ page=Math.max(0,Math.min(page,pages-1))
+ out.innerHTML='<div class="nxBetween"><small role="status">'+num(total)+' cards · '+num(groups.size)+' transactions</small>'+(pages>1?'<div class="nxBtns"><button class="nxBtn" data-turn="-1" '+(!page?'disabled':'')+'>Previous</button><small>'+(page+1)+' / '+pages+'</small><button class="nxBtn" data-turn="1" '+(page+1===pages?'disabled':'')+'>Next</button></div>':'')+'</div>'+([...groups.values()].slice(page*15,page*15+15).map(rows=>{
+ const {tx,block}=rows[0]
+ return '<section class="mintGroup"><b>Block '+num(block)+'</b>'+(tx?'<small>'+esc(tx)+'</small>':'')+'<div class="mintGrid">'+rows.map(mintTile).join('')+'</div></section>'
+ }).join('')||empty(log.length?'No matching mints.':'No mints in the checked blocks.'))
+ }
+ query.oninput=rarity.onchange=()=>{page=0;render()}
+ out.onclick=e=>{const t=e.target.dataset.turn;if(t){page+=Number(t);render();dlg.scrollTop=0;out.querySelector('button:not(:disabled)')?.focus({preventScroll:true})}}
+ render()
 }
 function flow(a){
  const rows=sorted(a.filter(r=>r.path[0]!=null),'move').slice(0,8),n=times.length-1
@@ -7291,7 +7341,7 @@ function profileLink(name){
  const r=list.find(r=>r.name.toLowerCase()===name.toLowerCase()||r.id===name)
  if(r)detail(r);else toast('Creator is not on the current leaderboard.')
 }
-dlg.addEventListener('close',()=>{cancelAnimationFrame(profilePlay);dlg.classList.remove('prDialog');dlg.removeAttribute('aria-label');if(location.hash.startsWith('#creator='))history.replaceState(null,'','#creators')})
+dlg.addEventListener('close',()=>{if(location.hash==='#mints'&&!dlg.open)history.replaceState(null,'','#home');cancelAnimationFrame(profilePlay);dlg.classList.remove('prDialog');dlg.removeAttribute('aria-label');if(location.hash.startsWith('#creator='))history.replaceState(null,'','#creators')})
 function profilePlot(){
  const el=$('prChart'),r=getRow(focusId)
  if(!el||!r||!dlg.open)return
@@ -7906,6 +7956,8 @@ document.addEventListener('click',async e=>{
  case 'optimize':optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
  case 'deck':deck=v==='cards';save('deck',deck);break
+ case 'mintRetry':await mintHistory();return
+ case 'shift':shiftMetric=v;b.closest('.nxTabs').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});$('shiftPlot').innerHTML=shiftPlot();return
  case 'mint':b.disabled=true;b.textContent='Checking Fluent…';await anOpen(true);updateMints(!AN);return
  case 'guide':modal('Metric guide','<div class="guide">'+Object.keys(fields).map(k=>'<p><b>'+fields[k]+'</b><br>'+defs[k]+'</p>').join('')+'</div>');return
  case 'reloadCards':await anOpen(true);return
@@ -7981,7 +8033,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {showRace,previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {mintHistory,showRace,previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
