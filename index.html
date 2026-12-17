@@ -1661,6 +1661,19 @@ body .nxScroll .nxName:focus-visible,body .nxScroll .nxMini:focus-visible{outlin
 .ownReplay .nxBtns{margin-top:14px;font-size:13px}
 .hubChip{flex-wrap:wrap}
 
+</style><style>.mvGrid,.mintGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:16px 0}
+.mvTile,.mintTile{border-radius:12px;background:#1b1e2f;border:1px solid #303448;min-width:0;padding:14px}
+.mvTile>.nxBetween{padding-bottom:10px;border-bottom:1px solid #323648;margin-bottom:10px}
+.mvTile .nxName{max-width:100%}.mvStat{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:6px;min-height:28px;color:#cad2eb}.mvStat b{white-space:nowrap;font-size:15px}
+#mintFeed{padding-top:16px}#mintFeed small{display:block;margin-top:4px;color:#b1bad3}.mintGrid{grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:8px;margin-bottom:0}.mintTile{display:flex;align-items:center;gap:12px;padding:12px;font-size:13px;background:#171a29}.mintTile div{min-width:0}.mintTile b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playerCard .cardTrend{font-size:13px;margin:12px 0 0;color:#dfe3f7}.cardTrend .nxTag{margin-left:6px}.cardTrend small{float:right;padding-top:4px}.playerCard .cardTrend .nxSpark{display:block;width:100%;height:54px;max-width:none;margin:8px 0;background:linear-gradient(transparent 49%,#ffffff12 50%,transparent 52%)}.cardTrend path{vector-effect:non-scaling-stroke;stroke-width:2.4;stroke-linecap:round}
+#nxDialog .fpLine{display:grid;grid-template-columns:1fr .85fr .85fr;gap:3px;align-items:center;width:100%;padding:9px 0;background:none;color:#ecefff;border:0;border-bottom:1px solid #32384c;font-size:13px;text-align:left;border-radius:0;font-variant-numeric:tabular-nums}
+.fpLine>:nth-child(2),.fpLine>:nth-child(3){text-align:right}.fpLine strong{color:#b9a7ff}.fpLine small{grid-column:1/-1;color:#afb9d0}
+#nxDialog .fpHead{font-size:11px;color:#bac4df;margin-top:12px}.fpNote{font-size:13px;line-height:1.55;color:#bac4df;margin-top:12px}.fpNote summary{color:#baaaff;cursor:pointer}
+body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#202439;color:#f5f6ff;border:1px solid #40465f;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;box-shadow:0 12px 30px #0007;white-space:normal;overflow-wrap:anywhere}
+.tipWho{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:6px}
+.metricTip .av,#prTooltip .av,.nxTip .av{display:inline-flex;vertical-align:middle;margin:4px 2px}
+.mintGrid{grid-template-columns:repeat(auto-fit,minmax(min(max(202px,23%),100%),1fr))}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -6556,7 +6569,7 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('nx-'+k))??f}catch
 const save=(k,v)=>{try{localStorage.setItem('nx-'+k,JSON.stringify(v))}catch{toast('Storage unavailable. Saved for this visit only.')}}
 const glyph={down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
 const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'
-const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
+const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'" data-help="'+esc(label)+'"':'')+(off?' disabled':'')+'>'+t+'</button>'
 const tabs=(a,items,sel)=>'<div class="nxTabs">'+Object.entries(items).map(([v,t])=>btn(a,t,v,String(sel)===v?'on':'').replace('<button ','<button aria-pressed="'+(String(sel)===v)+'" ')).join('')+'</div>'
 const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select aria-label="'+esc(label||({max:'Star limit',pair:'Filter pairs by creator',heatSort:'Sort history'}[key]||(key.startsWith('rarity-')?'Rarity for '+(getRow(key.slice(7))?.name||'creator'):key)))+'" data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
 const stats=list=>'<div class="nxStats">'+list.map(([k,v,s])=>'<div><span class="nxCap">'+k+'</span><strong>'+v+'</strong><small>'+s+'</small></div>').join('')+'</div>'
@@ -6651,7 +6664,7 @@ function draw(){
  const inspect=i=>{
  current=i
  guide.setAttribute('d','M'+x(i)+' '+t+'V'+b)
- tip.hidden=false;tip.innerHTML='<small>'+date(times[i])+'</small>'+rows.map((r,j)=>'<div class="nxBetween"><span>'+dot(j)+esc(r.name)+'</span><b>'+(rank?'#':'')+num(series(r,k)[i])+'</b></div>').join('')
+ tip.hidden=false;tip.innerHTML='<small>'+date(times[i])+'</small>'+rows.map((r,j)=>'<div class="nxBetween"><span>'+dot(j)+avatar(r.name,23)+' &nbsp; '+esc(r.name)+'</span><b>'+(rank?'#':'')+num(series(r,k)[i])+'</b></div>').join('')
  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)+(x(i)>w/2?-tip.offsetWidth-9:9)))+'px'
  }
  tip.setAttribute('aria-live','polite')
@@ -6725,7 +6738,7 @@ function scatterplot(){
  s+='<path stroke="#838ba5" stroke-dasharray="4 5" d="M'+x(X.median)+' 25V'+b+'M'+l+' '+y(Y.median)+'h'+w+'"/>'
  for(const r of rows){
  const cx=x(r[xKey]),cy=y(r[yKey])
- s+='<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+(pins.has(r.id)?7:5.5)+'" stroke="'+(pins.has(r.id)?'white':'#111320')+'" fill="'+(r.move>0?colors[1]:r.move<0?'#fe908c':colors[0])+'" opacity=".9" style="cursor:pointer"><title>'+esc(r.name)+' · '+num(r[xKey])+' / '+num(r[yKey])+'</title></circle>'
+ s+='<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+(pins.has(r.id)?7:5.5)+'" stroke="'+(pins.has(r.id)?'white':'#111320')+'" fill="'+(r.move>0?colors[1]:r.move<0?'#fe908c':colors[0])+'" opacity=".9" style="cursor:pointer"></circle>'
  }
  el.innerHTML=s+'</svg><div class="nxBetween nxSmall"><span>↑ '+fields[yKey]+' &nbsp; · &nbsp; '+fields[xKey]+' →</span><span data-help="Pearson correlation measures the strength of a linear relationship. +1 rises together, −1 moves in opposite directions and 0 means no linear relationship." tabindex="0">'+rows.length+' creators · Pearson r = '+num(cor,2)+'</span></div><div class="nxTip" hidden></div>'
  const tip=el.querySelector('.nxTip')
@@ -6887,24 +6900,38 @@ const defs={myPoints:'General score multiplied by the rarity of your saved card.
 for(const k of groups.social.slice(2))defs[k]='Daily average of '+fields[k]+' over the three days in the latest platform snapshot.'
 const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
 const hint=document.createElement('div')
-hint.className='metricTip';hint.hidden=true
+hint.className='metricTip';hint.hidden=true;hint.setAttribute('role','tooltip')
+function adoptHint(e){
+ const el=e.target.closest('[title]')
+ if(!el||!el.title||typeof el.title!=='string'||el.closest('#tip'))return
+ if(!el.dataset.help)el.dataset.help=el.title
+ if(!el.hasAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title)
+ el.removeAttribute('title')
+}
+for(const type of ['pointerover','focusin','click'])document.addEventListener(type,adoptHint,true)
 function explain(el){
  if(!el)return
  const d=el.getBoundingClientRect()
  ;(el.closest('dialog')||document.body).append(hint)
- hint.textContent=el.dataset.help;hint.hidden=false
+ const name=el.dataset.who||getRow(el.dataset.tvc||el.dataset.arg)?.name||el.closest('.mc-hd')?.querySelector('.nm')?.textContent||el.closest('.playerCard')?.querySelector('.faceLink strong')?.textContent||el.closest('#nxDialog')?.querySelector('.prWho h2')?.textContent
+ hint.innerHTML=(name?'<div class="tipWho">'+avatar(name,28)+esc(name)+'</div>':'')+(name===el.dataset.help?'':esc(el.dataset.help))
+ hint.hidden=false
  hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,d.left-12))+'px'
- hint.style.top=(d.bottom+hint.offsetHeight+12<innerHeight?d.bottom+7:d.top-hint.offsetHeight-7)+'px'
+ hint.style.top=Math.max(6,d.bottom+hint.offsetHeight+12<innerHeight?d.bottom+7:d.top-hint.offsetHeight-7)+'px'
 }
 for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{const el=e.target.closest('[data-help]');if(el)explain(el);else if(type==='click')hint.hidden=true})
 for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{if(e.target.closest('[data-help]'))hint.hidden=true})
-document.addEventListener('scroll',()=>hint.hidden=true,true)
+document.addEventListener('scroll',()=>{
+ const active=document.querySelector('[data-help]:hover')
+ if(active&&!hint.hidden)explain(active);else hint.hidden=true
+},true)
+document.addEventListener('pointermove',e=>{if(hint.hidden&&e.pointerType==='mouse'){const el=e.target.closest('[data-help]');if(el)explain(el)}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hint.hidden=true})
 function heatCell(r,i,prev){
  const a=series(r,heatKey),v=a[i],d=diff(v,a[prev]),delta=d==null?null:heatKey==='rank'?-d:d
  const col=!delta?'#23283b':'rgba('+(delta>0?'0,185,142,':'235,75,103,')+(.21+.55*Math.tanh(Math.abs(delta)/(heatKey==='rank'?6:40)))+')'
- const tip=date(times[i])+' · '+r.name+' · '+fields[heatKey]+' '+num(v)+(delta==null?'':delta?' · '+(delta>0?'up ':'down ')+num(Math.abs(delta)):' · unchanged')
- return '<td class="nxHeat"><div data-help="'+esc(tip)+'" style="background:'+col+'">'+(delta>0?'↑':delta<0?'↓':'')+num(v,0)+'</div></td>'
+ const tip=date(times[i])+' · '+fields[heatKey]+' '+num(v)+(delta==null?'':delta?' · '+(delta>0?'up ':'down ')+num(Math.abs(delta)):' · unchanged')
+ return '<td class="nxHeat"><div data-who="'+esc(r.name)+'" data-help="'+esc(tip)+'" style="background:'+col+'">'+(delta>0?'↑':delta<0?'↓':'')+num(v,0)+'</div></td>'
 }
 function axisPicker(k,opts,key,label){
  return '<div class="nxAxis"><div>'+label+' '+helpBtn(key)+'</div>'+select(k,opts,key,'').replace('<select ','<select aria-label="'+label+'" ')+'</div>'
@@ -6913,25 +6940,31 @@ function profileCard(r){
  const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[fields[k],k])
 
  const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
- return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="nxBetween">'+delta(r.move)+spark(r.path,true)+'<span class=nxSmall>'+periodLabels[period]+'</span></div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
+ return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" data-who="'+esc(r.name)+'" data-help="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
 }
 function signals(){
  const a=list.filter(r=>r.path.at(-2)!=null).map(r=>({...r,step:diff(r.path.at(-2),r.rank),drop:diff(r.rank,r.path.at(-2)),surge:diff(r.score,r.points.at(-2))}))
- const lead=(key,label,test)=>{const r=sorted(a.filter(test),key)[0];return r?'<div class="signal"><small>'+label+'</small><div class="nxRow">'+person(r)+delta(key==='drop'?-r[key]:r[key])+'</div></div>':''}
- return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update',btn('guide','Metric guide'))+'<div class="signalGrid">'+lead('step','Biggest climb · places',r=>r.step>0)+lead('surge','Biggest score gain',r=>r.surge>0)+(lead('step','Entered the top 10',r=>r.rank<=10&&r.path.at(-2)>10)||lead('drop','Biggest fall · places',r=>r.step<0))+'</div><div id="mintFeed"></div></section>'
+ const wins=new Map()
+ for(const [k,l] of [['step','Biggest climb'],['surge','Score gain'],['drop','Biggest fall']]){
+ const best=sorted(a.filter(r=>r[k]>0),k)[0];if(!best)continue
+ const tied=a.filter(r=>Math.abs(best[k]-r[k])<1e-8)
+ if(!wins.has(best.id))wins.set(best.id,{r:best,items:[]})
+ wins.get(best.id).items.push('<div class="mvStat"><span>'+l+(tied.length>1?' · tied '+tied.length:'')+'</span><b class="'+(k==='drop'?'nxDown':'nxUp')+'">'+(k==='drop'?'↓ ':k==='step'?'↑ ':'+')+num(best[k])+(k==='surge'?' pts':' places')+'</b></div>')
+ }
+ return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update',link('radar','All movers ↗'))+'<div class="mvGrid">'+([...wins.values()].map(({r,items})=>'<div class="mvTile"><div class="nxBetween">'+person(r)+'<small>#'+r.path.at(-2)+' → #'+r.rank+'</small></div>'+items.join('')+'</div>').join('')||empty(a.length?'No climbs, falls or score gains.':'Waiting for two comparable updates.'))+'</div><div id="mintFeed"></div></section>'
 }
 function updateMints(failed=false){
  const el=$('mintFeed');if(!el)return
  const log=AN?.mintLog||[],tx=log[0]?.tx
  const rows=tx?log.filter(e=>e.tx===tx):log.slice(0,1)
- el.innerHTML='<div class="nxBetween"><div class="nxBtns"><small>'+(rows.length?'Latest mint · Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Fluent unavailable · retry to check new cards':'Fluent card activity')+'</small>'+rows.slice(0,9).map(e=>'<span class="mint">'+avatar(e.name,22)+esc(e.name)+' · '+esc(e.rarity)+' ×'+e.n+'</span>').join('')+(rows.length>9?' +'+(rows.length-9):'')+'</div>'+btn('mint',AN?'Refresh':'Check latest mints','','nxBtn flat')+'</div>'
+ el.innerHTML='<div class="nxBetween"><div><b>Latest mint</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No identified mints':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div>'+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div>'+(rows.length?'<div class="mintGrid">'+rows.map(e=>'<div class="mintTile" data-who="'+esc(e.name)+'" data-help="'+esc(e.rarity)+' × '+num(e.n)+'">'+avatar(e.name,30)+'<div><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+' × '+num(e.n)+'</small></div></div>').join('')+'</div>':'')
 }
 function flow(a){
  const rows=sorted(a.filter(r=>r.path[0]!=null),'move').slice(0,8),n=times.length-1
  if(n<1||!rows.length)return empty('Two observations are needed.')
  const H=360,W=780,x=i=>40+690*i/n,low=Math.max(2,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
  const palette=[...colors,'#fe6b90','#d4e586','#72d3fe']
- return '<section class="nxBox">'+header('Rank paths','The eight strongest net moves by places gained. Select a line for details or export the leading five.',exportBtn('paths','Animate top 5'))+'<div class="nxLegend">'+rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+palette[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M40 '+y(k)+'h690"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+rows.map((r,j)=>'<path data-nx="creator" data-arg="'+r.id+'" pathLength="1" class="trace" fill="none" stroke="'+palette[j]+'" stroke-width="3" d="'+r.path.map((v,i)=>v==null?'':(r.path[i-1]==null?'M':'L')+x(i)+' '+y(v)).join('')+'"><title>'+esc(r.name)+' · #'+r.path[0]+' → #'+r.rank+'</title></path>').join('')+'<text x="40" y="350">'+date(times[0])+'</text><text x="730" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
+ return '<section class="nxBox">'+header('Rank paths','The eight strongest net moves by places gained. Select a line for details or export the leading five.',exportBtn('paths','Animate top 5'))+'<div class="nxLegend">'+rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+palette[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M40 '+y(k)+'h690"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+rows.map((r,j)=>'<path data-nx="creator" data-arg="'+r.id+'" pathLength="1" class="trace" fill="none" stroke="'+palette[j]+'" stroke-width="3" d="'+r.path.map((v,i)=>v==null?'':(r.path[i-1]==null?'M':'L')+x(i)+' '+y(v)).join('')+'" data-help="Rank #'+r.path[0]+' → #'+r.rank+'"></path>').join('')+'<text x="40" y="350">'+date(times[0])+'</text><text x="730" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
 }
 function breadth(a){
  const start=Math.max(1,times.length-42),cols=times.slice(start).map((t,j)=>{const i=start+j,d=a.map(r=>diff(r.path[i-1],r.path[i])),u=d.filter(v=>v>0).length,f=d.filter(v=>v<0).length;return '<div data-help="'+date(t)+' · '+u+' climbed · '+f+' fell"><i style="height:'+u*50/a.length+'%"></i><b style="height:'+f*50/a.length+'%"></b></div>'})
@@ -7164,10 +7197,13 @@ function historyRows(){
 let peerId='',profilePlay=0,profileTab='form'
 const metricNames={score:'Score',rank:'Rank',value:'Points / star',stars:'Stars'}
 const pcColors=['#52e2c0','#b79bff']
-function percentile(r,k){
- const values=list.map(x=>x[k]).filter(Number.isFinite)
- return !values.length||!Number.isFinite(r[k])?null:Math.round((values.filter(v=>v<r[k]).length+values.filter(v=>v===r[k]).length/2)*100/values.length)
+function standing(r,k){
+ const clean=v=>Number.isFinite(v)?Number(v.toFixed(9)):null
+ const scores=list.map(x=>clean(x[k])).filter(Number.isFinite),n=scores.length,v=clean(r[k])
+ const below=scores.filter(y=>y<v).length,tied=scores.filter(y=>y===v).length
+ return {n,below,tied,pct:v==null||!n?null:Math.round(100*(below+tied/2)/n)}
 }
+const percentile=(r,k)=>standing(r,k).pct
 const pctLabel=v=>v==null?'—':v+((v%100>=11&&v%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[v%10]||'th'))
 function readout(r){
  const mom=percentile(r,'gain'),eff=percentile(r,'value'),mid=median(list.map(x=>x.value)),pickMid=median(list.map(x=>x.rate)),low=r.rate!=null&&r.rate<pickMid
@@ -7177,9 +7213,15 @@ function readout(r){
 }
 function radarFigure(r){
  const axes=[['score','Score'],['value','Efficiency'],['gain','Momentum'],['floor','Floor'],['steady','Top 10'],['rate','Pick rate']]
+ const raw=k=>r[k]==null?'—':(k==='gain'&&r[k]>0?'+':'')+num(r[k])+(['rate','steady'].includes(k)?'%':'')
+ const detail=k=>{const {n,below,tied,pct}=standing(r,k)
+ return defs[k]+' '+(pct==null?'No data':raw(k)+' · '+pctLabel(pct)+' percentile · '+below+' below · '+tied+' at this value out of '+n+'.')}
+ const rows=axes.map(([k,label])=>{
+ const extra=k==='steady'?r.path.filter(v=>v!=null&&v<=10).length+' of '+r.path.filter(Number.isFinite).length+' updates':k==='rate'?r.picks+' of '+CHN?.lineups?.n+' lineups':k==='value'?num(r.score)+' ÷ '+r.stars+' ★':k==='gain'?num(r.points[0])+' → '+num(r.score):''
+ return '<button class="fpLine" data-who="'+esc(r.name)+'" data-help="'+esc(detail(k))+'"><span>'+label+'</span><b>'+raw(k)+'</b><strong>'+pctLabel(percentile(r,k))+'</strong>'+(extra&&r[k]!=null?'<small>'+extra+'</small>':'')+'</button>'}).join('')
  const pts=axes.map(([k])=>percentile(r,k)),xy=(i,v)=>[172+v*Math.sin(i*Math.PI/3),123-v*Math.cos(i*Math.PI/3)]
  const polygon=(vals,attr)=>'<polygon points="'+vals.map((v,i)=>xy(i,v).join(',')).join(' ')+'" '+attr+'/>'
- return '<section>'+header('Creator fingerprint','Percentiles across '+list.length+' creators. The dashed ring marks the median.')+'<svg class="prRadar" role="img" aria-label="Creator percentiles" viewBox="0 0 344 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g><title>'+defs[k]+' · '+num(v)+' percentile</title>'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg></section>'
+ return '<section>'+header('Creator fingerprint',periodLabels[period]+' · '+list.length+' creators · Dashed ring = 50th percentile')+'<svg class="prRadar" role="img" aria-label="Creator percentiles" viewBox="0 0 344 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g data-who="'+esc(r.name)+'" data-help="'+esc(detail(k))+'">'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg><div class="fpLine fpHead"><span>Metric</span><span>Actual</span><span>Percentile</span></div>'+rows+'<details class="fpNote"><summary>How percentiles work</summary>We count creators below the value plus half of everyone at the same value, including this creator. We divide by the number with data and round to a whole percent. Missing values are excluded. Pick rate measures popularity, not performance. Select a metric for its breakdown.</details></section>'
 }
 function rankStrip(r){
  const idx=r.path.map((v,i)=>i).slice(-48)
@@ -7320,7 +7362,7 @@ function profilePlot(){
  index=Math.max(0,Math.min(n,i))
  const px=x(times[index])
  cursor.innerHTML=line(px,top,px,base,'stroke="#99a9c5" stroke-dasharray="3 4"')+curves.map((v,j)=>v[index]==null?'':'<circle cx="'+px+'" cy="'+y(v[index])+'" r="4.5" stroke="white" fill="'+pcColors[j]+'"/>').join('')
- tip.innerHTML='<small>'+date(times[index])+'</small>'+rows.map((row,j)=>'<div style="color:'+pcColors[j]+'">'+esc(row.name)+' &nbsp; <b>'+fmt(curves[j][index])+'</b></div>').join('')
+ tip.innerHTML='<small>'+date(times[index])+'</small>'+rows.map((row,j)=>'<div style="color:'+pcColors[j]+'">'+avatar(row.name,23)+' &nbsp; '+esc(row.name)+' &nbsp; <b>'+fmt(curves[j][index])+'</b></div>').join('')
  tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+(px>W/2?-tip.offsetWidth-12:12)))+'px'
  }
  function clear(){cursor.innerHTML='';tip.hidden=true}
@@ -7370,7 +7412,7 @@ function movement(){
  const dots=eligible.slice().sort((a,b)=>Number(rows.includes(a))-Number(rows.includes(b))).map(r=>{
  const offset=((r.hue||0)%7-3)*4,x=X(r.stars)+offset,y=Y(r.move),col=r.move>0?'#54e6bd':r.move<0?'#fb8896':'#a3aec9',hit=rows.includes(r)
  const path=traces?r.path.slice(-7).map((v,i,a)=>v==null?'':(i&&a[i-1]!=null?'L':'M')+ (X(r.cost[r.cost.length-a.length+i]||r.stars)+offset)+' '+Y(r.path[0]-v)).join(' '):''
- return (path&&new Set(path.match(/[-.0-9]+ [-.0-9]+/g)).size>1?'<path d="'+path+'" stroke="'+col+'" fill="none" stroke-opacity=".28" stroke-width="2"/>':'')+'<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+x+'" cy="'+y+'" r="'+(hit?10:4+Math.sqrt(r.rate||0)*1.6)+'" fill="'+col+'" fill-opacity="'+(hit?1:.6)+'" stroke="'+(hit?'white':'#111827')+'" stroke-width="1.8"><title>'+esc(r.name)+' · '+r.move+' places · '+num(r.rate)+'% picked</title></circle>'
+ return (path&&new Set(path.match(/[-.0-9]+ [-.0-9]+/g)).size>1?'<path d="'+path+'" stroke="'+col+'" fill="none" stroke-opacity=".28" stroke-width="2"/>':'')+'<circle data-nx="creator" data-arg="'+esc(r.id)+'" cx="'+x+'" cy="'+y+'" r="'+(hit?10:4+Math.sqrt(r.rate||0)*1.6)+'" fill="'+col+'" fill-opacity="'+(hit?1:.6)+'" stroke="'+(hit?'white':'#111827')+'" stroke-width="1.8" data-help="Rank #'+r.rank+' · '+(r.move>0?'+':'')+r.move+' places · '+(r.rate==null?'No pick data':num(r.rate)+'% picked')+'"></circle>'
  }).join('')
  const svg='<svg class="hubMap" viewBox="0 0 655 342" role="img" aria-label="Change in rank by star cost. Higher is better. Open the list below for exact values.">'+Array.from({length:8},(_,i)=>'<path d="M'+X(i+1)+' 28v273" stroke="#31384b" stroke-dasharray="3 5"/><text text-anchor="middle" x="'+X(i+1)+'" y="329">'+(i+1)+' ★</text>').join('')+'<path d="M12 164H641" stroke="#8091ae"/><text x="12" y="18">↑ +'+max+'</text><text x="12" y="307">↓ −'+max+'</text><text x="638" y="18" text-anchor="end">Lower cost →</text>'+dots+'</svg>'
  const row=r=>'<div class="hubRow">'+person(r)+'<small>'+r.stars+' ★</small>'+delta(r.move)+'</div>'
@@ -7411,7 +7453,7 @@ function leaders(d){
 function myGrid(d){
  if(!d.ids.length)return ''
  const frames=d.frames.slice(-12)
- return personalReplay(d)+'<h3>My picks · tournament ranks</h3>'+d.ids.map(id=>'<div class="hubHeat"><b>'+esc(DATA.names[id]||'Creator')+'</b>'+frames.map((a,i)=>{const j=a.creators.findIndex(x=>x.id===id),p=frames[i-1]?.creators.findIndex(x=>x.id===id),v=p>=0&&j>=0?p-j:0;return '<span title="'+date(a.t)+'" class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'↑':v<0?'↓':'')+(j<0?'—':j+1)+'</span>'}).join('')+'</div>').join('')
+ return personalReplay(d)+'<h3>My picks · tournament ranks</h3>'+d.ids.map(id=>'<div class="hubHeat"><b>'+esc(DATA.names[id]||'Creator')+'</b>'+frames.map((a,i)=>{const j=a.creators.findIndex(x=>x.id===id),p=frames[i-1]?.creators.findIndex(x=>x.id===id),v=p>=0&&j>=0?p-j:0;return '<span data-who="'+esc(DATA.names[id]||'Creator')+'" data-help="'+date(a.t)+' · Rank '+(j<0?'unavailable':j+1)+'" class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'↑':v<0?'↓':'')+(j<0?'—':j+1)+'</span>'}).join('')+'</div>').join('')
 }
 async function loadHub(){
  if($('hubSupply'))$('hubSupply').innerHTML=inventoryInfo()+btn('toCollection','Open collection ↗')
@@ -7545,14 +7587,17 @@ function paint(c,m,progress){
  const {kind,rows,dates,k}=m,last=dates.length-1,idx=Math.max(0,Math.min(last,Math.floor(progress*last))),p=1-(1-progress)**3,muted='#a9b1cc'
  const top=wide?45:tall?134:75,head=wide?145:tall?390:250,base=h-(wide?54:tall?188:105)
  const frame=progress*last,frac=frame-idx,next=Math.min(last,idx+1),at=dates[idx]+(dates[next]-dates[idx])*frac
- g.save();g.translate(63,top-9);g.strokeStyle='#91a5e0';g.lineWidth=1.6
+ g.save();g.translate(63,kind==='profile'?base+(wide?27:51):top-9);g.strokeStyle='#91a5e0';g.lineWidth=1.6
  for(const radius of [15.5,9]){g.beginPath();g.arc(0,0,radius,0,7);g.stroke()}
  g.fillStyle='#ff3877';g.beginPath();g.moveTo(0,0);g.arc(0,0,15.5,-Math.PI/2,0);g.fill();g.beginPath();g.arc(8,-7,3,0,7);g.fillStyle='#00d8f4';g.fill();g.restore()
- txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(['trend','race','profile','paths'].includes(kind)?at:dates[last]),1030,top,wide?16:23,muted,500,'right')
+ if(kind==='profile'){
+ txt('Motion Radar',90,base+(wide?34:60),wide?20:28,'white',700)
+ txt(date(at),540,base+(wide?34:60),wide?16:22,muted,500,'center')
+ }else{txt('Motion Radar',90,top,wide?20:28,'white',700);txt(date(['trend','race','paths'].includes(kind)?at:dates[last]),1030,top,wide?16:23,muted,500,'right')}
  const hero=kind==='profile',pad=hero?(wide?84:132):0
- if(hero){g.save();cardAvatar(g,rows[0].name,48+pad*.4,top+(wide?52:tall?124:91),pad*.38,'#5cf5d2');g.restore()}
- txt(m.title,48+pad,top+(wide?50:tall?120:82),wide?41:64,'white',850,'left',962-pad-(hero?250:0))
- txt(m.sub,49+pad,top+(wide?80:tall?180:130),wide?18:27,'#c4c6ee',450,'left',960-pad)
+ if(hero){g.save();cardAvatar(g,rows[0].name,48+pad*.4,top+(wide?27:tall?72:38),pad*.38,'#5cf5d2');g.restore()}
+ txt(m.title,48+pad,top+(hero?(wide?24:tall?68:32):(wide?50:tall?120:82)),wide?41:64,'white',850,'left',962-pad-(hero?250:0))
+ txt(m.sub,49+pad,top+(hero?(wide?54:tall?128:80):(wide?80:tall?180:130)),wide?18:27,'#c4c6ee',450,'left',960-pad)
  g.save();rect(27,head-8,1026,base-head+6,'rgba(9,14,30,.72)',22);g.restore()
  if(!rows.length){txt('No matching creators',48,h/2,36);return}
  if(kind==='trend'||kind==='profile'||kind==='paths'){
@@ -7651,7 +7696,7 @@ function paint(c,m,progress){
  }
  stroke(48,base+6,1030,base+6,'#34394f')
  stroke(48,base+6,48+982*progress,base+6,'#70ede6',3)
- txt('Motion leaderboard   /   '+day(dates[0])+' – '+day(dates[last]),48,base+(wide?34:60),wide?14:22,muted)
+ if(!hero)txt('Motion leaderboard   /   '+day(dates[0])+' – '+day(dates[last]),48,base+(wide?34:60),wide?14:22,muted)
  txt(kind==='draft'?num(sum(rows,r=>r.score)/sum(rows,r=>r.stars))+' pts/★ · '+sum(rows,r=>r.stars)+' stars':'Independent fan project',1030,base+(wide?34:60),wide?14:22,muted,450,'right')
 }
 function createCanvas(){
@@ -8217,7 +8262,7 @@ function mcDlgDraw(){
   const svg = box.querySelector('svg'), tip = $('mcTip'), dot = $('mcDot');
   svg.onmousemove = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W; let p = a[0]; for (const q of a) if (Math.abs(X(q.t) - x) < Math.abs(X(p.t) - x)) p = q;
     const v = rank ? p.rk : p.sc; if (v == null) return; dot.setAttribute('cx', X(p.t)); dot.setAttribute('cy', Y(v));
-    tip.style.display = 'block'; tip.innerHTML = esc(dayf(p.t) + ', ' + hhmm(p.t)) + ' · <b>#' + p.rk + '</b>' + (p.sc != null ? ' · score ' + nf(p.sc) : '');
+    tip.style.display = 'block'; tip.innerHTML = '<div class="tipWho">'+avatar(D.name,26)+esc(D.name)+'</div>'+esc(dayf(p.t) + ', ' + hhmm(p.t)) + ' · <b>#' + p.rk + '</b>' + (p.sc != null ? ' · score ' + nf(p.sc) : '');
     const px = X(p.t) / W * r.width, py = Y(v) / H * r.height; tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, px - tip.offsetWidth / 2)) + 'px'; tip.style.top = Math.max(0, py - 40) + 'px'; };
   svg.onmouseleave = () => { tip.style.display = 'none'; dot.setAttribute('cx', -20); };
   document.querySelectorAll('#mcDlgW button').forEach(b => b.classList.toggle('on', b.dataset.w === D.w));
@@ -8265,7 +8310,7 @@ function mcRank(v){
   return {pos, n: others.length + 1, t, nt, need: need != null ? Math.max(1, Math.ceil(need - v + 0.01)) : null, T, others, tierOf};
 }
 const mcIni = s => String(s || '?').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-const mcChips = picks => picks.map(p => '<span class="mc-chip" style="--c:' + RCOL[p.j] + '" title="' + esc(p.name + ', ' + RARITY[p.j][0]) + '">' + esc(mcIni(p.name)) + '</span>').join('');
+const mcChips = picks => picks.map(p => '<span class="mc-chip" data-who="' + esc(p.name) + '" style="--c:' + RCOL[p.j] + '" title="' + esc(p.name + ', ' + RARITY[p.j][0]) + '">' + esc(mcIni(p.name)) + '</span>').join('');
 /* the lineup to rank: the 5 picked cards when they make a legal lineup, else the wallet's best */
 function mcMine(){
   const items = mcItems(), C = mcCaps(), pk = MC.pick.map(k => items.find(it => it.k === k)).filter(Boolean);
