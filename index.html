@@ -6707,6 +6707,28 @@ function tvSuggest(){
 }
 function tvAdd(k){ const S = tvState(); if (!S) return; const sel = tvSel(S); if (sel.length >= tvMax(S)){ toast('The chart compares up to ' + tvMax(S) + ' lines'); return; } tvSet(S, sel.concat(k)); $('tvQ').value = ''; tvSuggest(); }
 function tvCloseSug(){ $('tvSug').style.display = 'none'; $('tvQ').setAttribute('aria-expanded', 'false'); }
+function visibleTournamentScale(fr,sel,val,start,end,pts){
+ let low=Infinity,high=-Infinity
+ const add=v=>{low=Math.min(low,v);high=Math.max(high,v)}
+ for(const k of sel){
+  let prev
+  for(const f of fr){
+   const v=val(f,k)
+   if(!Number.isFinite(v))continue
+   if(f.t>=start&&f.t<=end)add(v)
+   if(prev)for(const edge of [start,end]){
+    if(prev.t<edge&&edge<f.t)add(prev.v+(v-prev.v)*(edge-prev.t)/(f.t-prev.t))
+   }
+   prev={v,t:f.t}
+  }
+ }
+ if(!Number.isFinite(low)){low=pts?0:1;high=low+1}
+ const pad=high===low?(pts?Math.max(1,high*.015):1):(high-low)*.055
+ const a=Math.max(pts?0:1,low-pad),b=high+pad
+ const marks=zTicks(a,b,7,!pts)
+ const decimals=pts?Math.min(8,Math.max(0,-Math.floor(Math.log10(niceStep(b-a,7))))):0
+ return {a,b,ticks:marks.map(v=>[v,pts?v.toLocaleString('en-US',{maximumFractionDigits:decimals}):'#'+v])}
+}
 function tourChart(){
   const el = $('tvBump'), S = tvState(); if (!S || !el) return;
   /* before Motion's first tournament update there are no points or places yet: say when it starts instead of an empty picker */
@@ -6768,13 +6790,12 @@ function tourChart(){
   // drawn at the width it is shown at, so the text stays its real size beside the side panel
   const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = z0, t1 = z1;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
-  let Y, ticks = [];
-  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
-  else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...frV.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
+  const {a:axisMin,b:axisMax,ticks}=visibleTournamentScale(fr,sel,val,z0,z1,pts)
+  const Y=v=>tp+(pts?axisMax-v:v-axisMin)/(axisMax-axisMin)*(H-tp-bt)
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '"><defs><filter id="tvGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
   const n = frV.length, step = Math.max(1, Math.ceil(n / 7));
-  s += zClip('tv', l, 0, W - l - r + 4, H);
+  s += zClip('tv', l-6, tp-7, W-l-r+12, H-tp-bt+14);
   frV.forEach((f, i) => { if ((i % step === 0 && n - 1 - i >= step * .6) || i === n - 1) s += '<text x="' + X(f.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="#6c7a9e" font-size="11">' + esc((f.zero ? 'Start ' : '') + dayf(f.t).split(',')[0] + ' ' + hhmm(f.t)) + '</text>'; });
   const ends = [], P = {};
   sel.slice().sort((a, b) => (mine.has(a) ? 1 : 0) - (mine.has(b) ? 1 : 0)).forEach(k => {
