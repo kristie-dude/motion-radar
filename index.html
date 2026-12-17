@@ -1941,6 +1941,13 @@ body .stableStandings>.head{display:grid;grid-template-columns:minmax(0,1fr);ali
 .prizeBar.belowCut .prizePin b{transform:translateX(-6%)}
 .prizeBar.belowCut .prizeTrack:before{width:26px}
 }
+</style><style>
+svg.platformMark{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none;color:#f6f7ff}
+svg.pm-instagram{color:transparent;border-radius:26%;background:radial-gradient(circle at 27% 103%,#ffd262 0%,#ff693b 26%,#ec2477 49%,#ab36c1 73%,#515bd4 100%)}
+#nxDialog .prSocial{grid-template-columns:34px minmax(0,1fr);gap:14px}
+#nxDialog .prSocial .platformMark{width:28px;height:28px;justify-self:center}
+.mc-m .platformMark{height:15px;width:15px}
+@media(max-width:600px){#nxDialog .prSocial{grid-template-columns:26px minmax(0,1fr);gap:9px}#nxDialog .prSocial .platformMark{width:24px;height:24px}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -2432,6 +2439,18 @@ const kfmt = v => v == null ? '–' : v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 
 const pct = p => p == null ? '' : ' <span class="mv ' + (p > 0.005 ? 'up' : p < -0.005 ? 'down' : 'flat') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(Math.round(p * 100)) + '%</span>';
 const PLAT = [['x', 'X', 'impressions', 'likes'], ['youtube', 'YouTube', 'views', 'engagements'], ['instagram', 'Instagram', 'views', 'engagements'], ['tiktok', 'TikTok', 'views', 'engagements']];
 /* Motion's own numbers for a creator: score, stars, platforms, and 3-day views and engagement per platform */
+function platformIcon(key){
+ const name=PLAT.find(p=>p[0]===key)?.[1]
+ if(!name)return ''
+ const art={
+ x:'<path fill="currentColor" d="M2 2h6.3l5.2 7.1L19.6 2h2.1l-7.2 8.4L22.5 22h-6.3l-5.8-8-6.8 8H1.5l8-9.4Zm3.1 1.6 12 16.8h2.3L7.5 3.6Z" fill-rule="evenodd"/>',
+ youtube:'<rect x=".5" y="4" width="23" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5Z" fill="white"/>',
+ instagram:'<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor"/><g fill="none" stroke="white" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.4"/></g><circle cx="16.5" cy="7.6" r="1" fill="white"/>',
+ tiktok:['#25f4ee','#fe2c55','#fff'].map((c,i)=>'<path fill="'+c+'" transform="translate('+[-.85,.85,0][i]+' '+[-.55,.55,0][i]+')" d="M13 2h3.4c.3 2.8 2 4.5 4.8 4.8v3.5a9 9 0 0 1-4.8-1.6v7a6.4 6.4 0 1 1-7.3-6.3V13a2.9 2.9 0 1 0 3.9 2.7Z"/>').join('')
+ }
+ return '<svg class="platformMark pm-'+key+'" role="img" aria-label="'+name+'" viewBox="0 0 24 24" width="18" height="18">'+art[key]+'</svg>'
+}
+
 function motionBits(r){
   const c = CR && CR.c && CR.c[r.id];
   let h = '<div class="tc-g">';
@@ -2447,7 +2466,7 @@ function motionBits(r){
     for (const [k, label, a, b] of PLAT){
       const m = c.m[k]; if (!m) continue;
       const va = m[a], vb = m[b];
-      rows += '<tr><th>' + label + '</th>' + (va || vb ? '<td>' + (va ? kfmt(va[1]) + pct(va[2]) : '–') + '</td><td>' + (vb ? kfmt(vb[1]) + pct(vb[2]) : '–') + '</td>' : '<td colspan="2" class="tc-na">Not counted</td>') + '</tr>';
+      rows += '<tr><th>' + platformIcon(k) + '</th>' + (va || vb ? '<td>' + (va ? kfmt(va[1]) + pct(va[2]) : '–') + '</td><td>' + (vb ? kfmt(vb[1]) + pct(vb[2]) : '–') + '</td>' : '<td colspan="2" class="tc-na">Not counted</td>') + '</tr>';
     }
     if (rows) h += '<div class="tc-pl" data-x="plats"><small>Per day, last 3 days, vs the 3 days before</small><table><tr><th></th><td>Views</td><td>Engagement</td></tr>' + rows + '</table></div>';
   }
@@ -7032,13 +7051,17 @@ function movers(){
 }
 const anchors=()=>'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
 const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
+function socialLabel(k,label){
+ const key=k.replace(/Eng$/,'')
+ return PLAT.some(p=>p[0]===key)?platformIcon(key)+' '+label.slice(label.indexOf(' ')+1):label
+}
 const sortHead=(k,label)=>helpBtn(k)+btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
 function table(drafting=false){
  if(drafting&&pool==='owned')return walletGrid()
  if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
  if(!rows.length)return empty((watch&&!pins.size?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
- return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,fields[k])+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
+ return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,socialLabel(k,fields[k]))+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
 }
 let filtersOpen=false
 function board(drafting=false){
@@ -7260,7 +7283,7 @@ function explain(el){
  if(!el||!el.dataset.help?.trim()){hint.hidden=true;return}
  const d=el.getBoundingClientRect()
  ;(el.closest('dialog')||document.body).append(hint)
- const name=el.dataset.who||getRow(el.dataset.tvc||el.dataset.arg)?.name||el.closest('.mc-hd')?.querySelector('.nm')?.textContent||el.closest('.playerCard')?.querySelector('.faceLink strong')?.textContent||el.closest('#nxDialog')?.querySelector('.prWho h2')?.textContent
+ const name=el.dataset.who||(el.matches('[data-nx="creator"]')?getRow(el.dataset.arg)?.name:'')
  hint.innerHTML=(name?'<div class="tipWho">'+avatar(name,28)+esc(name)+'</div>':'')+(name===el.dataset.help?'':esc(el.dataset.help))
  hint.hidden=false
  hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,d.left-12))+'px'
@@ -7284,7 +7307,7 @@ function axisPicker(k,opts,key,label){
  return '<div class="nxAxis"><div>'+label+' '+helpBtn(key)+'</div>'+select(k,opts,key,'').replace('<select ','<select aria-label="'+label+'" ')+'</div>'
 }
 function profileCard(r){
- const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[fields[k],k])
+ const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[socialLabel(k,fields[k]),k])
 
  const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
  return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" role="group" aria-label="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
@@ -7688,7 +7711,7 @@ function walletGrid(){
 
 function columns(){
  if(deck||!custom)return ''
- return '<div class="nxBtns nxGap">'+groups[segment].map(k=>'<label class="colOpt"><input type="checkbox" data-col="'+k+'" '+(hiddenCols.includes(k)?'':'checked')+'>'+fields[k]+'</label>').join('')+'</div>'
+ return '<div class="nxBtns nxGap">'+groups[segment].map(k=>'<label class="colOpt"><input type="checkbox" data-col="'+k+'" '+(hiddenCols.includes(k)?'':'checked')+'>'+socialLabel(k,fields[k])+'</label>').join('')+'</div>'
 }
 function rosterView(){
  return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators')+board()+
@@ -7760,10 +7783,10 @@ function radarFigure(r){
  return defs[k]+' '+(pct==null?'No data':raw(k)+' · '+pctLabel(pct)+' · '+(n-below-tied)+' above · '+below+' below · '+tied+' at this value out of '+n+'.')}
  const rows=axes.map(([k,label])=>{
  const extra=k==='steady'?r.path.filter(v=>v!=null&&v<=10).length+' of '+r.path.filter(Number.isFinite).length+' updates':k==='rate'?r.picks+' of '+CHN?.lineups?.n+' lineups':k==='value'?num(r.score)+' ÷ '+r.stars+' ★':k==='gain'?num(r.points[0])+' → '+num(r.score):''
- return '<button class="fpLine" data-who="'+esc(r.name)+'" data-help="'+esc(detail(k))+'"><span>'+label+'</span><b>'+raw(k)+'</b><strong>'+pctLabel(percentile(r,k))+'</strong>'+(extra&&r[k]!=null?'<small>'+extra+'</small>':'')+'</button>'}).join('')
+ return '<button class="fpLine" data-help="'+esc(detail(k))+'"><span>'+label+'</span><b>'+raw(k)+'</b><strong>'+pctLabel(percentile(r,k))+'</strong>'+(extra&&r[k]!=null?'<small>'+extra+'</small>':'')+'</button>'}).join('')
  const pts=axes.map(([k])=>percentile(r,k)),xy=(i,v)=>[172+v*Math.sin(i*Math.PI/3),123-v*Math.cos(i*Math.PI/3)]
  const polygon=(vals,attr)=>'<polygon points="'+vals.map((v,i)=>xy(i,v).join(',')).join(' ')+'" '+attr+'/>'
- return '<section>'+header('Creator fingerprint',periodLabels[period]+' · '+list.length+' creators · Dashed ring = middle of the field. Higher values sit farther out.')+'<svg class="prRadar" role="img" aria-label="Creator standings compared with the field" viewBox="-14 0 372 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g data-who="'+esc(r.name)+'" data-help="'+esc(detail(k))+'">'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg><div class="fpLine fpHead"><span>Metric</span><span>Actual</span><span>Standing</span></div>'+rows+'<details class="fpNote"><summary>What does Top 2% mean?</summary>Top 2% means a value near the highest in the field. Bottom 2% means a value near the lowest. We count creators above the value plus half of those tied, including this creator, and divide by everyone with data. We round to the nearest percent and show the closer end of the field. Pick rate measures popularity. Select a metric for its breakdown.</details></section>'
+ return '<section>'+header('Creator fingerprint',periodLabels[period]+' · '+list.length+' creators · Dashed ring = middle of the field. Higher values sit farther out.')+'<svg class="prRadar" role="img" aria-label="Creator standings compared with the field" viewBox="-14 0 372 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g data-help="'+esc(detail(k))+'">'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg><div class="fpLine fpHead"><span>Metric</span><span>Actual</span><span>Standing</span></div>'+rows+'<details class="fpNote"><summary>What does Top 2% mean?</summary>Top 2% means a value near the highest in the field. Bottom 2% means a value near the lowest. We count creators above the value plus half of those tied, including this creator, and divide by everyone with data. We round to the nearest percent and show the closer end of the field. Pick rate measures popularity. Select a metric for its breakdown.</details></section>'
 }
 function rankStrip(r){
  const idx=r.path.map((v,i)=>i).slice(-48)
@@ -7781,7 +7804,7 @@ function platforms(r){
  const data=PLAT.map(([k,name,a,b])=>({name,k,v:r.profile?.m?.[k]?.[a],e:r.profile?.m?.[k]?.[b]}))
  const high=Math.max(1,...data.map(x=>x.v?.[1]||0))
  const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
- return '<section>'+header('Platform activity','Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. X reports impressions and likes. Bar length shows reach, not scoring weight.')+data.map(d=>'<div class="prSocial"><b>'+esc(d.name)+'</b><div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
+ return '<section>'+header('Platform activity','Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. Bars compare reach across platforms.')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
 }
 async function tournamentHistory(r){
  const el=$('prTournaments');if(!el)return
@@ -8856,7 +8879,7 @@ function mcSpark(st, T){
     '<circle cx="' + X(b.t) + '" cy="' + Y(b.rk) + '" r="3" fill="#3fd68f"/><circle cx="' + X(w.t) + '" cy="' + Y(w.rk) + '" r="3" fill="#ff7849"/><circle cx="' + X(e.t) + '" cy="' + Y(e.rk) + '" r="3.2" fill="#eef1fa"/></svg>' +
     '<div class="mc-spk"><span>Best <b style="color:#3fd68f">#' + lo + '</b></span><span>Worst <b style="color:#ff7849">#' + hi + '</b></span><span>Now <b style="color:var(--text)">#' + e.rk + '</b></span></div></div>';
 }
-const mcShort = p => p.replace('Instagram', 'IG').replace('YouTube', 'YT').replace('TikTok', 'TT');
+const mcShort = p => platformIcon(p.toLowerCase());
 function mcCard(it, T, on){
   const s = it.st, R = RARITY[it.j], off = s.off, tag = s.tag || 'off';
   const live = (T || []).filter(q => q.n && (q.last.has(it.id))).slice(-1)[0], cur = live && live.last.get(it.id), lk = live && live.lock.get(it.id), fu = live && live.first.get(it.id);
@@ -8873,7 +8896,7 @@ function mcCard(it, T, on){
       k('Form', 'form', off ? '–' : '#' + s.form.toFixed(1), off ? 'off the board' : 'avg rank, 7 days', off ? '' : mcP('form', s.form, false)) +
       k('Value', 'value', off || s.value == null ? '–' : nf(s.value), off || !s.vRank ? '' : 'pts/★ · ' + ordn(s.vRank) + '<br>' + nf(s.sc7) + ' avg pts ÷ ' + s.stars + ' ★', off ? '' : mcP('value', s.value, true)) +
       k('X right now', 'x', xs, xsub, off ? '' : mcP('x', s.x, true)) +
-      k('Platforms', 'plat', off ? '–' : s.reach.length + '<span class="u">of 4</span>', off ? '' : s.reach.map(mcShort).join(' · ') || 'no reach', off ? '' : mcTone(s.reach.length / 4)) +
+      k('Platforms', 'plat', off ? '–' : s.reach.length + '<span class="u">of 4</span>', off ? '' : s.reach.map(mcShort).join(' ') || 'no reach', off ? '' : mcTone(s.reach.length / 4)) +
     '</div>' +
     '<div class="mc-t"><div class="h">' + (live ? esc(live.name) + (live.live ? '<span class="lv">live</span>' : '') : 'Tournament') + mcI('tour') + '</div>' +
       '<small>Place</small><small>Points</small><small>Lock → 1st' + mcI('first') + '</small>' +
