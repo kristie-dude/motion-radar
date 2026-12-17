@@ -2048,6 +2048,10 @@ body #tip{width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 20px);ove
 #tip .tc-x{min-height:0;padding-bottom:0!important;color:#c5cee4}
 #tip .tc-sp svg{width:100%;display:block}
 #tip .tc-h>div:nth-child(2){min-width:0}
+body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
+.rpRead .rpDate{padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid #ffffff20;font-size:12px}
+.rpRead span,.rpRead .rpDate{color:#c3cae0}
+.rpRead .nxBetween{min-height:23px}
 </style><style>
 .scopeButtons{max-width:100%;min-width:0}
 .scopeButtons .nxTabs{max-width:100%;flex-wrap:wrap}
@@ -7525,11 +7529,13 @@ function flow(a){
  let edge=-20
  const labels=order.map((r,i)=>edge=Math.min(322-(order.length-1-i)*37,Math.max(edge+37,y(r.rank))))
  const legend=rows.map((r,j)=>btn('creator','<i class=nxDot style="background:'+pathColors[j]+'"></i>'+avatar(r.name,22)+esc(r.name)+' '+delta(r.move),r.id,'nxPlain')).join('')
+ let hits=""
  const paths=rows.map((r,j)=>{
  const c=pathColors[j],z=labels[order.indexOf(r)],d=r.path.map((v,i)=>v==null?'':(r.path[i-1]==null||times[i]-times[i-1]>6*H?'M':'L')+x(i)+' '+y(v)).join('')
- return '<g data-nx="creator" data-arg="'+r.id+'"><path class="trace" pathLength="1" stroke="'+c+'" stroke-width="3" fill="none" d="'+d+'"/><path stroke="transparent" stroke-width="10" fill="none" d="'+d+'"/><path d="M664 '+y(r.rank)+' L699 '+z+'" stroke="'+c+'" stroke-width="1.5"/><circle cx="664" cy="'+y(r.rank)+'" r="3" fill="'+c+'"/><circle cx="715" cy="'+z+'" r="16" fill="'+c+'"/><image href="'+esc(portrait(r.name))+'" x="701" y="'+(z-14)+'" width="28" height="28" style="clip-path:circle(50%)" preserveAspectRatio="xMidYMid slice"/><text x="736" y="'+(z+5)+'" style="fill:'+c+';font-weight:700;font-size:14px">#'+r.rank+'</text></g>'
+ hits+='<g data-nx="creator" data-arg="'+r.id+'"><path stroke="transparent" stroke-width="10" stroke-linecap="round" fill="none" d="'+d+'"/></g>'
+ return '<g data-nx="creator" data-arg="'+r.id+'"><path class="trace" pathLength="1" stroke="'+c+'" stroke-width="3" fill="none" d="'+d+'"/><path pointer-events="none" d="M664 '+y(r.rank)+' L699 '+z+'" stroke="'+c+'" stroke-width="1.5"/><circle cx="664" cy="'+y(r.rank)+'" r="3" fill="'+c+'"/><circle cx="715" cy="'+z+'" r="16" fill="'+c+'"/><image href="'+esc(portrait(r.name))+'" x="701" y="'+(z-14)+'" width="28" height="28" style="clip-path:circle(50%)" preserveAspectRatio="xMidYMid slice"/><text x="736" y="'+(z+5)+'" style="fill:'+c+';font-weight:700;font-size:14px">#'+r.rank+'</text></g>'
  }).join('')
- return start+'<div class="nxLegend">'+legend+'</div><div class="flow"><svg viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M44 '+y(k)+'h620"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+paths+'<text x="44" y="350">'+date(times[0])+'</text><text x="664" y="350" text-anchor="end">'+date(times[n])+'</text></svg></div></section>'+breadth(a)
+ return start+'<div class="nxLegend">'+legend+'</div><div class="flow"><svg data-low="'+low+'" viewBox="0 0 780 360">'+[1,Math.round(low/2),low].map(k=>'<path stroke="#31364e" d="M44 '+y(k)+'h620"/><text x="0" y="'+(y(k)+4)+'">#'+k+'</text>').join('')+hits+paths+'<text x="44" y="350">'+date(times[0])+'</text><text x="664" y="350" text-anchor="end">'+date(times[n])+'</text><g class="rpMark" pointer-events="none"></g></svg><div class="metricTip rpRead" role="tooltip" hidden></div></div></section>'+breadth(a)
 }
 for(const type of ['pointerover','pointerout','focusin','focusout'])document.addEventListener(type,e=>{
  const t=e.target.closest('.rpBox [data-nx="creator"]')
@@ -7540,6 +7546,35 @@ for(const type of ['pointerover','pointerout','focusin','focusout'])document.add
  el.classList.toggle('pathFocus',el.dataset.arg===id)
  })
 })
+function closeRankRead(){
+ const tip=q('.rpRead')
+ if(tip&&!tip.hidden){tip.hidden=true;tip.dataset.key='';q('.rpMark')?.replaceChildren()}
+}
+document.addEventListener('pointermove',e=>{
+ const group=e.target.closest('.rpBox .flow g[data-arg]')
+ if(!group||e.pointerType==='touch')return closeRankRead()
+ const svg=group.ownerSVGElement,box=svg.closest('.flow'),tip=box.querySelector('.rpRead')
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ const n=times.length-1,i=Math.max(0,Math.min(n,Math.round((pt.x-44)*n/620))),r=getRow(group.dataset.arg)
+ if(r?.path[i]==null)return closeRankRead()
+ const key=r.id+'-'+i
+ if(tip.dataset.key!==key){
+ const rank=r.path[i],score=r.points[i],stars=r.cost[i],x=44+620*i/n,y=22+300*(rank-1)/(Number(svg.dataset.low)-1)
+ const ink=Array.from(svg.querySelectorAll('.trace')).find(line=>line.parentNode.dataset.arg===r.id).getAttribute('stroke')
+ const row=(label,value)=>'<div class="nxBetween"><span>'+label+'</span><b>'+value+'</b></div>'
+ const move=v=>v==null?'—':v===0?'Unchanged':v>0?'Up '+v:'Down '+(-v)
+ svg.querySelector('.rpMark').innerHTML='<path d="M'+x+' 22V322" stroke="#bcc7ed99" stroke-dasharray="3 4"/><circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="1.5" fill="'+ink+'"/>'
+ tip.innerHTML='<div class="tipWho">'+avatar(r.name,28)+esc(r.name)+'</div><div class="rpDate">'+date(times[i])+'</div>'+row('Rank','#'+rank)+row('Since last update',move(i&&r.path[i-1]!=null&&times[i]-times[i-1]<=6*H?r.path[i-1]-rank:null))+row('Since start',move(r.path[0]-rank))+row('Score',score==null?'—':num(score))+row('Stars',stars??'—')+row('Points / star',stars&&score!=null?num(score/stars):'—')
+ tip.dataset.key=key;tip.hidden=false
+ }
+ const w=tip.offsetWidth,h=tip.offsetHeight
+ tip.style.left=Math.max(8,e.clientX+w+26>innerWidth?e.clientX-w-16:e.clientX+16)+'px'
+ tip.style.top=Math.max(8,Math.min(innerHeight-h-8,e.clientY-h/2))+'px'
+})
+document.addEventListener('pointerout',e=>{if(e.target.closest('.rpBox .flow')&&!e.relatedTarget?.closest?.('.rpBox .flow g[data-arg]'))closeRankRead()})
+document.addEventListener('scroll',closeRankRead,true)
+document.addEventListener('click',closeRankRead,true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRankRead()})
 function breadth(a){
  const start=Math.max(1,times.length-42),cols=times.slice(start).map((t,j)=>{const i=start+j,d=a.map(r=>diff(r.path[i-1],r.path[i])),u=d.filter(v=>v>0).length,f=d.filter(v=>v<0).length;return '<div data-help="'+date(t)+' · '+u+' climbed · '+f+' fell"><i style="height:'+u*50/a.length+'%"></i><b style="height:'+f*50/a.length+'%"></b></div>'})
  return '<section class="nxBox">'+header('Movement by update','Share of the filtered field climbing above the line and falling below. Last '+cols.length+' updates.')+'<div class="breadth">'+cols.join('')+'</div><div class="nxBetween nxSmall">'+date(times[start])+'<span>'+date(times.at(-1))+'</span></div></section>'
