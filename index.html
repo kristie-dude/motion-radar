@@ -7991,7 +7991,7 @@ function subnav(v){
 }).join('')+(k==='wallets'?link('packs/mine','My packs ↗'):'')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
  $('analysisNav').innerHTML=v==='tour'&&['analytics','field'].includes(TSEC)?'<div class="sectionTabs">'+link('tournaments/analytics','Performance',TSEC==='analytics')+link('tournaments/field','Field & pairs',TSEC==='field')+'</div>':''
 }
-const studioTabs=entered=>'<div class="sectionTabs">'+Object.entries({mine:'My tournaments',build:'Builder',opt:'Optimizer',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
+const studioTabs=entered=>'<div class="sectionTabs">'+Object.entries({mine:'My tournaments',build:'Build',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
 const allowed=id=>myOpts(id).filter(j=>!walletInventory()||availableCopies(id,j)>0).sort((a,b)=>a-b)
 let planCache=null
 function limits(){
@@ -8119,7 +8119,7 @@ function valid(team,C=rules()){
  return team.length===5&&new Set(team.map(r=>r.id)).size===5&&team.every(p=>getRow(p.id)?.stars>0&&(pool!=='owned'||allowed(p.id).includes(p.j)))&&sum(team,p=>getRow(p.id).stars)<=C.star&&C.cap.every((n,j)=>!j||team.filter(p=>p.j===j).length<=n)
 }
 function candidates(){
- return list.flatMap(r=>(pool==='owned'?allowed(r.id):[0]).filter(j=>Number.isFinite(r[goal==='value'?'score':goal])&&r.stars>0).map(j=>({id:r.id,j,st:r.stars,v:r[goal==='value'?'score':goal]*RARITY[j][1]})))
+ return list.flatMap(r=>(pool==='owned'?allowed(r.id):[0,1,2,3]).filter(j=>Number.isFinite(r[goal==='value'?'score':goal])&&r.stars>0).map(j=>({id:r.id,j,st:r.stars,v:r[goal==='value'?'score':goal]*RARITY[j][1]})))
 }
 function optimize(){
  const choices=candidates(),cap=rules()
@@ -8210,9 +8210,9 @@ function optMatch({team,v},i){
  '<div class="optActions">'+btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+btn('teamMedia',icon('down'),i,'nxMini','Image / video · '+heading)+'</div>'+'</div><div class="optFive">'+cards+'</div></article>'
 }
 function optimizerView(team){
- const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div>'
+ const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+(team.length&&team.length<5?btn('fillRest','Fill the rest','','nxBtn primary'):'')+btn('optimize','Best lineups','','nxBtn'+(team.length&&team.length<5?'':' primary'))+'</div>'
  const note=(goal==='floor'||goal==='peak')?'Individual highs and lows can occur on different dates. Use Backtest for combined history.':''
- return '<section class="nxBox optView">'+header('Optimize five picks',pool==='owned'?'Uses the rarities in your collection.':'New picks use Common cards.',controls)+lockBox(team)+
+ return '<section class="nxBox optView">'+header('Suggest a lineup',pool==='owned'?'Uses the cards you own. Fill the rest keeps your picks.':'Any rarity, within this tournament\'s star cap and rarity limits (assumes you can get those cards). Fill the rest keeps your picks.',controls)+
  (note?'<p class="nxSub">'+note+'</p>':'')+
  (plans.length?'<div class="optResults">'+plans.map(optMatch).join('')+'</div>':'')+'</section>'
 }
@@ -8225,7 +8225,7 @@ function studio(){
  const high=cost+sum(risk,x=>x.extra)
  const over=C.cap.map((n,j)=>j&&team.filter(x=>x.j===j).length>n?RARITY[j][0]:'').filter(Boolean)
  const issue=[cost>C.star?'Over cap by '+(cost-C.star)+' stars':'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
- const title=intro(({build:'Build your five',opt:'Optimize your lineup',test:'Test past results'})[mode],'',mode==='test'?timebar():'')+studioTabs(false)
+ const title=intro(({build:'Build your five',opt:'Build your five',test:'Test past results'})[mode],'',mode==='test'?timebar():'')+studioTabs(false)
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=''
  const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup','','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My creators'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
@@ -8234,9 +8234,9 @@ function studio(){
  (issue&&!issue.startsWith('Choose ')?'<p class="lineNote">'+esc(issue)+'</p>':team.length===5&&valid(team,C)?'<p class="nxUp">Lineup complete · Within tournament limits</p>':'')+
  (high>C.star&&risk.length?'<p class="lineNote">At recent star costs, these picks could use '+high+' of '+C.star+' stars.</p>':'')+
  '</section>'
- if(mode==='opt')return title+lead+head+optimizerView(team)+opportunities(team,C)
+ if(mode==='opt')mode='build'
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
- return title+lead+head+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
+ return title+lead+head+optimizerView(team)+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
 }
 async function pastField(){
  const el=$('pastField'),team=draftRows()
@@ -8878,7 +8878,7 @@ function ruleBox(C,team){
  const status=missing?'Choose an available tournament':!C.t?'Rules pending':ruleStatus(C.t)
  const selector=Object.keys(options).length===1&&!missing?'<b>'+esc(Object.values(options)[0])+'</b>':select('target',Object.keys(options).length?options:{'':'Loading events'},targetId||C.t?.tournamentId||'','Target event')
  const quick=missing?'':parallelEvents(C)
- return quick+'<div class="ruleBox">'+(quick&&eventList().every(t=>t===C.t||eventStatus(t)[0]!=='Finished'&&overlaps(t,C.t))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+(mode==='build'?btn('findPlan','Find best lineup','','nxBtn primary','',!C.t||missing):'')+'</div>'
+ return quick+'<div class="ruleBox">'+(quick&&eventList().every(t=>t===C.t||eventStatus(t)[0]!=='Finished'&&overlaps(t,C.t))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+''+'</div>'
 }
 function lockBox(team){
  return team.length?'<div class="nxBtns nxGap"><span class="nxSub">Keep in optimizer</span>'+team.map(x=>btn('hold',(locks.has(x.id)?'✓ ':'+ ')+esc(x.name),x.id,locks.has(x.id)?'nxBtn active':'nxBtn')).join('')+'</div>':''
@@ -9332,7 +9332,7 @@ document.addEventListener('click',async e=>{
  case 'useLayout':case 'leaveLayout':if(a==='useLayout'){compactPanels=previewSizes;save('compactPanels',compactPanels);setPanels(shared)}shared=null;history.replaceState(null,'','#home');break
  case 'setEvent':chooseEvent(v);break
  case 'editEvent':history.replaceState(null,'','#draft');chooseEvent(v);mode='build';scrollTo(0,0);break
- case 'mode':mode=v;if(VIEW!=='draft'){go('draft');mode=v;scrollTo(0,0)}history.replaceState(null,'',v==='mine'?'#draft/mine':'#draft');break
+ case 'mode':mode=v==='opt'?'build':v;if(VIEW!=='draft'){go('draft');mode=v;scrollTo(0,0)}history.replaceState(null,'',v==='mine'?'#draft/mine':'#draft');break
  case 'wcJump':if(VIEW!=='draft'){pool='owned';go('draft')}$('nxResults')?.closest('section')?.scrollIntoView({block:'start'});return
  case 'wcLoad':if(myW())await walletLoad(myW(),'builder');else mwToggle(true);return
  case 'wcReset':filter='';watch=false;maxStars=8;break
@@ -9365,7 +9365,8 @@ document.addEventListener('click',async e=>{
  case 'morePairs':showPairs=!showPairs;field();return
  case 'restore':if(!plans[+v]||!valid(plans[+v].team))return toast('Refresh these suggestions first.');if(applyTeam(plans[+v].team)){mode='build';requestAnimationFrame(()=>scrollTo(0,0))}break
  case 'switch':if(!swaps[+v]||!valid(swaps[+v].team))return toast('Recheck draft rules.');applyTeam(swaps[+v].team);break
- case 'optimize':optimize();break
+ case 'optimize':locks.clear();optimize();break
+ case 'fillRest':locks=new Set(draft.map(x=>x.id));optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
  case 'deck':deck=v==='cards';save('deck',deck);break
  case 'wdeck':wdeck=v==='list'?'list':'cards';save('wdeck',wdeck);break
