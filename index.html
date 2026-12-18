@@ -1575,6 +1575,8 @@ body:has(#nxDialog.prDialog[open]){overflow:hidden}
 .wcCard .nxName img{width:42px;height:42px;border-radius:50%}.wcCard .nxSub{margin:0}
 @media(max-width:540px){.wcGrid{padding:0 10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wcCard{padding:10px;gap:8px;font-size:12px;grid-template-columns:minmax(0,1fr)}.wcCard .nxName{flex-direction:column;align-items:flex-start;font-size:13px}.wcCard .nxName span{max-width:100%}.wcCard .nxBtn{font-size:12px;padding-inline:4px}.wcCard .nxBetween{gap:4px;flex-wrap:wrap}.wcCard .nxSub{font-size:11px}.wcInfo{padding:10px;font-size:13px}}
 .nxTable:has(.wcGrid){scroll-margin-top:145px}.wcCard{grid-template-columns:minmax(0,1fr)}
+.wcGrid.wcList{grid-template-columns:minmax(0,1fr);gap:6px}.wcList .wcCard{grid-template-columns:150px minmax(0,1fr) 170px 150px 150px;align-items:center;gap:16px;padding:9px 16px;border-top:1px solid #363b50;border-left:3px solid var(--tier);border-radius:11px}.wcList .wcCard>.nxBetween:first-child{flex-direction:column;align-items:flex-start;gap:2px}
+@media(max-width:760px){.wcList .wcCard{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.wcList .wcCard>.nxBetween:first-child{grid-column:1/-1;flex-direction:row}}
 #mobileDock{display:none}
 body .nxTabs button,body .nxBtn,body .wrap button.btn,body .wrap select{font-variant-numeric:tabular-nums;min-height:38px;line-height:1.25}
 body .wrap .nxBtn,body .wrap button.btn,body .nxTabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
@@ -7266,7 +7268,7 @@ function table(drafting=false){
  if(!rows.length)return empty(((watch&&!pins.size||VIEW==='roster'&&rosterScope==='following'&&!list.some(r=>pins.has(r.id)))?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
  return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,socialLabel(k,fields[k]))+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
 }
-let filtersOpen=false
+let filtersOpen=false,wdeck=read('wdeck','cards')
 function board(drafting=false){
  if(!drafting&&matchMedia('(max-width:760px)').matches){
  const active=Number(watch)+Number(maxStars<8)
@@ -7274,7 +7276,7 @@ function board(drafting=false){
  }
 
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
- return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'Your cards':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'Your creators':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):pool==='owned'?tabs('wdeck',{cards:'Cards',list:'List'},wdeck):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
 function scatterplot(){
@@ -8008,7 +8010,7 @@ function limits(){
  if(used.has(p.id))return 'Already picked'
  used.add(p.id)
  const r=byId.get(p.id)
- if(!r||!r.opts.includes(p.j))return owned?'Not in My cards':'Unavailable'
+ if(!r||!r.opts.includes(p.j))return owned?'Not in My creators':'Unavailable'
  if(--cap[p.j]<0)return RARITY[p.j][0]+' limit · '+c.cap[p.j]+' max'
  budget-=r.stars
  }
@@ -8223,10 +8225,10 @@ function studio(){
  const high=cost+sum(risk,x=>x.extra)
  const over=C.cap.map((n,j)=>j&&team.filter(x=>x.j===j).length>n?RARITY[j][0]:'').filter(Boolean)
  const issue=[cost>C.star?'Over cap by '+(cost-C.star)+' stars':'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
- const title=intro(({build:'Build your five',opt:'Optimize your lineup',test:'Test past results'})[mode],'',timebar())+studioTabs(false)
+ const title=intro(({build:'Build your five',opt:'Optimize your lineup',test:'Test past results'})[mode],'',mode==='test'?timebar():'')+studioTabs(false)
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=''
- const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup','','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My cards'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
+ const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup','','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My creators'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
  lineupSummary(team,C,total,cost)+fiveCards(team)+
  '<p class="lineNote">Estimates use general leaderboard scores. Tournament points and ranks can change. Drafts are never submitted. <small>'+date(DATA.tNow)+'</small></p>'+
  (issue&&!issue.startsWith('Choose ')?'<p class="lineNote">'+esc(issue)+'</p>':team.length===5&&valid(team,C)?'<p class="nxUp">Lineup complete · Within tournament limits</p>':'')+
@@ -8296,7 +8298,7 @@ function walletGrid(){
  const entered=entryFor(targetId).some(p=>p.id===r.id&&p.j===j)
  return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(x?.own?.[r.id]?.[j]?num(availableCopies(r.id,j))+' available':entered?'In entry':'Saved')+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
  }))
- if(cards.length)return '<div class="wcGrid">'+cards.join('')+'</div>'
+ if(cards.length)return '<div class="wcGrid'+(wdeck==='list'?' wcList':'')+'">'+cards.join('')+'</div>'
  if(list.some(r=>allowed(r.id).length))return empty('No cards match these filters.')+btn('wcReset','Clear filters')
  return empty(walletState==='loading'?'Reading your wallet…':walletState==='failed'?'Balances unavailable. Retry with Refresh cards.':!myW()?'Add your wallet above to see your cards.':!AN&&!x?'Waiting for wallet balances…':'No eligible cards in this collection.')
 }
@@ -9366,6 +9368,7 @@ document.addEventListener('click',async e=>{
  case 'optimize':optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
  case 'deck':deck=v==='cards';save('deck',deck);break
+ case 'wdeck':wdeck=v==='list'?'list':'cards';save('wdeck',wdeck);break
  case 'mintRetry':await mintHistory();return
  case 'shift':shiftMetric=v;b.closest('.nxTabs').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});$('shiftPlot').innerHTML=shiftPlot();return
  case 'mint':b.disabled=true;b.textContent='Checking Fluent…';await anOpen(true);updateMints(!AN);return
