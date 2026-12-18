@@ -2417,11 +2417,13 @@ function cleanIdx(x){
   for (const k in x.creators || {}) if (isId(k)){ const c = x.creators[k] || {}; creators[k] = {n: nameOf(c.n), f: String(c.f || ''), l: String(c.l || '')}; }
   return Object.assign({}, x, {months, creators});
 }
+const ARCHIVE_MAIN = location.protocol === 'https:' && !/^(localhost|127\.|\[)/.test(location.hostname);
 const LOADED = new Set();
 const archiveFallback=new Set(),archiveReads=new Map();
 async function getJSON(u){
-  // Preview builds lag the scheduled archive on main. Only request public snapshot paths.
-  if(location.hostname.endsWith('-mfan.vercel.app')&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
+  // Every deploy except main lags the scheduled archive on main (branch previews and motionradar.top, which serves a
+  // preview branch): read the public snapshot files from main itself, and fall back to this deploy's copy only if that fails.
+  if(ARCHIVE_MAIN&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
     try{
       const url='https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000)
       if(!archiveReads.has(url))archiveReads.set(url,fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).finally(()=>archiveReads.delete(url)))
