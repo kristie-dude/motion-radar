@@ -2105,15 +2105,19 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .pkOdds{display:grid;grid-template-columns:1.15fr 1fr 1fr .75fr;gap:4px;padding:13px 0;border-bottom:1px solid #ffffff15;text-align:right;font-variant-numeric:tabular-nums}.pkOdds :first-child{text-align:left}.pkChance{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px;background:linear-gradient(100deg,#153337,#1a1b31);border-radius:12px}.pkChance strong{font-size:30px;color:#75e4ca}#packRoot h3{margin:18px 0 10px}@media(max-width:550px){.pkOdds{font-size:11px}.pkTools label{flex:1 1 124px}}
 .pkSince{border:1px solid #ffffff19;border-left:4px solid var(--hit);border-radius:16px;background:linear-gradient(112deg,color-mix(in srgb,var(--hit) 10%,#101324),#101426);padding:clamp(14px,2vw,24px);color:#bac5de;font-size:14px}.pkSince div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:16px}.pkSince strong{font-size:clamp(32px,3vw,48px);line-height:1.12;color:#f5f6ff;font-variant-numeric:tabular-nums}.pkSince strong+strong{margin-left:10px}.pkSince small{display:block;color:#a2acc4;margin-top:8px;font-size:13px}.pkSince b{color:#e4e9fc}
 .studioShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}.studioChoice{display:block;min-width:0;width:100%;border:1px solid #2c3041;background:#141721;border-radius:14px;padding:9px;cursor:pointer;color:#f3f5ff;font:inherit;text-align:left}.studioChoice:is(:hover,:focus-visible){border-color:#a994ff;background:#201f36}.studioChoice>span:first-child{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;line-height:20px;margin:2px 4px 10px}.studioChoice svg{color:#b4a5ff}.studioSample{display:block;aspect-ratio:16/9;border-radius:8px;background:#0e1020 center/contain no-repeat}
+</style><style>
+.optActions{display:flex;align-items:center;gap:6px;grid-row:1/3;grid-column:3}.optActions .nxBtn{flex:1}.optActions .nxMini{flex:none}
+@media(max-width:560px){.optActions{grid-column:2}}
+#nxNav{overflow-y:auto}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
     <h1 class="wordmark">Motion Radar</h1>
-  </a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Analytics</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Market</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournaments</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Lineup Studio</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
+  </a><div class="nxGroup"><small>Workspace</small><a href="#home" data-route="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#creators" data-route="creators"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-7 14-7 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Creators</a><a href="#lab" data-route="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V3"/></svg>Analytics</a><a href="#cards" data-route="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12v16H5z M20 7v11 M8 8h6 M8 12h4"/></svg>Market</a><a href="#media" data-route="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 8l6 4-6 4z"/></svg>Media Studio</a></div><div class="nxGroup"><small>Competition</small><a href="#tournaments" data-route="tournaments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5M17 6h4v1q0 5-5 5M12 14v6m-5 1h10"/></svg>Tournaments</a><a href="#draft" data-route="draft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Lineup Studio</a><a href="#rewind" data-route="rewind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg>Rewind</a></div></nav><div id="nxShade" hidden></div>
 <div class="wrap">
 <header class="top">
 <div class="nxLeft"><button id="nxMenu" class="nxBtn" aria-label="Open navigation" aria-expanded="false">☰</button><b id="nxTitle">Overview</b><button class="nxSearch" data-nx="search" aria-label="Search creators"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Find a creator</span><kbd>/</kbd></button></div>
-  <div class="hdr-r"><a href="#media" id="studioLink" class="nxBtn" aria-label="Media Studio" title="Media Studio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Media Studio</span></a>
+  <div class="hdr-r">
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
   <button class="btn liveb" id="liveB" type="button" title="Refresh: read the current stars and Motion Scores from Motion, and your cards from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
   <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
@@ -2133,17 +2137,17 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <div class="tmain">
 <section id="v-tour" role="tabpanel">
   <article class="panel" data-sec="overview">
-    <div class="head"><div><h2>Overview</h2></div><button class="btn sm" id="ovSave" type="button">Save image or video</button></div>
+    <div class="head"><div><h2>Overview</h2></div><button class="btn sm" id="ovSave" type="button" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div id="tvHero" class="tv-hero"></div><div id="raceMount"></div>
   </article>
   <article class="panel" id="tiP" data-sec="overview" hidden>
-    <div class="head"><div><h2>Prize tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button">Save image or video</button></div>
+    <div class="head"><div><h2>Prize tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div id="tiMe" class="pl-mes"></div>
     <div id="tiLad" class="pl-g"></div>
     <p class="ti-warn" id="tiWarn"></p>
   </article>
   <article class="panel stableStandings" data-sec="standings">
-    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button">Top 10 image or video</button><button class="btn sm" id="tvRaceL" type="button">Lineups race video</button><button class="btn sm" id="tvRaceC" type="button">Creators race video</button></div></div>
+    <div class="head"><div><h2>Standings</h2><p class="sub" id="tvStSub"></p></div><div class="tools"><div class="seg sm" id="tvStK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvStV" aria-label="Latest or every update"><button data-v="last" class="on">Latest update</button><button data-v="all">Every update</button></div><button class="btn sm" id="tvTop" type="button" aria-label="Top 10 image or video"><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Top 10</button><button class="btn sm" id="tvRaceL" type="button" aria-label="Lineup race image or video"><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Lineup race</button><button class="btn sm" id="tvRaceC" type="button" aria-label="Creator race image or video"><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Creator race</button></div></div>
     <div id="tvStL">
     <div id="tvMovers" class="tv-mv"></div>
     <div class="scroll"><table class="vt an-t tv-t" id="tvTable" role="treegrid" aria-label="Standings"></table></div>
@@ -2161,7 +2165,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     </div>
   </article>
   <article class="panel" data-sec="chart">
-    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><div class="seg sm" id="tvChW" aria-label="Time window"><button data-w="24">24h</button><button data-w="48">2 days</button><button data-w="all" class="on">All</button><button data-w="nz" title="Everything except the first update, when every creator was still near 0 points">All, no start</button></div><button class="btn sm" id="tvSave" type="button">Save image</button></div></div>
+    <div class="head"><div><h2>Tournament chart</h2><p class="sub" id="tvChSub"></p></div><div class="tools"><div class="seg sm" id="tvChK" aria-label="Lineups or creators"><button data-k="L" class="on">Lineups</button><button data-k="C">Creators</button></div><div class="seg sm" id="tvChM" aria-label="Points or place"><button data-m="pts" class="on">Points</button><button data-m="place">Place</button></div><div class="seg sm" id="tvChW" aria-label="Time window"><button data-w="24">24h</button><button data-w="48">2 days</button><button data-w="all" class="on">All</button><button data-w="nz" title="Everything except the first update, when every creator was still near 0 points">All, no start</button></div><button class="btn sm" id="tvSave" type="button" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div></div>
     <div class="qp tv-qp"><div class="qpd" id="tvQpd"><button class="btn" id="tvQpb" type="button" aria-expanded="false" aria-controls="tvQpm" aria-haspopup="true">Quick picks<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="qpm" id="tvQpm" hidden role="group" aria-label="Quick picks"></div></div><div class="qpr"><div class="pick"><input class="search" id="tvQ" role="combobox" aria-autocomplete="list" placeholder="Add a lineup" autocomplete="off" aria-label="Search to add a line" aria-controls="tvSug" aria-expanded="false"><div id="tvSug" role="listbox"></div></div><button class="btn" id="tvClr" type="button">Clear</button></div></div>
     <div class="chips" id="tvChips"></div>
     <div class="tv-lay" id="tvLay"><div id="tvBump" class="tv-bump"></div><aside class="tv-side" id="tvSide" hidden aria-live="polite"></aside></div>
@@ -2170,7 +2174,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
   </article>
   <div id="analysisNav"></div><article id="nxField" data-sec="field"></article><article class="panel" data-sec="analytics">
     <div class="head"><div><h2>Analytics</h2><p class="sub" id="taSub"></p></div>
-      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on"><span class="ta-xl">This </span>tournament</button><button data-a="all">All<span class="ta-xl"> tournaments</span></button></div><button class="btn sm" id="taSave" type="button" hidden>Save image or video</button></div></div>
+      <div class="tools"><div class="seg sm" id="taScope" aria-label="Which tournaments"><button data-a="one" class="on"><span class="ta-xl">This </span>tournament</button><button data-a="all">All<span class="ta-xl"> tournaments</span></button></div><button class="btn sm" id="taSave" type="button" hidden ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div></div>
     <div id="taBody"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="taNote"></p></details>
   </article>
@@ -2206,7 +2210,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <table class="mc-rkt" id="mcRkT"></table></div></dialog>
   </article>
   <article class="panel" id="anMeP" hidden>
-    <div class="head"><div><h2>Where your cards stand</h2></div><button class="btn sm" id="anSaveW" type="button" hidden>Save image</button></div>
+    <div class="head"><div><h2>Where your cards stand</h2></div><button class="btn sm" id="anSaveW" type="button" hidden ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div id="anMe"></div>
   </article>
 </section>
@@ -2227,7 +2231,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <details class="how"><summary>How this works</summary><p class="note" id="cbNote"></p></details>
     </div>
     <div id="ctCards" hidden><div id="nxSupply" hidden></div>
-    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button">Image / video</button></div>
+    <div class="cs-top"><p class="sub" id="csSub">Minted, burned, who holds them, for sale and in lineups.</p><button class="btn sm" id="csSave" type="button" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div id="csKpi" class="an-kpi cs-kpi"></div>
     <h3 class="cs-h">Where every card is</h3>
     <div id="csWhere" class="cs-where"></div>
@@ -2256,7 +2260,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <details class="how"><summary>How this works</summary><p class="note">Motion Score against star cost: the further right and higher, the more score per star. Each dot is a creator, in columns by Motion's stars, ★8 on the left to ★1 on the right. Higher means a bigger Motion Score, which covers the last 7 days. The pink line joins the top score in each star column. The six best scores per star are named. Hover a dot for the creator's numbers, or select it to open their chart.</p></details>
   </article>
   <article class="panel" id="crowdP" hidden>
-    <div class="head"><div><h2>Who players hold, and who they miss</h2></div><button class="btn sm" id="anSaveC" type="button" disabled>Save image</button></div>
+    <div class="head"><div><h2>Who players hold, and who they miss</h2></div><button class="btn sm" id="anSaveC" type="button" disabled ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
     <details class="how"><summary>How this works</summary><p class="note">Most-held creators, and top scorers few wallets hold. The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p></details>
   </article>
@@ -2264,7 +2268,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 <section id="v-charts" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><h2>Charts<span class="lb7">Motion's 7-day leaderboard<a href="#tournaments/chart">Tournament chart</a></span></h2>
-      <div class="grp setw"><div class="seg sm" id="metric" aria-label="What the lines show"><button data-m="score">Score</button><button data-m="rank" class="on">Rank</button></div><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24">24h</button><button data-w="48">2d</button><button data-w="72">3d</button><button data-w="168" class="on">7d</button><button data-w="336">14d</button><button data-w="0">All</button></div><button class="btn sm" id="rplB" title="Watch the lines move across the chosen window, and save it as a video">Replay</button><button class="btn sm" id="saveC" title="Make a picture of this chart to share">Save image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
+      <div class="grp setw"><div class="seg sm" id="metric" aria-label="What the lines show"><button data-m="score">Score</button><button data-m="rank" class="on">Rank</button></div><div class="seg sm" id="win2" aria-label="Time window for the chart and quick picks"><button data-w="4">4h</button><button data-w="24">24h</button><button data-w="48">2d</button><button data-w="72">3d</button><button data-w="168" class="on">7d</button><button data-w="336">14d</button><button data-w="0">All</button></div><button class="btn sm" id="rplB" title="Watch the lines move across the chosen window, and save it as a video" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Replay / video</button><button class="btn sm" id="saveC" title="Export this radar or its replay" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image</button><button class="btn sm" id="setb" aria-expanded="false" aria-controls="setp">Settings</button>
         <div class="setp" id="setp" hidden>
           <label><input type="checkbox" id="optLine"> Dotted line at the current rank</label>
           <label><input type="checkbox" id="optDots"> Dot at each update</label>
@@ -2290,7 +2294,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 <section id="v-radar" role="tabpanel" hidden>
     <article class="panel">
       <div class="head"><h2>Who's moving<span class="lb7">Motion's 7-day leaderboard<a href="#tournaments/standings">Tournament standings</a></span></h2>
-        <div class="tools"><span class="tog" id="trailw"><button id="trails" aria-pressed="false" title="Show where each dot was over the last 12 hours">Trails</button></span><button class="btn sm" id="replay" title="Play the last 3 days, one update at a time">Replay 3 days</button><button class="btn sm" id="saveR" title="Make a picture of this chart to share">Save image</button>
+        <div class="tools"><span class="tog" id="trailw"><button id="trails" aria-pressed="false" title="Show where each dot was over the last 12 hours">Trails</button></span><button class="btn sm" id="replay" title="Play the last 3 days, one update at a time">Replay 3 days</button><button class="btn sm" id="saveR" title="Export this radar or its replay" ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button>
         <div class="seg sm" id="win" aria-label="Time window"><button data-w="4">4h</button><button data-w="24">24h</button><button data-w="48">2d</button><button data-w="72">3d</button><button data-w="168" class="on">7d</button><button data-w="336">14d</button><button data-w="0">All</button></div></div></div>
       <div class="rbar" id="rbar" hidden><button class="play" id="rplay" aria-label="Pause"></button><input type="range" id="rslider" min="0" max="1" value="0" step="1" aria-label="Replay position"><span class="rtime" id="rtime" aria-live="polite"></span></div>
       <div class="zrg zr1" id="radT" hidden><span class="lbl">Time</span><input type="range" id="radTs" min="0" max="1" value="1" step="1" aria-label="See the radar at an earlier update"><span class="zrv" id="radTv"></span><button class="btn sm" id="radTn" type="button" hidden>Back to now</button></div>
@@ -2302,7 +2306,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 <section id="v-players" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2>Cards and players</h2><p class="sub" id="anSub">Every Motion card and lineup, from Fluent.</p></div>
-      <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled>Save image</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
+      <div class="tools"><button class="btn sm" id="anSaveM" type="button" disabled ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button><button class="btn sm" id="anRe" type="button">Refresh</button></div></div>
     <div id="anKpi" class="an-kpi"></div><div id="nxEntries" hidden></div>
     <div class="an-two">
       <div><h3>Rarity of cards with players</h3><div id="anRar"></div></div>
@@ -2311,7 +2315,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
   </article>
   <article class="panel">
     <div class="head"><div><h2>Top wallets</h2><p class="sub" id="anTSub"></p></div>
-      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled>Top 3 image / video</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
+      <div class="tools"><button class="btn sm" id="anSaveT" type="button" disabled ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Top 3 · Image / video</button><div class="seg sm" id="anSort" aria-label="Rank wallets by"><button data-s="lineup" class="on">Best possible</button><button data-s="cards">Most cards</button><button data-s="power">Rarest cards</button></div></div></div>
     <div class="scroll"><table class="vt an-t" id="anTable" role="treegrid" aria-label="Top wallets"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="sub an-go">Entered lineups, with their places and points, are in <a href="#tournaments/standings" data-go="tournaments/standings">Tournament, Standings</a>.</p>
@@ -2367,7 +2371,7 @@ function layout(v){
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status"></div>
 <div id="itip" role="tooltip"></div>
-<dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
+<dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn" type="button" id="shotVideo" hidden>3-day video</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
@@ -2788,7 +2792,7 @@ function zWrap(key, svg, meta){
   ZMETA[key] = Object.assign(ZMETA[key] || {}, meta);
   const zd = !!ZM[key], R = (meta.r / meta.W * 100).toFixed(2), T = (meta.t / meta.H * 100).toFixed(2);
   return '<div class="zw' + (zd ? ' zd' : '') + (ZQUIET ? ' zq' : '') + '" data-zk="' + key + '">' + svg +
-    '<div class="zb" style="right:calc(' + R + '% + 8px);top:calc(' + T + '% + 6px)"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="zr0" data-z="reset" title="Show everything">Reset</button>' + (meta.save ? '<button type="button" class="zsv" data-z="save" aria-label="Save image" title="Save image"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v7.2M3.8 5.7 7 8.9l3.2-3.2M2 10.5v1.6h10v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') + '</div>' +
+    '<div class="zb" style="right:calc(' + R + '% + 8px);top:calc(' + T + '% + 6px)"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="zr0" data-z="reset" title="Show everything">Reset</button>' + (meta.save ? '<button type="button" class="zsv" data-z="save" aria-label="Export image or video" title="Image / video"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v7.2M3.8 5.7 7 8.9l3.2-3.2M2 10.5v1.6h10v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') + '</div>' +
     '<div class="zh"><span>' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + scroll or pinch to zoom</span></div></div>';
 }
 function zRedraw(key){
@@ -3571,8 +3575,9 @@ function cardPanel(g, x, y, w, h){ rr(g, x, y, w, h, 22); g.fillStyle = 'rgba(16
 const mvTxt = d => d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '0';
 const mvCol = d => d > 0 ? UP : d < 0 ? DOWN : FOG;
 
-function radarCard(f){
-  const [c, g] = cardBase(), {rows, N} = f;
+function radarCard(f,target){
+  const [c,g]=target?[target,target.getContext('2d')]:cardBase(),{rows,N}=f;
+  if(target){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,CW,CH);cardBg(g)}
   const wl = winTxt();
   cardHead(g, "Who's moving on the Motion leaderboard", 'places moved over ' + wl, f.t);
   // plot panel on the left, the named movers on the right
@@ -3746,7 +3751,7 @@ async function shareImage(kind, arg){
   hideTip(); await cardFonts();
   let c, t;
   if (kind === 'radar'){
-    const f = REPLAY ? Object.assign({fixedY: REPLAY.fixedY}, REPLAY.frames[REPLAY.k]) : {rows: DATA.rows, N: DATA.N, t: DATA.tNow, trails: DATA.trails};
+    const f = REPLAY ? Object.assign({fixedY: REPLAY.fixedY}, REPLAY.frames[REPLAY.k]) : radarNow();
     c = radarCard(f); t = f.t;
   } else if (BL){ c = bestCard(BL); t = DATA.tNow; } else if (LU){ c = lineupCard(LU); t = DATA.tNow; } else if (kind === 'rewind'){ if (!RW || RW.phase !== 'final') return; c = rewindCard(); t = DATA.tNow; } else { c = chartCard(); t = DATA.tNow; }
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
@@ -3759,7 +3764,7 @@ async function shareImage(kind, arg){
   let canShare = false; try { canShare = !!(navigator.canShare && navigator.canShare({files: [new File([blob], SHOT.name, {type: 'image/png'})]})); } catch(e) {}
   $('shotShare').hidden = !canShare;
   $('shotCopy').hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
-  $('shot').showModal();
+  $('shotVideo').hidden=kind!=='radar';$('shotVideo').dataset.at=String(t);$('shot').showModal();
 }
 $('saveR').onclick = () => shareImage('radar');
 $('saveC').onclick = () => shareImage('chart');
@@ -7227,7 +7232,7 @@ function draw(){
  if($('nxScatter'))scatterplot()
 }
 
-const exportBtn=(mode='trend',label='Export')=>btn('export',icon('down')+label,mode)
+const exportBtn=(mode='trend',label='Image / video')=>btn('export',icon('down')+label,mode)
 const csvBtn=(mode='table')=>btn('csv',icon('down')+' CSV',mode)
 const timebar=()=>tabs('period',periodLabels,period)
 function intro(title,subtitle,actions=timebar()){
@@ -7371,8 +7376,8 @@ const pickBtn=(r,long=false)=>{
  return btn('pick',long?(chosen?'Remove pick':'+ Lineup'):(chosen?icon('check'):icon('plus')),r.id,long?'nxBtn':'nxMini '+(chosen?'on':''),(chosen?'Remove ':'Draft ')+r.name)
 }
 let goal='score'
-function draftRows(){
- return draft.map(p=>{const r=getRow(p.id),multi=RARITY[p.j][1];return {...r,j:p.j,multi,points:r.points.map(v=>v==null?null:v*multi),score:r.score==null?null:r.score*multi}})
+function draftRows(team=draft){
+ return team.map(p=>{const r=getRow(p.id),multi=RARITY[p.j][1];return {...r,j:p.j,multi,points:r.points.map(v=>v==null?null:v*multi),score:r.score==null?null:r.score*multi}})
 }
 
 let fieldAt=-1,fieldId='',pairMode='count',pairFilter=''
@@ -7532,16 +7537,20 @@ function profileCard(r){
  const facts=dlg.open||segment==='form'?[['Score','score'],['Points / star','value'],['Pick rate','rate'],['Rank since update','last']]:groups[segment].map(k=>[socialLabel(k,fields[k]),k])
 
  const color=r.move>0?'#62ebc4':r.move<0?'#ff8b99':'#b19bff'
- return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" role="group" aria-label="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+pickBtn(r,true)+'</div></article>'
+ return '<article class="playerCard" style="--accent:'+color+'"><div class="nxBetween"><span class="nxCap">#'+r.rank+' &nbsp; / &nbsp; '+num(r.stars)+' ★</span>'+pin(r)+'</div>'+btn('creator',faceTag(r.name)+'<strong>'+esc(r.name)+'</strong>',r.id,'faceLink',r.name)+'<div class="cardTrend" role="group" aria-label="Rank · '+periodLabels[period]+' · Best #'+r.best+' · Higher on the line means a better rank"><div>Rank &nbsp; '+(r.path[0]!=null?'#'+r.path[0]+' → ':'')+'#'+r.rank+' '+delta(r.move)+'<small>'+periodLabels[period]+'</small></div>'+spark(r.path,true).replace('viewBox=', 'preserveAspectRatio="none" viewBox=')+'</div><div class="cardFacts">'+facts.map(([label,k])=>'<div><small data-help="'+esc(defs[k]||'Places gained or lost since the previous update.')+'">'+label+'</small><b>'+(k==='last'?(r.path.at(-2)===r.rank?'Unchanged':delta(diff(r.path.at(-2),r.rank))):(segment==='social'?short(r[k]):num(r[k]))+(['rate','steady'].includes(k)&&r[k]!=null?'%':''))+'</b></div>').join('')+'</div><div class="nxBetween">'+btn('singleChart','Chart ↗',r.id,'nxBtn flat')+btn('cardMedia',icon('down'),r.id,'nxMini','Image / video · '+r.name)+pickBtn(r,true)+'</div></article>'
 }
 let shiftMetric='rank'
 function signals(){
- return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update','<div class="nxBtns">'+tabs('shift',{rank:'Rank',score:'Score'},shiftMetric)+link('radar','All movers ↗')+'</div>')+'<div id="shiftPlot">'+shiftPlot()+'</div><div id="mintFeed"></div></section>'
+ return '<section class="pulseBox">'+header('Latest moves',date(DATA.tNow)+' · Since the previous update','<div class="nxBtns">'+tabs('shift',{rank:'Rank',score:'Score'},shiftMetric)+exportBtn('latest')+link('radar','All movers ↗')+'</div>')+'<div id="shiftPlot">'+shiftPlot()+'</div><div id="mintFeed"></div></section>'
 }
-function shiftPlot(){
+function latestMoves(){
  const rank=shiftMetric==='rank'
  const a=list.map(r=>{const first=(rank?r.path:r.points).at(-2),last=rank?r.rank:r.score,v=rank?diff(first,last):diff(last,first);return {r,first,last,v:v==null?null:Math.round(v*1e8)/1e8}}).filter(x=>x.v)
  const rows=[1,-1].flatMap(d=>a.filter(x=>x.v*d>0).sort((a,b)=>d*(b.v-a.v)||a.r.rank-b.r.rank).slice(0,3))
+ return rows
+}
+function shiftPlot(){
+ const rank=shiftMetric==='rank',rows=latestMoves()
  if(!rows.length)return empty('No recorded '+shiftMetric+' changes between the last two updates.')
  const max=Math.max(...rows.map(x=>Math.abs(x.v))),fmt=v=>(rank?'#':'')+num(v)
  return '<div class="shiftChart">'+rows.map(({r,v,first,last})=>{
@@ -7601,7 +7610,7 @@ function flow(a){
  const custom=pathMode==='custom'
  const options=list.filter(r=>!manualPaths.includes(r.id)&&r.path[0]!=null&&r.path.at(-1)!=null).sort((a,b)=>a.name.localeCompare(b.name))
  const picker=custom?'<div class="nxBtns pathPick">'+(manualPaths.length<8?'<select aria-label="Add creator" data-change="pathAdd"><option value="">Add creator ('+manualPaths.length+'/8)</option>'+options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('')+'</select>':'')+manualPaths.map(id=>btn('pathRemove',esc(getRow(id).name)+' ×',id,'nxBtn','Remove '+getRow(id).name)).join('')+(manualPaths.length?btn('pathsClear','Clear'):'')+'</div>':''
- const start='<section class="nxBox rpBox">'+header('Rank paths',({up:'Largest net rank gains',down:'Largest net rank losses',team:'Current Lineup Studio draft',custom:'Choose up to eight creators',mine:'Highest ranked in your collection',follow:'Highest ranked bookmarks',top:'Highest current ranks'})[pathMode]+' · '+periodLabels[period],rows.length&&n>0?exportBtn('paths','Animate '+rows.length):'')+'<div class="rpTabs">'+tabs('pathMode',pathModes,pathMode)+'</div>'+picker
+ const start='<section class="nxBox rpBox">'+header('Rank paths',({up:'Largest net rank gains',down:'Largest net rank losses',team:'Current Lineup Studio draft',custom:'Choose up to eight creators',mine:'Highest ranked in your collection',follow:'Highest ranked bookmarks',top:'Highest current ranks'})[pathMode]+' · '+periodLabels[period],rows.length&&n>0?exportBtn('paths'):'')+'<div class="rpTabs">'+tabs('pathMode',pathModes,pathMode)+'</div>'+picker
  if(n<1||!rows.length)return start+empty(n<1?'Select a longer period.':custom&&!manualPaths.length?'Choose a creator to start comparing.':pathMode==='team'&&!draft.length?'Add picks in Lineup Studio to see their paths.':pathMode==='follow'&&!pins.size?'Bookmark a creator to follow their rank.':pathMode==='mine'&&!list.some(ownsCreator)?'Load a wallet or mark cards as owned in Creators.':'No matches with ranks at both ends of this period. '+btn('reset','Clear filters'))+'</section>'
  const x=i=>44+620*i/n,low=Math.max(3,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
  const order=rows.slice().sort((a,b)=>a.rank-b.rank)
@@ -7833,7 +7842,7 @@ function feed(rows=D.opened,mine=false){
  })).reverse()
  return '<section class="nxBox">'+header(mine?'Opening history':'Live openings',num(count(matches))+' packs · '+num(matches.length)+' reveals · Newest first')+
  '<div class="pkTools">'+Object.entries({all:'All',...(!mine?{mine:'Mine'}:{}),following:'Following',epic:'Epic+',legend:'Legendary'}).map(([k,t])=>action('filter',t,k,filter===k)).join('')+selectP('Source',[['','All sources'],...['Paid','Free','Exchange'].map(t=>[t,t])],source)+'<input type="search" data-packfield="Search" aria-label="Creator or wallet" placeholder="Creator or wallet" value="'+esc(search)+'">'+(dayKey||target?action('reset',esc(dayKey||title(target))+' ×'):'')+'</div>'+
- (filter==='mine'&&!me?empty('Add a wallet in My wallet to see your openings.'):matches.length?matches.slice(0,limit).map(r=>'<article class="pkReveal">'+header('<span data-copy-wallet="'+esc(r.buyer)+'">'+esc(anShort(r.buyer))+'</span> · '+label(r),date(r.t)+' · Type '+r.type+' v'+r.ver+' · '+r.qty+' × '+r.cpp+' cards',action('export','Share reveal',r.id))+'<div class="pkGrid">'+r.ids.map(id=>tile(id)).join('')+'</div></article>').join('')+(limit<matches.length?action('more','Show more'):''):empty('No openings match these filters.'))+'</section>'
+ (filter==='mine'&&!me?empty('Add a wallet in My wallet to see your openings.'):matches.length?matches.slice(0,limit).map(r=>'<article class="pkReveal">'+header('<span data-copy-wallet="'+esc(r.buyer)+'">'+esc(anShort(r.buyer))+'</span> · '+label(r),date(r.t)+' · Type '+r.type+' v'+r.ver+' · '+r.qty+' × '+r.cpp+' cards',action('export','Image / video',r.id))+'<div class="pkGrid">'+r.ids.map(id=>tile(id)).join('')+'</div></article>').join('')+(limit<matches.length?action('more','Show more'):''):empty('No openings match these filters.'))+'</section>'
 }
 async function fetchP(){
  if(busy)return
@@ -7928,7 +7937,7 @@ function research(){
 }
 function sharePack(r){
  let index=0,working=false
- modal('Share reveal','<canvas id="pkCanvas" width="1600" height="900" style="width:100%;border-radius:14px"></canvas><div class="pkTools">'+(r.qty>1?'<label>Pack<select id="pkIndex">'+Array.from({length:r.qty},(_,i)=>'<option value="'+i+'">'+(i+1)+' of '+r.qty+'</option>').join('')+'</select></label>':'')+'<button class="nxBtn" id="pkPNG">Save PNG</button><button class="nxBtn active" id="pkGIF">Animated GIF</button><span id="pkStatus" role="status"></span></div>')
+ modal('Share reveal','<canvas id="pkCanvas" width="1600" height="900" style="width:100%;border-radius:14px"></canvas><div class="pkTools">'+(r.qty>1?'<label>Pack<select id="pkIndex">'+Array.from({length:r.qty},(_,i)=>'<option value="'+i+'">'+(i+1)+' of '+r.qty+'</option>').join('')+'</select></label>':'')+'<button class="nxBtn" id="pkPNG">Save PNG</button><button class="nxBtn active" id="pkVideo">Video</button><button class="nxBtn" id="pkGIF">Animated GIF</button><span id="pkStatus" role="status"></span></div>')
  const c=$('pkCanvas'),status=$('pkStatus'),pick=$('pkIndex')
  function frame(canvas,t){
  const g=canvas.getContext('2d'),cards=r.ids.slice(index*r.cpp,(index+1)*r.cpp)
@@ -7955,17 +7964,18 @@ function sharePack(r){
  if(working)return
  working=true;if(pick)pick.disabled=true
  try{
- const blob=gif?await animated(c.cloneNode(),{packFrame:frame},3,t=>{if(!status.isConnected)throw Error();status.textContent='Rendering '+Math.round(t*100)+'%'}):await new Promise(ok=>c.toBlob(ok))
+ const video=gif==='video'
+ const blob=video?await clipFile(c.cloneNode(),frame,3,t=>{if(!status.isConnected)throw Error();status.textContent='Rendering '+Math.round(t*100)+'%'}):gif?await animated(c.cloneNode(),{packFrame:frame},3,t=>{if(!status.isConnected)throw Error();status.textContent='Rendering '+Math.round(t*100)+'%'}):await new Promise(ok=>c.toBlob(ok))
  if(!blob?.size||!status.isConnected)throw Error()
- saveBlob(blob,'motion-radar-'+r.block+'-'+r.li+'-'+(index+1)+(gif?'.gif':'.png'));status.textContent='Download started'
+ saveBlob(blob,'motion-radar-'+r.block+'-'+r.li+'-'+(index+1)+(video?(blob.type.includes('mp4')?'.mp4':'.webm'):gif?'.gif':'.png'));status.textContent='Download started'
  }catch{status.textContent='Export unavailable. Try again.'}finally{working=false;if(pick)pick.disabled=false}
  }
- $('pkPNG').onclick=()=>output(false);$('pkGIF').onclick=()=>output(true)
+ $('pkPNG').onclick=()=>output(false);$('pkVideo').onclick=()=>output('video');$('pkGIF').onclick=()=>output(true)
 }
 
 })()
 function subnav(v){
- $('studioLink').hidden=v==='media'
+
  const k=v==='creators'?(location.hash==='#cards'?'cards':'history'):HASHOF[v]
  const items=[['lab','Explore'],['charts','Charts'],['radar','Radar']]
  const links=['lab','charts','radar','history'].includes(k)?items:['cards','wallets','packs'].includes(k)?[['cards','Card supply'],['packs','Packs'],['wallets','Wallets']]:[]
@@ -8192,7 +8202,7 @@ function optMatch({team,v},i){
  '<div class="optMain"><strong>'+num(v)+'</strong><span>'+objectiveNames[goal]+'</span></div>'+
  '<div class="optFacts">'+stat(side,num(goal==='value'?total:total==null?null:total/stars))+stat('Stars',stars+' / '+rules().star)+
  (goal!=='score'&&goal!=='value'?stat('Est. points',num(total)):'')+'</div>'+
- btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+'</div><div class="optFive">'+cards+'</div></article>'
+ '<div class="optActions">'+btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+btn('teamMedia',icon('down'),i,'nxMini','Image / video · '+heading)+'</div>'+'</div><div class="optFive">'+cards+'</div></article>'
 }
 function optimizerView(team){
  const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+btn('optimize','Find lineups','','nxBtn primary')+'</div>'
@@ -8273,7 +8283,7 @@ function inventoryInfo(){
  const title=source+' · '+(n==null?'':num(n)+' available incl. entry'+' · ')+items.length+' eligible creator'+(items.length===1?'':'s')
  const status=[x?.own?num(Object.values(x.own).flat().reduce((s,v)=>s+v,0))+' held':'',walletState==='loading'?'Refreshing wallet…':walletState==='failed'?'Refresh failed. Retry to check balances.':'',live?'Fluent · '+date(AN.at):x?'Saved balances · '+date(x.at):w&&!MINEHAND&&items.length?'Saved rarities only':'',x?.unknown?num(x.unknown)+' cards awaiting identification':'',unavailable?unavailable+' creators outside the current leaderboard':''].filter(Boolean).join(' · ')
  const picks=entryFor(targetId),copyError=limits().check(picks),canCopy=picks.length===5&&!copyError&&picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j))
- const copy=picks.length?'<div class="wcEntry"><div><b>'+(live?'Entered lineup':'Last saved entry')+'</b><div class="nxBtns">'+picks.map(p=>getRow(p.id)?person(getRow(p.id)):'Unavailable').join('')+'</div></div>'+btn('wcCopy',copyError|| (draft.length?'Replace draft with entry':'Copy to draft'),'','nxBtn',copyError||'Copy the five cards into this draft',!canCopy)+'</div>':''
+ const copy=picks.length?'<div class="wcEntry"><div><b>'+(live?'Entered lineup':'Last saved entry')+'</b><div class="nxBtns">'+picks.map(p=>getRow(p.id)?person(getRow(p.id)):'Unavailable').join('')+'</div></div>'+(picks.every(p=>getRow(p.id))?btn('teamMedia',icon('down')+' Image / video','entry'):'')+btn('wcCopy',copyError|| (draft.length?'Replace draft with entry':'Copy to draft'),'','nxBtn',copyError||'Copy the five cards into this draft',!canCopy)+'</div>':''
  return '<div class="wcInfo" role="status"><div class="nxBetween"><div><b>'+title+'</b><div class="nxSub">'+status+'</div></div><div class="nxBtns">'+(mode==='build'&&items.length?btn('wcJump','View cards ↓','','nxBtn primary'):'')+btn('wcLoad',w?(MINEHAND?'Use wallet':'Refresh cards'):'Add wallet','','nxBtn','',walletState==='loading')+'</div></div>'+copy+'</div>'
 }
 function walletGrid(){
@@ -8293,7 +8303,7 @@ function columns(){
  return '<div class="nxBtns nxGap">'+groups[segment].map(k=>'<label class="colOpt"><input type="checkbox" data-col="'+k+'" '+(hiddenCols.includes(k)?'':'checked')+'>'+socialLabel(k,fields[k])+'</label>').join('')+'</div>'
 }
 function rosterView(){
- return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators')+board()+
+ return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators','<div class="nxBtns">'+timebar()+exportBtn('race','Race · Image / video')+'</div>')+board()+
  '<div class="nxBetween">'+btn('guide','Metric guide')+link('packs/odds','Creator odds ↗')+link('tournaments/standings','Tournament standings ↗')+'</div><section class="nxBox" id="ppsMount"></section>'
 }
 function highlights(){
@@ -8465,7 +8475,7 @@ function detail(r){
  const gap=diff(r.value,median(list.map(x=>x.value)))
  const opts=list.filter(x=>x.id!==r.id).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+esc(x.id)+'" '+(peerId===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')
  const old=dlg.scrollTop
- dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>General leaderboard · '+date(DATA.tNow)+'</small></div></div><div class="prActions">'+pin(r)+btn('export',icon('down')+' Report & video','profile')+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
+ dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>General leaderboard · '+date(DATA.tNow)+'</small></div></div><div class="prActions">'+pin(r)+exportBtn('profile')+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
  '<div class="prStats">'+kpi('rank','Rank','#'+r.rank,change(r.move)+' · '+periodText,r.move)+kpi('score','Motion score',num(r.score),change(r.gain)+' · '+periodText,r.gain)+kpi('value','Points / star',num(r.value),gap==null?'—':(gap>0?'+':'')+num(gap)+' vs median',gap)+kpi('stars','Star cost',num(r.stars)+' ★','Common ×1')+kpi('rate','Pick rate',r.rate==null?'—':num(r.rate)+'%',num(r.picks)+' lineups')+kpi('best','Best rank',r.best==null?'—':'#'+r.best,periodText+' window')+'</div>'+
  '<div class="prBody"><div class="prTools">'+tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period)+'</div>'+
  '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
@@ -8604,7 +8614,7 @@ function movement(){
  }).join('')
  const svg='<svg class="hubMap" viewBox="0 0 655 342" role="img" aria-label="Change in rank by star cost. Higher is better. Open the list below for exact values.">'+Array.from({length:8},(_,i)=>'<path d="M'+X(i+1)+' 28v273" stroke="#31384b" stroke-dasharray="3 5"/><text text-anchor="middle" x="'+X(i+1)+'" y="329">'+(i+1)+' ★</text>').join('')+'<path d="M12 164H641" stroke="#8091ae"/><text x="12" y="18">↑ +'+max+'</text><text x="12" y="307">↓ −'+max+'</text><text x="638" y="18" text-anchor="end">Lower cost →</text>'+dots+'</svg>'
  const row=r=>'<div class="hubRow">'+person(r)+'<small>'+r.stars+' ★</small>'+delta(r.move)+'</div>'
- return '<section class="hubMain"><div class="nxBox hubGraph">'+header('Who’s moving','Rank change · '+periodLabels[period]+' · Larger dots mean higher pick rates','<div class="nxBtns">'+btn('traces',traces?'Hide trails':'Trails')+link('radar','Replay ↗')+'</div>')+svg+'<details><summary>All '+eligible.length+' creators · ranked by movement</summary><div class="hubList">'+sorted(eligible,'move').map(row).join('')+'</div></details></div><div class="nxBox">'+header('Climbers','Highlighted on the map')+tabs('climb',{value:'Value',quiet:'Quiet',crowded:'Crowded'},climb)+'<p class="nxSub">'+({value:'Five stars or less',quiet:'Picked by fewer than 8% of lineups',crowded:'Picked by at least 10% of lineups'})[climb]+'</p>'+(rows.map(row).join('')||empty('No qualifying climbs.'))+'</div></section>'
+ return '<section class="hubMain"><div class="nxBox hubGraph">'+header('Who’s moving','Rank change · '+periodLabels[period]+' · Larger dots mean higher pick rates','<div class="nxBtns">'+btn('traces',traces?'Hide trails':'Trails')+exportBtn('map')+link('radar','Replay ↗')+'</div>')+svg+'<details><summary>All '+eligible.length+' creators · ranked by movement</summary><div class="hubList">'+sorted(eligible,'move').map(row).join('')+'</div></details></div><div class="nxBox">'+header('Climbers','Highlighted on the map')+tabs('climb',{value:'Value',quiet:'Quiet',crowded:'Crowded'},climb)+'<p class="nxSub">'+({value:'Five stars or less',quiet:'Picked by fewer than 8% of lineups',crowded:'Picked by at least 10% of lineups'})[climb]+'</p>'+(rows.map(row).join('')||empty('No qualifying climbs.'))+'</div></section>'
 }
 function dashboard(){
  const active=shared?.length?shared:panels,renderers={event:()=>'<section id="hubEvent" class="nxBox">Checking tournament…</section>',map:movement,moves:signals,value:highlights,compare:()=>'<div class="nxGrid">'+graph()+movers()+'</div>',supply:()=>'<section class="nxBox" id="hubSupply">'+inventoryInfo()+btn('toCollection','Open collection ↗')+'</section>',race:()=>'<section class="nxBox" id="hubRace">Checking prize thresholds…</section>'}
@@ -8921,9 +8931,9 @@ function scanIdeas(data){
  (rows.length>6?btn('expandScan',scanExpanded?'Show top six':'Show all '+rows.length,'','nxBtn scanMore'):'')+'</section>'
 }
 
-const templates={paths:'Rank paths',trend:'Creator comparison',profile:'Creator report',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Lineup estimate'}
+const templates={latest:'Latest moves',map:'Movement by star cost',paths:'Rank paths',trend:'Creator comparison',profile:'Creator report',race:'Leaderboard race',movers:'Rank movers',scatter:'Metric comparison',draft:'Lineup estimate'}
 const layouts={wide:'Landscape · 1920 × 1080',square:'Square · 1080 × 1080',tall:'Story · 1080 × 1920'}
-let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false,abortMedia=false
+let raceIds=null,exportTeam=null;let template='trend',layoutMode='wide',seconds=6,anim=0,encoding=false,abortMedia=false
 const fileName=k=>'motion-radar-'+k+'-'+new Date(DATA.tNow).toISOString().slice(0,10)
 function csv(kind){
  let rows=[]
@@ -8957,9 +8967,11 @@ function csv(kind){
 }
 function model(){
  const kind=template,k=kind==='paths'?'rank':kind==='profile'?detailMetric:metric
- const rows=kind==='paths'?(exportPaths?exportPaths.map(getRow).filter(Boolean):pathRows(subset())):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows():kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
+ if(kind==='latest')return {kind:'movers',k,rows:latestMoves().map(({r,v})=>({...r,move:v})),dates:times.slice(-2),title:'Latest moves',sub:(shiftMetric==='rank'?'Places gained or lost':'Points gained or lost')+' since the previous update'}
+ if(kind==='map')return {kind:'scatter',k,rows:list.filter(r=>r.move!=null&&r.stars>0),axis:['stars','move'],dates:times.slice(),title:'Who’s moving',sub:'Rank change by star cost · '+periodLabels[period],map:true}
+ const rows=kind==='race'&&raceIds?raceIds.map(getRow).filter(Boolean):kind==='paths'?(exportPaths?exportPaths.map(getRow).filter(Boolean):pathRows(subset())):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows(exportTeam||draft):kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
  return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
- sub:kind==='paths'?'Rank history · '+pathModes[pathMode]+' · Rank and net places gained':kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
+ sub:kind==='paths'?'Rank history · '+pathModes[pathMode]+' · Rank and net places gained':kind==='race'?'Top '+Math.min(rows.length,8)+' by Motion Score'+(rows.length<list.length?' · Filtered creators':''):kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
 }
 function paint(c,m,progress){ if(m.packFrame)return m.packFrame(c,progress);
  const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
@@ -9057,12 +9069,14 @@ function paint(c,m,progress){ if(m.packFrame)return m.packFrame(c,progress);
  }
  }else if(kind==='scatter'){
  const [a,b]=m.axis,extent=k=>[Math.min(...rows.map(r=>r[k])),Math.max(...rows.map(r=>r[k]))],X=extent(a),Y=extent(b)
- const xx=v=>130+842*(v-X[0])/(X[1]-X[0]||1),yy=v=>head+25+(base-head-108)*(Y[1]-v)/(Y[1]-Y[0]||1)
+ if(m.map){X[0]=1;X[1]=8;const bound=Math.max(5,...Y.map(Math.abs));Y[0]=-bound;Y[1]=bound}
+ const xx=v=>130+842*(m.map?X[1]-v:v-X[0])/(X[1]-X[0]||1),yy=v=>head+25+(base-head-108)*(Y[1]-v)/(Y[1]-Y[0]||1)
  for(let i=0;i<=4;i++){const u=X[0]+(X[1]-X[0])*i/4,v=Y[0]+(Y[1]-Y[0])*i/4
  stroke(xx(u),head+25,xx(u),base-83,'#33384d');stroke(130,yy(v),972,yy(v),'#33384d')
- txt(short(u),xx(u),base-52,wide?15:22,muted,500,'center');txt(short(v),108,yy(v)+5,wide?15:22,muted,500,'right')}
- rows.forEach((r,j)=>{g.fillStyle=r.move>0?colors[1]:r.move<0?'#ff8b89':colors[0];g.beginPath();const cy=base-83+(yy(r[b])-base+83)*(1-(1-Math.min(1,Math.max(0,(progress-.3*j/rows.length)/.7)))**3);g.arc(xx(r[a]),cy,(wide?6:9)*p,0,Math.PI*2);g.fill();if(r.rank<=5&&p){g.save();cardAvatar(g,r.name,xx(r[a]),cy,(wide?11:19)*p,g.fillStyle);g.restore()}})
- txt(fields[a]+' →',970,base-12,wide?16:24,muted,500,'right');txt('↑ '+fields[b],50,base-12,wide?16:24,muted)
+ if(!m.map)txt(short(u),xx(u),base-52,wide?15:22,muted,500,'center');txt(short(v),108,yy(v)+5,wide?15:22,muted,500,'right')}
+ if(m.map)for(let star=1;star<=8;star++)txt(star+' ★',xx(star),base-52,wide?15:22,muted,500,'center')
+ rows.forEach((r,j)=>{g.fillStyle=r.move>0?colors[1]:r.move<0?'#ff8b89':colors[0];g.beginPath();const cy=base-83+(yy(r[b])-base+83)*(1-(1-Math.min(1,Math.max(0,(progress-.3*j/rows.length)/.7)))**3);g.arc(xx(r[a])+(m.map?((r.hue||0)%7-3)*5:0),cy,(m.map?5+Math.sqrt(r.rate||0)*2:wide?6:9)*p,0,Math.PI*2);g.fill();if(r.rank<=5&&p){g.save();cardAvatar(g,r.name,xx(r[a]),cy,(wide?11:19)*p,g.fillStyle);g.restore()}})
+ txt(m.map?'Lower cost →':fields[a]+' →',970,base-12,wide?16:24,muted,500,'right');txt('↑ '+fields[b],50,base-12,wide?16:24,muted)
  }else{
  const race=kind==='race',pos=progress*last,ia=Math.floor(pos),ib=Math.min(last,ia+1),f=pos-ia
  const value=(r,i)=>race?r.points[i]:kind==='movers'?r.move:r.score
@@ -9114,7 +9128,7 @@ function replay(){
 }
 function studioBox(){
  const current=Object.fromEntries(list.map(r=>[r.id,r.name]).sort((a,b)=>a[1].localeCompare(b[1])))
- const settings=template==='profile'?select('profile',current,focusId||list[0].id,'Creator')+select('detailMetric',choices,detailMetric,'Metric'):template==='trend'?select('metric',choices,metric,'Metric')+btn('compare','Edit creators'):template==='movers'?select('move',{up:'Climbers',down:'Fallers'},mover,'Direction'):template==='scatter'?select('x',available(),xKey,'Horizontal')+select('y',available(),yKey,'Vertical'):''
+ const settings=template==='latest'?select('latestMetric',{rank:'Rank',score:'Score'},shiftMetric,'Metric'):template==='profile'?select('profile',current,focusId||list[0].id,'Creator')+select('detailMetric',choices,detailMetric,'Metric'):template==='trend'?select('metric',choices,metric,'Metric')+btn('compare','Edit creators'):template==='movers'?select('move',{up:'Climbers',down:'Fallers'},mover,'Direction'):template==='scatter'?select('x',available(),xKey,'Horizontal')+select('y',available(),yKey,'Vertical'):''
  const blank=!model().rows.length
  return '<div class="nxGrid"><section class="nxBox">'+header('Preview','',btn('replay','<span id="playLabel">Play</span>'))+'<canvas class="nxGap" aria-label="Export preview" id="nxSample"></canvas><input id="nxScrub" type="range" min="0" max="1000" value="1000" aria-label="Animation position"><p class="nxSub">Drag to inspect the animation. In-between frames illustrate changes between recorded updates.</p></section><section class="nxBox nxStack" style="align-content:start">'+header('Export settings')+select('template',templates,template,'Design')+(settings?'<div class="nxBtns">'+settings+'</div>':'')+select('size',layouts,layoutMode,'Frame')+select('seconds',{3:'3 seconds',6:'6 seconds',12:'12 seconds'},seconds,'Animation duration')+
  '<div class="nxBtns">'+btn('png',icon('down')+' PNG','','nxBtn primary','Download PNG',blank)+btn('video',icon('down')+' Video','','nxBtn primary','Download video',blank)+btn('gif','GIF','','nxBtn','Download animated GIF',blank)+csvBtn(template==='trend'?'history':template==='profile'?'profile':template==='draft'?'draft':template==='race'?'archive':'table')+'</div><button type="button" class="nxBtn" id="cancelMedia" hidden>Cancel export</button><p class="nxSub" id="nxProgress" role="status">'+(blank?'No matching creators. Change the selection first.':'Video uses MP4 when supported and WebM otherwise. GIF uses a smaller frame size.')+'</p></section></div>'
@@ -9128,12 +9142,12 @@ const library=[
  ['tournaments/analytics','taSave','Tournament analytics','Picks, scores and tournament results'],
  ['tournaments','tiSave','Prize tiers','Cutoffs and rewards by tier'],
  ['charts','rplB','Chart replay','Animate the visible chart range'],
- ['radar','saveR','Movement radar','Share the current radar as an image'],
+ ['radar','saveR','Movement radar','Save the selected update or a three-day replay'],
  ['cards','csSave','Card supply','Cards in circulation and listed'],
  ['wallets','anSaveM','Market overview','Supply, rarity and wallet counts'],
  ['wallets','anSaveT','Top wallets','Leading lineups and their cards'],
  ['cards','anSaveC','Crowd and value','Holdings compared with scores'],
- ['tournaments/lineup','anSaveW','My collection','Wallet performance and holdings'],['packs/live','pkReveal','Pack reveal','Choose an opening to export as a PNG or GIF']
+ ['tournaments/lineup','anSaveW','My collection','Wallet performance and holdings'],['packs/live','pkReveal','Pack reveal','Choose an opening for a PNG, video or GIF']
 ]
 function mediaView(){
  return intro('Media Studio','Create a graphic, replay a ranking or animate a comparison.')+studioBox()+
@@ -9141,7 +9155,8 @@ function mediaView(){
  '<link rel="stylesheet" href="/studio-samples-v1.css"><div class="studioShelf">'+library.map(([route,id,title,desc],i)=>btn('source','<span>'+title+icon('go')+'</span><span aria-hidden="true" class="studioSample '+id+'"></span>',i,'studioChoice',title+' · '+desc)).join('')+'</div>'
 }
 function mediaChange(k,v){
- if(k==='template')template=v
+ if(k==='latestMetric')shiftMetric=v
+ if(k==='template'){template=v;raceIds=exportTeam=null}
  if(k==='profile')focusId=v
  if(k==='metric')metric=v
  if(k==='detailMetric')detailMetric=v
@@ -9169,6 +9184,39 @@ async function webMovie(c,m,duration,progress){
  return new Blob(chunks,{type:'video/webm'})
  }finally{stream.getTracks().forEach(t=>t.stop())}
 }
+async function clipFile(canvas,draw,duration,progress){
+ const count=duration*30
+ let blob
+ try{blob=await makeMp4(canvas.width,canvas.height,count,.6,i=>{draw(canvas,i/count);return canvas},progress)}catch{progress(0)}
+ if(!blob)blob=await webMovie(canvas,{packFrame:draw},duration,progress)
+ if(!blob?.size)throw Error('Empty clip')
+ return blob
+}
+$('shotVideo').onclick=async()=>{
+ const b=$('shotVideo'),dialog=$('shot'),end=SNAPS.findLastIndex(s=>Date.parse(s.asOf)<=Number(b.dataset.at))
+ if(end<1)return toast('Video needs two saved updates.')
+ const from=SNAPS.findIndex(s=>Date.parse(s.asOf)>=Date.parse(SNAPS[end].asOf)-72*H)
+ if(from<0||from>=end)return toast('No earlier update in this window.')
+ b.disabled=true
+ let cancelled=false
+ const stop=()=>{cancelled=true}
+ dialog.addEventListener('close',stop,{once:true})
+ try{
+ const frames=SNAPS.slice(from,end+1).map((_,i)=>{const d=build(i+from);return {rows:d.rows,N:d.N,t:d.tNow,trails:true}})
+ const fixedY=Math.max(1,...frames.map(f=>reach(f.rows)))*1.12
+ const c=document.createElement('canvas');c.width=1600;c.height=900
+ let shown=-1
+ const draw=(canvas,p)=>{
+ const i=Math.round(p*(frames.length-1))
+ if(i===shown)return
+ radarCard({...frames[i],fixedY},canvas);shown=i
+ }
+ const blob=await clipFile(c,draw,6,p=>{if(cancelled)throw Error();b.textContent='Rendering '+Math.round(p*100)+'%'})
+ if(!cancelled)saveBlob(blob,'motion-radar-replay.'+(blob.type.includes('mp4')?'mp4':'webm'))
+ }catch{if(!cancelled)toast('Video export unavailable in this browser.')}
+ finally{dialog.removeEventListener('close',stop);b.disabled=false;b.textContent='3-day video'}
+}
+
 async function animated(c,m,duration,progress){
  const {GIFEncoder,quantize,applyPalette}=await importVerified(GIFENC)
  c.width=Math.floor(c.width/2);c.height=Math.floor(c.height/2)
@@ -9207,7 +9255,7 @@ async function download(mode){
  finally{cancel.hidden=true;encoding=false;buttons.forEach(b=>b.disabled=false)}
 }
 async function handleMedia(a,v){
- if(a==='export'){if(v==='paths')exportPaths=pathRows(subset()).map(r=>r.id);template=v;dlg.close();go('media');scrollTo(0,0)}
+ if(a==='export'){exportTeam=null;if(v==='race')raceIds=subset().map(r=>r.id);if(v==='paths')exportPaths=pathRows(subset()).map(r=>r.id);template=v;dlg.close();go('media');scrollTo(0,0)}
  if(a==='csv')csv(v)
  if(a==='replay')replay()
  if(['png','video','gif'].includes(a))await download(a)
@@ -9234,7 +9282,7 @@ function refresh(){
 }
 function open(v){
  if(v!=='home'||!location.hash.startsWith('#layout='))shared=null
- if(prior!==v){rosterScope='all';if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
+ if(prior!==v){if(v!=='media')exportTeam=raceIds=null;rosterScope='all';if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
  if(v==='draft')mode=location.hash==='#draft/mine'?'mine':'build'
  refresh()
 }
@@ -9327,7 +9375,11 @@ document.addEventListener('click',async e=>{
  case 'metric':metric=v;break
  case 'prTime':{
  const id=focusId;period=v;if(v==='all')await loadAll();changePeriod();if(dlg.open&&focusId===id)detail(getRow(id));return}
- case 'prStudio':dlg.close();go('draft');scrollTo(0,0);return
+ case 'teamMedia':{
+ const team=v==='entry'?entryFor(targetId):plans[+v]?.team
+ if(!team?.length||team.some(p=>!getRow(p.id)||!RARITY[p.j]))return toast('Lineup unavailable')
+ exportTeam=team.map(({id,j})=>({id,j}));template='draft';go('media');scrollTo(0,0);return}
+ case 'cardMedia':focusId=v;detailMetric='rank';return handleMedia('export','profile');case 'prStudio':dlg.close();go('draft');scrollTo(0,0);return
  case 'prPeer':peerId=v;detail(getRow(focusId));dlg.scrollTop=0;return
  case 'prTab':profileTab=v;dlg.querySelectorAll('[data-nx=prTab]').forEach(x=>{x.classList.toggle('on',x.dataset.arg===v);x.setAttribute('aria-pressed',String(x.dataset.arg===v))});lowerProfile(getRow(focusId));dlg.querySelector('.prTabs').scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'});return
  case 'prAdvanced':dlg.close();openChart([focusId,peerId].filter(Boolean));return
