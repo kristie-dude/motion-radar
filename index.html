@@ -2101,6 +2101,8 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .stWho{font-size:12px}
 .stWho .nxPhoto{width:30px;height:30px}
 }
+</style><style>.pkTools,.pkRow,.pkGrid{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pkTools,.pkGrid{margin-top:14px}.pkTools :is(select,input){background:#191d2b;color:inherit;border:1px solid #33394b;border-radius:8px;padding:9px;max-width:100%;min-width:0}.pkPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pkRow,.pkReveal{padding:14px 0;border-top:1px solid #ffffff17;color:inherit;text-decoration:none}.pkRow strong{margin-left:auto;color:#75e4ca}.pkRow img{width:30px;height:30px;border-radius:50%}.pkRow:hover{color:#bdabff}.pkDays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}.pkDays button.nxBtn{display:flex;flex-direction:column;justify-content:end;height:136px;padding:5px 0;font-size:12px;min-width:0;gap:7px}.pkDays i{display:block;width:70%;border-radius:5px 5px 0 0;background:linear-gradient(#69e3cd,#7060eb)}.pkDays b{font-size:15px}.pkTile{width:clamp(107px,13%,154px);border:1px solid var(--ink);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ink) 20%,transparent),#121523);border-radius:12px;padding:11px 5px;text-align:center;align-self:stretch;display:grid;justify-items:center;align-content:space-between;gap:6px;font-size:13px;overflow-wrap:anywhere}.pkTile img{width:52px;height:52px;border-radius:12px;object-fit:cover}.pkTile small{color:var(--ink)}.pkReveal h2{font-size:16px}.pkReveal{margin-top:12px}.pkPair .pkTile{width:29%}#packRoot .nxBox{min-width:0}.pkTools label{display:grid;gap:5px;max-width:100%}@media(max-width:820px){.pkPair{grid-template-columns:1fr}.pkTile,.pkPair .pkTile{width:calc(33.33% - 6px);font-size:12px}.pkDays button.nxBtn{font-size:10px}.pkDays{gap:2px}}
+.pkOdds{display:grid;grid-template-columns:1.15fr 1fr 1fr .75fr;gap:4px;padding:13px 0;border-bottom:1px solid #ffffff15;text-align:right;font-variant-numeric:tabular-nums}.pkOdds :first-child{text-align:left}.pkChance{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px;background:linear-gradient(100deg,#153337,#1a1b31);border-radius:12px}.pkChance strong{font-size:30px;color:#75e4ca}#packRoot h3{margin:18px 0 10px}@media(max-width:550px){.pkOdds{font-size:11px}.pkTools label{flex:1 1 124px}}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -2323,13 +2325,13 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 /* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
 function viewOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a.startsWith('charts')) return 'charts';
   if ((a === 'tournaments' || a === 'tour') && b === 'lineup') return 'value';
-  return {roster:'roster',home:'home',lab:'lab',media:'media',draft:'draft',lineup: 'value', value: 'value', creators: 'roster', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
+  return {packs:'packs',roster:'roster',home:'home',lab:'lab',media:'media',draft:'draft',lineup: 'value', value: 'value', creators: 'roster', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
 /* the Tournament tab is a deck of sections; TSEC is the one open (null: all of them as cards) */
 const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics', 'field'];
 let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
-const HASHOF = {roster:'creators',home:'home',lab:'lab',media:'media',draft:'draft',value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
-const GRP = v => ['home','lab','media','draft','roster'].includes(v) ? 'nx' : v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
+const HASHOF = {packs:'packs',roster:'creators',home:'home',lab:'lab',media:'media',draft:'draft',value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
+const GRP = v => ['home','lab','media','draft','roster','packs'].includes(v) ? 'nx' : v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
 function hashOf(v){ if (v === 'creators' && CVIEW === 'cards') return 'cards'; if (v === 'creators' && typeof CEVERY !== 'undefined' && CEVERY) return 'history'; return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
 /* which group, section and panel show: used before the data loads and on every switch */
 function layout(v){
@@ -2342,7 +2344,7 @@ function layout(v){
     document.querySelectorAll('#v-tour > article[data-sec]').forEach(a => a.classList.toggle('secoff', a.dataset.sec !== TSEC));
     document.querySelectorAll('#tdeck [data-sec]').forEach(b => { b.classList.toggle('on', b.dataset.sec === TSEC); b.setAttribute('aria-selected', String(b.dataset.sec === TSEC)); });
   }
-  const k=({roster:'creators',creators:location.hash==='#cards'?'cards':'lab',charts:'lab',radar:'lab',players:'cards',value:'draft'})[v]||HASHOF[v];
+  const k=({roster:'creators',creators:location.hash==='#cards'?'cards':'lab',charts:'lab',radar:'lab',players:'cards',packs:'cards',value:'draft'})[v]||HASHOF[v];
   if(v==='media')id('nxTitle').textContent='Media Studio';
   document.querySelectorAll('#nxNav [data-route],#mobileDock [data-route]').forEach(a=>{const on=a.dataset.route===k; if(on){a.setAttribute('aria-current','page');if(!a.closest('#mobileDock'))id('nxTitle').textContent=a.textContent}else a.removeAttribute('aria-current')});
 }
@@ -4706,7 +4708,7 @@ function route(){
     if (L && L.v === 'charts'){ h = 'charts' + (L.sel && L.sel.length ? '=' + L.sel.join(',') : ''); history.replaceState(null, '', '#charts' + (L.sel && L.sel.length ? '=' + L.sel.map(encodeURIComponent).join(',') : '')); }
     else if (L && L.v){ h = L.v === 'tour' && L.sec ? 'tournaments/' + L.sec : L.v === 'cards' ? 'cards' : HASHOF[viewOf(L.v)]; history.replaceState(null, '', '#' + h); }
   }
-  if(h==='draft/mine'){show('draft');return}
+  if(h.split('/')[0]==='packs'){if($('nxDialog').open)$('nxDialog').close();show('packs');return}if(h==='draft/mine'){show('draft');return}
   const v = viewOf(h || 'home');
   if(h==='mints'){if(VIEW!=='home')show('home');NX.mintHistory();return}
   if($('mintArchive')&&$('nxDialog').open)$('nxDialog').close()
@@ -7548,18 +7550,11 @@ function shiftPlot(){
 }
 function updateMints(failed=false){
  const el=$('mintFeed');if(!el)return
- const log=AN?.mintLog||[],tx=log[0]?.tx
- const rows=tx?log.filter(e=>e.tx===tx):log.slice(0,1)
- el.innerHTML='<div class="nxBetween"><div><b>Latest mints</b><small>'+(rows.length?'Block '+rows[0].block+' · checked '+date(AN.at):AN?'No mints recorded':failed?'Card activity unavailable':'Check Fluent for new cards')+'</small></div><div class="nxBtns">'+link('mints','Full mint history ↗')+btn('mint',AN?'Refresh':'Check mints','','nxBtn')+'</div></div>'+(rows.length?'<div class="mintGrid">'+rows.map(mintTile).join('')+'</div>':'')
+ el.innerHTML='<div class="nxBetween"><b>Card activity</b><div class="nxBtns">'+link('packs/live','Latest openings ↗')+link('mints','Full mint history ↗')+'</div></div>'
 }
 function mintTile(e){
  const foil=RCOL[RARITY.findIndex(([label])=>label===e.rarity)]||'#9298ac'
  return '<div class="mintTile" style="--foil:'+foil+'"><div class="mintPortrait">'+(e.pending?'◇':faceTag(e.name))+'</div><span class="mintCopies">×'+num(e.n)+'</span><b>'+esc(e.name)+'</b><small>'+esc(e.rarity)+'</small></div>'
-}
-function mintSummary(a){
- const supply=a.minted-a.burned
- const items=[['Minted',a.minted],['Burned',a.burned],['Supply now',supply],['With Motion',a.motionHeld],['With players',a.held]]
- return '<div class="mintSummary">'+items.map(([l,v])=>'<div><small>'+l+'</small><b>'+num(v)+'</b></div>').join('')+'</div><p class="nxSub">All rarities · Supply now = minted copies minus burned copies.'+(supply>a.motionHeld+a.held?' '+num(supply-a.motionHeld-a.held)+' copies awaiting identification.':'')+'</p>'
 }
 async function mintHistory(){
  modal('Full mint history','<div id="mintArchive"><p>Reading mint events from Fluent…</p></div>')
@@ -7568,7 +7563,7 @@ async function mintHistory(){
  if(!el.isConnected||!dlg.open)return
  if(!AN){el.innerHTML=empty('Fluent is unavailable. Try again to load mint history.')+btn('mintRetry','Retry');return}
  const {mintLog:log,head,at}=AN
- el.innerHTML='<p class="nxSub">Fluent · Blocks '+num(AN_FROM_CARDS)+'–'+num(head)+' · Checked '+date(at)+'</p>'+mintSummary(AN)+'<div class="mintTools"><input type="text" inputmode="search" aria-label="Search mint history" placeholder="Creator, block or transaction"><select aria-label="Filter rarity"><option value="">All rarities</option>'+RARITY.map(([v])=>'<option>'+v+'</option>').join('')+'<option>Pending</option></select></div><div id="mintPages"></div>'
+ el.innerHTML='<p class="nxSub">Fluent · Blocks '+num(AN_FROM_CARDS)+'–'+num(head)+' · Checked '+date(at)+'</p>'+link('cards','Card supply ↗')+'<div class="mintTools"><input type="text" inputmode="search" aria-label="Search mint history" placeholder="Creator, block or transaction"><select aria-label="Filter rarity"><option value="">All rarities</option>'+RARITY.map(([v])=>'<option>'+v+'</option>').join('')+'<option>Pending</option></select></div><div id="mintPages"></div>'
  const query=el.querySelector('input'),rarity=el.querySelector('select'),out=$('mintPages')
  let page=0
  function render(){
@@ -7666,16 +7661,297 @@ let prior='',mode='build',pool=read('pool',myW()||hasMine()?'owned':'all'),plans
 const link=(route,title,on=false)=>'<a class="nxBtn '+(on?'active':'')+'" href="#'+route+'">'+title+'</a>'
 const notice='Seven-day Motion Scores are estimates. Tournament scoring starts from zero, so points and ranks can change.'
 const warning=()=>'<aside class="studioNote" role="note"><strong>General leaderboard estimate</strong><span>'+notice+'</span></aside>'
+const packView=(()=>{
+const RPC = 'https://rpc.fluent.xyz';
+const PACK_MINTER = '0x21737CC301f32F404e6EbCcA4454Ac55cBBa484A';
+const PACK_CATALOG = '0x380e5EB9B86C0FFd89F1aaC347Ec9D3646e15691';
+const CARDS = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
+const FROM_BLOCK = 21000000;   // PackMinter's first event is at 21,316,111
+const STEP = 100000;            // Fluent answers eth_getLogs for at most 100k blocks
+const T_CONTENTS = '0x9e2b18e7bece4c255d607df000a596423067611ad375c410d784513a6bcdba69'; // PackContents(uint256,uint16,uint16,uint256[])
+const T_OPEN = '0x5b5bdfa928257f1b960739bb02178e57fd66c6375979812823a8f60f4a5cbb26';     // PackOpenRequested(...)
+const T_EXCH = '0xf32705d62e7ecc6f07fff7f96334a2a71c9d6eb4a4d4930bf24a418c3cebb31a';     // StarterPackExchangeRequested(...)
+const SEL_POOL = '0x605053af', SEL_CFG = '0x5fb2d9a3', SEL_CT = '0x634d285e';
+const RAR = ['Common', 'Rare', 'Epic', 'Legendary'], RL = ['C', 'R', 'E', 'L'];
+
+const hex = n => '0x' + n.toString(16);
+const word = n => BigInt(n).toString(16).padStart(64, '0');
+const words = d => { d = d.slice(2); const a = []; for (let i = 0; i < d.length; i += 64) a.push(BigInt('0x' + d.slice(i, i + 64))); return a; };
+
+let rid = 1;
+async function rpc(method, params) {
+  const r = await (await fetch(RPC, {signal:AbortSignal.timeout(25000),method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({jsonrpc: '2.0', id: rid++, method, params})})).json();
+  if (r.error) throw new Error(r.error.message || 'Fluent error');
+  return r.result;
+}
+async function rpcBatch(calls) {
+  const out = [];
+  for (let i = 0; i < calls.length; i += 50) {
+    const part = calls.slice(i, i + 50).map((c, j) => ({jsonrpc: '2.0', id: i + j, method: c[0], params: c[1]}));
+    const r = await (await fetch(RPC, {signal:AbortSignal.timeout(25000),method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(part)})).json();
+    if (!Array.isArray(r)) throw new Error('Fluent did not answer the batch');
+    if(r.length!==part.length)throw Error('Incomplete batch'); r.sort((a, b) => a.id - b.id);
+    for (const x of r) { if (x.error) throw new Error(x.error.message || 'Fluent error'); out.push(x.result); }
+  }
+  return out;
+}
+const call = (to, data) => ['eth_call', [{to, data}, 'latest']];
+
+// ---------- loading ----------
+const CACHE = {bt: new Map(), ct: new Map(), pools: new Map(), names: null};
+const SEL_TYPE = '0xf5d40299';   // getPackType(uint256)
+async function load() {
+  const head = parseInt(await rpc('eth_blockNumber', []), 16);
+  const ranges = [];
+  for (let b = Math.max(FROM_BLOCK,(CACHE.head||0)-40); b <= head; b += STEP) ranges.push(['eth_getLogs', [{address: PACK_MINTER, fromBlock: hex(b), toBlock: hex(Math.min(head, b + STEP - 1)), topics: [[T_CONTENTS, T_OPEN, T_EXCH]]}]]);
+  const start=Math.max(FROM_BLOCK,(CACHE.head||0)-40)
+  if(!Number.isSafeInteger(head)||head<FROM_BLOCK||head<CACHE.head)throw Error('Invalid height')
+  const logs=(CACHE.logs||[]).filter(l=>Number(l.blockNumber)<start).concat((await rpcBatch(ranges)).flat())
+  for(const b of CACHE.bt.keys())if(b>=start)CACHE.bt.delete(b)
+  
+
+  const reqs = new Map();
+  const R = id => { if (!reqs.has(id)) reqs.set(id, {id}); return reqs.get(id); };
+  for (const l of logs) {
+    const r = R(BigInt(l.topics[1]).toString()), w = words(l.data);
+    if (l.topics[0] === T_OPEN) { r.type = Number(w[3]); r.ver = Number(w[4]); r.qty = Number(w[5]); r.paid = w[6] > 0n; r.buyer = '0x' + l.topics[3].slice(26); }
+    else if (l.topics[0] === T_EXCH) r.ex = true;
+    else {
+      r.cpp = Number(w[1]);
+      const off = Number(w[2]) / 32, n = Number(w[off]);
+      r.ids = w.slice(off + 1, off + 1 + n).map(word);
+      r.block = parseInt(l.blockNumber, 16); r.li = parseInt(l.logIndex, 16);
+    }
+  }
+  const opened = [...reqs.values()].filter(r => r.ids && r.type != null);
+
+  // when each opening was revealed
+  const blocks = [...new Set(opened.map(r => r.block))];
+  const bt = CACHE.bt, needB = blocks.filter(b => !bt.has(b));
+  (await rpcBatch(needB.map(b => ['eth_getBlockByNumber', [hex(b), false]]))).forEach((b, i) => bt.set(needB[i], parseInt(b.timestamp, 16) * 1000));
+  for (const r of opened) r.t = bt.get(r.block);
+
+  // the stated odds: each pack version's pool and total weight
+  // the version on sale now (getPackType: id, status, currentVersion, ...), so the chances below are today's
+  const types = [...new Set(opened.map(r => r.type))];
+  const cur = new Map();
+  (await rpcBatch(types.map(t => call(PACK_CATALOG, SEL_TYPE + word(t))))).forEach((x, i) => { const w = words(x); cur.set(types[i], {ver: Number(w[2]), max: Number(w[3]), sold: Number(w[4]), opened: Number(w[5])}); });
+  const pools = CACHE.pools;
+  const vers = [...new Set([...opened.map(r => r.type + '/' + r.ver), ...[...cur].map(([t, c]) => t + '/' + c.ver)])].filter(v => !pools.has(v));
+  const vres = await rpcBatch(vers.flatMap(v => { const [t, n] = v.split('/'); return [call(PACK_CATALOG, SEL_POOL + word(t) + word(n)), call(PACK_CATALOG, SEL_CFG + word(t) + word(n))]; }));
+  vers.forEach((v, i) => {
+    const p = words(vres[2 * i]), cfg = words(vres[2 * i + 1]);
+    const n = Number(p[1]), items = [];
+    for (let k = 0; k < n; k++) items.push([word(p[2 + 2 * k]), Number(p[3 + 2 * k])]);
+    pools.set(v, {items, total: Number(cfg[6]), cpp: Number(cfg[5])});
+  });
+
+  // which creator and rarity each card is (Cards.getCardTypeBatch); names from the saved leaderboard
+  const toks = [...new Set([...opened.flatMap(r => r.ids), ...[...pools.values()].flatMap(p => p.items.map(x => x[0]))])];
+  const ct = CACHE.ct;
+  const chunks = [], need = toks.filter(t => !ct.has(t));
+  for (let i = 0; i < need.length; i += 80) chunks.push(need.slice(i, i + 80));
+  const cres = await rpcBatch(chunks.map(c => call(CARDS, SEL_CT + word(32) + word(c.length) + c.join(''))));
+  chunks.forEach((c, i) => {
+    const w = words(cres[i]);   // [offset, length, then 7 words per card]
+    c.forEach((tok, k) => {
+      const b = 2 + 7 * k;
+      const tid = w[b + 1].toString(16).padStart(64, '0').slice(0, 32);
+      ct.set(tok, {talent: [tid.slice(0, 8), tid.slice(8, 12), tid.slice(12, 16), tid.slice(16, 20), tid.slice(20, 32)].join('-'), rar: Number(w[b + 2]) - 1});
+    });
+  });
+
+ for(const r of opened){
+ if(!r.cpp||!r.qty||r.ids.length!==r.cpp*r.qty||!r.t)throw Error('Opening size or time unavailable')
+ }
+ opened.sort((a,b)=>a.block-b.block||a.li-b.li)
+ CACHE.logs=logs;CACHE.head=head
+ try{localStorage.setItem('mr-pack1',JSON.stringify([head,logs,...[bt,ct,pools].map(m=>[...m])]))}catch{}
+ return {head,opened,pools,ct,cur,at:Date.now(),unmatched:[...reqs.values()].filter(r=>r.ids&&r.type==null).length}
+}
+try{
+ const [h,l,b,t,p]=JSON.parse(localStorage.getItem('mr-pack1'))
+ if(h&&Array.isArray(l))Object.assign(CACHE,{head:h,logs:l,bt:new Map(b),ct:new Map(t),pools:new Map(p)})
+}catch{}
+let D,busy=false,error=false,routeKey='',filter='all',target='',version='',rar='',qty=1,limit=12,dayKey='',source='',search=''
+const views={overview:'Overview',live:'Live openings',odds:'Odds',mine:'My packs',research:'Research'}
+const iso=t=>new Date(t).toISOString().slice(0,10)
+const title=id=>getRow(id)?.name||DATA.names[id]||'Unknown '+id.slice(0,6)
+const color=['#bac9e0','#64baff','#cd92ff','#ffc451']
+const label=r=>r.ex?'Exchange':r.paid?'Paid':'Free'
+const key=r=>r.type+'/'+r.ver
+const action=(a,t,v='',on=false)=>'<button type="button" class="nxBtn '+(on?'active':'')+'" data-pack="'+a+'" data-val="'+esc(String(v))+'">'+t+'</button>'
+const selectP=(id,opts,val)=>'<select aria-label="'+id+'" data-packfield="'+id+'">'+opts.map(([k,t])=>'<option value="'+esc(String(k))+'" '+(String(val)===String(k)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'
+const total=(rows,f)=>rows.reduce((a,r)=>a+f(r),0)
+const count=rows=>total(rows,r=>r.qty)
+const per=p=>p==null?'—':p>0&&p<.00001?'<0.001%':num(100*p,p<.01?3:2)+'%'
+const card=id=>D.ct.get(id)||{rar:-1,talent:'?'}
+const valid=p=>p&&p.cpp>0&&p.total>0&&total(p.items,x=>x[1])===p.total&&p.items.every(([id])=>RAR[card(id).rar])
+function chance(p,f){return valid(p)?total(p.items,([id,w])=>f(card(id))?w:0)/p.total:null}
+function tile(id,extra=''){
+ const c=card(id),n=title(c.talent)
+ return '<div class="pkTile" style="--ink:'+(color[c.rar]||'#aaa')+'">'+faceTag(n)+'<b>'+esc(n)+'</b><small>'+(RAR[c.rar]||'Unknown')+'</small>'+extra+'</div>'
+}
+function overview(){
+ const rows=D.opened,counts=new Map(),days={},hits=[]
+ for(const r of rows){
+ const d=iso(r.t);days[d]=(days[d]||0)+r.qty
+ for(const id of r.ids){const c=card(id);counts.set(c.talent,(counts.get(c.talent)||0)+1);if(c.rar>=2)hits.push(id)}
+ }
+ const dates=Array.from({length:7},(_,i)=>iso(Date.now()-(6-i)*86400000)),peak=Math.max(1,...dates.map(d=>days[d]||0))
+ return stats([['Packs opened',num(count(rows)),'Since launch'],['Cards pulled',num(total(rows,r=>r.ids.length)),'From packs'],['Wallets',num(new Set(rows.map(r=>r.buyer)).size),'Unique openers'],['Epic or better',num(hits.length),'Cards pulled']])+
+ '<section class="nxBox">'+header('Daily openings','UTC · Select a day to see its openings',link('packs/live','All openings ↗'))+'<div class="pkDays">'+dates.map(d=>action('day','<b>'+(days[d]||0)+'</b><i style="height:'+Math.round((days[d]||0)*72/peak)+'px"></i>'+day(Date.parse(d)),d)).join('')+'</div>'+
+ [...D.cur].map(([t,c])=>c.max>0?'<p>Type '+t+' · '+num(Math.max(0,c.max-c.sold))+' of '+num(c.max)+' unsold</p>':'').join('')+'</section>'+
+ '<div class="pkPair"><section class="nxBox">'+header('Latest Epic & Legendary','Most recent first',action('feed','View all ↗','epic'))+'<div class="pkGrid">'+hits.slice(-6).reverse().map(id=>tile(id)).join('')+'</div></section><section class="nxBox">'+header('Most pulled','All versions · Select a creator for opening history')+[...counts].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,n])=>'<a class="pkRow" href="#packs/live/'+id+'">'+faceTag(title(id))+'<b>'+esc(title(id))+'</b><strong>'+num(n)+'</strong></a>').join('')+'</section></div>'
+}
+function feed(rows=D.opened,mine=false){
+ const me=myW()
+ const matches=rows.filter(r=>(!source||label(r)===source)&&(!dayKey||iso(r.t)===dayKey)&&(filter!=='mine'||r.buyer===me)&&r.ids.some(id=>{
+ const c=card(id);return (!target||c.talent===target)&&(!search||title(c.talent).toLowerCase().includes(search)||r.buyer.includes(search))&&(filter==='following'?pins.has(c.talent):filter==='epic'?c.rar>=2:filter==='legend'?c.rar===3:true)
+ })).reverse()
+ return '<section class="nxBox">'+header(mine?'Opening history':'Live openings',num(count(matches))+' packs · '+num(matches.length)+' reveals · Newest first')+
+ '<div class="pkTools">'+Object.entries({all:'All',...(!mine?{mine:'Mine'}:{}),following:'Following',epic:'Epic+',legend:'Legendary'}).map(([k,t])=>action('filter',t,k,filter===k)).join('')+selectP('Source',[['','All sources'],...['Paid','Free','Exchange'].map(t=>[t,t])],source)+'<input type="search" data-packfield="Search" aria-label="Creator or wallet" placeholder="Creator or wallet" value="'+esc(search)+'">'+(dayKey||target?action('reset',esc(dayKey||title(target))+' ×'):'')+'</div>'+
+ (filter==='mine'&&!me?empty('Add a wallet in My wallet to see your openings.'):matches.length?matches.slice(0,limit).map(r=>'<article class="pkReveal">'+header('<span data-copy-wallet="'+esc(r.buyer)+'">'+esc(anShort(r.buyer))+'</span> · '+label(r),date(r.t)+' · Type '+r.type+' v'+r.ver+' · '+r.qty+' × '+r.cpp+' cards',action('export','Share reveal',r.id))+'<div class="pkGrid">'+r.ids.map(id=>tile(id)).join('')+'</div></article>').join('')+(limit<matches.length?action('more','Show more'):''):empty('No openings match these filters.'))+'</section>'
+}
+async function fetchP(){
+ if(busy)return
+ busy=true;error=false;render()
+ try{D=await load()}catch(e){error=true;console.warn('Pack data',e.message)}
+ finally{busy=false;render()}
+}
+function render(){
+ const el=$('packRoot');if(!el||VIEW!=='packs')return
+ const page=location.hash.split('/')[1]||'overview'
+ el.innerHTML=header('Packs',D?'Fluent · Block '+num(D.head)+' · Checked '+date(D.at)+(D.unmatched?' · '+D.unmatched+' unmatched reveals excluded':''):'Fluent · Pack openings',busy?'Checking Fluent…':action('refresh','Refresh'))+
+ '<div class="pkTools">'+Object.entries(views).map(([k,t])=>link('packs/'+k,t,k===page)).join('')+'</div>'+
+ (error?empty('Couldn’t refresh pack data. '+(D?'Showing the last successful check. ':'')+'Try Refresh again.'):'')+
+ (!D?busy?empty('Reading pack history from Fluent…'):'':!D.opened.length?empty('No confirmed openings yet.'):(pages[page]||overview)())
+}
+const pages={overview,mine,odds,research,live:()=>feed()}
+function jump(f,d=''){
+ location.hash='packs/live';routeKey='#packs/live';filter=f;dayKey=d;source=target=search='';limit=12;render()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pack]');if(!b)return
+ const {pack:a,val:v}=b.dataset
+ if(a==='refresh')return fetchP()
+ if(a==='day')return jump('all',v)
+ if(a==='feed')return jump(v)
+ if(a==='reset')return jump('all')
+ if(a==='export')return sharePack(D.opened.find(r=>r.id===v))
+ if(a==='filter')filter=v
+ limit=a==='more'?limit+12:12;render()
+})
+document.addEventListener('change',e=>{
+ const k=e.target.dataset.packfield,v=e.target.value;if(!k)return
+ if(k==='Source')source=v
+ if(k==='Search')search=v.trim().toLowerCase()
+ if(k==='Version')version=v
+ if(k==='Creator')target=v
+ if(k==='Rarity')rar=v
+ if(k==='Packs')qty=Math.max(1,Math.min(10000,Math.floor(+v)||1))
+ limit=12;render()
+})
+setInterval(()=>{if(VIEW==='packs'&&!document.hidden&&!dlg.open&&location.hash==='#packs/live'&&scrollY<100&&!$('packRoot')?.contains(document.activeElement))fetchP()},90000)
+return function(){
+ if(routeKey!==location.hash){routeKey=location.hash;target=routeKey.split('/')[2]||'';dayKey=source=search='';rar=routeKey==='#packs/odds'?'3':'';filter='all';limit=12}
+ queueMicrotask(()=>{if(!busy&&(!D||Date.now()-D.at>90000))fetchP();else render()})
+ return '<div id="packRoot" class="nxStack"></div>'
+}
+function odds(){
+ const versions=[...D.pools.keys()].filter(k=>D.opened.some(r=>key(r)===k)||[...D.cur].some(([t,c])=>k===t+'/'+c.ver)).reverse()
+ if(!versions.includes(version))version=[...D.cur].map(([t,c])=>t+'/'+c.ver)[0]||versions[0]
+ const p=D.pools.get(version),rows=D.opened.filter(r=>key(r)===version)
+ const ids=rows.flatMap(r=>r.ids),creators=[...new Set(p.items.map(([id])=>card(id).talent))].sort((a,b)=>title(a).localeCompare(title(b)))
+ if(!creators.includes(target))target=''
+ const pick=c=>(!target||c.talent===target)&&(rar===''||c.rar===+rar)
+ const prob=chance(p,pick),observed=f=>ids.filter(id=>f(card(id))).length
+ const hit=(v,n)=>v==null?null:1-(1-v)**(p.cpp*n)
+ const line=(t,f,col)=>{const a=chance(p,f),n=observed(f)
+ return '<div class="pkOdds"><b style="color:'+col+'">'+t+'</b><span>'+per(a)+'</span><span>'+(ids.length?per(n/ids.length):'—')+'</span><span>'+num(n)+'</span></div>'}
+ return '<section class="nxBox">'+header('Pull calculator','Chance of at least one match, assuming independent draws with the same weights.')+
+ '<div class="pkTools">'+[['Version',selectP('Version',versions.map(k=>{const [t,v]=k.split('/');return [k,'Type '+t+' · v'+v+(D.cur.get(+t)?.ver===+v?' (current)':'')]}),version)],['Creator',selectP('Creator',[['','Any creator'],...creators.map(id=>[id,title(id)])],target)],['Rarity',selectP('Rarity',[['','Any rarity'],...RAR.map((t,i)=>[i,t])],rar)],['Packs','<input type="number" min="1" max="10000" data-packfield="Packs" value="'+qty+'">']].map(([l,x])=>'<label>'+l+x+'</label>').join('')+'</div>'+
+ '<div class="pkChance"><strong>'+per(hit(prob,qty))+'</strong><span>in '+num(qty)+' '+(qty===1?'pack':'packs')+' · '+num(qty*p.cpp)+' draws<br>'+per(prob)+' per card · '+num(observed(pick))+' matches in '+num(ids.length)+' observed cards</span></div></section>'+
+ '<section class="nxBox">'+header('Published vs observed',esc(target?title(target):'All creators')+' · Share of all cards in '+num(count(rows))+' packs of this version. Small samples can vary widely.')+
+ '<div class="pkOdds"><span>Rarity</span><span>Published</span><span>Observed</span><span>Pulled</span></div>'+RAR.map((t,i)=>line(t,c=>(!target||c.talent===target)&&c.rar===i,color[i])).join('')+'</section>'
+}
+function mine(){
+ const w=myW(),rows=D.opened.filter(r=>r.buyer===w)
+ if(!w||!rows.length)return empty(w?'No openings recorded for this wallet.':'Use Add wallet above to see your pack results.')
+ const seen=new Set(),pulls=[]
+ let expected=0
+ for(const r of rows){
+ const a=chance(D.pools.get(key(r)),c=>c.rar>=2)
+ expected=a==null?NaN:expected+a*r.ids.length
+ for(const id of r.ids){
+ const c=card(id),row=getRow(c.talent),mult=RARITY[c.rar]?.[1]
+ pulls.push({id,r,row,repeat:seen.has(c.talent),score:row?.score!=null&&mult?row.score*mult:null,mult})
+ seen.add(c.talent)
+ }}
+ const best=pulls.filter(x=>x.score!=null).sort((a,b)=>b.score-a.score)[0]
+ const history=best&&DATA.rows.find(x=>x.id===best.row.id)?.p.filter(x=>!x.d&&x.t<=best.r.t&&x.s!=null).at(-1)
+ return header(esc(anShort(w))+' · '+num(count(rows))+' packs','Includes cards later traded or burned.',action('feed','My opening history ↗','mine'))+
+ stats([['Cards pulled',num(pulls.length),'All versions'],['First pulls',num(seen.size),'Distinct creators'],['Repeat pulls',num(pulls.length-seen.size),'Same creator, any rarity'],['Epic or better',num(pulls.filter(x=>card(x.id).rar>=2).length),num(expected)+' expected from version weights']])+
+ (best?'<section class="nxBox">'+header('Highest score today','Current general score × rarity multiplier')+'<div class="pkTools">'+tile(best.id)+'<div><h2>'+num(best.score)+' pts</h2>'+num(best.row.score)+' × '+best.mult+' · '+best.row.stars+' ★ · '+num(best.score/best.row.stars)+' pts/★<p class="nxSub">'+(best.repeat?'Repeat':'First')+' pull · '+date(best.r.t)+(history?' · '+num(history.s*best.mult)+' pts at last update before opening ('+date(history.t)+')':' · Earlier score unavailable')+'</p></div></div></section>':'')
+}
+function research(){
+ const packs=[]
+ for(const r of D.opened)for(let i=0;i<r.ids.length;i+=r.cpp)packs.push(r.ids.slice(i,i+r.cpp).map(card))
+ return '<section class="nxBox">'+header('Gaps between pulls','Packs opened across all wallets in reveal order. Counts exclude the two packs with hits. Past gaps don’t change the next draw.')+
+ ['Epic or better','Legendary'].map((t,j)=>{
+ const gaps=[];let last=-1,n=0
+ packs.forEach((g,i)=>{if(g.some(c=>c.rar>=2+j)){if(last>=0)gaps.push(i-last-1);last=i;n++}})
+ return '<h3 style="color:'+color[j+2]+'">'+t+'</h3>'+stats([['Packs with a hit',num(n),'Of '+num(packs.length)],['Median gap',num(median(gaps)),'Packs'],['Longest gap',num(gaps.length?Math.max(...gaps):null),'Completed gaps'],['Since last hit',num(last>=0?packs.length-last-1:null),'Packs']])
+ }).join('')+'</section>'
+}
+function sharePack(r){
+ let index=0,working=false
+ modal('Share reveal','<canvas id="pkCanvas" width="1600" height="900" style="width:100%;border-radius:14px"></canvas><div class="pkTools">'+(r.qty>1?'<label>Pack<select id="pkIndex">'+Array.from({length:r.qty},(_,i)=>'<option value="'+i+'">'+(i+1)+' of '+r.qty+'</option>').join('')+'</select></label>':'')+'<button class="nxBtn" id="pkPNG">Save PNG</button><button class="nxBtn active" id="pkGIF">Animated GIF</button><span id="pkStatus" role="status"></span></div>')
+ const c=$('pkCanvas'),status=$('pkStatus'),pick=$('pkIndex')
+ function frame(canvas,t){
+ const g=canvas.getContext('2d'),cards=r.ids.slice(index*r.cpp,(index+1)*r.cpp)
+ g.save();g.scale(canvas.width/1600,canvas.height/900)
+ const bg=g.createLinearGradient(0,0,1600,900);bg.addColorStop(0,'#26214f');bg.addColorStop(.58,'#101427');bg.addColorStop(1,'#0c2933');g.fillStyle=bg;g.fillRect(0,0,1600,900)
+ const text=(s,x,y,size,ink='#fff',max=1440)=>{g.fillStyle=ink;g.font='bold '+size+'px Arial';g.fillText(s,x,y,max)}
+ g.textAlign='left';text('◉  Motion Radar',62,80,34,'#72ead5');text('Pack reveal',60,181,80);text(label(r)+'   /   Type '+r.type+' v'+r.ver+'   /   Pack '+(index+1)+' of '+r.qty,64,237,30,'#c7c9e6')
+ g.textAlign='right';text(date(r.t),1538,79,31,'#c7c9e6');text(anShort(r.buyer),1538,181,43)
+ const step=Math.min(300,1500/cards.length)
+ g.textAlign='center'
+ cards.forEach((id,i)=>{
+ const a=card(id),n=title(a.talent),ink=color[a.rar]||'#aaa',progress=Math.max(0,Math.min(1,t*2.15-i/cards.length))
+ g.save();g.translate(800+step*(i-(cards.length-1)/2),528+30*(1-progress));g.scale(step/215,Math.min(1,step/215))
+ g.beginPath();g.roundRect(-98,-192,196,384,20);g.fillStyle='#15182b';g.fill();g.strokeStyle=progress?ink:'#41465f';g.lineWidth=3;g.stroke()
+ if(progress){g.globalAlpha=progress;g.fillStyle=ink+'22';g.fill();text(initials(n),0,-44,44,ink);facePaint(g,n,0,-58,78);text(n,0,84,25,'white',176);text(RAR[a.rar]||'Unknown',0,139,23,ink)}
+ else text('?',0,15,55,'#76799c')
+ g.restore()
+ })
+ text('motionradar.top   ·   Fluent block '+num(r.block),800,841,29,'#c9d1e4')
+ g.restore()
+ }
+ frame(c,1);if(pick)pick.onchange=()=>{index=+pick.value;frame(c,1)}
+ async function output(gif){
+ if(working)return
+ working=true;if(pick)pick.disabled=true
+ try{
+ const blob=gif?await animated(c.cloneNode(),{packFrame:frame},3,t=>{if(!status.isConnected)throw Error();status.textContent='Rendering '+Math.round(t*100)+'%'}):await new Promise(ok=>c.toBlob(ok))
+ if(!blob?.size||!status.isConnected)throw Error()
+ saveBlob(blob,'motion-radar-'+r.block+'-'+r.li+'-'+(index+1)+(gif?'.gif':'.png'));status.textContent='Download started'
+ }catch{status.textContent='Export unavailable. Try again.'}finally{working=false;if(pick)pick.disabled=false}
+ }
+ $('pkPNG').onclick=()=>output(false);$('pkGIF').onclick=()=>output(true)
+}
+
+})()
 function subnav(v){
  $('studioLink').hidden=v==='media'
  const k=v==='creators'?(location.hash==='#cards'?'cards':'history'):HASHOF[v]
  const items=[['lab','Explore'],['charts','Charts'],['radar','Radar']]
- const links=['lab','charts','radar','history'].includes(k)?items:k==='cards'||k==='wallets'?[['cards','Card supply'],['wallets','Wallets']]:[]
+ const links=['lab','charts','radar','history'].includes(k)?items:['cards','wallets','packs'].includes(k)?[['cards','Card supply'],['packs','Packs'],['wallets','Wallets']]:[]
  $('sectionNav').innerHTML=links.length?'<div class="sectionTabs">'+links.map(([r,t])=>{
  const note={cards:'Compare card supply, listings and tournament demand by creator and rarity.',wallets:'Explore player holdings and how cards are distributed across wallets.',lab:'Find creator trends, compare metrics and explore rank history.',charts:'Compare creator scores and ranks over time.',radar:'Track changes across the creator leaderboard.'}[r]
  const tab=link(r,t,k===r||k==='history'&&r==='lab')
  return note?tab.replace('<a ','<a data-help="'+note+'" '):tab
-}).join('')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
+}).join('')+(k==='wallets'?link('packs/mine','My packs ↗'):'')+(k==='history'?btn('heatlink','← Heatmap'):'')+'</div>':v==='value'?studioTabs(true):''
  $('analysisNav').innerHTML=v==='tour'&&['analytics','field'].includes(TSEC)?'<div class="sectionTabs">'+link('tournaments/analytics','Performance',TSEC==='analytics')+link('tournaments/field','Field & pairs',TSEC==='field')+'</div>':''
 }
 const studioTabs=entered=>'<div class="sectionTabs">'+Object.entries({mine:'My tournaments',build:'Builder',opt:'Optimizer',test:'Backtest'}).map(([v,t])=>btn('mode',t,v,'nxBtn '+(!entered&&mode===v?'active':''))).join('')+'</div>'
@@ -7956,7 +8232,7 @@ async function pastField(){
 }
 const savedCards=()=>read('walletCards',null)
 const forgetCards=()=>save('walletCards',null)
-function walletUpdate(selectOwned){
+function walletUpdate(selectOwned){ if(VIEW==="packs"&&DATA)refresh();
  if(VIEW==='home')setTimeout(loadHub)
  if(selectOwned){pool='owned';save('pool',pool);filter='';watch=false;maxStars=8}
  const x=myX()
@@ -7996,7 +8272,7 @@ function columns(){
 }
 function rosterView(){
  return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators')+board()+
- '<div class="nxBetween">'+btn('guide','Metric guide')+link('tournaments/standings','Tournament standings ↗')+'</div><section class="nxBox" id="ppsMount"></section>'
+ '<div class="nxBetween">'+btn('guide','Metric guide')+link('packs/odds','Creator odds ↗')+link('tournaments/standings','Tournament standings ↗')+'</div><section class="nxBox" id="ppsMount"></section>'
 }
 function highlights(){
  const records=list.filter(r=>pins.has(r.id))
@@ -8173,7 +8449,7 @@ function detail(r){
  '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
  '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
  readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms'},profileTab)+'</div><div id="prPane"></div>'+
- '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+' places')+'. General scores can change when tournament scoring begins.</span>'+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
+ '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+' places')+'. General scores can change when tournament scoring begins.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=same?old:0
  $('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
@@ -8663,7 +8939,7 @@ function model(){
  return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
  sub:kind==='paths'?'Rank history · '+pathModes[pathMode]+' · Rank and net places gained':kind==='race'?'Top 8 by Motion Score':kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
 }
-function paint(c,m,progress){
+function paint(c,m,progress){ if(m.packFrame)return m.packFrame(c,progress);
  const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
  g.setTransform(U,0,0,U,0,0)
  radarArt(g,1080,h,progress)
@@ -8839,7 +9115,7 @@ const library=[
 ]
 function mediaView(){
  return intro('Media Studio','Create a graphic, replay a ranking or animate a comparison.')+studioBox()+
- header('More graphics','Open the source view to choose the tournament, wallet or chart settings. Wallet graphics require Fluent data.')+
+ link('packs/live','Export a pack reveal ↗')+header('More graphics','Open the source view to choose the tournament, wallet or chart settings. Wallet graphics require Fluent data.')+
  '<div class="nxCards">'+library.map(([route,id,title,desc],i)=>'<section class="nxBox"><span class="nxCap">'+route.split('/')[0]+'</span><h3>'+title+'</h3><p class="nxSub">'+desc+'</p>'+btn('source','Open view '+icon('go'),i,'nxBtn flat')+'</section>').join('')+'</div>'
 }
 function mediaChange(k,v){
@@ -8930,7 +9206,7 @@ function refresh(){
  syncTarget()
  if($('ppsMount')?.contains($('ppsP')))$('v-creators').append($('ppsP'))
  plots.clear()
- root.innerHTML='<div class="nxStack">'+({home:dashboard,roster:rosterView,lab:research,media:mediaView,draft:studio}[VIEW])()+'</div>'
+ root.innerHTML='<div class="nxStack">'+({packs:packView,home:dashboard,roster:rosterView,lab:research,media:mediaView,draft:studio}[VIEW])()+'</div>'
  draw()
  if(!fetchPlans&&!limits().ready)upcoming();if(VIEW==='roster')mountValue();if(VIEW==='draft'){upcoming();if(mode==='test')pastField();if(mode==='mine')loadResults()};if(VIEW==='media')showSample();if(VIEW==='home'){updateMints();loadHub()}
 }
