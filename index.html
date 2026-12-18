@@ -8853,10 +8853,10 @@ function eventRow(t){
  btn('editEvent',team.length?'View draft':['Live','Finished','Locked'].includes(eventStatus(t)[0])?'Simulate':'Build lineup',id,current?'nxBtn primary':'nxBtn')+'<div class="mtResult" id="entry-'+id+'">'+myResult(t)+'</div>'+'</article>'
 }
 function tournamentDesk(){
- const events=eventList(),next=events.filter(t=>eventStatus(t)[0]!=='Finished').reverse(),past=events.filter(t=>eventStatus(t)[0]==='Finished')
+ const events=eventList(),open=events.filter(t=>eventStatus(t)[0]!=='Finished'),up=open.filter(t=>['Upcoming','Open'].includes(eventStatus(t)[0])),now=open.filter(t=>!['Upcoming','Open'].includes(eventStatus(t)[0])).reverse(),past=events.filter(t=>eventStatus(t)[0]==='Finished')
  const group=(title,rows)=>rows.length?'<section class="nxBox mtList">'+header(title,'')+rows.map(eventRow).join('')+'</section>':''
  return intro('My tournaments','Drafts are saved on this browser. Only confirmed entries count.',myW()?link('tournaments/lineup','Wallet details'):btn('wcLoad','Add wallet'))+studioTabs(false)+
- (events.length?group('Active & upcoming',next)+group('Past tournaments',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
+ (events.length?group('Current',now)+group('Upcoming',up.reverse())+group('Finished',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
 }
 async function loadResults(){
  if(!myW())return
