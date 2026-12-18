@@ -7262,6 +7262,7 @@ function socialLabel(k,label){
 const sortHead=(k,label)=>helpBtn(k)+btn('sort',label+(order===k?(dir===1?' ↑':' ↓'):''),k,order===k?'nxPlain on':'nxPlain')
 function table(drafting=false){
  if(drafting&&pool==='owned')return walletGrid()
+ if(drafting&&wdeck==='cards')return allGrid()
  if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
  if(!rows.length&&VIEW==='roster'&&rosterScope==='mine'&&!list.some(ownsCreator))return empty('Load a wallet or set My card in Table → Ownership. '+btn('reset','Show all creators','','nxBtn flat'))
@@ -7276,7 +7277,7 @@ function board(drafting=false){
  }
 
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
- return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'Your creators':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):pool==='owned'?tabs('wdeck',{cards:'Cards',list:'List'},wdeck):'')+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'Your creators':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):tabs('wdeck',{cards:'Cards',list:'List'},wdeck))+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
 function scatterplot(){
@@ -8290,6 +8291,21 @@ function inventoryInfo(){
  const picks=entryFor(targetId),copyError=limits().check(picks),canCopy=picks.length===5&&!copyError&&picks.every(p=>getRow(p.id)&&allowed(p.id).includes(p.j))
  const copy=picks.length?'<div class="wcEntry"><div><b>'+(live?'Entered lineup':'Last saved entry')+'</b><div class="nxBtns">'+picks.map(p=>getRow(p.id)?person(getRow(p.id)):'Unavailable').join('')+'</div></div>'+(picks.every(p=>getRow(p.id))?btn('teamMedia',icon('down')+' Image / video','entry'):'')+btn('wcCopy',copyError|| (draft.length?'Replace draft with entry':'Copy to draft'),'','nxBtn',copyError||'Copy the five cards into this draft',!canCopy)+'</div>':''
  return '<div class="wcInfo" role="status"><div class="nxBetween"><div><b>'+title+'</b><div class="nxSub">'+status+'</div></div><div class="nxBtns">'+(mode==='build'&&items.length?btn('wcJump','View cards ↓','','nxBtn primary'):'')+btn('wcLoad',w?(MINEHAND?'Use wallet':'Refresh cards'):'Add wallet','','nxBtn','',walletState==='loading')+'</div></div>'+copy+'</div>'
+}
+/* All creators as cards: each at the rarity it would get in the best lineup (see bestRarities) */
+function allGrid(){
+ const rows=visible(),C=rules()
+ if(!rows.length)return empty('No matches.')+' '+btn('reset','Clear filters','','nxBtn flat')
+ return '<div class="wcGrid">'+rows.map(r=>{
+ const sel=draft.find(p=>p.id===r.id),j=sel?sel.j:bestRarities([...draft,{id:r.id,j:0}],C).find(p=>p.id===r.id)?.j||0,pts=r.score==null?null:r.score*RARITY[j][1]
+ return '<article class="wcCard'+(sel?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>#'+r.rank+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star</div>'+btn('pick',sel?'✓ Remove':'+ Add to draft',r.id,'nxBtn'+(sel?' primary':''))+'</article>'}).join('')+'</div>'
+}
+/* the most points a set of creators can give within the event's rarity limits: higher scores get the stronger boosts
+   (Legendary, then Epic, then Rare, then Common); stars do not depend on rarity */
+function bestRarities(team,C=rules()){
+ const left=C.cap.slice(),out=new Map()
+ team.slice().sort((a,b)=>(getRow(b.id)?.score||0)-(getRow(a.id)?.score||0)).forEach(p=>{let j=3;while(j>0&&!(left[j]>0))j--;left[j]=(left[j]??5)-1;out.set(p.id,j)})
+ return team.map(p=>({id:p.id,j:out.get(p.id)}))
 }
 function walletGrid(){
  const x=walletInventory(),counts=x?.pool||x?.own
@@ -9422,7 +9438,9 @@ document.addEventListener('click',async e=>{
  const j=exists?0:limits().choice(v)
  if(!exists&&j==null){toast('This pick cannot complete a legal lineup.');return}
  const y=q('#nxResults .nxScroll')?.scrollTop||0
- if(!applyTeam(exists?draft.filter(p=>p.id!==v):[...draft,{id:v,j}]))return
+ let next=exists?draft.filter(p=>p.id!==v):[...draft,{id:v,j}]
+ if(!exists&&pool!=='owned'){const best=bestRarities(next);if(valid(best,rules())||best.length<5)next=best}
+ if(!applyTeam(next))return
  refresh();if(q('#nxResults .nxScroll'))q('#nxResults .nxScroll').scrollTop=y
  if(dlg.open)detail(getRow(v));if(!exists&&VIEW!=='draft')toast('Added to Lineup Studio · general scores may change at tournament launch.');return}
  case 'addSlot':{
