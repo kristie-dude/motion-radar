@@ -6684,5 +6684,13 @@ $('mcDlg').addEventListener('click', e => { if (e.target === $('mcDlg')) $('mcDl
 document.querySelectorAll('#mcDlgW button').forEach(b => b.onclick = async () => { MC.dlg.w = b.dataset.w; if (b.dataset.w === 'all') await loadAll(); mcDlgDraw(); });
 document.querySelectorAll('#mcDlgM button').forEach(b => b.onclick = () => { MC.dlg.m = b.dataset.m; mcDlgDraw(); });
 </script>
+<div id="movedPop" role="dialog" aria-modal="true" aria-labelledby="movedT" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#02041399;backdrop-filter:blur(4px);padding:16px">
+<div style="position:relative;max-width:420px;width:100%;background:#12152a;border:1px solid #2c3354;border-radius:16px;padding:24px 24px 20px;color:#dfe5f7;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px #0009">
+<button id="movedX" aria-label="Close" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#9aa4c4;font-size:22px;line-height:1;cursor:pointer">&times;</button>
+<h2 id="movedT" style="margin:0 0 8px;font-size:20px;color:#fff">Motion Radar has moved</h2>
+<p style="margin:0 0 18px">This version is replaced by <a href="https://motionradar.top" style="color:#00d8f4;font-weight:700">motionradar.top</a>. You can keep using it, but it will not be updated.</p>
+<div style="display:flex;gap:8px"><a href="https://motionradar.top" style="flex:1;text-align:center;padding:10px;border-radius:10px;background:#00d8f4;color:#020413;font-weight:700;text-decoration:none">Open motionradar.top</a><button id="movedK" style="flex:1;padding:10px;border-radius:10px;border:1px solid #2c3354;background:transparent;color:#dfe5f7;font:inherit;cursor:pointer">Keep using this</button></div>
+</div></div>
+<script>(()=>{const p=document.getElementById('movedPop'),c=()=>p.remove();document.getElementById('movedX').onclick=c;document.getElementById('movedK').onclick=c;p.onclick=e=>{if(e.target===p)c()};addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true});document.getElementById('movedK').focus()})()</script>
 </body>
 </html>
