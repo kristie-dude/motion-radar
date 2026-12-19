@@ -4943,6 +4943,19 @@ const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.7
 /* every paid tier: [first place, last place, USDnr each, BLEND each], from the same Prize Table */
 const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']],
   [Date.UTC(2026, 11, 18, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']]};
+/* later tournaments: the prize schedule the collector reads from Motion (index.json, tournaments[].prizes) */
+function addPrizes(ix){
+  const f2 = v => Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}), f0 = v => Math.floor(Number(v)).toLocaleString('en-US');
+  (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).forEach(t => {
+    const end = Date.parse(t && t.endsAt), P = t && t.prizes;
+    if (!Number.isFinite(end) || !Array.isArray(P) || !P.length || !P.every(r => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite))) return;
+    const rows = [];
+    P.slice().sort((a, b) => a[0] - b[0]).forEach(r => { const L = rows[rows.length - 1];
+      if (L && L[2] === f2(r[2]) && L[3] === f0(r[3]) && L[1] + 1 === r[0]) L[1] = r[1]; else rows.push([r[0], r[1], f2(r[2]), f0(r[3])]); });
+    TIERS[end] = rows; PRIZES[end] = rows.filter(r => r[0] <= 3).map(r => [r[2], r[3]]);
+  });
+  return ix;
+}
 try { ANW = localStorage.getItem('mr-anw') || ''; if (!isAddr(ANW)) ANW = ''; } catch(e) {}
 const anHex = n => '0x' + n.toString(16);
 const anShort = w => w.slice(0, 6) + '…' + w.slice(-4);
@@ -6061,7 +6074,7 @@ const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.p
 const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
 async function tourLoad(fresh){
   if (TOUR.list && !fresh) return false;
-  let ix = null; try { ix = await getJSON('data/tournaments/index.json'); } catch(e) {}
+  let ix = null; try { ix = addPrizes(await getJSON('data/tournaments/index.json')); } catch(e) {}
   if (TOUR.list) return tourMerge(ix);
   const ok = /^0x[0-9a-f]{64}$/;
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
@@ -8873,7 +8886,7 @@ async function loadResults(){
 
 async function upcoming(){
  if(fetchPlans)return
- fetchPlans=getJSON('data/tournaments/index.json').then(doc=>{
+ fetchPlans=getJSON('data/tournaments/index.json').then(addPrizes).then(doc=>{
  futureEvents=doc.tournaments.filter(t=>/^0x[0-9a-f]{64}$/.test(t.tournamentId)&&Number.isFinite(Date.parse(t.startsAt))&&t.constraints&&Number.isInteger(t.constraints.starCap)&&t.constraints.starCap>=5&&t.constraints.starCap<=40)
  if(GRP(VIEW)==='nx'){plans=[];refresh();if(dlg.open&&dlg.classList.contains('prDialog')&&getRow(focusId))detail(getRow(focusId))}
  }).catch(()=>{fetchPlans=null})
