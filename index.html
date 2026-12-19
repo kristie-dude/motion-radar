@@ -4945,12 +4945,11 @@ const PRIZES = {[Date.UTC(2026, 11, 11, 22)]: [['2,499.53', '41,400'], ['1,249.7
 /* every paid tier: [first place, last place, USDnr each, BLEND each], from the same Prize Table */
 const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']],
   [Date.UTC(2026, 11, 18, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 2, '1,249.76', '20,700'], [3, 3, '749.86', '12,420'], [4, 10, '350', '5,797'], [11, 25, '175.01', '2,898'], [26, 50, '99.98', '1,656']]};
-/* later tournaments: the prize schedule the collector reads from Motion (index.json, tournaments[].prizes) */
+/* every tournament: the prize schedule Motion publishes with the tournament (index.json, tournaments[].prizes); the typed tables above are only a fallback */
 function addPrizes(ix){
   const f2 = v => Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}), f0 = v => Math.floor(Number(v)).toLocaleString('en-US');
   (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).forEach(t => {
     const end = Date.parse(t && t.endsAt), P = t && t.prizes;
-    if (TIERS[end]) return;   // T1 and T2 keep the Prize Table from Motion's docs
     if (!Number.isFinite(end) || !Array.isArray(P) || !P.length || !P.every(r => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite))) return;
     const rows = [];
     P.slice().sort((a, b) => a[0] - b[0]).forEach(r => { const L = rows[rows.length - 1];
