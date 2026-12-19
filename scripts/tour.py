@@ -266,6 +266,21 @@ def push(message):
             time.sleep(15)
     raise SystemExit("push failed")
 
+USDNR, BLEND = "0xd48e565561416de59da1050ed70b8d75e8ef28f9", "0x1385b8f55a84f2bda13eed4099d29eae03d553b2"   # 6 and 18 decimals
+
+
+def prizes(tid, known):
+    """Motion's prize schedule for one tournament, as [first place, last place, USDnr each, BLEND each] rows. Kept once read."""
+    if known:
+        return known
+    d = get("/tournaments/%s" % tid)
+    rows = []
+    for r in (d or {}).get("prizeSchedule") or []:
+        amt = {str(p.get("asset", "")).lower(): int(p.get("amount") or 0) for p in r.get("prizesPerPosition") or []}
+        rows.append([int(r["fromPosition"]), int(r["toPosition"]), round(amt.get(USDNR, 0) / 1e6, 2), round(amt.get(BLEND, 0) / 1e18, 2)])
+    return rows or None
+
+
 def main():
     sync()
     os.makedirs(DATA, exist_ok=True)
@@ -273,11 +288,17 @@ def main():
     if not isinstance(allt, list):
         raise SystemExit("no tournament list")
     t0, saved, index, lates = now(), [], [], []
+    old = {x.get("tournamentId"): x.get("prizes") for x in read(INDEX, {}).get("tournaments", [])}
     for t in allt:
         if not isinstance(t, dict) or not TID.match(str(t.get("tournamentId", "")).lower()):
             continue
         lock, end = when(t.get("lineupLocksAt")), when(t.get("endsAt"))
         index.append({k: t.get(k) for k in ("tournamentId", "label", "status", "lineupOpensAt", "lineupLocksAt", "startsAt", "endsAt", "constraints")})
+        try:
+            index[-1]["prizes"] = prizes(t["tournamentId"].lower(), old.get(t["tournamentId"]) if lock and t0 > lock else None)   # re-read until lineups lock
+        except IOError as e:
+            index[-1]["prizes"] = old.get(t["tournamentId"])
+            print("prizes for", t.get("label"), "not read:", e)
         # from a day before the lock until two days after the end: standings settle after the last update
         if lock and end and lock - dt.timedelta(days=1) <= t0 <= end + dt.timedelta(days=2):
             try:
