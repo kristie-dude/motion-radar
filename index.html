@@ -1133,13 +1133,13 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .cs-dot{cursor:pointer}.cs-dot:hover circle{fill-opacity:.95;stroke:#fff;stroke-width:2.5px}
 @media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 #tvSug .op.gone .nm,#tvSug .op.gone .av{opacity:.55}
-#tvSug{position:absolute;left:0;width:max(100%,min(340px,calc(100vw - 40px)));top:calc(100% + 6px);background:#0d1433;border:1px solid var(--line);border-radius:var(--r-md);z-index:30;display:none;max-height:min(420px,60vh);overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
-#tvSug .sh{padding:10px 14px 6px;font-size:12px;color:var(--fog);cursor:default;position:sticky;top:0;background:#0d1433;z-index:1}
-#tvSug .op{padding:7px 12px;cursor:pointer;font-size:14px;display:grid;grid-template-columns:30px 28px 1fr auto;align-items:center;gap:10px}
-#tvSug .op .rk{color:var(--fog);font-size:12px;font-variant-numeric:tabular-nums}
-#tvSug .op .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-#tvSug .none{padding:12px 14px;color:var(--fog);font-size:14px}
-#tvSug .op.act{background:var(--raise)}
+#rpSug,#tvSug{position:absolute;left:0;width:max(100%,min(340px,calc(100vw - 40px)));top:calc(100% + 6px);background:#0d1433;border:1px solid var(--line);border-radius:var(--r-md);z-index:30;display:none;max-height:min(420px,60vh);overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
+#rpSug .sh,#tvSug .sh{padding:10px 14px 6px;font-size:12px;color:var(--fog);cursor:default;position:sticky;top:0;background:#0d1433;z-index:1}
+#rpSug .op,#tvSug .op{padding:7px 12px;cursor:pointer;font-size:14px;display:grid;grid-template-columns:30px 28px 1fr auto;align-items:center;gap:10px}
+#rpSug .op .rk,#tvSug .op .rk{color:var(--fog);font-size:12px;font-variant-numeric:tabular-nums}
+#rpSug .op .nm,#tvSug .op .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#rpSug .none,#tvSug .none{padding:12px 14px;color:var(--fog);font-size:14px}
+#rpSug .op.act,#tvSug .op.act{background:var(--raise)}
 #tvSug .op{grid-template-columns:36px auto minmax(0,1fr) auto}
 .tv-sa{display:inline-flex}.tv-sv{font-variant-numeric:tabular-nums}
 .tv-qp .qpr{width:auto;flex:1;margin-left:0}.tv-qp .pick{position:relative;flex:1}
@@ -2068,6 +2068,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .rpBox .pathFocus .trace{stroke-width:5}
 .rpBox .flow{margin-top:12px}
 .pathPick select{max-width:100%}
+.rpFind{position:relative;flex:0 1 300px}.rpFind input{width:100%}#rpSug{width:100%}#rpSug .op .st{color:var(--fog);font-size:12px}
 </style><style>.stPanel{container-type:inline-size}
 .stGrid{margin-top:16px;font-variant-numeric:tabular-nums}
 .stRow{display:grid;grid-template-columns:94px minmax(160px,1fr) 92px 84px 76px 76px minmax(155px,17%);align-items:center;gap:14px;padding:11px 8px;color:#f5f6ff;font-size:14px;font-weight:650;text-align:right;border-top:1px solid #ffffff14;background:linear-gradient(90deg,color-mix(in srgb,var(--st) 6%,transparent),transparent 30%)}
@@ -7621,14 +7622,14 @@ const pathModes={up:'Biggest risers',down:'Biggest fallers',top:'Top ranked',min
 const pathColors=[...colors,'#fe6b90','#d4e586','#72d3fe']
 function pathRows(a){
  const eligible=a.filter(r=>r.path[0]!=null&&r.path.at(-1)!=null)
- if(pathMode==='custom')return manualPaths.map(id=>eligible.find(r=>r.id===id)).filter(Boolean)
+ if(pathMode==='custom')return manualPaths.map(id=>eligible.find(r=>r.id===id)).filter(Boolean)   // eligible already follows Find a creator and the star filter
  return eligible.filter(r=>({up:r.move>0,down:r.move<0,top:true,mine:ownsCreator(r),follow:pins.has(r.id),team:draft.some(p=>p.id===r.id)})[pathMode]).sort((a,b)=>(pathMode==='up'?b.move-a.move:pathMode==='down'?a.move-b.move:0)||a.rank-b.rank).slice(0,8)
 }
 function flow(a){
  const rows=pathRows(a),n=times.length-1
  const custom=pathMode==='custom'
  const options=list.filter(r=>!manualPaths.includes(r.id)&&r.path[0]!=null&&r.path.at(-1)!=null).sort((a,b)=>a.name.localeCompare(b.name))
- const picker=custom?'<div class="nxBtns pathPick">'+(manualPaths.length<8?'<select aria-label="Add creator" data-change="pathAdd"><option value="">Add creator ('+manualPaths.length+'/8)</option>'+options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('')+'</select>':'')+manualPaths.map(id=>btn('pathRemove',esc(getRow(id).name)+' ×',id,'nxBtn','Remove '+getRow(id).name)).join('')+(manualPaths.length?btn('pathsClear','Clear'):'')+'</div>':''
+ const picker=custom?'<div class="nxBtns pathPick">'+(manualPaths.length<8?'<div class="rpFind"><input type="search" id="rpQ" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="rpSug" aria-label="Add a creator" placeholder="Add a creator ('+manualPaths.length+'/8)"><div id="rpSug" role="listbox"></div></div>':'')+manualPaths.map(id=>btn('pathRemove',esc(getRow(id).name)+' ×',id,'nxBtn','Remove '+getRow(id).name)).join('')+(manualPaths.length?btn('pathsClear','Clear'):'')+'</div>':''
  const start='<section class="nxBox rpBox">'+header('Rank paths',({up:'Largest net rank gains',down:'Largest net rank losses',team:'Current Lineup Studio draft',custom:'Choose up to eight creators',mine:'Highest ranked in your collection',follow:'Highest ranked bookmarks',top:'Highest current ranks'})[pathMode]+' · '+periodLabels[period],rows.length&&n>0?exportBtn('paths'):'')+'<div class="rpTabs">'+tabs('pathMode',pathModes,pathMode)+'</div>'+picker
  if(n<1||!rows.length)return start+empty(n<1?'Select a longer period.':custom&&!manualPaths.length?'Choose a creator to start comparing.':pathMode==='team'&&!draft.length?'Add picks in Lineup Studio to see their paths.':pathMode==='follow'&&!pins.size?'Bookmark a creator to follow their rank.':pathMode==='mine'&&!list.some(ownsCreator)?'Load a wallet or mark cards as owned in Creators.':'No matches with ranks at both ends of this period. '+btn('reset','Clear filters'))+'</section>'
  const x=i=>44+620*i/n,low=Math.max(3,...rows.flatMap(r=>r.path).filter(Number.isFinite)),y=v=>22+300*(v-1)/(low-1)
@@ -9466,6 +9467,29 @@ document.addEventListener('click',async e=>{
  default:await handleMedia(a,v,b);return
  }
  refresh()
+})
+
+/* Rank paths: type to add a creator, styled like the tournament chart search */
+let rpAct=0
+function rpSuggest(){
+ const q=$('rpQ'),sg=$('rpSug');if(!q||!sg)return
+ const v=q.value.trim().toLowerCase()
+ const opts=list.filter(r=>!manualPaths.includes(r.id)&&r.path[0]!=null&&r.path.at(-1)!=null&&(!v||r.name.toLowerCase().includes(v))).sort((a,b)=>v?(a.name.toLowerCase().indexOf(v)-b.name.toLowerCase().indexOf(v))||a.rank-b.rank:a.rank-b.rank).slice(0,40)
+ rpAct=Math.min(rpAct,Math.max(0,opts.length-1))
+ sg.innerHTML='<div class="sh">'+(v?opts.length+' match'+(opts.length===1?'':'es'):'Top ranked')+' · '+manualPaths.length+'/8 chosen</div>'+(opts.length?opts.map((r,i)=>'<div class="op'+(i===rpAct?' act':'')+'" role="option" data-rp="'+esc(r.id)+'"><span class="rk">#'+r.rank+'</span>'+avatar(r.name,28)+'<span class="nm">'+esc(r.name)+'</span><span class="st">'+r.stars+' ★</span></div>').join(''):'<div class="none">No creator matches</div>')
+ sg.style.display='block';q.setAttribute('aria-expanded','true')
+}
+function rpClose(){const sg=$('rpSug');if(sg)sg.style.display='none';$('rpQ')?.setAttribute('aria-expanded','false')}
+function rpAdd(id){if(!id||!getRow(id)||manualPaths.length>=8||manualPaths.includes(id))return;manualPaths.push(id);rpAct=0;refresh();setTimeout(()=>{const q=$('rpQ');if(q){q.focus();rpSuggest()}},0)}
+document.addEventListener('input',e=>{if(e.target.id==='rpQ'){rpAct=0;rpSuggest()}})
+document.addEventListener('focusin',e=>{if(e.target.id==='rpQ')rpSuggest()})
+document.addEventListener('mousedown',e=>{const o=e.target.closest('#rpSug .op');if(o){e.preventDefault();rpAdd(o.dataset.rp)}else if(!e.target.closest('.rpFind'))rpClose()})
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='rpQ')return
+ const ops=[...document.querySelectorAll('#rpSug .op')]
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!ops.length)return;rpAct=(rpAct+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length;ops.forEach((o,i)=>o.classList.toggle('act',i===rpAct));ops[rpAct].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();if(ops[rpAct])rpAdd(ops[rpAct].dataset.rp)}
+ else if(e.key==='Escape'){rpClose()}
 })
 document.addEventListener('input',e=>{
  const t=e.target
