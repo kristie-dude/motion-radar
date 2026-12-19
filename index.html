@@ -1133,13 +1133,13 @@ td .tv-pill{min-width:122px;box-sizing:border-box}
 .cs-dot{cursor:pointer}.cs-dot:hover circle{fill-opacity:.95;stroke:#fff;stroke-width:2.5px}
 @media(max-width:940px){.top .tabs .seg button{font-size:10px}}
 #tvSug .op.gone .nm,#tvSug .op.gone .av{opacity:.55}
-#rpSug,#tvSug{position:absolute;left:0;width:max(100%,min(340px,calc(100vw - 40px)));top:calc(100% + 6px);background:#0d1433;border:1px solid var(--line);border-radius:var(--r-md);z-index:30;display:none;max-height:min(420px,60vh);overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
-#rpSug .sh,#tvSug .sh{padding:10px 14px 6px;font-size:12px;color:var(--fog);cursor:default;position:sticky;top:0;background:#0d1433;z-index:1}
-#rpSug .op,#tvSug .op{padding:7px 12px;cursor:pointer;font-size:14px;display:grid;grid-template-columns:30px 28px 1fr auto;align-items:center;gap:10px}
-#rpSug .op .rk,#tvSug .op .rk{color:var(--fog);font-size:12px;font-variant-numeric:tabular-nums}
-#rpSug .op .nm,#tvSug .op .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-#rpSug .none,#tvSug .none{padding:12px 14px;color:var(--fog);font-size:14px}
-#rpSug .op.act,#tvSug .op.act{background:var(--raise)}
+#nxSug,#rpSug,#tvSug{position:absolute;left:0;width:max(100%,min(340px,calc(100vw - 40px)));top:calc(100% + 6px);background:#0d1433;border:1px solid var(--line);border-radius:var(--r-md);z-index:30;display:none;max-height:min(420px,60vh);overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
+#nxSug .sh,#rpSug .sh,#tvSug .sh{padding:10px 14px 6px;font-size:12px;color:var(--fog);cursor:default;position:sticky;top:0;background:#0d1433;z-index:1}
+#nxSug .op,#rpSug .op,#tvSug .op{padding:7px 12px;cursor:pointer;font-size:14px;display:grid;grid-template-columns:30px 28px 1fr auto;align-items:center;gap:10px}
+#nxSug .op .rk,#rpSug .op .rk,#tvSug .op .rk{color:var(--fog);font-size:12px;font-variant-numeric:tabular-nums}
+#nxSug .op .nm,#rpSug .op .nm,#tvSug .op .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#nxSug .none,#rpSug .none,#tvSug .none{padding:12px 14px;color:var(--fog);font-size:14px}
+#nxSug .op.act,#rpSug .op.act,#tvSug .op.act{background:var(--raise)}
 #tvSug .op{grid-template-columns:36px auto minmax(0,1fr) auto}
 .tv-sa{display:inline-flex}.tv-sv{font-variant-numeric:tabular-nums}
 .tv-qp .qpr{width:auto;flex:1;margin-left:0}.tv-qp .pick{position:relative;flex:1}
@@ -2068,7 +2068,8 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .rpBox .pathFocus .trace{stroke-width:5}
 .rpBox .flow{margin-top:12px}
 .pathPick select{max-width:100%}
-.rpFind{position:relative;flex:0 1 300px}.rpFind input{width:100%}#rpSug{width:100%}#rpSug .op .st{color:var(--fog);font-size:12px}
+.nxFind{position:relative;flex:0 1 170px;min-width:0}.nxFind #nxFilter{width:100%;box-sizing:border-box}#nxSug{width:300px;right:0;left:auto}.compactTools .nxFind{flex-basis:100%}
+.rpFind{position:relative;flex:0 1 300px}.rpFind input{width:100%}#rpSug{width:100%}#nxSug .op .st,#rpSug .op .st{color:var(--fog);font-size:12px}
 </style><style>.stPanel{container-type:inline-size}
 .stGrid{margin-top:16px;font-variant-numeric:tabular-nums}
 .stRow{display:grid;grid-template-columns:94px minmax(160px,1fr) 92px 84px 76px 76px minmax(155px,17%);align-items:center;gap:14px;padding:11px 8px;color:#f5f6ff;font-size:14px;font-weight:650;text-align:right;border-top:1px solid #ffffff14;background:linear-gradient(90deg,color-mix(in srgb,var(--st) 6%,transparent),transparent 30%)}
@@ -7268,7 +7269,7 @@ function movers(){
  return '<section class="nxBox">'+header('Rank movers','',tabs('mover',{up:'Rising',down:'Falling'},mover))+'<div class="nxGap">'+(rows.slice(0,5).map(r=>'<div class="nxRow"><div class="nxGrow">'+person(r)+'</div>'+spark(r.path,true)+'<small class="nxSmall">#'+r.rank+'</small>'+delta(r.move)+'</div>').join('')||empty('No moves during this period.'))+'</div><div class="nxBetween nxGap"><a class="nxBtn flat" href="#radar">Open radar '+icon('go')+'</a>'+exportBtn('movers')+'</div></section>'
 }
 const anchors=()=>VIEW==='roster'?(matchMedia('(max-width:760px)').matches?'':rosterFilters()):'<div class="nxBtns">'+btn('watch',icon('star',watch)+' Watchlist'+(pins.size?' · '+pins.size:''),'',watch?'nxBtn primary':'nxBtn')+csvBtn()+'</div>'
-const controls=()=>'<div class="nxBtns"><input type="search" aria-label="Filter creators" id="nxFilter" placeholder="Find a creator…" value="'+esc(filter)+'">'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
+const controls=()=>'<div class="nxBtns"><div class="nxFind"><input type="search" aria-label="Filter creators" id="nxFilter" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nxSug" placeholder="Find a creator…" value="'+esc(filter)+'"><div id="nxSug" role="listbox"></div></div>'+select('max',Object.fromEntries(Array.from({length:8},(_,i)=>[i+1,i===7?'All stars':'≤ '+(i+1)+' stars'])),maxStars,'')+anchors()+'</div>'
 function socialLabel(k,label){
  const key=k.replace(/Eng$/,'')
  return PLAT.some(p=>p[0]===key)?platformIcon(key)+' '+label.slice(label.indexOf(' ')+1):label
@@ -9491,13 +9492,37 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'){e.preventDefault();if(ops[rpAct])rpAdd(ops[rpAct].dataset.rp)}
  else if(e.key==='Escape'){rpClose()}
 })
+
+/* the Find a creator field: a styled list of matching creators, like the tournament chart search */
+let nxAct=-1
+function nxSuggest(){
+ const q=$('nxFilter'),sg=$('nxSug');if(!q||!sg)return
+ const v=q.value.trim().toLowerCase();if(!v){nxClose();return}
+ const opts=list.filter(r=>r.name.toLowerCase().includes(v)).sort((a,b)=>(a.name.toLowerCase().indexOf(v)-b.name.toLowerCase().indexOf(v))||a.rank-b.rank).slice(0,30)
+ if(opts.length===1&&opts[0].name.toLowerCase()===v){nxClose();return}
+ nxAct=Math.min(nxAct,opts.length-1)
+ sg.innerHTML='<div class="sh">'+opts.length+' match'+(opts.length===1?'':'es')+'</div>'+(opts.length?opts.map((r,i)=>'<div class="op'+(i===nxAct?' act':'')+'" role="option" data-nxs="'+esc(r.name)+'"><span class="rk">#'+r.rank+'</span>'+avatar(r.name,28)+'<span class="nm">'+esc(r.name)+'</span><span class="st">'+r.stars+' ★</span></div>').join(''):'<div class="none">No creator matches</div>')
+ sg.style.display='block';q.setAttribute('aria-expanded','true')
+}
+function nxClose(){const sg=$('nxSug');if(sg)sg.style.display='none';$('nxFilter')?.setAttribute('aria-expanded','false')}
+function nxPick(name){const q=$('nxFilter');if(!q)return;q.value=name;q.dispatchEvent(new Event('input',{bubbles:true}));nxClose();$('nxFilter')?.blur()}
+document.addEventListener('focusin',e=>{if(e.target.id==='nxFilter')nxSuggest()})
+document.addEventListener('mousedown',e=>{const o=e.target.closest('#nxSug .op');if(o){e.preventDefault();nxPick(o.dataset.nxs)}else if(!e.target.closest('.nxFind'))nxClose()})
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='nxFilter')return
+ const ops=[...document.querySelectorAll('#nxSug .op')]
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!ops.length)return;nxAct=(nxAct+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length;ops.forEach((o,i)=>o.classList.toggle('act',i===nxAct));ops[nxAct].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&ops[nxAct]){e.preventDefault();nxPick(ops[nxAct].dataset.nxs)}
+ else if(e.key==='Escape')nxClose()
+})
 document.addEventListener('input',e=>{
  const t=e.target
  if(t.id==='nxScrub'){cancelAnimationFrame(anim);anim=0;paint($('nxSample'),model(),+t.value/1000);$('playLabel').textContent='Play'}
  if(t.id==='nxFilter'){
- filter=t.value
- if(VIEW==='lab'){const i=t.selectionStart;refresh();$('nxFilter').focus();$('nxFilter').setSelectionRange(i,i)}
+ filter=t.value;if(e.isTrusted)nxAct=-1
+ if(VIEW==='lab'){const i=t.selectionStart;refresh();if(e.isTrusted){$('nxFilter').focus();$('nxFilter').setSelectionRange(i,i)}}
  else $('nxResults').innerHTML=table(VIEW==='draft')
+ if(e.isTrusted)nxSuggest()
  }
  if(t.id==='nxFind')$('nxMatches').innerHTML=matches(t.value,t.dataset.edit==='1')
 })
