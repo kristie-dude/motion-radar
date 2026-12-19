@@ -11,18 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#050812; --panel:#0b1029; --raise:#121a3d; --line:#1c2550; --line-soft:#151d42;
+  --ink:#000419; --panel:#0a0f2c; --raise:#0f1638; --line:#1c2550; --line-soft:#151d42;
   --text:#eef1fa; --fog:#9ba8c5; --dim:#6c7a9e;
-  --pink:#ff3877; --cyan:#00d8f4; --up:#3fd68f; --down:#ff7849;
+  --pink:#e71659; --cyan:#00d8f4; --up:#3fd68f; --down:#ff7849;
   --r-lg:18px; --r-md:10px; --r-sm:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink)}
 body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--text);min-height:100vh;
   background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    linear-gradient(rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
-    linear-gradient(90deg,rgba(144,161,185,.028) 1px,transparent 1px) 0 0/40px 40px,
     radial-gradient(1200px 600px at 85% -10%,rgba(0,216,244,.08),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,56,119,.07),transparent 60%),var(--ink);
   -webkit-font-smoothing:antialiased;line-height:1.5}
 button,input,select{font:inherit;color:inherit}
@@ -83,7 +80,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* tabs */
 .tabs{position:sticky;top:12px;z-index:20;margin-top:28px;width:max-content}
-.tabs .seg{background:rgba(11,16,41,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tabs .seg{border-radius:14px;gap:6px;padding:5px}
+.tabs .seg button{border-radius:0;padding:9px 26px 9px 18px;background:rgba(255,255,255,.05);color:#b9c4e7;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+.tabs .seg button[aria-selected=true]{background:var(--cyan);color:#03081c}
+.tabs .seg{background:rgba(10,15,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .seg button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-weight:650;font-size:15px;color:var(--fog);cursor:pointer;transition:background .15s,color .15s}
 .seg button:hover{color:var(--text)}
@@ -304,7 +304,8 @@ select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(4
 @media(max-width:700px){.matrix thead th.c0{min-width:150px}.matrix td.c0 .rk{width:32px}#tv{height:400px}.wrap{padding:20px 16px 48px}.tabs{margin-top:22px}.panel{padding:18px;border-radius:18px}.sticker{transform:rotate(1.5deg)}}
 .blank{display:grid;place-items:center;text-align:center;height:100%;color:var(--fog);font-size:15px;border:1px dashed var(--line);border-radius:var(--r-md);padding:24px}
 
-.av{display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;font-stretch:104%;color:#fff;letter-spacing:.03em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#0f1638}
+.av{position:relative;overflow:hidden;display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;font-stretch:104%;color:#fff;letter-spacing:.03em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .who{display:inline-flex;align-items:center;gap:12px;min-width:0;vertical-align:middle;padding:3px 0}
 #tip{position:fixed;z-index:50;width:300px;background:linear-gradient(180deg,#121a42,#0b102d);border:1px solid rgba(80,96,170,.45);border-radius:16px;font-size:13px;line-height:1.4;display:none;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transform-origin:top left}
 #tip.in{animation:tipIn .16s cubic-bezier(.2,.8,.3,1)}
@@ -950,8 +951,8 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .top .wordmark{font-size:20px}
 .top .tabs{position:static;margin:0;width:auto;flex:none}
 .top .tabs .seg{background:transparent;box-shadow:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:2px}
-.top .tabs .seg button{padding:7px 13px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
-.top .tabs .seg button[aria-selected=true]{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.top .tabs .seg button{padding:7px 24px 7px 14px;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.top .tabs .seg button[aria-selected=true]{background:var(--cyan);color:#03081c}
 .top .tabs .tic{display:none}
 .top .hdr-r{gap:10px;flex-wrap:nowrap;margin-left:auto}
 .top .sticker{transform:none;box-shadow:none;flex-direction:row;align-items:center;gap:8px;background:rgba(0,216,244,.08);border:1px solid rgba(0,216,244,.28);color:var(--fog);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:550;max-width:none;white-space:nowrap}
@@ -971,7 +972,7 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .top .brand,.top .wordmark,.top .mwb,.top .sticker,.top .tabs .seg button{white-space:nowrap}
 .top .brand,.top .hdr-r>*{flex-shrink:0}
 @media(max-width:1200px){.top .wordmark{display:none}.top .mwb .mwt{display:none}}
-@media(max-width:1100px){.top .tabs .seg button{padding:7px 10px}}
+@media(max-width:1100px){.top .tabs .seg button{padding:7px 20px 7px 11px}}
 @media(max-width:1020px){.top .stR{display:none}}
 /* phones: the tabs become a bar at the bottom of the screen, with icons */
 @media(max-width:940px){
@@ -981,7 +982,7 @@ h3 .h-i{width:18px;height:18px;vertical-align:1px}
   .top .sticker #statusText{display:none}
   .top .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;max-width:none;z-index:40;background:rgba(5,8,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .top .tabs .seg{display:flex;width:100%;justify-content:space-around;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
-  .top .tabs .seg button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;font-weight:650;border-radius:12px;color:var(--dim)}
+  .top .tabs .seg button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;font-weight:650;border-radius:12px;color:var(--dim);clip-path:none;background:transparent}
   .top .tabs .seg button[aria-selected=true]{background:transparent;box-shadow:none;color:#00d8f4}
   .top .tabs .tic{display:block}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -1206,6 +1207,12 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .mc-c[draggable=true]{cursor:grab}.mc-c.drag{opacity:.4}
 .mc-slot.drop,.mc-slot.full.drop{border-color:var(--cyan);border-style:solid;background:rgba(0,216,244,.13)}
 .mc-slot.full{cursor:grab}
+.mc-slot.full{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:10px 11px}
+.mc-slot.full .av{outline:2px solid var(--rc)!important;outline-offset:2px}
+.mc-sl-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mc-sl-t .nm{padding-right:20px}
+.mc-sl-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av img{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .mc-tray.drop{outline:2px dashed var(--cyan);outline-offset:3px}
 .mc-tg2{color:#3fd68f!important}.mc-tg1{color:#a8eac0!important}.mc-tr1{color:#ffb26b!important}.mc-tr2{color:#ff6b6b!important}
 .mc-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fog);margin-left:auto}
@@ -1335,34 +1342,358 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 @media(max-width:640px){.mc-key{margin-left:0}.mc-cnt{flex-basis:100%;margin-left:2px}}
 @media(hover:hover){.mc-k .info,.mc-hero .info,.mc-t .info,.mc-sec .info{opacity:0;transition:opacity .15s}.mc-c:hover .info,.mc-c:focus-within .info,.mc-c .info[aria-expanded=true]{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mc-in{transition:none}}
+
+/* ================= redesign ================= */
+[hidden]{display:none!important}
+.dw-b{display:flex;flex-direction:column;min-width:0;flex:1;min-height:0;overflow:hidden}
+.dw-b:has(>.lad,>.stw,>.mix,>.heat,>.dw-mm,>.dwc,>.gauge){justify-content:center}
+.dw-b>.hl-l,.dw-b>.bars,.dw-b>.dw-mm{align-self:stretch}
+.wordmark span{color:var(--cyan)}
+.pg-t{font-size:40px;font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.05}
+h2{font-stretch:118%;font-weight:800}
+.panel{background:#0a0f2c;border-color:#1a2250}
+.top .fbk{color:var(--text);text-decoration:none;height:34px;padding:0 14px;display:inline-flex;align-items:center;font-size:13.5px}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#03081c}
+.an-go a{color:var(--cyan)}
+.sum-i{position:absolute;z-index:1}
+#mcD{position:relative}
+.lnk{background:none;border:0;color:var(--cyan);font-weight:700;font-size:13px;cursor:pointer;padding:4px 2px}
+/* sub-tabs: the same pointed chevrons as the main tabs */
+#tdeck,#csub{background:transparent;border:0;padding:0;gap:6px;border-radius:0}
+#tdeck button,#csub button{border-radius:0;padding:9px 26px 9px 16px;background:rgba(255,255,255,.05);color:#b9c4e7;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);font-size:14px}
+#tdeck button.on,#csub button.on,#tdeck button[aria-selected=true],#csub button[aria-selected=true]{background:var(--cyan);color:#03081c}
+#tdeck button small{color:inherit;opacity:.7}
+/* My lineup bar */
+.mlb{position:sticky;top:59px;z-index:25;display:flex;align-items:center;gap:22px;margin:16px 0 4px;padding:12px 18px 12px 0;border-radius:16px;border:1px solid rgba(231,22,89,.45);background:linear-gradient(90deg,rgba(231,22,89,.16),rgba(10,15,44,.96) 38%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px -18px rgba(0,0,0,.8);min-height:64px}
+.mlb[hidden]{display:none}
+.mlb-tag{flex:none;background:var(--pink);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.06em;padding:7px 26px 7px 18px;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);text-transform:uppercase}
+.mlb-pos{display:flex;align-items:baseline;gap:6px;background:none;border:0;color:var(--text);cursor:pointer;padding:0;font:inherit}
+.mlb-pos b{font-size:32px;font-weight:850;font-stretch:125%;line-height:1;font-variant-numeric:tabular-nums}
+.mlb-pos small{color:var(--fog);font-size:13px}
+.mlb-k small{display:block;font-size:11.5px;color:var(--fog);line-height:1.1}
+.mlb-k b{font-size:20px;font-weight:850;font-stretch:120%;font-variant-numeric:tabular-nums}
+.mlb-pz b{display:block;font-size:14px;font-weight:750;white-space:nowrap}
+.mlb-pz small{white-space:nowrap}
+.mlb-pos .mv{font-size:15px;font-weight:800}
+.dw-big .mv{font-size:17px;font-weight:800}
+.hside>.panel{margin:0}
+.mlb-pz b.win,.dw-pz b.win,.dw-foot b.win{color:var(--up)}
+.mlb-pz small{color:var(--fog);font-size:12.5px}
+.mlb-ch{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;flex:1 1 auto;overflow:hidden;padding:2px 0}
+.mlb-ch.tight{gap:6px}.mlb-ch.tight .mlb-c{gap:5px;padding-right:8px}.mlb-ch.tight .mlb-c .mv,.mlb-ch.tight .mlb-c .na{display:none}
+.mlb-c{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;border:1.5px solid var(--rc);background:rgba(10,15,44,.8);color:var(--text);font:inherit;font-size:13px;cursor:pointer;flex:none;font-variant-numeric:tabular-nums}
+.mlb-c .mv{font-size:12.5px}
+.mlb-t{margin-left:auto;color:var(--fog);font-size:12.5px;white-space:nowrap;flex:none}
+.mlb-msg{color:var(--fog);font-size:14px}
+.mv.up{color:var(--up)}.mv.down{color:var(--down)}
+@media(max-width:1050px){.mlb-ch{display:none}}
+@media(max-width:940px){.mlb{top:56px;gap:12px;padding:8px 12px 8px 0;min-height:0;margin:10px 0 2px}.mlb-tag{font-size:11px;padding:5px 18px 5px 12px}.mlb-pos b{font-size:24px}.mlb-k b{font-size:16px}.mlb-t{display:none}.mlb-pz small{display:none}}
+@media(max-width:560px){.mlb-pz{display:none}.mlb-msg{font-size:12.5px;line-height:1.3}.mlb .btn{white-space:nowrap;margin-right:0}}
+@media(max-width:760px){.hbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:16px -16px 12px;padding:0 16px}.hbar::-webkit-scrollbar{display:none}.hsep{display:none}.hflt{flex-wrap:nowrap}.hflt button{white-space:nowrap}}
+/* Radar home */
+.hbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 16px}
+.hsep{width:1px;height:26px;background:var(--line)}
+.hflt{display:flex;gap:8px;flex-wrap:wrap}
+.hflt button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
+.hflt button.on{background:var(--cyan);border-color:var(--cyan);color:#03081c}
+.hnext{margin-left:auto;color:var(--fog);font-size:13px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.hmap{padding:22px 22px 16px}
+#hMap{min-height:360px}
+.mm{width:100%;height:auto;display:block}
+.mm-d{cursor:pointer;transition:r .15s}
+.mm-d:hover{fill-opacity:.9}
+.hleg{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--fog);margin-top:8px}
+.hleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.hleg i.o{border:1.5px solid var(--fog);width:12px;height:12px}
+.hleg i.ln{width:18px;height:2px;border-radius:2px;background:var(--fog);vertical-align:3px}
+.hgrid{align-items:stretch}.hside>.panel{flex:1 1 auto}
+.mm-tr{animation:fadein .45s ease-out both}
+.hleg-r{margin-left:auto}
+.hside{display:flex;flex-direction:column;gap:20px}
+.hlp{padding:20px 20px 12px}
+.hlp .head{margin-bottom:8px;align-items:flex-start}
+.hlp h2{font-size:18px}
+.hl-l{display:flex;flex-direction:column}
+.hl-r{display:flex;align-items:center;gap:11px;padding:9px 2px;border:0;border-top:1px solid #151d42;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%}
+.hl-r:first-child{border-top:0}
+.hl-r:hover .hl-n b{color:var(--cyan)}
+.hl-r.st{cursor:default}
+.hl-r.you{background:rgba(0,216,244,.07);border-radius:8px;margin:0 -8px;padding-left:10px;padding-right:10px;width:calc(100% + 16px)}
+.hl-n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.hl-n b{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-n small{font-size:12px;color:var(--fog);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-r .mv{font-size:15px;min-width:34px;text-align:right}
+.hl-r .na{min-width:34px;text-align:right}
+.htiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+.htiles.in{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.htiles.in .ht b{font-size:16.5px}
+.dw .gauge{max-width:210px}
+.dw-L .hl-l{display:block;columns:3 260px;column-gap:36px}
+.dw-M .hl-l{display:block;columns:2 220px;column-gap:28px}
+.dw-M .hl-l .hl-r{break-inside:avoid;border-top:1px solid #151d42}
+.dw-M .stw .hl-l{columns:auto}
+.stw .hl-r{padding:4px 2px}
+.dw .ht{padding:10px 14px}
+.dw-S .htiles.in{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-S .htiles.in .ht:first-child,.dw-S .htiles.in .ht:nth-child(4){grid-column:1/-1}.dw-S .htiles.in .ht:last-child{display:none}.dw-M .htiles.in{grid-template-columns:repeat(3,minmax(0,1fr))}.dw-M .htiles.in .ht:first-child{grid-column:span 2}.dw-L .htiles.in{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dw-S .htiles.in .ht b{font-size:15px}
+.dw[data-k=tour] .dw-b,.dw[data-k=picked] .dw-b,.dw[data-k=topc] .dw-b,.dw[data-k=moving] .dw-b,.dw[data-k=prize] .dw-b{justify-content:center}
+.dw[data-k=heat] .heat i{height:38px}
+.lu5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.lu5-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border:1px solid #1a2250;border-top:3px solid var(--rc);border-radius:14px;background:#0d1335;color:var(--text);font:inherit;cursor:pointer;min-width:0}
+.lu5-c .av{margin-bottom:4px;flex:none}.lu5-c b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lu5-c small{font-size:11.5px;color:var(--fog)}
+.lu5-c .lu5-v{display:flex;gap:8px;align-items:baseline;margin-top:2px}.lu5-c em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.dw-L .dwd{width:190px}.dw-L .mix{gap:36px}.dw-L .mix-l{max-width:none;columns:2;display:block}.dw-L .mix-l span{margin-bottom:6px}
+.dw[data-k=lineup] .hl-n b{font-size:13px;letter-spacing:-.1px}.dw[data-k=lineup] .hl-r{gap:9px}
+.dw .htiles.in{gap:10px}
+.dw-L .hl-l .hl-r{break-inside:avoid}
+.dw-L .hl-l .hl-r:first-child,.dw-L .hl-l .hl-r{border-top:1px solid #151d42}
+.dw-L .bars{display:block;columns:2 320px;column-gap:40px}
+.dw-L .bars .bar-r{break-inside:avoid;margin-bottom:8px;width:100%}
+.dw-L .bar-r{grid-template-columns:minmax(120px,1fr) minmax(0,1.2fr) 52px}
+.stw{display:flex;align-items:center;gap:24px}
+.stw .gauge{flex:none;width:190px;margin:0}
+.stw .hl-l{flex:1;min-width:0}
+.dw-L .stw .hl-l{columns:2 240px}
+.mix-l{max-width:380px}
+@media(max-width:640px){.stw{flex-direction:column;align-items:stretch;gap:8px}.stw .gauge{width:170px;margin:0 auto}}
+.ht{border:1px solid #1a2250;background:#0a0f2c;border-radius:14px;padding:14px 18px}
+.ht small{display:block;color:var(--fog);font-size:12px}
+.ht b{font-size:19px;font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.hside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hside{grid-template-columns:1fr}.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hnext{display:none}.hmap{padding:16px 12px 12px}.hleg-r{display:none}}
+/* creator panel: slides in from the right; a sheet from the bottom on phones */
+.crp{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(600px,100vw);max-width:100vw;border:0;border-left:1px solid var(--line);background:#0a0f2c;color:var(--text);padding:0;overflow:auto}
+.crp::backdrop{background:rgba(0,4,25,.6)}
+.crp[open]{animation:crpIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes crpIn{from{transform:translateX(40px)}to{transform:none}}
+.crp-top{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;gap:12px;padding:22px 22px 16px;background:#0a0f2c;border-bottom:1px solid #151d42}
+.crp-h{display:flex;gap:16px;align-items:center;flex:1;min-width:0}
+.crp-n h2{font-size:24px}
+.crp-n p{color:var(--fog);font-size:13.5px;margin-top:4px}
+.crp-x{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#151d42;color:var(--fog);cursor:pointer;transition:background .15s,color .15s}
+.crp-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.crp-x:hover{background:#222c62;color:var(--text)}
+.crp-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:50%}
+.crp [tabindex="-1"]:focus{outline:none}
+.crp-b{padding:6px 22px 26px}
+.tcp-k{margin:16px 0 4px}.tcp-k .tcp-of{display:inline;font-size:12px;color:var(--fog);font-weight:600}
+.tcp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}
+.tcp-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;min-height:24px;padding:0 2px;font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}.tcp-r b{color:var(--text);font-size:14px}.tcp-r .mv-p{color:var(--fog)}
+.tcp-svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.crp .cp{display:block;padding:12px 0 0}
+.crp .cp-l,.crp .cp-r{min-width:0;max-width:100%}
+.crp .cp-r{margin-top:22px}
+.crp .cp-r .scroll,.crp .cp-ct{max-width:100%;overflow-x:auto;display:block}
+.crp{overflow-x:hidden}
+@media(max-width:700px){.crp{margin:auto 0 0;height:auto;max-height:88vh;width:100vw;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0}.crp[open]{animation:crpUp .22s cubic-bezier(.2,.8,.2,1)}.crp .cp-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes crpUp{from{transform:translateY(40px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.crp[open]{animation:none}}
+/* rows that open the panel */
+#ctable tr[data-prof]:hover>td,#ttable tr[data-open]:hover>td,.matrix td.c0[data-open]:hover{background:rgba(0,216,244,.06);cursor:pointer}
+/* My dashboard */
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;grid-auto-rows:150px;margin-top:14px;grid-auto-flow:dense}
+.dgrid>.dw{align-self:stretch}
+.dgrid>.dw.meas{align-self:start}
+.dgrid>.dw{overflow:hidden}
+.dsec{margin-top:26px}
+.dsec-h{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:850;font-stretch:120%}
+.dsec-h small{font-size:13px;font-weight:500;font-stretch:100%;color:var(--fog)}
+.dw-add h4{font-size:12.5px;color:var(--fog);font-weight:650;margin:6px 0 2px}
+.dw{background:#0a0f2c;border:1px solid #1a2250;border-radius:18px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.dw-S{grid-column:span 1}.dw-M{grid-column:span 2}.dw-L{grid-column:span 4}
+.dw-h{display:flex;align-items:center;gap:8px;min-height:30px;flex-wrap:nowrap}
+.dw-h h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-h .seg{flex:none;margin-left:auto}
+.dw-g{width:14px;flex:none}
+/* panel tools (size, unpin, drag grip) show on hover or keyboard focus; on touch screens they stay visible */
+.dw-t{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border-radius:20px;background:#0a0f2c;box-shadow:-10px 0 12px #0a0f2c;opacity:0;pointer-events:none;transition:opacity .15s}
+.dw:hover .dw-t,.dw:focus-within .dw-t{pointer-events:auto}
+.dw:hover .dw-t,.dw:focus-within .dw-t{opacity:1}
+.dw{position:relative}.dw-g{position:absolute;left:4px;top:22px;opacity:0;transition:opacity .15s}.dw:hover .dw-g{opacity:1}
+@media(hover:none){.dw-t{opacity:1;pointer-events:auto;position:static;box-shadow:none;padding:0;margin-left:auto}.dw-g{display:none}.dw-t .seg{display:none}}
+.dw-x svg{width:14px;height:14px;display:block;margin:auto}
+.dw-x.dw-im:hover{color:var(--cyan);border-color:var(--cyan)}
+.dw-x:hover{color:var(--pink);border-color:var(--pink)}
+.dwc{width:100%;height:auto;display:block}
+.dwc .hit-c{cursor:crosshair}
+.dwl{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--fog)}
+.dwl i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.bars.tc .bar-r em{background:#2b5f8a}.bars.tc .bar-r.mine em{background:var(--cyan)}.bar-r.mine span{color:var(--cyan);font-weight:700}
+.dot-m{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--cyan);margin-right:6px}
+.mix{display:flex;gap:16px;align-items:center}
+.dwd{width:150px;flex:none}
+.dwd path{cursor:pointer}
+.mix-l{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;font-size:12.5px}
+.mix-l span{display:flex;align-items:center;gap:7px;cursor:pointer;min-width:0}
+.mix-l i{width:9px;height:9px;border-radius:2px;flex:none}
+.mix-l b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.mix-l em{font-style:normal;color:var(--fog);font-variant-numeric:tabular-nums}
+.dw-S .mix{flex-direction:column;gap:10px}
+.dw-S .dwd{width:118px}
+.dw-S .dw-h h3{font-size:15.5px}
+.heat.s{grid-template-columns:28px repeat(var(--n),minmax(0,1fr))!important}
+.heat{display:grid;grid-template-columns:minmax(90px,150px) repeat(var(--n),minmax(0,1fr));gap:3px;align-items:center}
+.heat-n{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;padding:0;min-width:0;text-align:left}
+.dw-k{display:flex;align-items:center;gap:7px;margin-top:8px}.dw-k .kq{width:10px;height:10px;border-radius:3px;background:var(--cyan)}
+.vb{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;padding-top:6px}
+.vb-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0}
+.vb-v{font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.vb-b{display:block;width:min(34px,70%);border-radius:7px 7px 3px 3px;background:#2c4a7a;transition:filter .15s}
+.vb-c.mine .vb-b{background:var(--cyan)}.vb-c.mine .vb-v{color:var(--cyan)}
+.vb-c:hover .vb-b{filter:brightness(1.3)}
+.vb-c small{font-size:11.5px;color:var(--fog);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));align-items:end;justify-items:center;gap:10px 8px;padding-top:2px}
+.bub-c{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;max-width:96px}
+.bub-c b{font-size:13px;font-variant-numeric:tabular-nums}.bub-c small{font-size:11.5px;color:var(--fog);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub-c.mine .av{box-shadow:0 0 0 2px var(--cyan)}.bub-c.mine b{color:var(--cyan)}
+.bf{display:flex;flex-direction:column;gap:6px}
+.bf-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0;min-height:28px}
+.bf-n{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf-r.up .bf-n{text-align:right}.bf-r.dn .bf-n{text-align:left}
+.bf-t{display:flex;align-items:center;gap:4px;min-width:0}
+.bf-b{display:block;height:10px;border-radius:5px;min-width:4px}
+.bf-r.up .bf-b{background:#3fd68f;border-radius:2px 5px 5px 2px}
+.bf-r.dn .bf-t{flex-direction:row-reverse}.bf-r.dn .bf-b{background:#ff7849;border-radius:5px 2px 2px 5px}
+.bf-r.dn{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}
+.bf-v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}.bf-r.up .bf-v{color:#3fd68f}.bf-r.dn .bf-v{color:#ff7849}
+.br{display:flex;flex-direction:column}
+.br-r{display:flex;align-items:center;gap:10px;padding:7px 2px;border:0;border-top:1px solid #151d42;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
+.br-n{flex:0 0 40%;min-width:0;display:flex;align-items:baseline;gap:6px}.br-S .br-n{flex:1 1 auto}.br-n small{flex:none}.br-n b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br-n small{font-size:11.5px;color:var(--fog)}
+.br-t{flex:1 1 auto;height:8px;border-radius:4px;background:#151d42;overflow:hidden}.br-t em{display:block;height:100%;border-radius:4px;background:#2c4a7a}
+.br-r.mine .br-t em{background:var(--cyan)}.br-r.mine .br-n b{color:var(--cyan)}
+.br-m{width:38px;text-align:right;flex:none}
+.br-S .dw-rk{display:none}.br-S.br-k .dw-rk{display:block;width:30px}
+.tc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.tc-L{grid-template-columns:repeat(3,minmax(0,1fr))}.tc2 .tc-h{margin:0 0 2px;padding:0 2px;font-size:12px;font-weight:700;color:var(--fog);text-align:left}.tc2 .br-r{padding:4px 2px}.tc2 .br-r .av{width:26px!important;height:26px!important}.br-S .br-r{gap:8px}.br-S .br-m{width:30px}.br-S .br-n b{font-size:13px;letter-spacing:-.1px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}.br-S .dw-v{width:40px}
+.br .dw-v{width:46px;text-align:right;flex:none}
+.dw-L .br{display:block;columns:2 420px;column-gap:40px}.dw-L .br-r{break-inside:avoid}
+.mix-l .av,.vb-c .av,.bf-t .av,.br-r .av,.bub-c .av{flex:none}
+.heat-k{display:flex;align-items:center;gap:8px}.heat-k .heat-n{margin-left:10px}.heat-k .ramp{display:inline-flex;gap:2px}.heat-k .ramp i{width:12px;height:8px;border-radius:2px}
+.heat-n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat i{height:24px;border-radius:4px;font-style:normal;font-size:11px;font-weight:700;color:var(--text);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.dw-h h3{font-size:16.5px;font-weight:800;font-stretch:118%;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-g{color:var(--dim);cursor:grab;letter-spacing:-3px;font-size:14px}
+.seg.xs{padding:2px;gap:2px}
+.seg.xs button{padding:3px 9px;font-size:12px}
+.seg.xs button.on{background:var(--text);color:var(--ink)}
+.dw-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fog);cursor:pointer;line-height:1}
+.dw.drag{opacity:.5}.dw.over{border-color:var(--cyan)}
+.dw.drag{opacity:.4}.dw.over{border-color:var(--cyan)!important}
+.dwa-g{margin:18px 0 8px;font-size:13px;color:var(--fog);font-weight:700}
+.dwa-l{display:flex;flex-direction:column;gap:6px}
+.dwa-r{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--raise);color:var(--text);font:inherit;cursor:pointer}
+.dwa-r:hover:not(:disabled){border-color:var(--cyan)}
+.dwa-r span{flex:1;min-width:0}.dwa-r b{display:block;font-size:14.5px}.dwa-r small{display:block;color:var(--fog);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwa-r input{position:absolute;opacity:0;pointer-events:none}
+.dwa-r{position:relative}.dwa-r:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.dwa-c{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #3a4680;display:grid;place-items:center}
+.dwa-r:has(input:checked){border-color:#1f6f86}
+.dwa-r:has(input:checked) .dwa-c{background:var(--cyan);border-color:var(--cyan)}
+.dwa-r:has(input:checked) .dwa-c::after{content:"";width:10px;height:5px;border:2.5px solid #000419;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.dwa-f{position:sticky;bottom:0;padding:14px 22px 20px;background:linear-gradient(transparent,#0a0f2c 30%);display:flex;justify-content:flex-end}
+.dw-new{box-shadow:0 0 0 2px var(--cyan);transition:box-shadow .3s}
+.dw-add p{color:var(--fog);font-size:13.5px}
+.dw-opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dw-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dw-big.s .dw-pts{flex-basis:100%;margin-left:0}
+.dw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dw-chips .mlb-c{font-size:12px;padding-right:8px}
+.dw-big b{font-size:40px;font-weight:850;font-stretch:125%;line-height:1}
+.dw-big small{color:var(--fog)}
+.dw-pts{margin-left:auto;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.dw-pz{font-size:13.5px;color:var(--fog)}
+.dw-pz b{color:var(--text)}
+.dw-v{font-variant-numeric:tabular-nums;font-weight:750;font-size:14px;min-width:46px;text-align:right}
+.dw-rk{width:34px;flex:none;color:var(--fog);font-weight:750;font-variant-numeric:tabular-nums}
+.dw-mm .mm{max-height:100%}
+.dw-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;border-top:1px solid #151d42;padding-top:10px;font-size:13.5px;color:var(--fog)}
+.dw-foot b{color:var(--text)}
+.dw-foot>*{white-space:nowrap}
+@media(max-width:640px){#v-dash .td-h{flex-direction:column;align-items:flex-start;gap:12px}.gauge{max-width:200px}}
+.bars{display:flex;flex-direction:column;gap:8px}
+.dw-M .bar-r,.dw-L .bar-r{grid-template-columns:minmax(120px,.6fr) minmax(0,1.4fr) 52px}
+.bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 42px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;padding:0}
+.bar-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-r i{height:8px;border-radius:4px;background:#151d42;display:block;overflow:hidden}
+.bar-r em{display:block;height:100%;background:var(--cyan);border-radius:4px}
+.bar-r b{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{width:100%;max-width:240px;display:block;margin:0 auto}
+/* prize ladder */
+.lad{position:relative;height:116px;margin:26px 10px 4px}
+.lad-bar{position:absolute;left:0;right:0;top:20px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1c2550,#0e7490 45%,#00d8f4 75%,#faa01f)}
+.lad-c{position:absolute;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lad-c i{width:2px;height:16px;background:#8792b5;margin-bottom:6px}
+.lad-c.r{transform:translateX(calc(-100% + 1px));align-items:flex-end;text-align:right}.lad-c.l{transform:translateX(-1px);align-items:flex-start;text-align:left}
+.lad-c b{font-size:14px;font-weight:800}
+.lad-c small{font-size:12px;color:var(--fog)}
+.lad-c em{font-style:normal;font-size:11.5px;color:var(--up)}
+.lad-me{position:absolute;top:-8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.lad-me span{background:var(--pink);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lad-me i{width:14px;height:14px;border-radius:50%;background:var(--pink);border:3px solid #0a0f2c;margin-top:2px}
+@media(max-width:1100px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-L{grid-column:span 2}}
+@media(max-width:640px){.dgrid{grid-template-columns:minmax(0,1fr)}.dw-S,.dw-M,.dw-L{grid-column:span 1}.pg-t{font-size:30px}}
+/* phones: five tabs at the bottom */
+@media(max-width:940px){.top .fbk{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="#lineup" aria-label="Motion Radar home">
+  <a class="brand" href="#home" aria-label="Motion Radar home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
-    <h1 class="wordmark">Motion Radar</h1>
+    <h1 class="wordmark">Motion <span>Radar</span></h1>
   </a>
   <nav class="tabs"><div class="seg" role="tablist" aria-label="Views">
-  <button role="tab" data-v="tour" aria-selected="true"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Tournament</span></button>
-  <button role="tab" data-v="creators" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>Creators &amp; cards</span></button>
+  <button role="tab" data-v="home" aria-selected="true"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/></svg><span>Radar</span></button>
+  <button role="tab" data-v="tour" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Tournament</span></button>
+  <button role="tab" data-v="creators" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>Creators</span></button>
+  <button role="tab" data-v="value" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/></svg><span>Lineup</span></button>
+  <button role="tab" data-v="dash" aria-selected="false"><svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/></svg><span>My dashboard</span></button>
 </div></nav>
   <div class="hdr-r">
   <div class="sticker stale" id="status" role="status"><b><i></i><span id="stTitle">Loading</span></b><span id="statusText">Reading the leaderboard</span></div>
   <button class="btn liveb" id="liveB" type="button" title="Refresh: read the current stars and Motion Scores from Motion, and your cards from Fluent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span><small id="liveAt"></small></button>
+  <a class="btn fbk" id="fbk" href="https://x.com/motion_radar" target="_blank" rel="noopener">Feedback</a>
   <div class="mw"><button class="btn mwb" id="mwb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="mwm">My wallet</button><div class="mwm" id="mwm" hidden></div></div>
   </div>
 </header>
+<div class="mlb" id="mlb" hidden></div>
 <div class="vstick" id="vStick" aria-live="polite"></div>
 
 
 
 
 <main>
-<p class="lede">Motion tournaments, creators and cards: live standings, <span class="hl">your lineup</span>, and what other players hold.</p>
+<div class="grp" id="gHome" hidden>
+<section id="v-home" role="tabpanel">
+  <div class="hbar"><div class="seg sm" id="hWin" aria-label="Time window"><button data-w="4">4h</button><button data-w="24">24h</button><button data-w="72">3d</button><button data-w="168">7d</button></div>
+    <span class="hsep" aria-hidden="true"></span>
+    <div class="hflt" id="hFlt" aria-label="Filters"><button type="button" data-f="cheap">≤5★</button><button type="button" data-f="up">Climbing</button><button type="button" data-f="low">Low ownership</button><button type="button" data-f="mine">My cards</button></div>
+    <span class="hsep" aria-hidden="true"></span>
+    <div class="hflt"><button type="button" id="hTr" aria-pressed="false" title="Show each listed creator's path over the window">Trails</button></div>
+    <span class="hnext" id="hNext"></span></div>
+  <div class="hgrid">
+    <article class="panel hmap"><div class="head"><div><h2>Who's moving <button class="info h-i" type="button" aria-label="What is this?" data-ix="Each dot is a creator. Across: their average rank over the last 14 days, best on the left. Up: places gained (down: lost) in the chosen window. Size: share of this tournament's lineups that picked them. The value zone is climbing creators outside the top 20 on average, who usually cost fewer stars."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub" id="hMapSub"></p></div></div>
+      <div id="hMap"></div>
+      <div class="hleg"><span><i style="background:#3fd68f"></i>Climbing</span><span><i style="background:#ff7849"></i>Falling</span><span><i class="o"></i>Size: share of lineups</span><span id="hLegTr"><i class="ln"></i>Trail: path over the window</span><span class="hleg-r">Click a dot for the creator</span></div></article>
+    <div class="hside">
+      <article class="panel hlp"><div class="head"><div><h2>Value climbers <button class="info h-i" type="button" aria-label="What is this?" data-ix="Creators with 5 stars or fewer who gained places in the chosen window. Cheap to fit in a lineup."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub">5★ or less, climbing</p></div><button class="lnk" type="button" data-all>All</button></div><div id="hL-climbers"></div></article>
+      <article class="panel hlp"><div class="head"><div><h2>Crowded climbs <button class="info h-i" type="button" aria-label="What is this?" data-ix="Climbing creators already in at least 10% of this tournament's lineups: picking them keeps you level with the field."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub">Climbing, in many lineups</p></div><button class="lnk" type="button" data-all>All</button></div><div id="hL-crowded"></div></article>
+      <article class="panel hlp"><div class="head"><div><h2>Quiet climbs <button class="info h-i" type="button" aria-label="What is this?" data-ix="Climbing creators in fewer than 8% of lineups: if they keep climbing, few rivals gain with you."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub">Climbing, in few lineups</p></div><button class="lnk" type="button" data-all>All</button></div><div id="hL-quiet"></div></article>
+    </div>
+  </div>
+  <div class="htiles" id="hTiles"></div>
+</section>
+</div>
+<div class="grp" id="gDash" hidden>
+<section id="v-dash" role="tabpanel">
+  <div class="td-h"><div><h2 class="pg-t">My dashboard</h2><p class="sub">Pin any panel. Hover a panel to resize, move or unpin it. Saved on this device.</p></div><div class="tools"><button class="btn sm pri" id="dAdd" type="button">+ Add panel</button><button class="btn sm" id="dReset" type="button">Reset</button><button class="btn sm" id="dLink" type="button">Copy link</button></div></div>
+  <div class="dwrap" id="dGrid"></div>
+</section>
+</div>
 <div class="grp" id="gTour">
-  <div class="td-h"><div><h2 id="tvTitle">Tournament</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><select class="btn" id="tvPick" aria-label="Tournament"></select></div>
+  <div class="td-h" id="luHead" hidden><div><h2 class="pg-t">Lineup</h2><p class="sub" id="luSub"></p></div></div>
+  <div class="td-h" id="tvHead"><div><h2 id="tvTitle" class="pg-t">Tournament</h2><p class="sub" id="tvSub">Motion's weekly tournaments, update by update.</p></div><select class="btn" id="tvPick" aria-label="Tournament"></select></div>
   <div class="tlay" id="tlay">
     <div class="seg csub tsub" id="tdeck" role="tablist" aria-label="Tournament sections"></div>
     <div class="tmain">
@@ -1371,6 +1702,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
     <div class="head"><div><h2>Overview</h2></div><button class="btn sm" id="ovSave" type="button">Save image or video</button></div>
     <div id="tvHero" class="tv-hero"></div>
   </article>
+  <article class="panel" data-sec="overview" id="tvLadP"><div class="head"><div><h2>Prize ladder <button class="info h-i" type="button" aria-label="What is this?" data-ix="Points each prize place needs at the latest update, and where your lineup stands. Cuts move at every update."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h2><p class="sub" id="tvLadS"></p></div></div><div id="tvLad"></div></article>
   <article class="panel" id="tiP" data-sec="overview" hidden>
     <div class="head"><div><h2>Prize tiers</h2><p class="sub" id="tiSub">What each prize tier takes right now.</p></div><button class="btn sm" id="tiSave" type="button">Save image or video</button></div>
     <div id="tiMe" class="pl-mes"></div>
@@ -1449,7 +1781,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
   </div>
 </div>
 <div class="grp" id="gCrea" hidden>
-  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar">Radar</button><button role="tab" data-v="players">Wallets</button></div>
+  <div class="seg csub" id="csub" role="tablist" aria-label="Creators and cards views"><button role="tab" data-v="creators">Leaderboard</button><button role="tab" data-v="cards">Cards</button><button role="tab" data-v="charts">Charts</button><button role="tab" data-v="radar" hidden>Map</button><button role="tab" data-v="players">Wallets</button></div>
 <section id="v-creators" role="tabpanel" hidden>
   <article class="panel">
     <div class="head"><div><h2><span id="ctH">Leaderboard</span></h2><p class="sub" id="ctSub"></p></div>
@@ -1563,20 +1895,21 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 /* address names for the tabs; old links (#value, #history, #analytics, #sim) still land somewhere sensible */
 function viewOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a.startsWith('charts')) return 'charts';
   if ((a === 'tournaments' || a === 'tour') && b === 'lineup') return 'value';
-  return {lineup: 'value', value: 'value', creators: 'creators', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
+  return {home: 'home', '': 'home', dashboard: 'dash', dash: 'dash', lineup: 'value', value: 'value', creators: 'creators', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', map: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'home'; }
 /* the Tournament tab is a deck of sections; TSEC is the one open (null: all of them as cards) */
 const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics'];
 let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
-const HASHOF = {value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
-const GRP = v => v === 'tour' || v === 'value' ? 'tour' : v === 'sim' ? 'sim' : 'crea';
+const HASHOF = {home: 'home', dash: 'dashboard', value: 'lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
+const GRP = v => v === 'tour' ? 'tour' : v === 'value' ? 'lineup' : v === 'home' ? 'home' : v === 'dash' ? 'dash' : v === 'sim' ? 'sim' : 'crea';
 function hashOf(v){ if (v === 'creators' && CVIEW === 'cards') return 'cards'; if (v === 'creators' && typeof CEVERY !== 'undefined' && CEVERY) return 'history'; return v === 'tour' ? 'tournaments' + (TSEC && TSEC !== 'lineup' && TSEC !== 'overview' ? '/' + TSEC : '') : HASHOF[v]; }
 /* which group, section and panel show: used before the data loads and on every switch */
 function layout(v){
   const id = k => document.getElementById(k), g = GRP(v);
-  id('gTour').hidden = g !== 'tour'; id('gCrea').hidden = g !== 'crea';
-  ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim'].forEach(k => id('v-' + k).hidden = k !== v);
-  if (g === 'tour'){
+  id('gTour').hidden = g !== 'tour' && g !== 'lineup'; id('gCrea').hidden = g !== 'crea'; id('gHome').hidden = g !== 'home'; id('gDash').hidden = g !== 'dash';
+  ['value', 'creators', 'players', 'radar', 'charts', 'tour', 'sim', 'home', 'dash'].forEach(k => id('v-' + k).hidden = k !== v);
+  id('luHead').hidden = g !== 'lineup'; id('tvHead').hidden = g === 'lineup'; id('tdeck').hidden = g === 'lineup';
+  if (g === 'tour' || g === 'lineup'){
     if (!TSEC) TSEC = 'overview';
     id('v-tour').hidden = TSEC === 'lineup'; id('v-value').hidden = TSEC !== 'lineup';
     document.querySelectorAll('#v-tour > article[data-sec]').forEach(a => a.classList.toggle('secoff', a.dataset.sec !== TSEC));
@@ -1606,6 +1939,9 @@ function layout(v){
 <dialog id="shot" aria-label="Share image"><img id="shotImg" alt=""><div class="shot-bar"><span class="sub">1600 × 900 PNG, sized for posts on X</span><span class="shot-act"><button class="btn" id="shotShare" hidden>Share</button><button class="btn" id="shotCopy">Copy image</button><button class="btn pri" id="shotSave">Download PNG</button><button class="btn" id="shotClose">Close</button></span></div></dialog>
 
 <dialog id="ig" aria-label="Analytics image"><canvas id="igC" width="1600" height="900" role="img" aria-label="Analytics image"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label></span><span class="shot-act"><span class="sub" id="igM" aria-live="polite"></span><button class="btn" id="igP" type="button">Download PNG</button><button class="btn pri" id="igG" type="button">Download video</button><button class="btn" id="igX" type="button">Close</button></span></div></dialog>
+<dialog id="crp" class="crp" aria-labelledby="crpH"><div class="crp-top"><div class="crp-h" id="crpH"></div><button class="crp-x" id="crpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b" id="crpB" tabindex="-1" data-af></div></dialog>
+<dialog id="dwA" class="crp" aria-labelledby="dwAH"><div class="crp-top"><div class="crp-h"><div class="crp-n"><h2 id="dwAH">Add a panel</h2><p>Tick as many as you like</p></div></div><button class="crp-x" id="dwAX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b" id="dwAB" tabindex="-1" data-af></div><div class="dwa-f"><button class="btn pri" id="dwAD" type="button">Done</button></div></dialog>
+<dialog id="tcp" class="crp" aria-labelledby="tcpH"><div class="crp-top"><div class="crp-h" id="tcpH" tabindex="-1" data-af></div><button class="crp-x" id="tcpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crp-b"><div class="cp-k tcp-k" id="tcpK"></div><div class="tcp-bar"><div class="tcp-r" id="tcpR" aria-live="polite"></div><div class="seg sm" id="tcpM" aria-label="Points or place"><button data-m="pts" type="button">Points</button><button data-m="rk" type="button">Place</button></div></div><div id="tcpC"></div><div class="cp-b"><button class="btn sm" type="button" id="tcpCmp">Compare with my lineup</button><button class="btn sm" type="button" id="tcpP">Creator profile</button></div></div></dialog>
 <dialog id="rpl" aria-label="Chart replay"><canvas id="rplC" width="1600" height="900" role="img" aria-label="Animated replay of the rank chart"></canvas><div class="shot-bar"><span class="shot-act"><button class="btn" id="rplP">Pause</button><button class="btn" id="rplR">Restart</button><span class="seg sm" id="rplS" aria-label="Replay speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button></span></span><span class="shot-act"><span class="sub" id="rplM" aria-live="polite"></span><button class="btn pri" id="rplG">Download video</button><button class="btn" id="rplX">Close</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
@@ -1789,11 +2125,40 @@ function spark(p, N, w = 56, h = 18){
 }
 const AVBG = [['#a8235a', '#4f0f30'], ['#08758e', '#0a3349'], ['#5a3dc0', '#251a5c'], ['#862a83', '#291f5e'], ['#0c7a6d', '#0b383f'], ['#46378f', '#6b1b4c']];
 function initials(n){ const w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
+/* creator pictures: Motion's portrait, else the X picture, else the initials underneath stay */
+let PICS = {}, PICN = {}, PICID = {}, PIMG = {};
+/* pictures: last visit's list at once, a fresh list from /api/pics (kept at the edge, so it answers quickly) right after */
+let PICRAW = null, PICON = false; try { PICRAW = JSON.parse(localStorage.getItem('mr-pics') || 'null'); } catch(e) {}
+fetch('/api/pics').then(r => r.ok ? r.json() : null).then(P => { if (!P || typeof P !== 'object') return; PICRAW = P; try { localStorage.setItem('mr-pics', JSON.stringify(P)); } catch(e) {} if (DATA){ PICON = true; picsSet(P); } }).catch(() => {});
+/* on the live site the pictures come resized from Vercel's image service (small files); the original is the fallback */
+const PICOPT = /\.vercel\.app$/.test(location.hostname);
+const picOpt = (u, w) => PICOPT && u && /^https:\/\/(leaderboard\.motion\.game|pbs\.twimg\.com)\//.test(u) ? '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + w + '&q=75' : '';
+function picImg(n, size){
+  const p = PICN[n]; if (!p) return '';
+  const w = (size || 28) * 2 > 64 ? 128 : 64, L = [picOpt(p[0], w), p[0], picOpt(p[1], w), p[1]].filter((u, k, a) => u && a.indexOf(u) === k);
+  if (!L.length) return '';
+  return '<img src="' + esc(L[0]) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"' + (L.length > 1 ? ' data-f="' + esc(L.slice(1).join(' ')) + '"' : '') + ' onerror="const f=(this.dataset.f||\'\').split(\' \').filter(Boolean);if(f.length){this.dataset.f=f.slice(1).join(\' \');this.src=f[0]}else this.remove()">';
+}
+function picsSet(P){
+  if (!P || typeof P !== 'object') return false;
+  const ok = u => typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\/[\w\/.~%-]+$/i.test(u) ? u : null;
+  PICS = {}; for (const id in P) if (isId(id) && Array.isArray(P[id])) PICS[id] = [ok(P[id][0]), ok(P[id][1])];
+  PICN = {}; if (DATA) for (const id in PICS){ const n = (DATA.rows.find(r => r.id === id) || {}).name || DATA.names[id]; if (n){ PICN[n] = PICS[id]; PICID[n] = id; } }
+  // pictures arrive after the first drawing: put them into every avatar already on the page
+  for (const el of document.querySelectorAll('.av[data-n]')) if (!el.querySelector('img')) el.insertAdjacentHTML('beforeend', picImg(el.dataset.n, parseInt(el.style.width) || 28));
+  return true;
+}
+/* the same pictures for share images and videos: loaded from the site itself (a canvas can't use other sites' pictures) */
+async function picsLoad(){
+  const todo = Object.keys(PICID).filter(n => !PIMG[n]);
+  const one = n => new Promise(ok => { const im = new Image(); im.onload = () => { PIMG[n] = im; ok(); }; im.onerror = () => { PIMG[n] = false; ok(); }; im.src = '/api/pic?id=' + PICID[n]; });
+  if (todo.length) await Promise.race([Promise.all(todo.map(one)), new Promise(ok => setTimeout(ok, 6000))]);
+}
 function avatar(n, size = 28, move = null){
   let h = 0; for (const c of n) h = (h * 31 + c.codePointAt(0)) >>> 0;
   const [a, b] = AVBG[h % AVBG.length], ring = move > 0 ? UP : move < 0 ? DOWN : null;
-  return '<span class="av" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
-    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + '</span>';
+  return '<span class="av" aria-hidden="true" data-n="' + esc(n) + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .38) + 'px;background:linear-gradient(140deg,' + a + ',' + b + ');' +
+    (ring ? 'outline:2px solid ' + ring + ';outline-offset:2px' : 'outline:1px solid #2a3462;outline-offset:2px') + '">' + esc(initials(n)) + picImg(n, size) + '</span>';
 }
 const WINS = {4: ['4h', 'the last 4 hours'], 24: ['24h', 'the last 24 hours'], 48: ['2 days', 'the last 2 days'], 72: ['3 days', 'the last 3 days'], 168: ['1 week', 'the last week'], 0: ['All', 'all saved history']};
 const winLabel = () => WIN ? (WINS[WIN] || [WIN + 'h'])[0] : 'all saved';
@@ -1954,6 +2319,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) tick
 
 function render(){
   DATA = build(); applyLive(); applyTour();
+  if (!PICON && PICRAW){ PICON = true; picsSet(PICRAW); }
   const {rows, N} = DATA, L = SNAPS.length - 1, prev = [];
   DATA.trails = true;
   if (REPLAY) stopReplay();
@@ -2086,7 +2452,7 @@ const zTimeFmt = t => dayf(t) + ', ' + hhmm(t);
 function scatter(rows, N, fixedY, trails){
   $('scatter').dataset.w = $('scatter').clientWidth;   // show() redraws if the radar was drawn while hidden or at another width
   const cw = $('scatter').clientWidth || 1140, W = Math.max(320, Math.min(1200, cw)), small = W < 560;
-  const Hh = small ? Math.round(W * 1.05) : 460, m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
+  const Hh = small ? Math.round(W * 1.05) : 460 + (+$('scatter').dataset.xh || 0), m = {l: small ? 40 : 56, r: 12, t: 12, b: small ? 54 : 58};
   const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
   // keep a band at the top and bottom free so dots never sit on the corner labels
   const ymax = (fixedY || reach(rows) * 1.12) * ih / (ih - 2 * (small ? 26 : 32));
@@ -2339,14 +2705,14 @@ function crProfile(r){
   }
   return '<tr class="cp-x"><td colspan="' + cols + '"><div class="cp"><div class="cp-l">' + left + '</div><div class="cp-r"><h4>Cards</h4>' + right + '</div></div></td></tr>';
 }
-function crToggle(id){ CPROF = CPROF === id ? null : id; creatorsTable(); if (CPROF && !AN) anOpen().then(() => VIEW === 'creators' && creatorsTable()); }
+function crToggle(id){ if (typeof crPanel === 'function'){ crPanel(id); return; } CPROF = CPROF === id ? null : id; creatorsTable(); if (CPROF && !AN) anOpen().then(() => VIEW === 'creators' && creatorsTable()); }
 $('ctable').addEventListener('click', e => { if (e.target.closest('select, button, a, input, th')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
 $('ctable').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('select, button, a, input')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable,#cbTable')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
 var CMORE = false; try { CMORE = localStorage.getItem('mr-cmore') === '1'; } catch(e) {}
 $('cMore').onclick = () => { CMORE = !CMORE; try { localStorage.setItem('mr-cmore', CMORE ? '1' : '0'); } catch(e) {} creatorsTable(); };
 $('cq').oninput = () => creatorsView();
-$('ctable').onmousemove = e => { const tr = e.target.closest('tr[data-prof]'); if (tr && !tr.classList.contains('open') && !e.target.closest('th, select')){ const html = cardOf(tr.dataset.prof); if (html) showTip(e, html); } else hideTip(); };
+
 $('ctable').onmouseleave = hideTip;
 
 /* ---------- creators, every update: every rank at every update ---------- */
@@ -2419,7 +2785,7 @@ function matrix(){
   }
   $('matrix').onmousemove = e => {
     const nm = !e.target.closest('.pinb') && e.target.closest('td.c0[data-open]');
-    if (nm){ const html = cardOf(nm.dataset.open); if (html) showTip(e, html); else hideTip(); return; }
+    if (nm){ hideTip(); return; }
     const c = e.target.closest('td.cell'); if (!c || c.classList.contains('na')){ hideTip(); return; }
     const d = c.dataset.d, n = DATA.names[c.dataset.id], q = (DATA.pts[c.dataset.id] || []).find(x => x.t === +c.dataset.t);
     showTip(e, '<div class="tc-h">' + avatar(n, 36, d === '' ? null : +d) + '<div style="min-width:0"><div class="tc-n">' + esc(n) + '</div><div class="tc-s">' + dayf(+c.dataset.t) + ', ' + hhmm(+c.dataset.t) + '</div></div><div class="tc-r"><b>#' + c.dataset.r + '</b><small>of ' + c.dataset.n + '</small></div></div>' +
@@ -2511,7 +2877,7 @@ for (const tb of ['ttable', 'cbTable']){
   $(tb).onclick = e => { const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); };
   $(tb).onkeydown = e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr[data-tvc]'); if (tr) tvShowCreator(tr.dataset.tvc, tr.dataset.tid); } };
 }
-$('ttable').onmousemove = e => { const tr = e.target.closest('tr[data-open]'); if (tr){ const html = cardOf(tr.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+
 $('ttable').onmouseleave = hideTip;
 /* ---------- charts view ---------- */
 let SEL = [], TV = null, MAIN = [], LASTSEL = '';
@@ -2720,7 +3086,7 @@ function rr(g, x, y, w, h, r){ g.beginPath(); if (g.roundRect) g.roundRect(x, y,
 const uDay = t => new Date(t).toLocaleDateString('en-GB', {timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short'});
 const uDayS = t => new Date(t).toLocaleDateString('en-GB', {timeZone: 'UTC', weekday: 'short', day: 'numeric'});
 const uHM = t => new Date(t).toLocaleTimeString('en-GB', {timeZone: 'UTC', hour: '2-digit', minute: '2-digit'});
-async function cardFonts(){ try { await Promise.all(['850 30px Archivo', '750 46px Archivo', '600 16px Archivo', '400 28px "Permanent Marker"', '700 32px Caveat'].map(f => document.fonts.load(f))); } catch(e) {} }
+async function cardFonts(){ try { await picsLoad(); } catch(e) {} try { await Promise.all(['850 30px Archivo', '750 46px Archivo', '600 16px Archivo', '400 28px "Permanent Marker"', '700 32px Caveat'].map(f => document.fonts.load(f))); } catch(e) {} }
 function cardBase(){
   const c = document.createElement('canvas'); c.width = CW * CS; c.height = CH * CS;
   const g = c.getContext('2d'); g.scale(CS, CS); cardBg(g);
@@ -3207,7 +3573,7 @@ let MINE = {}, MINEW = '', MINEHAND = false, CARDMETA = null;
 try { const s = JSON.parse(localStorage.getItem('mr-mine') || 'null'); if (s){ MINE = {}; for (const k in keepIds(s.m)){ const j = s.m[k]; if (j === 0 || j === 1 || j === 2 || j === 3) MINE[k] = j; } MINEW = isAddr(s.w) ? s.w : ''; MINEHAND = !!s.h; } } catch(e) {}
 const saveMine = () => { try { localStorage.setItem('mr-mine', JSON.stringify({m: MINE, w: MINEW, h: MINEHAND})); } catch(e) {} };
 const hasMine = () => Object.keys(MINE).length > 0;
-const RCOL = ['#9aa6c4', '#4da3ff', '#c084ff', '#ffc23d'];
+const RCOL = ['#61c505', '#03cdf5', '#d04cf7', '#faa01f'];
 const rarIdx = nm => Math.max(0, RARITY.findIndex(r => r[0] === nm));
 const rarChip = j => '<span class="rch rch' + j + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>';
 const FLUENT_RPC = 'https://rpc.fluent.xyz', CARDS_ADDR = '0xbA02b13aEA8930af9F49d1dAD8c3aC2615FF6778';
@@ -3347,7 +3713,7 @@ function bestCard(L){
   cardFoot(g);
   return c;
 }
-$('vbest').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
+
 $('vbest').onmouseleave = hideTip;
 $('vchart').onmousemove = e => { const c = e.target.closest('[data-open]'); if (c){ const html = cardOf(c.dataset.open); if (html) showTip(e, html); } else hideTip(); };
 $('vchart').onmouseleave = hideTip;
@@ -3560,6 +3926,12 @@ function cardAvatar(g, name, x, y, r, ring){
   const [a, b] = avCols(name), gr = g.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, a); gr.addColorStop(1, b);
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill();
   g.lineWidth = 2.5; g.strokeStyle = ring || '#2a3462'; g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.stroke();
+  const im = PIMG[name];
+  if (im && im.naturalWidth){   // the creator's picture, cropped to a circle
+    const s = Math.min(im.naturalWidth, im.naturalHeight);
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+    g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, x - r, y - r, r * 2, r * 2); g.restore(); return;
+  }
   fnt(g, 800, Math.round(r * .66)); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(initials(name), x, y + 1);
 }
 function cardScoreBlock(g, P, label, value, unit){
@@ -3902,17 +4274,22 @@ function rewindCard(){
 /* ---------- routing & events ---------- */
 let VIEW = 'value';
 function show(v){
-  if (v !== 'radar' && REPLAY) stopReplay();
+  if (v === 'radar') v = 'home';   // the radar lives on the Radar tab now
+  if (v !== 'home' && REPLAY) stopReplay();
   if (v === 'value') TSEC = 'lineup'; else if (v === 'tour' && (!TSEC || TSEC === 'lineup')) TSEC = 'overview';
+  if (typeof $ === 'function' && $('crp') && $('crp').open) $('crp').close();
   if (GRP(v) === 'crea') LASTC = v;
   VIEW = v; layout(v);
   if (typeof vStickVis === 'function') vStickVis();
-  if (v === 'radar' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
+  if (v === 'home' && DATA && !REPLAY && +$('scatter').dataset.w !== $('scatter').clientWidth){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
   if (v === 'charts') refreshCharts();
   if (v === 'creators' && DATA) creatorsView();
   if (v === 'value' && DATA){ VPLAYED = false; renderValue(); anOpen(); }
   if (v === 'players' && DATA) anOpen();
-  if ((v === 'tour' || v === 'value') && DATA){ deckRender(); tourOpen(); }
+  if (DATA){ if (v === 'tour' || v === 'value') deckRender(); tourOpen(); }
+  if (v === 'home' && DATA && typeof homeRender === 'function') homeRender();
+  if (v === 'dash' && typeof dashRender === 'function') dashRender();
+  if (typeof mlbRender === 'function') mlbRender();
   if (v === 'sim') renderSim();
   remember();
 }
@@ -3947,8 +4324,10 @@ function route(){
 }
 // the Tournament tab opens on its cards (or on the section open before); a second click goes back to the cards
 document.querySelectorAll('.tabs [role=tab]').forEach(b => b.onclick = () => {
-  if (GRP(b.dataset.v) === 'tour') go(TSEC === 'lineup' ? 'value' : 'tour');
-  else go(GRP(VIEW) === 'crea' ? VIEW : LASTC);
+  const g = GRP(b.dataset.v);
+  if (g === 'tour'){ if (!TSEC || TSEC === 'lineup') TSEC = 'overview'; go('tour'); }
+  else if (g === 'crea') go(GRP(VIEW) === 'crea' ? VIEW : LASTC);
+  else go(b.dataset.v);
 });
 document.querySelectorAll('#csub button').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'cards' || v === 'creators') CVIEW = v === 'cards' ? 'cards' : 'now'; go(v === 'cards' ? 'creators' : v); });
 $('tdeck').onclick = e => { const b = e.target.closest('[data-sec]'); if (b) setSec(b.dataset.sec); };
@@ -4091,6 +4470,9 @@ function howInfo(){
     const a = d.closest('article, .panel'); if (!a || a.classList.contains('has-i')) return;
     const h = a.querySelector('.head h2, h2'); if (!h) return;
     const lb = h.querySelector('.lb7'); (lb || h).insertAdjacentHTML(lb ? 'beforebegin' : 'beforeend', ' <button class="info h-i" type="button" aria-label="How this works" data-auto><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>');
+    // a button may not sit inside a <summary> (the summary is the control): move it just after, placed beside the title
+    const sm = h.closest('summary'), ib = sm && h.querySelector('[data-auto]');
+    if (ib){ sm.after(ib); ib.classList.add('sum-i'); const place = () => { const r = h.getBoundingClientRect(), p = sm.parentElement.getBoundingClientRect(); if (!r.width) return; ib.style.left = (r.right - p.left + 8) + 'px'; ib.style.top = (r.top - p.top + (r.height - ib.offsetHeight) / 2) + 'px'; }; place(); addEventListener('resize', place); new ResizeObserver(place).observe(sm); }
     a.classList.add('has-i');
   });
 }
@@ -4116,7 +4498,7 @@ $('setb').onclick = e => { e.stopPropagation(); const open = $('setp').hidden; $
 document.addEventListener('click', e => { if (!$('setp').hidden && !e.target.closest('.setw')){ $('setp').hidden = true; $('setb').setAttribute('aria-expanded', false); } });
 $('replay').onclick = () => REPLAY ? stopReplay() : startReplay();
 window.addEventListener('hashchange', () => { if (DATA) route(); });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'radar' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); if (AN && VIEW === 'players') $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px'); }, 200); });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (DATA && VIEW === 'home' && !REPLAY){ $('scatter').innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); } if (DATA && VIEW === 'value') renderValue(); if (AN && VIEW === 'players') $('anTable').style.setProperty('--xw', $('anTable').parentElement.clientWidth + 'px'); }, 200); });
 /* rewind events */
 $('v-sim').addEventListener('click', e => {
   if (e.target.closest('select')) return;
@@ -4720,7 +5102,7 @@ function applyLive(){
    (every creator starts from 0 at the start), not the 7-day Motion Score. The recorder saves those scores at every update. */
 async function tourScores(force){
   try {
-    if (await tourLoad(!!force)){ if (VIEW === 'tour' || VIEW === 'value') tourRender(); ownChanged(); }
+    if (await tourLoad(!!force)){ tourRender(); ownChanged(); }
     /* a finished tournament keeps its scores for 2 days, but not once the next tournament's lineups are open: then lineups are
        planned with the 7-day Motion Score again, everywhere on the site */
     const now = Date.now(), L = TOUR.list || [], t = L.find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5 &&
@@ -4781,6 +5163,7 @@ async function liveRefresh(manual){
       [[1, R.rare], [2, R.epic], [3, R.legendary]].forEach(([k, v]) => { if (numOr(v) != null && numOr(v) >= 0) BOOST_CAP[k] = numOr(v); });
       const was = DATA ? Object.fromEntries(DATA.rows.map(r => [r.id, r.stars])) : {};
       LIVE = {at: j.at, by, checked: Date.now()};
+      if (picsSet(j.pics)) try { ownChanged(); } catch(e) {}
       render();
       if (DATA) moved = DATA.rows.filter(r => was[r.id] != null && was[r.id] !== r.stars).map(r => r.name + ' ' + was[r.id] + '→' + r.stars + '★');
       ok = true;
@@ -5383,7 +5766,6 @@ async function tourOpen(){
   return TOUR.busy;
 }
 function tourRender(){
-  if (VIEW !== 'tour' && VIEW !== 'value') return;
   TOUR.info = null;
   try { tourRender0(); } finally {
     // standings: lineups or the tournament's creators
@@ -5733,7 +6115,6 @@ function deckRender(){
   const I = TOUR.info || {}, last = I.last, w = myW(), x = w && AN ? AN.byW[w] : null;
   const B = (sec, title, badge) => '<button type="button" role="tab" data-sec="' + sec + '" class="' + (TSEC === sec ? 'on' : '') + '" aria-selected="' + (TSEC === sec) + '">' + title + (badge ? '<small>' + badge + '</small>' : '') + '</button>';
   el.innerHTML = B('overview', 'Overview', I.t ? esc(I.phase[0]) : '') +
-    B('lineup', 'My lineup', I.me ? '#' + I.me.pos : x && x.lineup ? nf(x.lineup) : '') +
     B('standings', 'Standings', last ? nf(I.N) : '') +
     B('chart', 'Chart', I.fr && I.fr.length ? nf(I.fr.length) : '') +
     B('analytics', 'Analytics', '');
@@ -5741,7 +6122,56 @@ function deckRender(){
 }
 async function tvShowCreator(id, tid){
   if (tid && tid !== TOUR.sel && (TOUR.list || []).some(x => x.tournamentId === tid)){ TOUR.sel = tid; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; await tourDoc(tid); if ($('tvPick')) $('tvPick').value = tid; }
-  TOUR.ck = 'C'; const S = tvState(); if (S){ const cur = tvSel(S); TOUR.pick.C = [...new Set([id].concat(cur))].slice(0, tvMax(S)); } setSec('chart'); }
+  tcpOpen(id); }
+/* one creator's tournament run, in a pop-up over the page: closing it leaves you where you were */
+let TCP = {id: null, m: 'pts', i: -1};
+function tcpOpen(id){
+  const ck = TOUR.ck; TOUR.ck = 'C'; const S = tvState(); TOUR.ck = ck; if (!S || !DATA) return;
+  TCP.id = id; TCP.i = -1;
+  const pts = S.fr.map(f => { const x = f.by.get(id); return x ? {t: f.t, v: x.v, rk: f.rk.get(id), n: f.list.length} : null; }).filter(Boolean);
+  const name = tvName(S, id), last = pts[pts.length - 1], prev = pts[pts.length - 2];
+  const mv = last && prev ? prev.rk - last.rk : null, best = pts.length ? Math.min(...pts.map(q => q.rk)) : null;
+  const row = DATA.rows.find(r => r.id === id);
+  $('tcpH').innerHTML = avatar(name, 56) + '<div class="crp-n"><h2>' + esc(name) + '</h2><p>' + esc(tourName(S.t)) + (row ? ' · ' + row.stars + '★' : '') + '</p></div>';
+  $('tcpK').innerHTML = last ? [['Points', nf(last.v)], ['Place', '#' + last.rk + '<small class="tcp-of">/' + nf(last.n) + '</small>'], ['Move', mv == null ? '–' : mvB(mv)], ['Best', '#' + best]].map(c => '<div><small>' + c[0] + '</small><b>' + c[1] + '</b></div>').join('') : '';
+  $('tcpM').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === TCP.m));
+  TCP.pts = pts; TCP.start = S.start;
+  if (!$('tcp').open) $('tcp').showModal();
+  tcpDraw();
+}
+function tcpDraw(){
+  const P = TCP.pts || [], el = $('tcpC'), rd = $('tcpR'); if (!el) return;
+  if (!P.length){ el.innerHTML = '<p class="sub" style="padding:24px 0">No tournament points yet.</p>'; rd.textContent = ''; return; }
+  const plc = TCP.m === 'rk', W = Math.max(280, Math.round(el.clientWidth || 556)), H = 240, l = 44, r = 14, t = 14, b = 28;
+  const D = plc ? P : (TCP.start < P[0].t ? [{t: TCP.start, v: 0, start: true}] : []).concat(P);
+  const t0 = D[0].t, t1 = D[D.length - 1].t || t0 + 1, X = tt => l + (t1 === t0 ? (W - l - r) / 2 : (tt - t0) / (t1 - t0) * (W - l - r));
+  let lo, hi; if (plc){ lo = 1; hi = Math.max(...P.map(q => q.rk), 5); } else { lo = 0; hi = Math.max(...D.map(q => q.v), 1); }
+  const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+  if (!plc) hi = nice(hi);
+  const Y = v => plc ? t + (v - lo) / Math.max(1, hi - lo) * (H - t - b) : H - b - (v - lo) / (hi - lo) * (H - t - b);
+  const ticks = plc ? [...new Set([1, Math.round((1 + hi) / 2), hi])] : [0, hi / 2, hi];
+  const val = q => plc ? q.rk : q.v, sel = TCP.i < 0 || TCP.i >= D.length ? D.length - 1 : TCP.i;
+  let g = ticks.map(v => '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1a2350"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="#8b93b8" font-size="11">' + (plc ? '#' + v : nf(v)) + '</text>').join('');
+  const xs = D.length > 1 ? [D[0], D[D.length - 1]] : [D[0]]; g += xs.map((q, i) => '<text x="' + X(q.t) + '" y="' + (H - 8) + '" text-anchor="' + (D.length < 2 ? 'middle' : i ? 'end' : 'start') + '" fill="#8b93b8" font-size="11">' + (q.start ? 'Start ' : '') + dayf(q.t) + ' ' + hhmm(q.t) + '</text>').join('');
+  g += '<line x1="' + X(D[sel].t) + '" x2="' + X(D[sel].t) + '" y1="' + t + '" y2="' + (H - b) + '" stroke="#2a3670" stroke-dasharray="3 3"/>';
+  g += '<polyline fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linejoin="round" points="' + D.map(q => X(q.t) + ',' + Y(val(q))).join(' ') + '"/>';
+  g += D.map((q, i) => '<circle cx="' + X(q.t) + '" cy="' + Y(val(q)) + '" r="' + (i === sel ? 6 : 4) + '" fill="' + (i === sel ? 'var(--cyan)' : '#0a0f2c') + '" stroke="var(--cyan)" stroke-width="2"/>').join('');
+  g += D.map((q, i) => { const a = i ? (X(D[i - 1].t) + X(q.t)) / 2 : l, z = i < D.length - 1 ? (X(q.t) + X(D[i + 1].t)) / 2 : W - r; return '<rect data-i="' + i + '" x="' + a + '" y="0" width="' + Math.max(1, z - a) + '" height="' + H + '" fill="transparent"/>'; }).join('');
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tcp-svg" role="img" aria-label="' + (plc ? 'Place' : 'Points') + ' at each tournament update">' + g + '</svg>';
+  const q = D[sel], pi = P.indexOf(q), pq = pi > 0 ? P[pi - 1] : null;
+  rd.innerHTML = '<span>' + (q.start ? 'Start ' : '') + dayf(q.t) + ', ' + hhmm(q.t) + '</span>' + (q.start ? '<b>0 points</b>' : '<b>' + nf(q.v) + ' points</b><b>#' + q.rk + '</b>' + (pq ? mvB(pq.rk - q.rk) + '<span class="mv-p">' + (q.v - pq.v >= 0 ? '+' : '') + nf(q.v - pq.v) + '</span>' : ''));
+  TCP.D = D;
+}
+(() => {
+  const pick = e => { const r = e.target.closest && e.target.closest('#tcpC rect[data-i]'); if (!r) return; const i = +r.dataset.i; if (i !== TCP.i){ TCP.i = i; tcpDraw(); } };
+  $('tcpC').addEventListener('pointermove', pick); $('tcpC').addEventListener('pointerdown', pick);
+  $('tcpC').addEventListener('mouseleave', () => { TCP.i = -1; tcpDraw(); });
+  $('tcpM').onclick = e => { const b = e.target.closest('button[data-m]'); if (!b) return; TCP.m = b.dataset.m; TCP.i = -1; tcpOpen(TCP.id); };
+  $('tcpX').onclick = () => $('tcp').close();
+  $('tcp').addEventListener('click', e => { if (e.target === $('tcp')) $('tcp').close(); });
+  $('tcpCmp').onclick = () => { const id = TCP.id; $('tcp').close(); TOUR.ck = 'C'; const S = tvState(); if (S) TOUR.pick.C = [id].concat(S.mine.filter(k => k !== id)).slice(0, tvMax(S)); TOUR.qp.C = []; setSec('chart'); };
+  $('tcpP').onclick = () => { const id = TCP.id; $('tcp').close(); crPanel(id); };
+})();
 document.querySelectorAll('#tvStK button').forEach(b => b.onclick = () => { TOUR.stk = b.dataset.k; tourRender(); });
 document.querySelectorAll('#tvStV button').forEach(b => b.onclick = () => { TOUR.stv = b.dataset.v; tourRender(); });
 $('tvEvRamp').innerHTML = [-12, -6, -2, 0, 2, 6, 12].map(d => '<i style="' + (tint(d) || 'background:#0b1029') + '"></i>').join('');
@@ -5962,7 +6392,18 @@ function tourChart(){
   const W = Math.max(720, Math.round(el.clientWidth || 1100)), H = 440, l = 52, r = 150, tp = 16, bt = 34, t0 = z0, t1 = z1;
   const X = tt => l + (t1 > t0 ? (tt - t0) / (t1 - t0) : 0) * (W - l - r);
   let Y, ticks = [];
-  if (pts){ const mx = Math.max(1, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), st = niceStep(mx, 5), hi = Math.ceil(mx / st) * st; Y = v => H - bt - v / hi * (H - tp - bt); for (let v = 0; v <= hi + 1e-9; v += st) ticks.push([v, nf(v)]); }
+  /* the points scale follows the window: lowest line near the bottom, highest near the top, so zooming in spreads the lines out.
+     Values at the window's edges count too (where a line crosses the edge between two updates). */
+  if (pts){
+    const seen = [];
+    sel.forEach(k => {
+      frV.forEach(f => { const v = val(f, k); if (v != null) seen.push(v); });
+      [z0, z1].forEach(tt => { const i = fr.findIndex(f => f.t >= tt); if (i > 0){ const A = fr[i - 1], B = fr[i], va = val(A, k), vb = val(B, k); if (va != null && vb != null) seen.push(va + (vb - va) * (tt - A.t) / Math.max(1, B.t - A.t)); } });
+    });
+    let mn = seen.length ? Math.min(...seen) : 0, mx = seen.length ? Math.max(...seen) : 1; if (mx - mn < 1){ mn = Math.max(0, mn - 1); mx = mx + 1; }
+    const st = niceStep(mx - mn, 5), lo = Math.max(0, Math.floor(mn / st) * st), hi = Math.max(lo + st, Math.ceil(mx / st) * st);
+    Y = v => H - bt - (v - lo) / (hi - lo) * (H - tp - bt); for (let v = lo; v <= hi + 1e-9; v += st) ticks.push([v, nf(Math.round(v))]);
+  }
   else { const lo = Math.max(1, Math.min(...sel.map(k => Math.min(...frV.map(f => val(f, k) || 999))))), hi = Math.max(lo + 4, ...sel.map(k => Math.max(...frV.map(f => val(f, k) || 0)))), a = Math.max(1, lo - 1); Y = v => tp + (v - a) / Math.max(1, hi - a) * (H - tp - bt); const st = Math.max(1, Math.round((hi - a) / 7)); for (let v = a; v <= hi; v += st) ticks.push([v, '#' + v]); }
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc($('tvChSub').textContent) + '"><defs><filter id="tvGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   ticks.forEach(([v, lab]) => s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#6c7a9e" font-size="11">' + lab + '</text>');
@@ -6167,6 +6608,12 @@ async function igOpen(kind, w){
     await cardFonts(); let img; try { img = await svgImage(svg); } catch(e) { toast('Could not draw that chart'); return; }
     IG = {kind, w: null, key: w, img, save: M.save, at: M.save[2], t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
+    $('ig').showModal(); igLoop(); return;
+  }
+  if (kind === 'el'){   // any chart drawn as an SVG: w = {svg, key, save: [title, sub, at]}
+    await cardFonts(); let img; try { img = await svgImage(w.svg); } catch(e) { toast('Could not draw that chart'); return; }
+    IG = {kind: 'svg', w: null, key: w.key, img, save: w.save, at: w.save[2], t0: performance.now(), raf: 0};
+    $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', w.save[0] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
   if (kind === 'over' || kind === 'stand'){
@@ -6446,7 +6893,7 @@ async function mcRender(){
   MC.pick = MC.pick.filter(k => have.has(k));
   const pk = MC.pick.map(k => items.find(it => it.k === k)), stars = pk.reduce((a, it) => a + (it.stars || 0), 0), cnt = [0, 0, 0, 0]; pk.forEach(it => cnt[it.j]++);
   const pts = pk.reduce((a, it) => a + it.pts, 0); MC.ptsAll = items.map(it => it.pts).filter(v => v > 0);
-  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
+  const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button>' + avatar(it.name, 40) + '<span class="mc-sl-t"><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></span></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
   const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b>/' + mx + '</span>';
   const sorts = [['pts', 'Points now'], ['form', 'Form'], ['value', 'Value'], ['rank', 'Motion rank'], ['x', 'X right now'], ['spikes', 'Spikes'], ['swing', 'Swing'], ['tag', 'Label'], ['name', 'Name']];
   const ord = {steady: 0, cooker: 1, rising: 2, sleeper: 3, mixed: 4, fading: 5, off: 6}, nv = (v, d) => v == null || isNaN(v) ? d : v;
@@ -6683,6 +7130,534 @@ $('mcDlgX').onclick = () => $('mcDlg').close();
 $('mcDlg').addEventListener('click', e => { if (e.target === $('mcDlg')) $('mcDlg').close(); });
 document.querySelectorAll('#mcDlgW button').forEach(b => b.onclick = async () => { MC.dlg.w = b.dataset.w; if (b.dataset.w === 'all') await loadAll(); mcDlgDraw(); });
 document.querySelectorAll('#mcDlgM button').forEach(b => b.onclick = () => { MC.dlg.m = b.dataset.m; mcDlgDraw(); });
+/* ================= redesign: Radar home, My lineup bar, creator panel, My dashboard =================
+   All of it reads the data the rest of the site already keeps (DATA, TOUR.info, CHN, MINE, AN): nothing here is counted twice. */
+const RD = {flt: new Set(), booted: false, edit: false};
+const pickShare = id => { const p = chPicks(id); return p == null ? null : p / CHN.lineups.n; };
+const pctTxt = v => v == null ? '–' : (v > 0 && v < .01 ? '<1' : Math.round(v * 100)) + '%';
+const mvB = d => d == null ? '<span class="na">–</span>' : d > 0 ? '<b class="mv up">▲' + d + '</b>' : d < 0 ? '<b class="mv down">▼' + (-d) + '</b>' : '<span class="na">0</span>';
+const winTxtS = () => WIN ? (WINS[WIN] || [WIN + 'h'])[0] : 'all';
+function myIds(){ const s = new Set(); try { for (const id in MINE) if (MINE[id] != null) s.add(id); } catch(e) {} return s; }
+
+/* ---------- the My lineup bar: on every tab, your place in the tournament right now ---------- */
+function mlbInfo(){
+  const I = TOUR.info, w = myW();
+  if (!I || !I.t) return null;
+  const o = {I, w, tn: tourName(I.t).replace(/^Motion\s+/, ''), ph: I.phase ? I.phase[0] : ''};
+  if (!w) return Object.assign(o, {st: 'nowallet'});
+  if (!I.last || !I.rows) return Object.assign(o, {st: 'wait'});
+  const x = I.rows.find(y => y.w === w);
+  if (!x || !I.me) return Object.assign(o, {st: 'none'});
+  const Cm = new Map(I.last.C.map(q => [q.id, q.v])), E = tourPicks(x, Cm) || [];
+  const cr = tourRank(I.last.C.map(q => ({w: q.id, v: q.v}))), cp = I.prev ? tourRank(I.prev.C.map(q => ({w: q.id, v: q.v}))) : null;
+  const P = I.prev ? tourRank(I.prev.L) : null, mv = P && P.has(w) ? P.get(w) - I.me.pos : null;
+  return Object.assign(o, {st: 'in', me: I.me, N: I.N, mv, picks: E.map(p => ({id: p.id, name: p.name, j: p.j, pts: p.pts, rk: cr.get(p.id) || null, d: cp && cp.has(p.id) && cr.has(p.id) ? cp.get(p.id) - cr.get(p.id) : null}))});
+}
+function tierTxt(t){ return t ? tierName(t) + ' · ' + t[2] + ' USDnr' : 'No prize yet'; }
+function mlbRender(){
+  const el = $('mlb'); if (!el) return;
+  const M = mlbInfo();
+  if ($('luSub')){ const I = TOUR.info, n = typeof mcItems === 'function' && DATA ? (() => { try { return mcItems().length; } catch(e) { return 0; } })() : 0;
+    $('luSub').textContent = (I && I.t ? 'For ' + tourName(I.t).replace(/^Motion\s+/, '') : '') + (myW() ? ' · ' + myW().slice(0, 6) + '…' + myW().slice(-4) : '') + (n ? ' · ' + n + ' cards' : ''); }
+  if (!M){ el.hidden = true; return; }
+  el.hidden = false;
+  const tag = '<span class="mlb-tag">My lineup</span>', side = '<span class="mlb-t">' + esc(M.tn) + (M.ph ? ' · ' + esc(M.ph.toLowerCase()) : '') + '</span>';
+  if (M.st === 'nowallet'){ el.innerHTML = tag + '<span class="mlb-msg">Add your wallet to follow your lineup live.</span><button class="btn sm pri" type="button" data-mlb="wallet">Add wallet</button>' + side; return; }
+  if (M.st === 'wait'){ el.innerHTML = tag + '<span class="mlb-msg">Places show after Motion\'s first update.</span>' + side; return; }
+  if (M.st === 'none'){ el.innerHTML = tag + '<span class="mlb-msg">No lineup in ' + esc(M.tn) + ' for this wallet.</span><button class="btn sm" type="button" data-mlb="lineup">Build one</button>' + side; return; }
+  const me = M.me;
+  el.innerHTML = tag.replace('</span>', '</span>' + ibtn('My lineup', 'Your entered lineup at Motion\'s latest tournament update.\nPlace out of all lineups, and ▲▼ the places moved since the update before.\nPoints: the lineup\'s tournament score.\nGreen: the prize group your place is in and what it pays now. +N → the points you need to reach the next prize group.\nChips: your 5 creators and their place among the tournament\'s creators.')) +
+    '<button class="mlb-pos" type="button" data-mlb="lineup" title="Open my lineup"><b>#' + me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '</button>' +
+    '<span class="mlb-k"><small>Points</small><b>' + nf(me.v) + '</b></span>' +
+    '<span class="mlb-pz"><b class="' + (me.tr ? 'win' : '') + '">' + tierTxt(me.tr) + '</b>' + (me.nt && me.gap ? '<small>+' + nf(me.gap) + ' → ' + tierName(me.nt) + '</small>' : '') + '</span>' +
+    '<span class="mlb-ch">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 24) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span>' + (p.d == null ? '' : mvB(p.d)) + '</button>').join('') + '</span>' +
+    side;
+  mlbFit();
+}
+/* only whole pills: hide the ones that would be cut at the right edge */
+function mlbFit(){
+  /* all five picks must show: first drop the tournament label, then shorten the pills, and only if even that fails hide the last ones */
+  const ch = document.querySelector('#mlb .mlb-ch'), bar = $('mlb'); if (!ch || !bar) return;
+  const cs = [...ch.children], t = bar.querySelector('.mlb-t');
+  cs.forEach(c => c.hidden = false); ch.classList.remove('tight'); if (t) t.hidden = false;
+  const fits = () => { const r = ch.getBoundingClientRect().right + .5; return !cs.some(c => c.getBoundingClientRect().right > r); };
+  if (fits()) return;
+  if (t){ t.hidden = true; if (fits()) return; }
+  ch.classList.add('tight'); if (fits()) return;
+  const right = ch.getBoundingClientRect().right + .5, k = cs.findIndex(c => c.getBoundingClientRect().right > right);
+  if (k >= 0) cs.slice(k).forEach(c => c.hidden = true);
+}
+try { document.fonts.ready.then(() => { try { mlbFit(); } catch(e) {} }); } catch(e) {}
+addEventListener('resize', () => { try { mlbFit(); } catch(e) {} });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mlb]'); if (!b) return;
+  if (b.dataset.mlb === 'wallet'){ $('mwb').click(); return; }
+  go('value');
+});
+
+/* ---------- Radar home: who's moving ---------- */
+function homeRows(){
+  if (!DATA) return [];
+  const mine = myIds();
+  return DATA.rows.filter(r => !r.young || r.chw).filter(r => {
+    if (RD.flt.has('cheap') && !(r.stars <= 5)) return false;
+    if (RD.flt.has('up') && !(r.chw > 0)) return false;
+    if (RD.flt.has('low')){ const s = pickShare(r.id); if (s == null || s >= .05) return false; }
+    if (RD.flt.has('mine') && !mine.has(r.id)) return false;
+    return true;
+  });
+}
+/* the bubble map: across, the 14-day average rank (left is better); up, places moved in the chosen window; size, share of lineups */
+function moveMap(rows, W, Hh, opt){
+  opt = opt || {};
+  const N = DATA.N, m = {l: opt.mini ? 10 : 52, r: opt.mini ? 10 : 24, t: opt.mini ? 10 : 22, b: opt.mini ? 10 : 46}, iw = W - m.l - m.r, ih = Hh - m.t - m.b;
+  const ext = Math.max(6, ...rows.map(r => Math.abs(r.chw || 0))), lim = Math.ceil(ext * 1.15);
+  const X = v => m.l + (Math.min(N, Math.max(1, v)) - 1) / Math.max(1, N - 1) * iw, Y = v => m.t + (lim - v) / (2 * lim) * ih;
+  const k = Math.max(.55, Math.min(1, W / 900)), R = id => { const s = pickShare(id); return (s == null ? 5 : 4 + Math.sqrt(s) * (opt.mini ? 22 : 34)) * k; };
+  let g = '';
+  if (!opt.mini){
+    const vz = X(20); g += '<rect x="' + vz.toFixed(1) + '" y="' + m.t + '" width="' + (W - m.r - vz).toFixed(1) + '" height="' + (Y(0) - m.t).toFixed(1) + '" fill="rgba(0,216,244,.045)"/>' +
+      '<text x="' + (W - m.r - 8) + '" y="' + (m.t + 16) + '" text-anchor="end" fill="#00d8f4" font-size="12" font-weight="700">Value zone</text>';
+    const st = niceStep(lim, 3);
+    for (let v = -Math.floor(lim / st) * st; v <= lim; v += st) g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="' + (v ? '#121a3d' : '#2a3462') + '"/><text x="' + (m.l - 10) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#5d6a8c" font-size="11.5">' + (v > 0 ? '+' : '') + v + '</text>';
+    for (const v of [1, 10, 20, 30, 40, 50, 60, 70].filter(v => v <= N).concat([N])) g += '<line x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '" y1="' + m.t + '" y2="' + (Hh - m.b) + '" stroke="#0f1638"/><text x="' + X(v).toFixed(1) + '" y="' + (Hh - m.b + 18) + '" text-anchor="middle" fill="#5d6a8c" font-size="11.5">' + v + '</text>';
+    g += '<text x="' + (m.l + iw / 2) + '" y="' + (Hh - 8) + '" text-anchor="middle" fill="#8792b5" font-size="12">14-day average rank → </text>' +
+      '<text transform="translate(14 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" fill="#8792b5" font-size="12">Places moved, ' + winTxtS() + '</text>';
+  } else g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="#2a3462"/>';
+  /* trails: where each listed creator was during the window, ending at its dot (time runs left to right) */
+  if (opt.trails){
+    const show = new Set(moverLists(rows).flat().map(r => r.id)), L = Math.max(40, iw * .07), cy = v => Y(Math.max(-lim, Math.min(lim, v)));
+    g += '<g class="mm-tr" pointer-events="none">';
+    for (const r of rows){
+      const pth = r.path; if (!show.has(r.id) || !pth || pth.length < 2) continue;
+      const t0 = pth[0][0], t1 = pth[pth.length - 1][0], x1 = X(r.avg), d = r.chw || 0, c = d > 0 ? UP : d < 0 ? DOWN : '#8792b5';
+      const pts = pth.map(([t, v]) => [x1 - L * (t1 - t) / Math.max(t1 - t0, 1), cy(v)]), a = pts[0];
+      g += '<polyline points="' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '" fill="none" stroke="' + c + '" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="2.4" fill="#0a0f2c" stroke="' + c + '" stroke-width="1.6"/>';
+    }
+    g += '</g>';
+  }
+  const o = rows.slice().sort((a, b) => R(b.id) - R(a.id));
+  for (const r of o){
+    const d = r.chw || 0, c = d > 0 ? UP : d < 0 ? DOWN : '#8792b5';
+    g += '<circle class="mm-d" data-open="' + r.id + '" data-mm="' + r.id + '" cx="' + X(r.avg).toFixed(1) + '" cy="' + Y(d).toFixed(1) + '" r="' + R(r.id).toFixed(1) + '" fill="' + c + '" fill-opacity=".55" stroke="' + c + '" stroke-width="1.5"/>';
+  }
+  if (!opt.mini){
+    const lab = rows.slice().sort((a, b) => Math.abs(b.chw || 0) - Math.abs(a.chw || 0)).slice(0, 8).filter(r => r.chw);
+    const used = [];
+    for (const r of lab){
+      const x = X(r.avg), y = Y(r.chw), rr = R(r.id), right = x < W - m.r - 120, tx = right ? x + rr + 6 : x - rr - 6;
+      if (used.some(u => Math.abs(u[0] - tx) < 110 && Math.abs(u[1] - y) < 16)) continue; used.push([tx, y]);
+      g += '<text x="' + tx.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="' + (right ? 'start' : 'end') + '" fill="#eef1fa" font-size="12.5" font-weight="700" pointer-events="none" paint-order="stroke" stroke="#0a0f2c" stroke-width="3">' + esc(r.name) + '</text>';
+    }
+  }
+  return '<svg class="mm" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Creators by 14-day average rank and places moved in ' + winTxtS() + '">' + g + '</svg>';
+}
+function mmTip(e){
+  const c = e.target.closest('[data-mm]'); if (!c){ hideTip(); return; }
+  const r = DATA.rows.find(x => x.id === c.dataset.mm); if (!r){ hideTip(); return; }
+  const s = pickShare(r.id);
+  showTip(e, '<div class="tc-h">' + avatar(r.name, 36, r.chw) + '<div style="min-width:0"><div class="tc-n">' + esc(r.name) + ' <span class="tc-st">★' + r.stars + '</span></div><div class="tc-s">#' + r.rank + ' now · average #' + r.avg.toFixed(1) + '</div></div></div>' +
+    '<div class="tc-g"><div><small>Moved, ' + winTxtS() + '</small><b>' + mvB(r.chw) + '</b></div><div><small>In lineups</small><b>' + pctTxt(s) + '</b></div></div>');
+}
+const LISTS = {
+  climbers: ['Value climbers', '5★ or less, climbing', rs => rs.filter(r => r.stars <= 5 && r.chw > 0).sort((a, b) => b.chw - a.chw || a.rank - b.rank)],
+  crowded: ['Crowded climbs', 'Climbing, in many lineups', rs => rs.filter(r => r.chw > 0 && (pickShare(r.id) || 0) >= .1).sort((a, b) => (pickShare(b.id) || 0) - (pickShare(a.id) || 0))],
+  quiet: ['Quiet climbs', 'Climbing, in few lineups', rs => rs.filter(r => r.chw > 0 && pickShare(r.id) != null && pickShare(r.id) < .08).sort((a, b) => b.chw - a.chw || a.rank - b.rank)],
+  falling: ['Falling', 'Most places lost', rs => rs.filter(r => r.chw < 0).sort((a, b) => a.chw - b.chw || a.rank - b.rank)]
+};
+const LIST_INFO = {
+  climbers: 'Creators with 5 stars or fewer who gained places in the chosen window. Cheap to fit in a lineup.',
+  crowded: 'Climbing creators already in at least 10% of this tournament\'s lineups: picking them keeps you level with the field.',
+  quiet: 'Climbing creators in fewer than 8% of lineups: if they keep climbing, few rivals gain with you.',
+  falling: 'Creators who lost the most places in the chosen window.'
+};
+function listHtml(k, n){
+  const [, , f] = LISTS[k], L = f(DATA ? DATA.rows : []).slice(0, n || 4);
+  if (!L.length) return '<p class="an-none">None right now.</p>';
+  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '">' + avatar(r.name, 30) + '<span class="hl-n"><b>' + esc(r.name) + '</b><small>#' + r.rank + ' · ' + r.stars + '★ · ' + pctTxt(pickShare(r.id)) + ' picked</small></span>' + mvB(r.chw) + '</button>').join('') + '</div>';
+}
+function tilesHtml(){
+  const I = TOUR.info; if (!I || !I.t) return '';
+  const pool = I.T ? I.T.reduce((a, q) => a + (q[1] - q[0] + 1) * Number(String(q[2]).replace(/,/g, '')), 0) : null;
+  const T = (lab, v) => '<div class="ht"><small>' + lab + '</small><b>' + v + '</b></div>';
+  return T(esc(tourName(I.t).replace(/^Motion\s+/, '')) + ' · ' + esc(I.phase[0].toLowerCase()), I.cd ? esc(I.phase[1][0].toUpperCase() + I.phase[1].slice(1)) + ' in ' + I.cd : 'Final') + T('Lineups', I.ents ? nf(I.ents) : I.N ? nf(I.N) : '–') + T('Star cap', I.cap + '★') +
+    T('Prize pool', pool ? nf(Math.round(pool)) + ' USDnr' : '–') + T('Ends', dayf(I.end) + ', ' + hhmm(I.end));
+}
+function homeRender(){
+  if (!DATA || !$('v-home')) return;
+  for (const k of ['climbers', 'crowded', 'quiet']) $('hL-' + k).innerHTML = listHtml(k, 3);
+  $('hTiles').innerHTML = tilesHtml();
+  homeFit();
+}
+/* side by side, the radar grows to the lists' height so both columns end together */
+function homeFit(){
+  const sc = $('scatter'), side = document.querySelector('#v-home .hside'), rp = sc && sc.closest('.hmap');
+  if (!sc || !side || !rp || !DATA || REPLAY || VIEW !== 'home') return;
+  const was = +sc.dataset.xh || 0; let xh = 0;
+  if (getComputedStyle(side).display === 'flex'){ const gr = side.parentElement; gr.style.alignItems = 'start'; xh = Math.max(0, Math.min(400, was + side.offsetHeight - rp.offsetHeight)); gr.style.alignItems = ''; }
+  if (Math.abs(xh - was) > 4){ sc.dataset.xh = xh; sc.innerHTML = scatter(DATA.rows, DATA.N, null, DATA.trails); bindScatter(DATA.rows); }
+}
+/* the Radar tab shows the original radar (dots by stars, trails, replay, save image) beside the lists */
+(() => {
+  const rp = document.querySelector('#v-radar > article.panel'), hm = document.querySelector('#v-home .hmap');
+  if (rp && hm){ hm.replaceWith(rp); rp.classList.add('hmap'); }
+  const hb = document.querySelector('#v-home .hbar'); if (hb) hb.hidden = true;
+  $('win').addEventListener('click', () => setTimeout(() => { if (VIEW === 'home') homeRender(); }, 0));
+})();
+document.querySelectorAll('#hWin button').forEach(b => b.onclick = () => { const t = document.querySelector('#win button[data-w="' + b.dataset.w + '"]'); if (t) t.click(); else { WIN = +b.dataset.w; render(); } homeRender(); });
+document.querySelectorAll('#hFlt button').forEach(b => b.onclick = () => { const f = b.dataset.f; RD.flt.has(f) ? RD.flt.delete(f) : RD.flt.add(f); homeRender(); });
+$('hTr').onclick = () => { TRAILS = !TRAILS; try { localStorage.setItem('mr-trails2', TRAILS ? '1' : '0'); } catch(e) {} if ($('trails')){ $('trails').setAttribute('aria-pressed', TRAILS); $('trailw').classList.toggle('on', TRAILS); } homeRender(); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-all]'); if (!a) return; CVIEW = 'now'; go('creators'); });
+
+/* ---------- the creator panel: one creator, opened from any table, list or chart ---------- */
+function crPanel(id){
+  if (!DATA) return;
+  let r = DATA.rows.find(x => x.id === id);
+  if (!r){ const L = DATA.left.find(x => x.id === id); if (L) r = Object.assign({gone: true, rank: L.lastR, stars: '–', chw: null, avg: L.lastR}, L); }
+  if (!r) return;
+  const d = $('crp'), s = pickShare(r.id), mine = MINE && MINE[r.id] != null ? MINE[r.id] : null;
+  $('crpH').innerHTML = avatar(r.name, 56, r.gone ? null : r.chw) + '<div class="crp-n"><h2>' + esc(r.name) + '</h2><p>' + (r.gone ? 'Off the board' : '#' + r.rank + ' · ' + r.stars + '★ · ' + winTxtS() + ' ' + mvB(r.chw)) + ' · ' + pctTxt(s) + ' picked' + (mine != null ? ' · <span class="tv-pill" style="--c:' + RCOL[mine] + '">Your ' + RARITY[mine][0] + '</span>' : '') + '</p></div>';
+  const tr = crProfile(r);
+  $('crpB').innerHTML = tr.replace(/^<tr class="cp-x"><td colspan="\d+">/, '').replace(/<\/td><\/tr>$/, '');
+  $('crpB').querySelectorAll('[data-open]').forEach(b => { b.dataset.chart = b.dataset.open; b.removeAttribute('data-open'); });
+  if (!d.open) d.showModal();
+  if (!AN) anOpen().then(() => { if (d.open && $('crpH').dataset.id === id) crPanel(id); });
+  $('crpH').dataset.id = id;
+}
+$('crpX').onclick = () => $('crp').close();
+/* side panels open with focus on their content, not on the close button (no ring on a mouse click), scrolled to the top */
+document.querySelectorAll('dialog.crp').forEach(d => { d.showModal = function(){ HTMLDialogElement.prototype.showModal.call(this); const f = this.querySelector('[data-af]'); if (f) f.focus({preventScroll: true}); const b = this.querySelector('.crp-b'); if (b) b.scrollTop = 0; this.scrollTop = 0; }; });
+$('crp').addEventListener('click', e => { if (e.target === $('crp')) $('crp').close(); });
+// any creator anywhere opens the panel; inside the panel "Open in Charts" opens the chart
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-chart]'); if (c){ e.stopPropagation(); $('crp').close(); openChart([c.dataset.chart]); return; }
+  if (e.target.closest('[data-pin], select, .vown, input, .pinb, [data-rm], .x, [data-mlb]')) return;
+  const t = e.target.closest('[data-open], tr[data-prof]'); if (!t || t.closest('#crp')) return;
+  if (t.closest('.mc-c, .mc-slot')) return;   // cards in My creators flip and drag; their names open the panel through the (i) instead
+  e.stopPropagation(); e.preventDefault(); crPanel(t.dataset.open || t.dataset.prof);
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.closest) return;
+  const t = e.target.closest('[data-open], tr[data-prof]'); if (!t || t.closest('#crp, .mc-c, .mc-slot') || e.target.closest('button:not([data-open]), select, input')) return;
+  e.stopPropagation(); e.preventDefault(); crPanel(t.dataset.open || t.dataset.prof);
+}, true);
+
+/* ---------- My dashboard: pin any panel, three sizes, saved on this device, shareable as a link ---------- */
+const DW = {
+  lineup: ['My lineup', 'M', dwLineup, 'T'],
+  tcre: ['Tournament creators', 'M', dwTCre, 'T'],
+  prize: ['Prize ladder', 'M', dwPrize, 'T'],
+  moving: ['Who\'s moving', 'M', z => DATA ? butterfly(DATA.rows, z) : '', 'G'],
+  climbers: ['Value climbers', 'S', z => listHtml('climbers', NROW(z)), 'G'],
+  crowded: ['Crowded climbs', 'S', z => listHtml('crowded', NROW(z)), 'G'],
+  quiet: ['Quiet climbs', 'S', z => listHtml('quiet', NROW(z)), 'G'],
+  falling: ['Falling', 'S', z => listHtml('falling', NROW(z)), 'G'],
+  picked: ['Most picked', 'S', dwPicked, 'T'],
+  mycards: ['My cards', 'S', dwMine, 'G'],
+  leaders: ['Motion leaderboard', 'M', dwLeaders, 'G'],
+  standings: ['Tournament standings', 'M', dwStand, 'T'],
+  tour: ['Tournament', 'L', () => '<div class="htiles in">' + tilesHtml() + '</div>', 'T'],
+  race: ['Prize race', 'M', dwRace, 'T'],
+  spread: ['Points spread', 'M', dwSpread, 'T'],
+  topc: ['Top creators', 'S', dwTopC, 'T'],
+  mix: ['Field picks', 'M', dwMix, 'T'],
+  heat: ['My picks by update', 'M', dwHeat, 'T']
+};
+const NROW = z => z === 'S' ? 4 : z === 'M' ? 8 : 12;
+const DW_INFO = {
+  lineup: 'Your entered lineup at Motion\'s latest tournament update: place, move since the update before, points, the prize the place pays now and the points needed for the next prize group.',
+  prize: 'Points each prize place needs at the latest update, and where your lineup stands. Cuts move at every update.',
+  moving: 'Biggest climbers (green, right) and fallers (orange, left) on Motion\'s leaderboard in the window chosen on Radar. Bar length: places moved.',
+  climbers: LIST_INFO.climbers, crowded: LIST_INFO.crowded, quiet: LIST_INFO.quiet, falling: LIST_INFO.falling,
+  picked: 'Share of this tournament\'s entered lineups that include each creator, read from Motion\'s contracts on Fluent.',
+  stars: 'Stars used by your entered lineup (or the lineup you are building in Lineup) against the tournament\'s star cap.',
+  mycards: 'Creators you hold a card of, best rank first: your rarest card, stars, rank now and move in the chosen window.',
+  leaders: 'Motion\'s overall 7-day leaderboard (not the tournament): rank, stars, Motion Score and move in the window chosen on Radar.',
+  tcre: 'Creators ranked by the points they have scored in this tournament so far (Motion\'s latest update). Top: the leading creators. Your picks: where each of your five stands. Arrow: places gained or lost since the update before.',
+  standings: 'The tournament leaderboard of lineups at Motion\'s latest update: place, wallet, prize the place pays now, points and move since the update before.',
+  tour: 'The current tournament at a glance: phase, entered lineups, star cap, prize pool and end time.',
+  race: 'Your lineup\'s points at every tournament update (pink) against the points #1, #10, #25 and #50 had. Hover for the numbers.',
+  spread: 'How the points of all lineups are spread at the latest update. Your bar is pink; the dashed lines are the points #10, #25 and #50 have.',
+  topc: 'The tournament\'s highest-scoring creators as bars (tournament score at the latest update). Creators in your lineup are cyan.',
+  mix: 'Which creators the field picked. The ring splits all picks in this tournament\'s lineups; the % is the share of lineups that include the creator. Read from Fluent.',
+  heat: 'Your five creators\' places among the tournament\'s creators at every update (the number). Colour is the move since the update before: green gained places, orange-red lost places, grey no move. Same colours as Standings, every update.'
+};
+const DW_DEF = [['prize', 'M'], ['race', 'M'], ['standings', 'M'], ['tcre', 'M'], ['heat', 'M'], ['topc', 'M'], ['mix', 'M'], ['picked', 'S'], ['spread', 'M'], ['moving', 'M'], ['climbers', 'S'], ['falling', 'S'], ['leaders', 'M'], ['mycards', 'S'], ['crowded', 'S']];
+const DW_GRP = [['T', 'Tournament', 'Your lineup, standings and this tournament\'s creators'], ['G', 'Creators and cards', 'Motion\'s overall leaderboard, movers and your cards']];
+function dwLoad(){
+  let L = null;
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('dashboard=')){ L = h.slice(10).split(',').map(x => x.split('.')).filter(x => DW[x[0]] && 'SML'.includes(x[1] || 'x')); if (L.length){ dwSave(L); history.replaceState(null, '', '#dashboard'); } }
+  if (!L) try { L = JSON.parse(localStorage.getItem('mr-dash') || 'null'); } catch(e) {}
+  if (!Array.isArray(L)) L = DW_DEF;
+  return L.filter(x => Array.isArray(x) && DW[x[0]] && 'SML'.includes(x[1]));
+}
+function dwSave(L){ try { localStorage.setItem('mr-dash', JSON.stringify(L)); } catch(e) {} }
+function dwLineup(z){
+  const M = mlbInfo();
+  if (!M) return '<p class="an-none">No tournament on record yet.</p>';
+  if (M.st !== 'in') return '<p class="an-none">' + (M.st === 'nowallet' ? 'Add your wallet to see your lineup.' : M.st === 'wait' ? 'Places show after Motion\'s first update.' : 'No lineup in ' + esc(M.tn) + '.') + '</p>';
+  return '<div class="dw-big' + (z === 'S' ? ' s' : '') + '"><b>#' + M.me.pos + '</b><small>/' + nf(M.N) + '</small>' + mvB(M.mv) + '<span class="dw-pts">' + nf(M.me.v) + ' pts</span></div><p class="dw-pz"><b class="' + (M.me.tr ? 'win' : '') + '">' + tierTxt(M.me.tr) + '</b>' + (M.me.nt && M.me.gap ? (z === 'S' ? '<br>' : ' · ') + '+' + nf(M.me.gap) + ' → ' + tierName(M.me.nt) : '') + '</p>' +
+    (z === 'L' ? '<div class="lu5">' + M.picks.map(p => '<button type="button" class="lu5-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '">' + avatar(p.name, 46) + '<b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small><span class="lu5-v"><em>' + (p.pts != null ? nf(p.pts) : '–') + '</em>' + mvB(p.d) + '</span></button>').join('') + '</div>' :
+    z === 'S' ? '<div class="dw-chips">' + M.picks.map(p => '<button type="button" class="mlb-c" data-open="' + p.id + '" style="--rc:' + RCOL[p.j] + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + '<span>' + (p.rk ? '#' + p.rk : '–') + '</span></button>').join('') + '</div>' :
+    '<div class="hl-l">' + M.picks.map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 28) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + ' · ' + (p.rk ? '#' + p.rk : '–') + '</small></span><span class="dw-v">' + (p.pts != null ? nf(p.pts) : '–') + '</span>' + mvB(p.d) + '</button>').join('') + '</div>');
+}
+function ladderHtml(z){
+  const I = TOUR.info;
+  if (!I || !I.rows || !I.T) return '<p class="an-none">The prize ladder shows once the tournament has standings.</p>';
+  const rows = I.rows, cuts = I.T.map(q => q[1]).filter(p => p <= rows.length).sort((a, b) => b - a).filter((p, i, a) => [50, 25, 10, 3, 1].includes(p));
+  if (!cuts.length) return '<p class="an-none">Not enough lineups yet.</p>';
+  const lo = Math.min(rows[cuts[0] - 1].v, I.me ? I.me.v : Infinity), hi = rows[0].v, X = v => 4 + (v - lo) / Math.max(1, hi - lo) * 92;
+  const tierOf = p => I.T.find(q => p >= q[0] && p <= q[1]), gap = z ? Math.max(8, 74 / DWW(z) * 100) : 8, xs = cuts.map(p => X(rows[p - 1].v));
+  // keep #1, then walk down and drop any label that would touch the one kept before it
+  const keep = new Set([cuts.length - 1]); let last = xs[cuts.length - 1];
+  for (let i = cuts.length - 2; i >= 0; i--) if (last - xs[i] >= gap){ keep.add(i); last = xs[i]; }
+  const show = cuts.filter((p, i) => keep.has(i));
+  return '<div class="lad"><div class="lad-bar"></div>' + show.map(p => { const x = X(rows[p - 1].v); return '<div class="lad-c' + (x > 86 ? ' r' : x < 14 ? ' l' : '') + '" style="left:' + X(rows[p - 1].v).toFixed(1) + '%"><i></i><b>#' + p + '</b><small>' + nf(rows[p - 1].v) + '</small><em>' + tierOf(p)[2] + '</em></div>'; }).join('') +
+    (I.me ? '<div class="lad-me" style="left:' + X(I.me.v).toFixed(1) + '%"><span>You #' + I.me.pos + '</span><i></i></div>' : '') + '</div>';
+}
+function dwPrize(z){ const I = TOUR.info; return ladderHtml(z) + (I && I.me ? '<div class="dw-foot"><span>You <b>' + nf(I.me.v) + '</b></span><b class="' + (I.me.tr ? 'win' : '') + '">' + tierTxt(I.me.tr) + '</b>' + (I.me.nt && I.me.gap ? '<span>+' + nf(I.me.gap) + ' → ' + tierName(I.me.nt) + '</span>' : '<span></span>') + '</div>' : ''); }
+function dwPicked(z){
+  if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []);
+  const L = DATA.rows.map(r => ({r, s: pickShare(r.id) || 0})).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, z === 'S' ? 4 : z === 'M' ? 8 : 14);
+  return bubbles(L.map(x => ({id: x.r.id, name: x.r.name, v: x.s, mine: mine.has(x.r.id)})), z, pctTxt) + '<p class="sub dw-k">Share of ' + nf(CHN.lineups.n) + ' lineups</p>';
+}
+function gauge(v, cap, lab){
+  const f = Math.max(0, Math.min(1, cap ? v / cap : 0)), R = 70, a0 = Math.PI * .8, a1 = a0 + Math.PI * 1.4 * f, pt = a => [100 + R * Math.cos(a), 100 + R * Math.sin(a)];
+  const arc = (a, b, c) => { const [x0, y0] = pt(a), [x1, y1] = pt(b); return '<path d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + R + ' ' + R + ' 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="14" stroke-linecap="round"/>'; };
+  return '<svg class="gauge" viewBox="0 12 200 160" role="img" aria-label="' + v + ' of ' + cap + ' ' + lab + '">' + arc(a0, a0 + Math.PI * 1.4, '#151d42') + (f > 0 ? arc(a0, Math.max(a0 + .01, a1), v > cap ? '#ff7849' : '#00d8f4') : '') +
+    '<text x="100" y="112" text-anchor="middle" fill="#eef1fa" font-size="40" font-weight="850" font-stretch="120%">' + v + '</text><text x="100" y="136" text-anchor="middle" fill="#8792b5" font-size="12">of ' + cap + ' ' + lab + '</text></svg>';
+}
+function dwStars(z){
+  const M = mlbInfo(), I = TOUR.info, cap = I && I.cap || STAR_CAP;
+  let st = null, E = null;
+  if (M && M.st === 'in'){ const x = I.rows.find(y => y.w === M.w); E = x ? tourPicks(x, new Map(I.last.C.map(q => [q.id, q.v]))) : null; if (E) st = E.reduce((a, p) => a + (+p.st || 0), 0); }
+  if (st != null && E && z && z !== 'S') return '<div class="stw">' + gauge(st, cap, 'stars') + '<div class="hl-l">' + E.slice().sort((a, b) => (+b.st || 0) - (+a.st || 0)).map(p => '<button type="button" class="hl-r" data-open="' + p.id + '"><span class="an-rg" style="--c:' + RCOL[p.j] + '">' + avatar(p.name, 26) + '</span><span class="hl-n"><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + '</small></span><span class="dw-v">★' + (p.st || '–') + '</span></button>').join('') + '</div></div>';
+  if (st == null && typeof MC !== 'undefined' && MC.pick && MC.pick.length){ try { st = mcItems().filter(it => MC.pick.includes(it.k)).reduce((a, it) => a + (it.stars || 0), 0); } catch(e) {} }
+  return st == null ? '<p class="an-none">Pick a lineup in Lineup to see its stars.</p>' : gauge(st, cap, 'stars');
+}
+function dwMine(z){
+  const ids = myIds(); if (!ids.size || !DATA) return '<p class="an-none">Add your wallet to see your cards.</p>';
+  const L = DATA.rows.filter(r => ids.has(r.id)).sort((a, b) => a.rank - b.rank).slice(0, NROW(z));
+  return '<div class="hl-l">' + L.map(r => '<button type="button" class="hl-r" data-open="' + r.id + '"><span class="an-rg" style="--c:' + RCOL[MINE[r.id]] + '">' + avatar(r.name, 28) + '</span><span class="hl-n"><b>' + esc(r.name) + '</b><small>' + RARITY[MINE[r.id]][0] + ' · ' + r.stars + '★</small></span><span class="dw-v">#' + r.rank + '</span>' + mvB(r.chw) + '</button>').join('') + '</div>';
+}
+function dwLeaders(z){
+  if (!DATA) return '';
+  const L = DATA.rows.slice().sort((a, b) => a.rank - b.rank).slice(0, BROW(z)), ids = myIds();
+  return barRows(L.map(r => ({id: r.id, name: r.name, v: s7(r) || 0, rk: r.rank, sub: r.stars + '★', mine: ids.has(r.id), mv: r.chw})), z, v => v ? nf(v) : '–');
+}
+function dwTCre(z){
+  /* creators ranked by the points they scored in this tournament: the top ones, and beside them your own picks and where they stand */
+  const I = TOUR.info; if (!I || !I.last || !I.last.C.length || !I.last.C.some(q => q.v > 0)) return '<p class="an-none">Shows after Motion\'s first update.</p>';
+  const o = I.last.C.slice().sort((a, b) => b.v - a.v), P = I.prev ? tourRank(I.prev.C.filter(q => q.v > 0).map(q => ({w: q.id, v: q.v}))) : null;
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []);
+  const item = (q, p) => ({id: q.id, name: DWN(q.id), v: q.v, rk: p, mine: mine.has(q.id), mv: P && P.has(q.id) ? P.get(q.id) - p : null});
+  const all = o.map((q, i) => item(q, i + 1)), top = n => all.slice(0, n), my = all.filter(x => x.mine);
+  const col = (h, L, zz) => '<div><h4 class="tc-h">' + h + '</h4>' + barRows(L, zz, nf, true) + '</div>';
+  if (z === 'S' || !my.length) return z === 'S' ? barRows(top(5), 'S', nf) : '<div class="tc2 tc-' + z + '">' + (z === 'L' ? col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S') + col('11–15', top(15).slice(10), 'S') : col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S')) + '</div>';
+  return '<div class="tc2 tc-' + z + '">' + (z === 'L' ? col('Top 1–5', top(5), 'S') + col('6–10', top(10).slice(5), 'S') : col('Top 5', top(5), 'S')) + col('Your picks', my, 'S') + '</div>';
+}
+function dwStand(z){
+  const I = TOUR.info; if (!I || !I.rows) return '<p class="an-none">Standings show after Motion\'s first update.</p>';
+  const P = I.prev ? tourRank(I.prev.L) : null, me = myW(), n = NROW(z), out = I.me && I.me.pos > n;
+  const L = I.rows.slice(0, out ? n - 1 : n).map((x, i) => [x, i + 1]); if (out) L.push([I.rows[I.me.pos - 1], I.me.pos]);
+  return '<div class="hl-l">' + L.map(([x, p]) => { const t = I.T ? I.T.find(q => p >= q[0] && p <= q[1]) : null; return '<div class="hl-r st' + (x.w === me ? ' you' : '') + '"><span class="dw-rk">#' + p + '</span><span class="hl-n"><b>' + (x.w === me ? 'You' : esc(z === 'S' ? x.w.slice(0, 6) + '…' : x.w.slice(0, 6) + '…' + x.w.slice(-4))) + '</b><small>' + (t ? t[2] + ' USDnr' : '') + '</small></span><span class="dw-v">' + nf(x.v) + '</span>' + mvB(P && P.has(x.w) ? P.get(x.w) - p : null) + '</div>'; }).join('') + '</div>';
+}
+function dashRender(){
+  const el = $('dGrid'); if (!el) return;
+  const L = dwLoad();
+  dwW = (() => { const g = el.clientWidth || 1200, c = innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 4; return {g, c, col: (g - (c - 1) * 18) / c}; })();
+  const card = ([k, z0], i) => { const [t, , f] = DW[k], z = ZE(z0), hb = k === 'tour' && z === 'L' ? 1 : 2; let body = ''; try { body = f(z); } catch(e) { body = '<p class="an-none">Could not draw this.</p>'; }
+    return '<article class="dw dw-' + z + '" data-k="' + k + '" data-dw="' + i + '" draggable="true" style="grid-row-end:span ' + hb + '"><div class="dw-h"><span class="dw-g" aria-hidden="true" title="Drag to move">⋮⋮</span><h3>' + t + ibtn(t, DW_INFO[k] || '') + '</h3>' +
+      '<div class="dw-t"><button type="button" class="dw-x dw-im" data-dimg aria-label="Save ' + t + ' as an image" title="Save image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><div class="seg xs" role="group" aria-label="Size">' + ['S', 'M', 'L'].map(s => '<button type="button" data-dz="' + s + '" class="' + (s === z0 ? 'on' : '') + '">' + s + '</button>').join('') + '</div><button type="button" class="dw-x" data-dx aria-label="Unpin ' + t + '" title="Unpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M3 3l18 18"/></svg></button></div></div><div class="dw-b">' + body + '</div></article>'; };
+  el.innerHTML = DW_GRP.map(([g, name, sub]) => {
+    const items = L.map((x, i) => [x, i]).filter(([x]) => DW[x[0]][3] === g), free = Object.keys(DW).filter(k => DW[k][3] === g && !L.some(x => x[0] === k));
+    if (!items.length) return '';
+    return '<section class="dsec"><h2 class="dsec-h">' + name + '<small>' + sub + '</small></h2><div class="dgrid">' + items.map(([x, i]) => card(x, i)).join('') +
+      '</div></section>';
+  }).join('') + (!L.length ? '<p class="an-none">Nothing pinned yet. Use + Add panel.</p>' : '');
+  el.querySelectorAll('.dw').forEach(d => { const b = d.querySelector('[data-dimg]'); if (b) b.hidden = ![...d.querySelectorAll('.dw-b svg')].some(v => v.getBoundingClientRect().width > 100); });
+  dwPack(); el.querySelectorAll('img').forEach(im => im.addEventListener('load', dwPack, {once: true}));
+}
+/* every panel is two 150px blocks tall (the Tournament tiles at L: one), so all tops and bottoms line up; each panel's content is sized to fill that height */
+function dwPack(){}   // panels have fixed heights now (see card): nothing to measure
+let dwW = null;
+addEventListener('resize', () => { if (VIEW === 'dash'){ clearTimeout(dwPack.t); dwPack.t = setTimeout(dashRender, 200); } });
+$('dReset').onclick = () => { dwSave(DW_DEF); dashRender(); };
+$('dLink').onclick = async () => {
+  const u = location.origin + location.pathname + '#dashboard=' + dwLoad().map(x => x.join('.')).join(',');
+  try { await navigator.clipboard.writeText(u); toast('Link copied: it opens this dashboard'); } catch(e) { prompt('Copy this link', u); }
+};
+$('dGrid').addEventListener('click', e => {
+  const L = dwLoad(), card = e.target.closest('[data-dw]'), i = card ? +card.dataset.dw : -1;
+  const z = e.target.closest('[data-dz]'), x = e.target.closest('[data-dx]'), a = e.target.closest('[data-da]');
+  const im = e.target.closest('[data-dimg]');
+  if (im && i >= 0){ const sv = [...card.querySelectorAll('.dw-b svg')].find(v => v.getBoundingClientRect().width > 100); if (sv) igOpen('el', {svg: sv, key: L[i][0], save: [DW[L[i][0]][0], DW[L[i][0]][3] === 'T' && TOUR.info && TOUR.info.t ? tourName(TOUR.info.t) : 'Motion leaderboard', TOUR.info && TOUR.info.last ? TOUR.info.last.t : null]}); return; }
+  if (z && i >= 0){ L[i][1] = z.dataset.dz; dwSave(L); dashRender(); }
+  else if (x && i >= 0){ L.splice(i, 1); dwSave(L); dashRender(); }
+}, true);
+/* adding panels: a picker over the page with a tick per panel; each tick pins or unpins at once (new ones go to the top of their section).
+   Closing it scrolls to the first panel added. */
+let DWNEW = null;
+function dwAddList(){
+  const L = dwLoad();
+  $('dwAB').innerHTML = DW_GRP.map(([g, name]) => '<h4 class="dwa-g">' + name + '</h4><div class="dwa-l">' + Object.keys(DW).filter(k => DW[k][3] === g).map(k => {
+    const on = L.some(x => x[0] === k), d = (DW_INFO[k] || '').split(/(?<=\.)\s/)[0];
+    return '<label class="dwa-r"><input type="checkbox" data-da="' + k + '"' + (on ? ' checked' : '') + '><span><b>' + DW[k][0] + '</b><small>' + esc(d) + '</small></span><i class="dwa-c" aria-hidden="true"></i></label>';
+  }).join('') + '</div>').join('');
+}
+function dwAddOpen(){ DWNEW = null; dwAddList(); $('dwA').showModal(); }
+$('dAdd').onclick = dwAddOpen;
+$('dwAX').onclick = () => $('dwA').close();
+$('dwAD').onclick = () => $('dwA').close();
+$('dwA').addEventListener('click', e => { if (e.target === $('dwA')) $('dwA').close(); });
+$('dwA').addEventListener('change', e => {
+  const c = e.target.closest('input[data-da]'); if (!c) return;
+  const k = c.dataset.da, L = dwLoad();
+  if (c.checked){ if (!L.some(x => x[0] === k)){ const g = DW[k][3], at = L.findIndex(x => DW[x[0]][3] === g); L.splice(at < 0 ? L.length : at, 0, [k, DW[k][1]]); DWNEW = k; } }
+  else { const i = L.findIndex(x => x[0] === k); if (i >= 0) L.splice(i, 1); if (DWNEW === k) DWNEW = null; }
+  dwSave(L); dashRender();
+});
+$('dwA').addEventListener('close', () => {
+  if (!DWNEW) return; const i = dwLoad().findIndex(x => x[0] === DWNEW), c = document.querySelector('#dGrid [data-dw="' + i + '"]'); DWNEW = null;
+  if (c){ c.scrollIntoView({behavior: 'smooth', block: 'center'}); c.classList.add('dw-new'); setTimeout(() => c.classList.remove('dw-new'), 1600); }
+});
+let DWDRAG = -1;
+$('dGrid').addEventListener('dragstart', e => { const c = e.target.closest('[data-dw]'); if (!c || e.target.closest('button,a,input')) return; DWDRAG = +c.dataset.dw; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'dw'); } catch(_) {} c.classList.add('drag'); });
+$('dGrid').addEventListener('dragover', e => { if (DWDRAG < 0) return; e.preventDefault(); document.querySelectorAll('.dw.over').forEach(x => x.classList.remove('over')); const c = e.target.closest('[data-dw]'); if (c) c.classList.add('over'); });
+$('dGrid').addEventListener('drop', e => { if (DWDRAG < 0) return; e.preventDefault(); const c = e.target.closest('[data-dw]'), L = dwLoad(); if (c){ const to = +c.dataset.dw, [m] = L.splice(DWDRAG, 1); L.splice(to, 0, m); dwSave(L); } DWDRAG = -1; dashRender(); });
+$('dGrid').addEventListener('dragend', () => { DWDRAG = -1; document.querySelectorAll('.dw.over,.dw.drag').forEach(x => x.classList.remove('over', 'drag')); });
+// phones: move with the arrows in edit mode (no drag there)
+$('dGrid').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (!b) return; const L = dwLoad(), i = +b.closest('[data-dw]').dataset.dw, j = i + +b.dataset.dm; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; dwSave(L); dashRender(); });
+$('dGrid').addEventListener('mousemove', e => { if (e.target.closest('.dw-mm')){ mmTip(e); return; } const t = e.target.closest('[data-tip]'); if (t){ const [h, ...r] = t.dataset.tip.split('|'); showTip(e, '<div class="tc-h"><div style="min-width:0"><div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('') + '</div></div>'); } else hideTip(); });
+$('dGrid').addEventListener('mouseleave', () => hideTip());
+let TAPTIP = 0;
+document.addEventListener('pointerup', e => {
+  if (e.pointerType === 'mouse') return;
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t){ if (!e.target.closest('#tip')) hideTip(); return; }
+  const [h, ...r] = t.dataset.tip.split('|');
+  showTip(e, '<div class="tc-h"><div style="min-width:0"><div class="tc-n">' + esc(h) + '</div>' + r.map(x => '<div class="tc-s">' + esc(x) + '</div>').join('') + '</div></div>');
+  clearTimeout(TAPTIP); TAPTIP = setTimeout(hideTip, 4000);
+});
+
+/* ---------- chart panels for the dashboard: hover any mark for its numbers ---------- */
+/* the size a panel's content is drawn at: on phones everything is S, on tablets L is drawn as M */
+const ZE = z => { const c = dwW ? dwW.c : 4; return c === 1 ? 'S' : c === 2 && z === 'L' ? 'M' : z; };
+const DWB = 242;   // body height of a two-block panel
+const BROW = z => z === 'L' ? 10 : 5;
+const DWW = z => { const w = dwW || {c: 4, col: 290}, n = Math.min(w.c, z === 'S' ? 1 : z === 'M' ? 2 : 4); return Math.max(240, Math.round(n * w.col + (n - 1) * 18 - 40)); }, DWH = z => DWB - 28;
+const tipA = s => ' data-tip="' + esc(s) + '"';
+const tourFr = () => { const I = TOUR.info; return I && I.fr ? I.fr.filter(f => f.L && f.L.length) : []; };
+const ordV = L => L.map(x => x.v).sort((a, b) => b - a);
+/* your points at every update against the points the prize places needed */
+function dwRace(z){
+  const fr = tourFr(), me = myW(); if (fr.length < 2) return '<p class="an-none">Needs at least 2 tournament updates.</p>';
+  const W = DWW(z), Hh = DWH(z), m = {l: 44, r: z === 'S' ? 10 : 64, t: 10, b: 22}, iw = W - m.l - m.r, ih = Hh - m.t - m.b;
+  const cuts = [[1, '#faa01f'], [10, '#00d8f4'], [25, '#38a3b8'], [50, '#5d6a8c']].filter(c => fr[fr.length - 1].L.length >= c[0]);
+  const S = fr.map(f => { const o = ordV(f.L), mv = (f.L.find(x => x.w === me) || {}).v; return {t: f.t, c: cuts.map(c => o[c[0] - 1]), me: mv == null ? null : mv, pos: mv == null ? null : o.indexOf(mv) + 1}; });
+  const all = S.flatMap(s => s.c.concat(s.me == null ? [] : [s.me])), lo = Math.min(...all), hi = Math.max(...all);
+  const X = i => m.l + i / (S.length - 1) * iw, Y = v => m.t + (hi - v) / Math.max(1, hi - lo) * ih;
+  let g = '';
+  for (const v of zTicks(lo, hi, 3)) g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#151d42"/><text x="' + (m.l - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#5d6a8c" font-size="11">' + nf(v) + '</text>';
+  cuts.forEach((c, k) => { g += '<polyline fill="none" stroke="' + c[1] + '" stroke-width="1.6" stroke-dasharray="4 4" points="' + S.map((s, i) => X(i).toFixed(1) + ',' + Y(s.c[k]).toFixed(1)).join(' ') + '"/>';
+  });
+  const mi = S.map((s, i) => s.me == null ? null : X(i).toFixed(1) + ',' + Y(s.me).toFixed(1)).filter(Boolean);
+  if (mi.length) g += '<polyline fill="none" stroke="#e71659" stroke-width="3" stroke-linejoin="round" points="' + mi.join(' ') + '"/>';
+  if (z !== 'S'){
+    const lab = cuts.map((c, k) => ({y: Y(S[S.length - 1].c[k]), t: '#' + c[0], c: c[1]})).concat(S[S.length - 1].me != null ? [{y: Y(S[S.length - 1].me), t: 'You', c: '#ff5c8a'}] : []).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < lab.length; i++) if (lab[i].y < lab[i - 1].y + 12) lab[i].y = lab[i - 1].y + 12;
+    for (const l of lab) g += '<text x="' + (W - m.r + 6) + '" y="' + (l.y + 4).toFixed(1) + '" fill="' + l.c + '" font-size="11" font-weight="800">' + l.t + '</text>';
+  }
+  g += '<text x="' + m.l + '" y="' + (Hh - 5) + '" fill="#5d6a8c" font-size="11">' + dayf(S[0].t) + '</text><text x="' + (W - m.r) + '" y="' + (Hh - 5) + '" text-anchor="end" fill="#5d6a8c" font-size="11">' + dayf(S[S.length - 1].t) + ', ' + hhmm(S[S.length - 1].t) + '</text>';
+  const bw = iw / Math.max(1, S.length - 1);
+  S.forEach((s, i) => { g += '<rect class="hit-c" x="' + (X(i) - bw / 2).toFixed(1) + '" y="' + m.t + '" width="' + bw.toFixed(1) + '" height="' + ih + '" fill="transparent"' + tipA(dayf(s.t) + ', ' + hhmm(s.t) + '|' + (s.me != null ? 'You: #' + s.pos + ' · ' + nf(s.me) + ' pts|' : '') + cuts.map((c, k) => '#' + c[0] + ': ' + nf(s.c[k])).join('|')) + '/>'; });
+  return '<svg class="dwc" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Your points at each update against the prize cuts">' + g + '</svg>' +
+    '<div class="dwl"><span><i style="background:#e71659"></i>You</span>' + cuts.map(c => '<span><i style="background:' + c[1] + '"></i>#' + c[0] + '</span>').join('') + '</div>';
+}
+/* every lineup's points at the latest update, in bins; yours in pink */
+function dwSpread(z){
+  const I = TOUR.info; if (!I || !I.rows || !I.rows.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
+  const v = I.rows.map(x => x.v), lo = Math.min(...v), hi = Math.max(...v), nb = z === 'S' ? 14 : z === 'M' ? 24 : 40, bw = (hi - lo) / nb || 1, bins = new Array(nb).fill(0);
+  for (const x of v) bins[Math.min(nb - 1, Math.floor((x - lo) / bw))]++;
+  const meB = I.me ? Math.min(nb - 1, Math.floor((I.me.v - lo) / bw)) : -1, mx = Math.max(...bins);
+  const W = DWW(z), Hh = DWB - 6, m = {l: 10, r: 10, t: 10, b: 22}, iw = W - m.l - m.r, ih = Hh - m.t - m.b, cw = iw / nb;
+  let g = '';
+  bins.forEach((b, i) => { const h = b / mx * ih, x = m.l + i * cw; g += '<rect x="' + (x + 1).toFixed(1) + '" y="' + (m.t + ih - h).toFixed(1) + '" width="' + Math.max(1, cw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === meB ? '#e71659' : '#2b5f8a') + '"/>' +
+    '<rect class="hit-c" x="' + x.toFixed(1) + '" y="' + m.t + '" width="' + cw.toFixed(1) + '" height="' + ih + '" fill="transparent"' + tipA(nf(lo + i * bw) + '–' + nf(lo + (i + 1) * bw) + ' pts|' + b + (b === 1 ? ' lineup' : ' lineups') + (i === meB ? '|Yours is here' : '')) + '/>'; });
+  for (const p of [10, 25, 50]) if (I.rows.length >= p){ const x = m.l + (I.rows[p - 1].v - lo) / ((hi - lo) || 1) * iw; g += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="#00d8f4" stroke-dasharray="3 3"/><text x="' + (x + 3).toFixed(1) + '" y="' + (m.t + 10) + '" fill="#00d8f4" font-size="10.5" font-weight="700">#' + p + '</text>'; }
+  g += '<text x="' + m.l + '" y="' + (Hh - 5) + '" fill="#5d6a8c" font-size="11">' + nf(lo) + '</text><text x="' + (W - m.r) + '" y="' + (Hh - 5) + '" text-anchor="end" fill="#5d6a8c" font-size="11">' + nf(hi) + ' pts</text>';
+  return '<svg class="dwc" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="How all lineups\' points are spread">' + g + '</svg>';
+}
+/* the tournament's best creators so far; yours highlighted */
+function dwTopC(z){
+  const I = TOUR.info; if (!I || !I.last || !I.last.C.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
+  const M = mlbInfo(), mine = new Set(M && M.picks ? M.picks.map(p => p.id) : []), L = I.last.C.slice().sort((a, b) => b.v - a.v).slice(0, z === 'S' ? 5 : z === 'M' ? 9 : 15);
+  return vBars(L.map((q, i) => ({id: q.id, name: DWN(q.id), v: q.v, mine: mine.has(q.id), tip: '#' + (i + 1) + ' · ' + nf(q.v) + ' tournament points'})), z, nf) + (mine.size ? '<p class="sub dw-k"><i class="kq"></i>In your lineup</p>' : '');
+}
+/* ---------- dashboard visuals with creator pictures ---------- */
+const DWN = id => (DATA && DATA.names[id]) || (TOUR.names && TOUR.names[id]) || 'Unknown';
+const firstN = n => { const w = String(n).split(/\s+/); return w[0].length > 2 || w.length < 2 ? w[0] : w.slice(0, 2).join(' '); };
+/* vertical bars: picture on top of each bar, value above, first name below */
+function vBars(items, z, fmt){
+  if (!items.length) return '';
+  const mx = Math.max(...items.map(x => x.v), 1), av = z === 'S' ? 30 : 34, BH = DWB - 40 - (16 + av + 16 + 18);
+  return '<div class="vb vb-' + z + '">' + items.map(x => '<button type="button" class="vb-c' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"' + tipA(x.name + '|' + (x.tip || fmt(x.v))) + '><b class="vb-v">' + fmt(x.v) + '</b>' + avatar(x.name, av) + '<i class="vb-b" style="height:' + Math.max(4, x.v / mx * BH).toFixed(0) + 'px"></i><small>' + esc(firstN(x.name)) + '</small></button>').join('') + '</div>';
+}
+/* bubbles: picture circles sized by share (area), share below */
+function bubbles(items, z, fmt){
+  if (!items.length) return '';
+  const mx = Math.max(...items.map(x => x.v), 1e-9), D = 60, d0 = 30;
+  return '<div class="bub" style="--c:' + Math.ceil(items.length / 2) + '">' + items.map(x => { const d = Math.round(d0 + Math.sqrt(x.v / mx) * (D - d0)); return '<button type="button" class="bub-c' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"' + tipA(x.name + '|' + fmt(x.v)) + '>' + avatar(x.name, d) + '<b>' + fmt(x.v) + '</b><small>' + esc(firstN(x.name)) + '</small></button>'; }).join('') + '</div>';
+}
+/* butterfly: climbers to the right in green, fallers to the left in orange, picture at the bar end */
+function butterfly(rows, z){
+  const n = 3, up = rows.filter(r => r.chw > 0).sort((a, b) => b.chw - a.chw).slice(0, n), dn = rows.filter(r => r.chw < 0).sort((a, b) => a.chw - b.chw).slice(0, n);
+  const mx = Math.max(1, ...up.map(r => r.chw), ...dn.map(r => -r.chw));
+  const row = (r, side) => { const w = (Math.abs(r.chw) / mx * 100).toFixed(1); const bar = '<span class="bf-t"><i class="bf-b" style="width:' + w + '%"></i>' + avatar(r.name, 24) + '</span>';
+    return '<button type="button" class="bf-r ' + side + '" data-open="' + r.id + '"' + tipA(r.name + '|' + (r.chw > 0 ? '▲' : '▼') + Math.abs(r.chw) + ' places · #' + r.rank) + '>' + (side === 'up' ? '<span class="bf-n">' + esc(r.name) + '</span>' + bar : bar + '<span class="bf-n">' + esc(r.name) + '</span>') + '<b class="bf-v">' + (r.chw > 0 ? '+' : '') + r.chw + '</b></button>'; };
+  return '<div class="bf">' + up.map(r => row(r, 'up')).join('') + dn.map(r => row(r, 'dn')).join('') + '</div><p class="sub dw-k">Places moved · ' + winTxtS() + '</p>';
+}
+/* rows with picture and a value bar: rank, picture, name, bar, value, move */
+function barRows(items, z, fmt, rank){
+  const mx = Math.max(...items.map(x => x.v), 1);
+  return '<div class="br br-' + z + (rank ? ' br-k' : '') + '">' + items.map(x => '<button type="button" class="br-r' + (x.mine ? ' mine' : '') + '" data-open="' + x.id + '"><span class="dw-rk">#' + x.rk + '</span>' + avatar(x.name, 28) + '<span class="br-n"><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</span>' + (z === 'S' ? '' : '<i class="br-t"><em style="width:' + (x.v / mx * 100).toFixed(1) + '%"></em></i>') + '<span class="dw-v">' + fmt(x.v) + '</span><span class="br-m">' + mvB(x.mv) + '</span></button>').join('') + '</div>';
+}
+/* which creators the field picked: share of all picks, as a donut */
+function dwMix(z){
+  if (!DATA || !CHN || !CHN.lineups.n) return '<p class="an-none">Lineup picks load from Fluent.</p>';
+  const all = DATA.rows.map(r => ({r, p: chPicks(r.id) || 0})).filter(x => x.p).sort((a, b) => b.p - a.p), tot = all.reduce((a, x) => a + x.p, 0); if (!tot) return '';
+  const k = z === 'S' ? 3 : 7, top = all.slice(0, k), rest = tot - top.reduce((a, x) => a + x.p, 0);
+  const C = ['#00d8f4', '#e71659', '#faa01f', '#3fd68f', '#d04cf7', '#03a9c9', '#ff7849', '#3a4577'];
+  const seg = top.map((x, i) => ({n: x.r.name, id: x.r.id, p: x.p, c: C[i]})).concat(rest ? [{n: 'Everyone else', p: rest, c: C[7]}] : []);
+  const R = 62, r0 = 40, cx = 80, cy = 80; let a = -Math.PI / 2, g = '';
+  for (const s of seg){ const b = a + s.p / tot * Math.PI * 2, L = b - a > Math.PI ? 1 : 0, P = (rr, t) => (cx + rr * Math.cos(t)).toFixed(1) + ' ' + (cy + rr * Math.sin(t)).toFixed(1);
+    g += '<path d="M' + P(R, a) + ' A' + R + ' ' + R + ' 0 ' + L + ' 1 ' + P(R, b) + ' L' + P(r0, b) + ' A' + r0 + ' ' + r0 + ' 0 ' + L + ' 0 ' + P(r0, a) + 'Z" fill="' + s.c + '" stroke="#0a0f2c" stroke-width="2"' + (s.id ? ' data-open="' + s.id + '"' : '') + tipA(s.n + '|' + nf(s.p) + ' of ' + nf(CHN.lineups.n) + ' lineups|' + Math.round(s.p / tot * 100) + '% of all picks') + '/>'; a = b; }
+  g += '<text x="80" y="78" text-anchor="middle" fill="#eef1fa" font-size="20" font-weight="850">' + nf(CHN.lineups.n) + '</text><text x="80" y="95" text-anchor="middle" fill="#8792b5" font-size="11">lineups</text>';
+  return '<div class="mix"><svg class="dwd" viewBox="0 0 160 160" role="img" aria-label="Share of all picks by creator">' + g + '</svg><div class="mix-l">' + seg.map(s => '<span' + (s.id ? ' data-open="' + s.id + '"' : '') + '><i style="background:' + s.c + '"></i>' + (s.id ? avatar(s.n, 22) : '') + '<b>' + esc(s.n) + '</b><em>' + (s.id ? pctTxt(s.p / CHN.lineups.n) : '') + '</em></span>').join('') + '</div></div>';
+}
+/* your five creators' places among the tournament's creators at every update */
+function dwHeat(z){
+  const M = mlbInfo(), fr = tourFr().filter(f => f.C && f.C.some(q => q.v > 0)); if (!M || M.st !== 'in') return '<p class="an-none">Shows your lineup once it is in the standings.</p>';
+  if (!fr.length) return '<p class="an-none">Shows after Motion\'s first update.</p>';
+  const F = fr.slice(-(z === 'S' ? 6 : z === 'M' ? 12 : 24)), R = F.map(f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); o.forEach((q, i) => m.set(q.id, i + 1)); return m; }), N = fr[fr.length - 1].C.length || 79;
+
+  return '<div class="heat' + (z === 'S' ? ' s' : '') + '" style="--n:' + F.length + '">' + M.picks.map(p => '<button type="button" class="heat-n" data-open="' + p.id + '" title="' + esc(p.name) + '">' + avatar(p.name, 22) + (z === 'S' ? '' : '<span>' + esc(p.name) + '</span>') + '</button>' +
+    F.map((f, i) => { const v = R[i].get(p.id), pv = i ? R[i - 1].get(p.id) : null, d = v != null && pv != null ? pv - v : null;
+      return '<i style="' + (d ? tint(d) : 'background:#151d42') + '"' + tipA(p.name + '|' + dayf(f.t) + ', ' + hhmm(f.t) + '|' + (v ? 'Place #' + v + ' of ' + N : 'No score') + (d == null ? '' : d > 0 ? '|▲' + d + ' since the update before' : d < 0 ? '|▼' + (-d) + ' since the update before' : '|No move')) + '>' + (v || '') + '</i>'; }).join('')).join('') + '</div><p class="sub heat-k"><span>Lost</span><span class="ramp">' + [-12, -6, -2, 2, 6, 12].map(d => '<i style="' + tint(d) + '"></i>').join('') + '</span><span>Gained</span>' + (z === 'S' ? '' : '<span class="heat-n">Number = place</span>') + '</p>';
+}
+
+/* ---------- keep the new parts in step with the rest of the site ---------- */
+function rdAll(){ try { mlbRender(); } catch(e) {} try { const I = TOUR.info; $('tvLadP').hidden = !(I && I.rows && I.T); if (!$('tvLadP').hidden){ $('tvLad').innerHTML = ladderHtml(); $('tvLadS').textContent = (I.me ? 'You #' + I.me.pos + ' · ' + nf(I.me.v) + ' pts · ' : '') + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update'; } } catch(e) {} if (VIEW === 'home') try { homeRender(); } catch(e) {} if (VIEW === 'dash') try { dashRender(); } catch(e) {} }
+{
+  const tr = tourRender; tourRender = function(){ const r = tr.apply(this, arguments); rdAll(); return r; };
+  const rn = render; render = function(){ const r = rn.apply(this, arguments); rdAll(); if (!RD.booted && DATA){ RD.booted = true; tourOpen(); } return r; };
+  const oc = ownChanged; ownChanged = function(){ const r = oc.apply(this, arguments); rdAll(); return r; };
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (VIEW === 'home') homeRender(); }, 200); });
+}
+
 </script>
 <div id="movedPop" role="dialog" aria-modal="true" aria-labelledby="movedT" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#02041399;backdrop-filter:blur(4px);padding:16px">
 <div style="position:relative;max-width:420px;width:100%;background:#12152a;border:1px solid #2c3354;border-radius:16px;padding:24px 24px 20px;color:#dfe5f7;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px #0009">
