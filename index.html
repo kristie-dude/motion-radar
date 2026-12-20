@@ -1350,6 +1350,16 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .hN{display:inline-flex;gap:10px;align-items:center}.hBa{display:inline-flex;gap:4px;align-items:center}.hBa small{color:var(--fog);font-size:12.5px}.hNo{color:#3a4466}
 .hMore{margin:14px auto 0;display:block}.hEmpty{padding:30px 0;text-align:center}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.hKey{padding-left:0}.hChart.wide{min-width:560px}.hXin.one{overflow-x:auto}.hKpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hXin{grid-template-columns:minmax(0,1fr)}#hQ{width:100%}#hArt .tools{width:100%}.hPicks{grid-template-columns:repeat(5,minmax(52px,1fr))}}
+
+.acLinks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}.acLinks a{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid #2a3462;border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}.acLinks a:hover{border-color:#4a5aa0}.acLinks .platformMark{width:22px;height:22px}
+.acBox{margin-top:14px;padding:14px 16px;border:1px solid #232c55;border-radius:16px;background:#0f1430}.acHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.acHead h3{margin:0;font-size:16px}.acHead .platformMark{width:26px;height:26px}
+.acTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.acTiles div{background:#121939;border-radius:12px;padding:10px 12px}.acTiles b{display:block;font-size:18px}.acTiles span{color:var(--fog);font-size:12px}
+.acGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:end}
+.acDays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:96px}.acDays div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}.acDays i{width:100%;max-width:26px;border-radius:5px 5px 2px 2px}.acDays b{font-size:11px;order:-1}.acDays span{font-size:11px;color:var(--fog)}
+.acHours{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:30px}.acHours i{border-radius:3px}.acHx{display:flex;justify-content:space-between;font-size:11px;color:var(--fog);margin-top:4px}
+.acPosts{display:grid;margin-top:12px;border-top:1px solid #1d2550}.acPosts a{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 90px;gap:10px;padding:8px 2px;border-bottom:1px solid #1a2149;color:var(--text);text-decoration:none;font-size:13px;align-items:center}.acPosts a:hover{background:#121939}.acPosts a span:not(.acT){text-align:right;color:var(--fog);white-space:nowrap}.acT{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acNote{margin:10px 0 0}
+@media(max-width:640px){.acTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.acGrid{grid-template-columns:minmax(0,1fr)}.acPosts a{grid-template-columns:auto 1fr auto;row-gap:3px}.acPosts .acT{grid-column:1/-1}.acPosts a span:nth-child(2){text-align:left!important}.acPosts a span:nth-child(3){text-align:center!important}}
 </style>
 <style>
 :root{--ink:#0b0d14;--panel:#131620;--raise:#202437;--line:#2b3042;--line-soft:#232734;--text:#f4f6fd;--fog:#a7afc6;--dim:#8b92a8;--pink:#b7a3ff;--cyan:#6edfcf;--up:#60dfb1;--down:#ff8f84;--rail:210px;--lav:#b7a3ff;--violet:#7861fa}
@@ -2447,7 +2457,7 @@ const archiveFallback=new Set(),archiveReads=new Map();
 async function getJSON(u){
   // Every deploy except main lags the scheduled archive on main (branch previews and motionradar.top, which serves a
   // preview branch): read the public snapshot files from main itself, and fall back to this deploy's copy only if that fails.
-  if(ARCHIVE_MAIN&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
+  if(ARCHIVE_MAIN&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|social|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
     try{
       const url='https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000)
       if(!archiveReads.has(url))archiveReads.set(url,fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).finally(()=>archiveReads.delete(url)))
@@ -8502,6 +8512,37 @@ function platforms(r){
  const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
  return '<section>'+header('Platform activity','Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. Bars compare reach across platforms.')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
 }
+
+/* Activity: each creator's public posting rhythm, saved every 2 hours by the collector (data/social.json) */
+let SOC=null,SOCP=null
+const loadSocial=()=>SOCP||(SOCP=getJSON('data/social.json').then(d=>(SOC=d&&d.c?d:{c:{}})).catch(()=>(SOC={c:{}})))
+const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+const hLink={x:h=>'https://x.com/'+h.replace(/^@/,''),ig:h=>'https://www.instagram.com/'+h.replace(/^@/,'')+'/',tt:h=>'https://www.tiktok.com/@'+h.replace(/^@/,''),yt:h=>'https://www.youtube.com/'+(h[0]==='@'?h:'@'+h)}
+const hIcon={x:'x',ig:'instagram',tt:'tiktok',yt:'youtube'}
+function ago(t){const s=(Date.now()-Date.parse(t))/1000;if(!(s>=0))return '';return s<3600?Math.max(1,Math.round(s/60))+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'}
+function actDays(days,col){const m=Math.max(1,...days);return '<div class="acDays" role="img" aria-label="Posts by weekday: '+days.map((v,i)=>DAYN[i]+' '+v).join(', ')+'">'+days.map((v,i)=>'<div><i style="height:'+(v?Math.max(8,v/m*100):0)+'%;background:'+col+'"></i><b>'+(v||'')+'</b><span>'+DAYN[i][0]+'</span></div>').join('')+'</div>'}
+function actHours(hours,col){const m=Math.max(1,...hours);return '<div class="acHours" role="img" aria-label="Posts by hour, UTC">'+hours.map((v,i)=>'<i title="'+String(i).padStart(2,'0')+':00 UTC · '+v+' post'+(v===1?'':'s')+'" style="background:'+(v?'color-mix(in srgb,'+col+' '+Math.round(25+75*v/m)+'%,#121939)':'#121939')+'"></i>').join('')+'</div><div class="acHx"><span>00</span><span>06</span><span>12</span><span>18</span><span>24 UTC</span></div>'}
+function peak(arr,names){let k=-1,m=0;arr.forEach((v,i)=>{if(v>m){m=v;k=i}});return k<0?'–':names(k)}
+async function activityPane(r){
+ const el=$('prAct');if(!el)return
+ await loadSocial();if(!el.isConnected)return
+ const c=SOC.c[r.id]
+ if(!c){el.innerHTML='<section>'+header('Activity','Posting history starts with the next collector run.')+empty('No activity saved for this creator yet.')+'</section>';return}
+ const links='<div class="acLinks">'+['x','ig','tt','yt'].filter(k=>c.h&&c.h[k]).map(k=>'<a href="'+esc(hLink[k](c.h[k]))+'" target="_blank" rel="noopener noreferrer">'+platformIcon(hIcon[k])+'<span>'+esc(c.h[k].replace(/^@?/,'@'))+'</span></a>').join('')+'</div>'
+ const tile=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>'
+ let yt='',tt=''
+ if(c.yt){const y=c.yt
+  yt='<section class="acBox">'+'<div class="acHead">'+platformIcon('youtube')+'<h3>YouTube</h3><span class="sub">uploads in the last 30 days · last '+esc(ago(y.lastAt))+'</span></div>'+
+  '<div class="acTiles">'+tile(num(y.n30),'Uploads, 30 days')+tile(peak(y.days,i=>DAYN[i]),'Busiest day')+tile(peak(y.hours,i=>String(i).padStart(2,'0')+':00'),'Busiest hour, UTC')+tile(y.last[0]&&y.last[0][3]!=null?num(y.last[0][3]):'–','Views, newest')+'</div>'+
+  '<div class="acGrid"><div>'+actDays(y.days,'#ff4e45')+'</div><div>'+actHours(y.hours,'#ff4e45')+'</div></div>'+
+  '<div class="acPosts">'+y.last.slice(0,6).map(p=>'<a href="https://www.youtube.com/watch?v='+esc(p[1])+'" target="_blank" rel="noopener noreferrer"><span class="acT">'+esc(p[2]||'Untitled')+'</span><span>'+day(Date.parse(p[0]))+'</span><span>'+(p[3]!=null?num(p[3])+' views':'–')+'</span><span>'+(p[4]!=null?num(p[4])+' likes':'–')+'</span></a>').join('')+'</div></section>'}
+ if(c.tt){const t=c.tt,since=day(Date.parse(t.since))
+  tt='<section class="acBox">'+'<div class="acHead">'+platformIcon('tiktok')+'<h3>TikTok</h3><span class="sub">new videos seen since '+since+' · read every 2 hours</span></div>'+
+  '<div class="acTiles">'+tile(num(t.videos),'Videos')+tile(num(t.n30),'New since '+since)+tile(t.likes7!=null?(t.likes7>=0?'+':'')+num(t.likes7):'–','Likes gained, 7 days')+tile(t.followers!=null?num(t.followers):'–','Followers')+'</div>'+
+  (t.n30?'<div class="acGrid"><div>'+actDays(t.days,'#25f4ee')+'</div><div>'+actHours(t.hours,'#25f4ee')+'</div></div><p class="note acNote">Post times are placed within the 2-hour gap between two reads.</p>':'<p class="note acNote">No new video since tracking started. Posting days and hours appear after the first one.</p>')+'</section>'}
+ const other=['x','ig'].filter(k=>c.h&&c.h[k]).length?'<p class="note acNote">X and Instagram give no free public post data. Their reach shows under <b>Platforms</b>.</p>':''
+ el.innerHTML='<section>'+header('Activity','Public posting history · saved every 2 hours · '+date(Date.parse(SOC.at)))+links+'</section>'+yt+tt+other+(yt||tt?'':empty('No YouTube or TikTok activity saved yet.'))
+}
 async function tournamentHistory(r){
  const el=$('prTournaments');if(!el)return
  try{
@@ -8521,10 +8562,12 @@ function lowerProfile(r){
  let content
  if(profileTab==='peers')content=alternatives(r)
  else if(profileTab==='social')content=platforms(r)
+ else if(profileTab==='activity')content='<div id="prAct"><p class="sub">Loading activity…</p></div>'
  else if(profileTab==='events')content='<section>'+header('Tournament history','Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
  else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+fieldHelp(k,fields[k])+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
  pane.innerHTML=content
  if(profileTab==='events')tournamentHistory(r)
+ if(profileTab==='activity')activityPane(r)
 }
 function detail(r){
  if(!r)return
@@ -8543,7 +8586,7 @@ function detail(r){
  '<div class="prBody"><div class="prTools">'+tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period)+'</div>'+
  '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
  '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
- readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms'},profileTab)+'</div><div id="prPane"></div>'+
+ readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms',activity:'Activity'},profileTab)+'</div><div id="prPane"></div>'+
  '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+' places')+'. General scores can change when tournament scoring begins.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=same?old:0
