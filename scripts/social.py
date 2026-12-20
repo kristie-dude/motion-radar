@@ -197,6 +197,26 @@ def summary(H, Y, t0):
             for cid, x in (X.get("c") or {}).items():
                 if cid in out:
                     out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last")}
+    # Instagram: read in a browser (social/instagram/YYYY-MM-DD.json); post times come from the post ids
+    gd = os.path.join(DIR, "instagram")
+    gf = sorted(f for f in os.listdir(gd) if f.endswith(".json"))[-1:] if os.path.isdir(gd) else []
+    if gf:
+        G = read(os.path.join(gd, gf[0]), {})
+        if ts(G.get("at") or "") and end - ts(G["at"]) < 3 * 86400:
+            for cid, g in (G.get("c") or {}).items():
+                if cid not in out:
+                    continue
+                ga = ts(g["at"])
+                T = sorted(((ts(t), r) for t, r in g.get("t") or [] if ts(t)), reverse=True)
+                recent = [p for p in T if p[0] >= ga - WINDOW]
+                # the grid shows the newest posts only: when the oldest one read is under 30 days old, the count is a minimum
+                more = len(T) >= 50 and T[-4][0] >= ga - WINDOW   # up to 3 pinned posts can be older
+                span = round((ga - sorted(p[0] for p in recent)[min(3, len(recent) - 1)]) / 86400, 1) if more else 30
+                days, hours = rhythm([p[0] for p in recent])
+                out[cid]["ig"] = {"at": g["at"], "n30": len(recent), "more": more, "span": span, "reels": sum(r for _, r in recent),
+                                  "days": days, "hours": hours, "followers": g.get("followers"), "posts": g.get("posts"),
+                                  "last": [iso(dt.datetime.fromtimestamp(p[0], dt.timezone.utc)) for p in T[:8]],
+                                  "lastAt": iso(dt.datetime.fromtimestamp(T[0][0], dt.timezone.utc)) if T else None}
     write(PUBLIC, {"v": 1, "at": t0, "window": 30, "c": out})
     print("social: summary for %d creators" % len(out))
 
