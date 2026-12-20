@@ -8533,7 +8533,7 @@ async function activityPane(r){
  let yt='',tt=''
  if(c.yt){const y=c.yt
   yt='<section class="acBox">'+'<div class="acHead">'+platformIcon('youtube')+'<h3>YouTube</h3><span class="sub">uploads in the last 30 days · last '+esc(ago(y.lastAt))+'</span></div>'+
-  '<div class="acTiles">'+tile(num(y.n30),'Uploads, 30 days')+tile(peak(y.days,i=>DAYN[i]),'Busiest day')+tile(peak(y.hours,i=>String(i).padStart(2,'0')+':00'),'Busiest hour, UTC')+tile(y.last[0]&&y.last[0][3]!=null?num(y.last[0][3]):'–','Views, newest')+'</div>'+
+  '<div class="acTiles">'+tile(num(y.n30)+(y.more?'+':''),'Uploads, 30 days')+tile(peak(y.days,i=>DAYN[i]),'Busiest day')+tile(peak(y.hours,i=>String(i).padStart(2,'0')+':00'),'Busiest hour, UTC')+tile(y.last[0]&&y.last[0][3]!=null?num(y.last[0][3]):'–','Views, newest')+'</div>'+
   '<div class="acGrid"><div>'+actDays(y.days,'#ff4e45')+'</div><div>'+actHours(y.hours,'#ff4e45')+'</div></div>'+
   '<div class="acPosts">'+y.last.slice(0,6).map(p=>'<a href="https://www.youtube.com/watch?v='+esc(p[1])+'" target="_blank" rel="noopener noreferrer"><span class="acT">'+esc(p[2]||'Untitled')+'</span><span>'+day(Date.parse(p[0]))+'</span><span>'+(p[3]!=null?num(p[3])+' views':'–')+'</span><span>'+(p[4]!=null?num(p[4])+' likes':'–')+'</span></a>').join('')+'</div></section>'}
  if(c.tt){const t=c.tt,since=day(Date.parse(t.since))

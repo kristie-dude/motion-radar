@@ -7,6 +7,7 @@
 // Answers are cached for 10 minutes.
 const UA = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept-language': 'en-US,en;q=0.9'};
 const get = async u => { const r = await fetch(u, {headers: UA, signal: AbortSignal.timeout(9000)}); return {status: r.status, body: r.ok ? await r.text() : ''}; };
+const unent = t => t.replace(/&(amp|lt|gt|quot|#39|apos);/g, (m, k) => ({amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'"})[k]).replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n));
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
 
 async function youtube(h){
@@ -19,7 +20,7 @@ async function youtube(h){
     t: (e.match(/<published>([^<]+)</) || [])[1],
     views: num((e.match(/<media:statistics views="(\d+)"/) || [])[1]),
     likes: num((e.match(/<media:starRating count="(\d+)"/) || [])[1]),
-    title: ((e.match(/<title>([^<]*)</) || [])[1] || '').slice(0, 140)
+    title: unent((e.match(/<title>([^<]*)</) || [])[1] || '').slice(0, 140)
   })).filter(p => p.id && p.t);
   return {ok: feed.status === 200, channel: id, posts};
 }
