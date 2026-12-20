@@ -188,6 +188,15 @@ def summary(H, Y, t0):
                 c["tt"] = {"videos": last[0], "followers": last[2], "n30": len(posts), "days": days, "hours": hours,
                            "likes7": likes7, "since": iso(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), "reads": len(pts)}
         out[cid] = c
+    # X: read once a day in a browser (social/x/YYYY-MM-DD.json); the newest read, if under 3 days old
+    xd = os.path.join(DIR, "x")
+    xf = sorted(f for f in os.listdir(xd) if f.endswith(".json"))[-1:] if os.path.isdir(xd) else []
+    if xf:
+        X = read(os.path.join(xd, xf[0]), {})
+        if ts(X.get("at") or "") and end - ts(X["at"]) < 3 * 86400:
+            for cid, x in (X.get("c") or {}).items():
+                if cid in out:
+                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "last")}
     write(PUBLIC, {"v": 1, "at": t0, "window": 30, "c": out})
     print("social: summary for %d creators" % len(out))
 
