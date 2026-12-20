@@ -196,7 +196,7 @@ def summary(H, Y, t0):
         if ts(X.get("at") or "") and end - ts(X["at"]) < 3 * 86400:
             for cid, x in (X.get("c") or {}).items():
                 if cid in out:
-                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "last")}
+                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last")}
     write(PUBLIC, {"v": 1, "at": t0, "window": 30, "c": out})
     print("social: summary for %d creators" % len(out))
 
