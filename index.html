@@ -1361,7 +1361,7 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 .acNote{margin:10px 0 0}
 @media(max-width:640px){.acTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.acGrid{grid-template-columns:minmax(0,1fr)}.acPosts a{grid-template-columns:auto 1fr auto;row-gap:3px}.acPosts .acT{grid-column:1/-1}.acPosts a span:nth-child(2){text-align:left!important}.acPosts a span:nth-child(3){text-align:center!important}}
 
-.acVol{display:grid;gap:4px}.acVr{all:unset;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,170px) minmax(0,1fr) 70px 120px;gap:10px;align-items:center;padding:5px 6px;border-radius:10px}.acVr:hover{background:#121939}.acVr b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acBar{height:12px;background:#121939;border-radius:6px;overflow:hidden}.acBar i{display:block;height:100%;border-radius:6px}.acVr em{font-style:normal;font-weight:800;text-align:right}.acVr small{color:var(--fog);text-align:right;font-size:12px;white-space:nowrap}.acMore{margin:10px auto 0;display:block}.acCtl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}.acChk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--fog);cursor:pointer}.acRow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center}.acPk{all:unset;cursor:pointer;width:18px;height:18px;border-radius:6px;border:1.5px solid #3a4680;display:grid;place-items:center;font-size:12px;font-weight:900;color:#0b1029}.acPk.on{background:#00d8f4;border-color:#00d8f4}.acPk:focus-visible{outline:2px solid #00d8f4;outline-offset:2px}
+.acVol{display:grid;gap:4px}.acVr{all:unset;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,170px) minmax(0,1fr) 70px 120px;gap:10px;align-items:center;padding:5px 6px;border-radius:10px}.acVr:hover{background:#121939}.acVr b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acBar{height:12px;background:#121939;border-radius:6px;overflow:hidden}.acBar i{display:block;height:100%;border-radius:6px}.acVr em{font-style:normal;font-weight:800;text-align:right}.acVr small{color:var(--fog);text-align:right;font-size:12px;white-space:nowrap}.acMore{margin:10px auto 0;display:block}.acCtl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}.acCard{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.acCard .nxLabel select{min-width:0}.acChk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--fog);cursor:pointer}.acRow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center}.acPk{all:unset;cursor:pointer;width:18px;height:18px;border-radius:6px;border:1.5px solid #3a4680;display:grid;place-items:center;font-size:12px;font-weight:900;color:#0b1029}.acPk.on{background:#00d8f4;border-color:#00d8f4}.acPk:focus-visible{outline:2px solid #00d8f4;outline-offset:2px}
 .acHeat{display:grid;grid-template-columns:minmax(0,190px) repeat(7,minmax(34px,1fr));gap:3px;align-items:center}.acHd{text-align:center;color:var(--fog);font-size:12px}.acHn{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;min-width:0;padding-right:6px}.acHn b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acHeat i{height:26px;border-radius:5px;font:700 11px/26px inherit;font-style:normal;text-align:center;color:#0b1029}
 .acAll{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:18px;align-items:end}.acAll h3{font-size:13px;color:var(--fog);font-weight:600;margin:0 0 8px}
 @media(max-width:700px){.acVr{grid-template-columns:24px minmax(0,1fr) 62px;row-gap:4px}.acVr .acBar{grid-column:1/-1;grid-row:2}.acVr small{display:none}.acHeat{grid-template-columns:minmax(0,110px) repeat(7,minmax(26px,1fr))}.acAll{grid-template-columns:minmax(0,1fr)}}
@@ -7094,10 +7094,15 @@ async function igOpen(kind, w){
   }
   if (kind === 'act'){
     const A = window.MRA; if (!A) return; await A.loadSocial(); const SOC = A.SOC; if (!SOC || !SOC.c) return;
-    let ids = w ? [w] : [...A.pick].filter(id => SOC.c[id]);
-    if (!ids.length) ids = Object.keys(SOC.c).map(id => [id, A.actStats(SOC.c[id], A.p)]).filter(x => x[1] && x[1].n > 0).sort((a, b) => b[1].week - a[1].week).slice(0, 5).map(x => x[0]);
+    const pool = (A.pool || Object.keys(SOC.c)).filter(id => SOC.c[id]), card = w ? 'one' : A.card;
+    const okP = (c, p) => c[p] && !(p === 'tt' && (Date.parse(SOC.at) - Date.parse(c.tt.since)) / 864e5 < 7);
+    const topOn = (p, n) => pool.map(id => [id, okP(SOC.c[id], p) && A.actStats(SOC.c[id], p)]).filter(x => x[1] && x[1].n > 0).sort((a, b) => b[1].week - a[1].week).slice(0, n).map(x => x[0]);
+    let ids = w ? [w] : card === 'pick' ? [...A.pick].filter(id => SOC.c[id]) : card === 'top5' ? topOn(A.p, 5) : [];
+    let groups = null;
+    if (card === 'top1all' || card === 'top5all'){ groups = ACT_ORDER.map(p => [p, topOn(p, card === 'top1all' ? 1 : 5)]).filter(x => x[1].length); ids = [...new Set(groups.flatMap(x => x[1]))]; }
+    if (!ids.length && card === 'pick') ids = topOn(A.p, 5);
     if (!ids.length){ toast('No activity saved yet'); return; }
-    await cardFonts(); IG = {kind, w: null, al: ids.map(id => ({id, name: (typeof getRow === 'function' && getRow(id)?.name) || SOC.c[id].name || 'Creator', c: SOC.c[id]})), p: A.p, at: Date.parse(SOC.at), t0: performance.now(), raf: 0, dur: 3.4};
+    await cardFonts(); IG = {kind, w: null, groups, card, al: ids.map(id => ({id, name: (typeof getRow === 'function' && getRow(id)?.name) || SOC.c[id].name || 'Creator', c: SOC.c[id]})), p: A.p, at: Date.parse(SOC.at), t0: performance.now(), raf: 0, dur: 3.4};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
@@ -7190,7 +7195,7 @@ const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewB
 const btn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='pick'||a==='wcPick'?guardedPick(a,t,v,cl,label,off):rawBtn(a,t,v,cl,label,off)
 const rawBtn=(a,t,v='',cl='nxBtn',label='',off=false)=>a==='csv'?'':'<button type="button" class="'+cl+'" data-nx="'+a+'" data-arg="'+esc(v)+'" '+(label?'aria-label="'+esc(label)+'"'+(t.startsWith('<svg')?' data-help="'+esc(label)+'"':''):'')+(off?' disabled':'')+'>'+t+'</button>'
 const tabs=(a,items,sel)=>'<div class="nxTabs">'+Object.entries(items).map(([v,t])=>btn(a,t,v,String(sel)===v?'on':'').replace('<button ','<button aria-pressed="'+(String(sel)===v)+'" ')).join('')+'</div>'
-const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select aria-label="'+esc(label||({max:'Star limit',pair:'Filter pairs by creator',heatSort:'Sort history'}[key]||(key.startsWith('rarity-')?'Rarity for '+(getRow(key.slice(7))?.name||'creator'):key)))+'" data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+const select=(key,opts,sel,label)=>'<label class="nxLabel">'+label+'<select aria-label="'+esc(label||({max:'Star limit',pair:'Filter pairs by creator',heatSort:'Sort history',actCard:'Card type'}[key]||(key.startsWith('rarity-')?'Rarity for '+(getRow(key.slice(7))?.name||'creator'):key)))+'" data-change="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
 const stats=list=>'<div class="nxStats">'+list.map(([k,v,s])=>'<div><span class="nxCap">'+k+'</span><strong>'+v+'</strong><small>'+s+'</small></div>').join('')+'</div>'
 const delta=v=>'<span class="nxTag '+(v>0?'nxUp':v<0?'nxDown':'')+'">'+(v>0?'↑ ':v<0?'↓ ':'')+(v==null?'—':num(Math.abs(v)))+'</span>'
 const periodLabels={short:'4h',day:'24h',two:'2d',three:'3d',week:'7d',fortnight:'14d',all:'All'},periodHours={short:4,day:24,two:48,three:72,week:168,fortnight:336,all:Infinity}
@@ -8531,7 +8536,7 @@ function platforms(r){
 
 
 /* Analytics › Activity: how often each creator posts, on which days and hours, and how much each post gets (data/social.json) */
-let actP='x',actAll=false,actSort='vol',actOnly=false
+let actP='x',actAll=false,actSort='vol',actOnly=false,actMine=false,actCard='pick'
 const actPick=new Set()
 const ACT_P={x:{n:'X',col:'#e7e9ee',icon:'x'},yt:{n:'YouTube',col:'#ff4e45',icon:'youtube'},tt:{n:'TikTok',col:'#25f4ee',icon:'tiktok'},ig:{n:'Instagram',col:'#e1306c',icon:'instagram'}}
 function actStats(c,p){
@@ -8542,6 +8547,8 @@ function actStats(c,p){
  if(p==='tt'){const span=Math.max(1,(Date.parse(SOC.at)-Date.parse(d.since))/864e5);return {week:d.n30/span*7,eng:null,engL:'',likes:d.likes7,days:d.days,hours:d.hours,n:d.n30,since:d.since}}
 }
 function actLab(a){
+ if(actMine)a=a.filter(ownsCreator)
+ ACT_POOL=a.map(r=>r.id)
  if(!SOC){loadSocial().then(()=>{if(VIEW==='lab'&&lab==='activity')refresh()});return '<section class="nxBox"><p class="nxSub">Loading activity…</p></section>'}
  const P=ACT_P[actP],ids=new Set(a.map(r=>r.id))
  const rows=a.map(r=>({r,s:actStats(SOC.c[r.id],actP)})).filter(x=>x.s)
@@ -8555,7 +8562,7 @@ function actLab(a){
  const ord=rows.filter(x=>!actOnly||x.s.n>0).sort(actSort==='reach'?(x,y)=>ev0(y)-ev0(x):actSort==='name'?(x,y)=>x.r.name.localeCompare(y.r.name):actSort==='low'?(x,y)=>x.s.week-y.s.week:(x,y)=>y.s.week-x.s.week)
  const shown=actAll?ord:ord.slice(0,15),mw=Math.max(...vol.map(x=>x.s.week),0.1)
  const hasReach=actP!=='ig'
- const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><button type="button" class="btn sm" data-nx="actImg">'+(actPick.size?'Image / video · '+actPick.size:'Image / video')+'</button></div>'
+ const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><label class="acChk"><input type="checkbox" data-change="actMine"'+(actMine?' checked':'')+'> My creators</label><span class="acCard">'+select('actCard',{pick:actPick.size?'Picked · '+actPick.size:'Picked (none yet)',top5:'Top 5 · '+P.n,top1all:'Top 1 on each platform',top5all:'Top 5 on each platform'},actCard,'')+'<button type="button" class="btn sm" data-nx="actImg">Image / video</button>'+(actPick.size?'<button type="button" class="btn sm flat" data-nx="actClear">Clear picks</button>':'')+'</span></div>'
  const volH='<section class="nxBox">'+header('Posting volume'+ibtn('Posting volume','Posts per week on '+P.n+(actP==='x'?', from the posts shown on each profile page (very busy accounts: only the last day or two are visible, so the rate is worked out from those days).':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'Posts per week, highest first')+' · tick up to 5 for an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''))+
   ctl+'<div class="acVol">'+shown.map(({r,s})=>'<div class="acRow">'+rawBtn('actPick',actPick.has(r.id)?'✓':'',r.id,'acPk'+(actPick.has(r.id)?' on':''),(actPick.has(r.id)?'Unpick ':'Pick ')+r.name+' for the image')+'<button type="button" class="acVr" data-nx="creator" data-arg="'+esc(r.id)+'">'+avatar(r.name,26)+'<b>'+esc(r.name)+'</b><span class="acBar"><i style="width:'+(s.week/mw*100).toFixed(1)+'%;background:'+P.col+'"></i></span><em>'+fmtW(s.week)+(s.more?'+':'')+'</em><small>'+(s.eng!=null?num(Math.round(s.eng))+' '+s.engL+' / post':s.likes!=null?num(Math.round(s.likes))+(actP==='tt'?' likes, 7d':' likes / post'):'')+'</small></button></div>').join('')+'</div>'+(shown.length?'':'<p class="nxSub">No creator matches.</p>')+
   (ord.length>15?'<button type="button" class="btn sm acMore" data-nx="actAll">'+(actAll?'Show top 15':'Show all '+ord.length)+'</button>':'')+'</section>'
@@ -8584,10 +8591,10 @@ function actLab(a){
 }
 
 /* Activity: each creator's public posting rhythm, saved every 2 hours by the collector (data/social.json) */
-let SOC=null,SOCP=null
+let SOC=null,SOCP=null,ACT_POOL=null
 const loadSocial=()=>SOCP||(SOCP=getJSON('data/social.json').then(d=>(SOC=d&&d.c?d:{c:{}})).catch(()=>(SOC={c:{}})))
 const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-window.MRA={loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
+window.MRA={get pool(){return ACT_POOL},get card(){return actCard},loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
 const hLink={x:h=>'https://x.com/'+h.replace(/^@/,''),ig:h=>'https://www.instagram.com/'+h.replace(/^@/,'')+'/',tt:h=>'https://www.tiktok.com/@'+h.replace(/^@/,''),yt:h=>'https://www.youtube.com/'+(h[0]==='@'?h:'@'+h)}
 const hIcon={x:'x',ig:'instagram',tt:'tiktok',yt:'youtube'}
 function ago(t){const s=(Date.now()-Date.parse(t))/1000;if(!(s>=0))return '';return s<3600?Math.max(1,Math.round(s/60))+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'}
@@ -9600,6 +9607,7 @@ document.addEventListener('click',async e=>{
  case 'actSort':actSort=v;break
  case 'actPick':if(actPick.has(v))actPick.delete(v);else if(actPick.size>=5){toast('Up to 5 in one image');return}else actPick.add(v);break
  case 'actImg':igOpen('act');return
+ case 'actClear':actPick.clear();if(actCard==='pick')actCard='top5';break
  case 'actImg1':igOpen('act',v);return
  case 'heat':heatKey=v;break
  case 'raceField':raceOpen('L');return
@@ -9697,6 +9705,8 @@ document.addEventListener('change',e=>{
  else if(k==='segment'){segment=v;order='rank';dir=1}
  else if(k==='heatSort')heatSort=v
  else if(k==='actOnly')actOnly=t.checked
+ else if(k==='actMine')actMine=t.checked
+ else if(k==='actCard')actCard=v
  else if(k==='max')maxStars=+v
  else if(k==='x')xKey=v
  else if(k==='y')yKey=v
@@ -10297,6 +10307,28 @@ const ACT_ORDER = ['x', 'ig', 'yt', 'tt'];
 function actRate(w){ return w == null ? '–' : w >= 7 ? (Math.round(w / 7 * 10) / 10) + '/day' : (Math.round(w * 10) / 10) + '/wk'; }
 function igAct(g, t){
   const {ACT_P, DAYN} = window.MRA, actStats = window.MRA.actStats;
+  if (IG.groups){
+    const by = {}; (IG.al || []).forEach(a => by[a.id] = a); const G = IG.groups, one = IG.card === 'top1all';
+    cardHead(g, one ? 'Most active creator on each platform' : 'Top 5 posters on each platform', 'posts per week · last 30 days', IG.at);
+    const gy = 300, gh = CH - gy - 96, gap = 22, cw = (CW - PAD * 2 - gap * (G.length - 1)) / G.length;
+    G.forEach(([p, ids], i) => {
+      const x = PAD + i * (cw + gap), col = p === 'x' ? '#00d8f4' : ACT_P[p].col, q = igW(t, .15 + i * .12, .6), mx = Math.max(.1, ...ids.map(id => actStats(by[id].c, p).week));
+      g.save(); g.globalAlpha = q; cardPanel(g, x, gy, cw, gh);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = col; g.beginPath(); g.arc(x + 32, gy + 40, 8, 0, 7); g.fill();
+      fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(ACT_P[p].n, x + 50, gy + 48);
+      if (one){ const a = by[ids[0]], s = actStats(a.c, p), cy = gy + gh / 2 - 10;
+        cardAvatar(g, a.name, x + cw / 2, cy - 40, 62, col); g.textAlign = 'center'; fnt(g, 800, 24, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(a.name.length > 17 ? a.name.slice(0, 16) + '…' : a.name, x + cw / 2, cy + 64);
+        fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = col; g.fillText(actRate(s.week) + (s.more ? '+' : ''), x + cw / 2, cy + 124); }
+      else { const rh = (gh - 80) / 5;
+        ids.forEach((id, n) => { const a = by[id], s = actStats(a.c, p), y = gy + 76 + n * rh, cy = y + rh / 2 - 6, k = igW(t, .4 + i * .08 + n * .06, .6);
+          cardAvatar(g, a.name, x + 46, cy, 22, '#2a3462'); g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 750, 19); g.fillStyle = TXT; g.fillText(a.name.length > 15 ? a.name.slice(0, 14) + '…' : a.name, x + 78, cy - 12);
+          const bw = cw - 104; g.fillStyle = '#1c2550'; rr(g, x + 78, cy + 8, bw - 90, 10, 5); g.fill(); g.fillStyle = col; rr(g, x + 78, cy + 8, Math.max(8, (bw - 90) * s.week / mx * k), 10, 5); g.fill();
+          g.textAlign = 'right'; fnt(g, 800, 18, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(actRate(s.week) + (s.more ? '+' : ''), x + cw - 22, cy + 13); g.textBaseline = 'alphabetic'; }); }
+      g.restore();
+    });
+    igFoot(g, 'Unofficial. Public posts only, read from each platform\'s public pages.');
+    return;
+  }
   const L = IG.al || [], ok = (c, p) => c[p] && !(p === 'tt' && (IG.at - Date.parse(c.tt.since)) / 864e5 < 7), P = ACT_ORDER.filter(p => L.some(a => ok(a.c, p)));
   if (L.length === 1){
     const a = L[0], c = a.c, Q = P.filter(p => ok(c, p));
