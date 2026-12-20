@@ -668,6 +668,13 @@ def main():
         elif d and (read(CHAIN, {}).get("asOf") != d["asOf"] or read(CHAIN, {}).get("v") != CHAIN_V):
             if on_chain(d):
                 push("cards and lineups " + d["asOf"])
+        if d and d.get("rows"):
+            try:   # creators' public posting activity, every 2 hours (scripts/social.py)
+                import social
+                if social.run([r["id"] for r in d["rows"]], {r["id"]: r.get("name") for r in d["rows"]}):
+                    push("creator activity " + social.iso(social.now()))
+            except Exception as e:
+                problem("creator activity not saved: %s" % e, False)
         left = deadline - time.time()
         if left <= 60:
             break

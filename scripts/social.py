@@ -1,0 +1,214 @@
+"""Creators' public posting activity, every 2 hours.
+
+Read through the site's Vercel functions on motionradar.top (GitHub's servers are often refused by these sites):
+  handles   Motion's card details (back of the card): each creator's X, Instagram, TikTok and YouTube handle, once a day
+  YouTube   the channel's public video feed: the last 15 uploads with publish time, views and likes
+  TikTok    the public profile: total videos, likes and followers. A rise in videos between two reads is a new post.
+X and Instagram give no free public post data; Motion's own daily per-platform numbers (private/activity) cover them.
+
+Saved, in the private repo (checked out at ./private):
+  social/handles.json           {creator id: {name, x, ig, tt, yt, at}}
+  social/youtube.json           {video id: [creator id, published, title, [[seen, views, likes], ...]]}  every read of each video
+  social/tiktok/YYYY-MM.json    {time read: {creator id: [videos, likes, followers]}}
+  social/state.json             when each part last ran
+And in this public repo, a summary for the site (no raw history):
+  data/social.json              per creator: handles, posting days and hours, posts per week, recent YouTube posts
+"""
+import datetime as dt, json, os, time, urllib.parse, urllib.request
+
+SITE = os.environ.get("SOCIAL_SITE", "https://motionradar.top")
+PRIVATE = os.environ.get("PRIVATE_DIR", "private")
+DIR = os.path.join(PRIVATE, "social")
+PUBLIC = os.path.join(os.environ.get("DATA_DIR", "data"), "social.json")
+EVERY = int(os.environ.get("SOCIAL_EVERY_MIN", "120")) * 60
+KEEP_OBS = 60          # reads kept per video (2-hourly at first, then thinned to daily)
+WINDOW = 30 * 86400    # posting rhythm counted over the last 30 days
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def read(path, default):
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError):
+        return default
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    json.dump(obj, open(tmp, "w"), separators=(",", ":"), ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def get(url, tries=2):
+    for k in range(tries):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "motion-radar (github.com/kristie-dude/motion-radar)", "Accept": "application/json"}), timeout=40)
+            return json.loads(r.read())
+        except Exception as e:
+            err = e
+            time.sleep(3)
+    print("social: no answer", url.split("?")[0], err)
+    return None
+
+
+def ts(s):
+    try:
+        return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+def handles(ids, names, state, force=False):
+    path = os.path.join(DIR, "handles.json")
+    H = read(path, {})
+    if not force and time.time() - state.get("handles", 0) < 86400 and all(i in H for i in ids):
+        return H
+    got = 0
+    for cid in ids:
+        d = get(SITE + "/api/motion?path=" + urllib.parse.quote("/talents/%s/card-details?cardVersion=1" % cid, safe=""))
+        if not d or d.get("talentId") != cid:
+            continue
+        clean = lambda v: (str(v).strip() or None) if v else None
+        H[cid] = {"name": d.get("talentName") or names.get(cid), "x": clean(d.get("xId")), "ig": clean(d.get("instagramId")),
+                  "tt": clean(d.get("tiktokId")), "yt": clean(d.get("youtubeId")), "at": iso(now())}
+        got += 1
+        time.sleep(0.2)
+    write(path, H)
+    state["handles"] = time.time()
+    print("social: handles for %d of %d creators" % (got, len(ids)))
+    return H
+
+
+def youtube(H, t0):
+    path = os.path.join(DIR, "youtube.json")
+    Y = read(path, {})
+    seen = 0
+    for cid, h in H.items():
+        if not h.get("yt"):
+            continue
+        d = get(SITE + "/api/social?p=yt&h=" + urllib.parse.quote(h["yt"]))
+        if not d or not d.get("ok"):
+            continue
+        for p in d.get("posts") or []:
+            vid = p.get("id")
+            if not vid or not p.get("t"):
+                continue
+            row = Y.setdefault(vid, [cid, p["t"], p.get("title") or "", []])
+            row[0], row[1], row[2] = cid, p["t"], p.get("title") or row[2]
+            obs = row[3]
+            if p.get("views") is not None:
+                if not obs or obs[-1][1:] != [p["views"], p.get("likes")]:
+                    obs.append([t0, p["views"], p.get("likes")])
+                if len(obs) > KEEP_OBS:   # thin the middle, keep the first reads (growth) and the newest
+                    del obs[10:len(obs) - (KEEP_OBS - 10)]
+            seen += 1
+        time.sleep(0.3)
+    write(path, Y)
+    print("social: youtube, %d videos read, %d kept" % (seen, len(Y)))
+    return Y
+
+
+def tiktok(H, t0):
+    path = os.path.join(DIR, "tiktok", t0[:7] + ".json")
+    T = read(path, {})
+    row = {}
+    for cid, h in H.items():
+        if not h.get("tt"):
+            continue
+        d = get(SITE + "/api/social?p=tt&h=" + urllib.parse.quote(h["tt"]))
+        if d and d.get("ok") and d.get("videos") is not None:
+            row[cid] = [d["videos"], d.get("likes"), d.get("followers")]
+        time.sleep(0.3)
+    if row:
+        T[t0] = row
+        write(path, T)
+    print("social: tiktok, %d profiles" % len(row))
+
+
+def tiktok_reads(months=2):
+    """Every saved TikTok read, oldest first: [(time, {creator id: [videos, likes, followers]})]."""
+    out = {}
+    d = os.path.join(DIR, "tiktok")
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d))[-months:]:
+            out.update(read(os.path.join(d, f), {}))
+    return sorted(out.items())
+
+
+def rhythm(times):
+    """Posting days (Mon..Sun) and hours (UTC) for a list of unix times."""
+    days, hours = [0] * 7, [0] * 24
+    for t in times:
+        u = dt.datetime.fromtimestamp(t, dt.timezone.utc)
+        days[u.weekday()] += 1
+        hours[u.hour] += 1
+    return days, hours
+
+
+def summary(H, Y, t0):
+    end = ts(t0)
+    out = {}
+    by = {}
+    for vid, (cid, pub, title, obs) in Y.items():
+        by.setdefault(cid, []).append((ts(pub), vid, title, obs))
+    reads = tiktok_reads()
+    for cid, h in H.items():
+        c = {"name": h.get("name"), "h": {k: h.get(k) for k in ("x", "ig", "tt", "yt") if h.get(k)}}
+        V = sorted([v for v in by.get(cid, []) if v[0]], reverse=True)
+        if h.get("yt") and V:
+            recent = [v for v in V if v[0] >= end - WINDOW]
+            days, hours = rhythm([v[0] for v in recent])
+            last = [[iso(dt.datetime.fromtimestamp(v[0], dt.timezone.utc)), v[1], v[2][:90], v[3][-1][1] if v[3] else None, v[3][-1][2] if v[3] else None] for v in V[:8]]
+            c["yt"] = {"n30": len(recent), "days": days, "hours": hours, "last": last, "lastAt": last[0][0],
+                       "since": iso(dt.datetime.fromtimestamp(V[-1][0], dt.timezone.utc))}
+        if h.get("tt"):
+            pts = [(ts(t), r[cid]) for t, r in reads if cid in r and ts(t)]
+            posts, likes7, follow = [], None, None
+            for (ta, a), (tb, b) in zip(pts, pts[1:]):
+                n = (b[0] or 0) - (a[0] or 0)
+                if 0 < n <= 30 and tb - ta <= 6 * 3600 + 900 and tb >= end - WINDOW:
+                    posts += [ta + (tb - ta) / 2] * n   # a new post somewhere in this window: count it at the middle
+            if pts:
+                last = pts[-1][1]
+                week = [p for p in pts if p[0] >= end - 7 * 86400]
+                if len(week) > 1 and week[0][1][1] is not None and last[1] is not None:
+                    likes7 = last[1] - week[0][1][1]
+                days, hours = rhythm(posts)
+                c["tt"] = {"videos": last[0], "followers": last[2], "n30": len(posts), "days": days, "hours": hours,
+                           "likes7": likes7, "since": iso(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), "reads": len(pts)}
+        out[cid] = c
+    write(PUBLIC, {"v": 1, "at": t0, "window": 30, "c": out})
+    print("social: summary for %d creators" % len(out))
+
+
+def run(ids, names=None, force=False):
+    """One collection round, at most every EVERY seconds. Returns True when something was saved."""
+    if not os.path.isdir(os.path.join(PRIVATE, ".git")):
+        print("social: not saved, the private data repo is not checked out at", PRIVATE)
+        return False
+    state = read(os.path.join(DIR, "state.json"), {})
+    if not force and time.time() - state.get("run", 0) < EVERY:
+        return False
+    t0 = iso(now())
+    H = handles(ids, names or {}, state)
+    H = {k: v for k, v in H.items() if k in set(ids)}
+    Y = youtube(H, t0)
+    tiktok(H, t0)
+    summary(H, Y, t0)
+    state["run"] = time.time()
+    write(os.path.join(DIR, "state.json"), state)
+    return True
+
+
+if __name__ == "__main__":
+    import sys
+    cr = read(os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json"), {}).get("c", {})
+    run(sys.argv[1:] or list(cr), force=True)
