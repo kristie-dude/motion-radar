@@ -9,7 +9,8 @@ const PATHS = [
   /^\/tournaments\/0x[0-9a-f]{64}(\/(rarity-multipliers|entrant-count|user-leaderboard))?$/,
   /^\/analytics\/tournaments\/0x[0-9a-f]{64}\/talent-leaderboard-public$/,
   /^\/analytics\/leaderboards\/global$/,
-  /^\/analytics\/talents\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/summary$/
+  /^\/analytics\/talents\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/summary$/,
+  /^\/talents\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/card-details$/   // the creator's social handles (back of the card)
 ];
 
 function target(raw){
@@ -21,7 +22,8 @@ function target(raw){
   for (const [k, v] of u.searchParams){
     if (k === 'asOf' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,3})?Z$/.test(v)){ q.push('asOf=' + v); continue; }
     if (!/^\d{1,6}$/.test(v)) return null;
-    if (k === 'limit' && +v >= 1 && +v <= 200) q.push('limit=' + +v);
+    if (k === 'cardVersion' && +v >= 1 && +v <= 9) q.push('cardVersion=' + +v);
+    else if (k === 'limit' && +v >= 1 && +v <= 200) q.push('limit=' + +v);
     else if (k === 'offset' && +v <= 100000) q.push('offset=' + +v);
     else return null;
   }
