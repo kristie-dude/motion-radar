@@ -7099,10 +7099,11 @@ async function igOpen(kind, w){
     const topOn = (p, n) => pool.map(id => [id, okP(SOC.c[id], p) && A.actStats(SOC.c[id], p)]).filter(x => x[1] && x[1].n > 0).sort((a, b) => b[1].week - a[1].week).slice(0, n).map(x => x[0]);
     let ids = w ? [w] : card === 'pick' ? [...A.pick].filter(id => SOC.c[id]) : card === 'top5' ? topOn(A.p, 5) : [];
     let groups = null;
-    if (card === 'top1all' || card === 'top5all'){ groups = ACT_ORDER.map(p => [p, topOn(p, card === 'top1all' ? 1 : 5)]).filter(x => x[1].length); ids = [...new Set(groups.flatMap(x => x[1]))]; }
+    const only = !w && A.scope === 'one' ? A.p : null;
+    if (card === 'top1all' || card === 'top5all'){ groups = ACT_ORDER.filter(p => !only || p === only).map(p => [p, topOn(p, card === 'top1all' ? 1 : 5)]).filter(x => x[1].length); ids = [...new Set(groups.flatMap(x => x[1]))]; }
     if (!ids.length && card === 'pick') ids = topOn(A.p, 5);
     if (!ids.length){ toast('No activity saved yet'); return; }
-    await cardFonts(); IG = {kind, w: null, groups, card, al: ids.map(id => ({id, name: (typeof getRow === 'function' && getRow(id)?.name) || SOC.c[id].name || 'Creator', c: SOC.c[id]})), p: A.p, at: Date.parse(SOC.at), t0: performance.now(), raf: 0, dur: 3.4};
+    await cardFonts(); IG = {kind, w: null, groups, card, only, al: ids.map(id => ({id, name: (typeof getRow === 'function' && getRow(id)?.name) || SOC.c[id].name || 'Creator', c: SOC.c[id]})), p: A.p, at: Date.parse(SOC.at), t0: performance.now(), raf: 0, dur: 3.4};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
@@ -8536,7 +8537,7 @@ function platforms(r){
 
 
 /* Analytics › Activity: how often each creator posts, on which days and hours, and how much each post gets (data/social.json) */
-let actP='x',actAll=false,actSort='vol',actOnly=false,actMine=false,actCard='pick'
+let actP='x',actAll=false,actSort='vol',actOnly=false,actMine=false,actCard='pick',actScope='all'
 const actPick=new Set()
 const ACT_P={x:{n:'X',col:'#e7e9ee',icon:'x'},yt:{n:'YouTube',col:'#ff4e45',icon:'youtube'},tt:{n:'TikTok',col:'#25f4ee',icon:'tiktok'},ig:{n:'Instagram',col:'#e1306c',icon:'instagram'}}
 function actStats(c,p){
@@ -8562,7 +8563,7 @@ function actLab(a){
  const ord=rows.filter(x=>!actOnly||x.s.n>0).sort(actSort==='reach'?(x,y)=>ev0(y)-ev0(x):actSort==='name'?(x,y)=>x.r.name.localeCompare(y.r.name):actSort==='low'?(x,y)=>x.s.week-y.s.week:(x,y)=>y.s.week-x.s.week)
  const shown=actAll?ord:ord.slice(0,15),mw=Math.max(...vol.map(x=>x.s.week),0.1)
  const hasReach=actP!=='ig'
- const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><label class="acChk"><input type="checkbox" data-change="actMine"'+(actMine?' checked':'')+'> My creators</label><span class="acCard">'+select('actCard',{pick:actPick.size?'Picked · '+actPick.size:'Picked (none yet)',top5:'Top 5 · '+P.n,top1all:'Top 1 on each platform',top5all:'Top 5 on each platform'},actCard,'')+'<button type="button" class="btn sm" data-nx="actImg">Image / video</button>'+(actPick.size?'<button type="button" class="btn sm flat" data-nx="actClear">Clear picks</button>':'')+'</span></div>'
+ const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><label class="acChk"><input type="checkbox" data-change="actMine"'+(actMine?' checked':'')+'> My creators</label><span class="acCard">'+tabs('actScope',{one:P.n+' only',all:'All platforms'},actScope)+select('actCard',{pick:actPick.size?'Picked · '+actPick.size:'Picked (none yet)',top5:'Top 5 · '+P.n,top1all:actScope==='one'?'Top 1 · '+P.n:'Top 1 on each platform',top5all:actScope==='one'?'Top 5 · '+P.n+' (list)':'Top 5 on each platform'},actCard,'')+'<button type="button" class="btn sm" data-nx="actImg">Image / video</button>'+(actPick.size?'<button type="button" class="btn sm flat" data-nx="actClear">Clear picks</button>':'')+'</span></div>'
  const volH='<section class="nxBox">'+header('Posting volume'+ibtn('Posting volume','Posts per week on '+P.n+(actP==='x'?', from the posts shown on each profile page (very busy accounts: only the last day or two are visible, so the rate is worked out from those days).':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'Posts per week, highest first')+' · tick up to 5 for an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''))+
   ctl+'<div class="acVol">'+shown.map(({r,s})=>'<div class="acRow">'+rawBtn('actPick',actPick.has(r.id)?'✓':'',r.id,'acPk'+(actPick.has(r.id)?' on':''),(actPick.has(r.id)?'Unpick ':'Pick ')+r.name+' for the image')+'<button type="button" class="acVr" data-nx="creator" data-arg="'+esc(r.id)+'">'+avatar(r.name,26)+'<b>'+esc(r.name)+'</b><span class="acBar"><i style="width:'+(s.week/mw*100).toFixed(1)+'%;background:'+P.col+'"></i></span><em>'+fmtW(s.week)+(s.more?'+':'')+'</em><small>'+(s.eng!=null?num(Math.round(s.eng))+' '+s.engL+' / post':s.likes!=null?num(Math.round(s.likes))+(actP==='tt'?' likes, 7d':' likes / post'):'')+'</small></button></div>').join('')+'</div>'+(shown.length?'':'<p class="nxSub">No creator matches.</p>')+
   (ord.length>15?'<button type="button" class="btn sm acMore" data-nx="actAll">'+(actAll?'Show top 15':'Show all '+ord.length)+'</button>':'')+'</section>'
@@ -8594,7 +8595,7 @@ function actLab(a){
 let SOC=null,SOCP=null,ACT_POOL=null
 const loadSocial=()=>SOCP||(SOCP=getJSON('data/social.json').then(d=>(SOC=d&&d.c?d:{c:{}})).catch(()=>(SOC={c:{}})))
 const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-window.MRA={get pool(){return ACT_POOL},get card(){return actCard},loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
+window.MRA={get scope(){return actScope},get pool(){return ACT_POOL},get card(){return actCard},loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
 const hLink={x:h=>'https://x.com/'+h.replace(/^@/,''),ig:h=>'https://www.instagram.com/'+h.replace(/^@/,'')+'/',tt:h=>'https://www.tiktok.com/@'+h.replace(/^@/,''),yt:h=>'https://www.youtube.com/'+(h[0]==='@'?h:'@'+h)}
 const hIcon={x:'x',ig:'instagram',tt:'tiktok',yt:'youtube'}
 function ago(t){const s=(Date.now()-Date.parse(t))/1000;if(!(s>=0))return '';return s<3600?Math.max(1,Math.round(s/60))+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'}
@@ -9607,6 +9608,7 @@ document.addEventListener('click',async e=>{
  case 'actSort':actSort=v;break
  case 'actPick':if(actPick.has(v))actPick.delete(v);else if(actPick.size>=5){toast('Up to 5 in one image');return}else actPick.add(v);break
  case 'actImg':igOpen('act');return
+ case 'actScope':actScope=v;break
  case 'actClear':actPick.clear();if(actCard==='pick')actCard='top5';break
  case 'actImg1':igOpen('act',v);return
  case 'heat':heatKey=v;break
@@ -10309,7 +10311,8 @@ function igAct(g, t){
   const {ACT_P, DAYN} = window.MRA, actStats = window.MRA.actStats;
   if (IG.groups){
     const by = {}; (IG.al || []).forEach(a => by[a.id] = a); const G = IG.groups, one = IG.card === 'top1all';
-    cardHead(g, one ? 'Most active creator on each platform' : 'Top 5 posters on each platform', 'posts per week · last 30 days', IG.at);
+    const on1 = G.length === 1 ? ' on ' + ACT_P[G[0][0]].n : ' on each platform';
+    cardHead(g, (one ? 'Most active creator' : 'Top 5 posters') + on1, 'posts per week · last 30 days', IG.at);
     const gy = 300, gh = CH - gy - 96, gap = 22, cw = (CW - PAD * 2 - gap * (G.length - 1)) / G.length;
     G.forEach(([p, ids], i) => {
       const x = PAD + i * (cw + gap), col = p === 'x' ? '#00d8f4' : ACT_P[p].col, q = igW(t, .15 + i * .12, .6), mx = Math.max(.1, ...ids.map(id => actStats(by[id].c, p).week));
@@ -10329,7 +10332,7 @@ function igAct(g, t){
     igFoot(g, 'Unofficial. Public posts only, read from each platform\'s public pages.');
     return;
   }
-  const L = IG.al || [], ok = (c, p) => c[p] && !(p === 'tt' && (IG.at - Date.parse(c.tt.since)) / 864e5 < 7), P = ACT_ORDER.filter(p => L.some(a => ok(a.c, p)));
+  const L = IG.al || [], ok = (c, p) => c[p] && !(p === 'tt' && (IG.at - Date.parse(c.tt.since)) / 864e5 < 7), P = ACT_ORDER.filter(p => (!IG.only || p === IG.only) && L.some(a => ok(a.c, p)));
   if (L.length === 1){
     const a = L[0], c = a.c, Q = P.filter(p => ok(c, p));
     cardHead(g, a.name + ' · posting activity', Q.map(p => ACT_P[p].n).join(' · ') + ' · last 30 days', IG.at);
@@ -10359,10 +10362,10 @@ function igAct(g, t){
     igFoot(g, 'Unofficial. Public posts only, read from each platform\'s public pages.');
     return;
   }
-  cardHead(g, 'Creator posting activity', 'posts per week on each platform · last 30 days', IG.at);
+  cardHead(g, 'Creator posting activity' + (P.length === 1 ? ' on ' + ACT_P[P[0]].n : ''), 'posts per week' + (P.length === 1 ? '' : ' on each platform') + ' · last 30 days', IG.at);
   const rowH0 = Math.min(116, (CH - 330 - 110) / Math.max(1, L.length)), top = 330 + Math.max(0, (CH - 330 - 110 - rowH0 * L.length) / 2), rowH = rowH0, nameW = 380, cx = PAD + nameW, cw = (CW - PAD - cx) / Math.max(1, P.length);
   const mx = {}; P.forEach(p => mx[p] = Math.max(.1, ...L.map(a => (actStats(a.c, p) || {week: 0}).week)));
-  g.textBaseline = 'middle'; P.forEach((p, i) => { g.textAlign = 'left'; g.fillStyle = ACT_P[p].col; g.beginPath(); g.arc(cx + i * cw + 10, top - 26, 7, 0, 7); g.fill(); fnt(g, 750, 18); g.fillStyle = TXT; g.fillText(ACT_P[p].n, cx + i * cw + 26, top - 26); });
+  g.textBaseline = 'middle'; if (P.length > 1) P.forEach((p, i) => { g.textAlign = 'left'; g.fillStyle = ACT_P[p].col; g.beginPath(); g.arc(cx + i * cw + 10, top - 26, 7, 0, 7); g.fill(); fnt(g, 750, 18); g.fillStyle = TXT; g.fillText(ACT_P[p].n, cx + i * cw + 26, top - 26); });
   L.forEach((a, n) => {
     const y = top + n * rowH, h = rowH - 14, cy = y + h / 2, q = igW(t, .15 + n * .1, .5);
     g.save(); g.globalAlpha = q; cardPanel(g, PAD, y, CW - PAD * 2, h);
