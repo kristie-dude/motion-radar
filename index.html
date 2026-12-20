@@ -1335,6 +1335,21 @@ details[open]>.mc-sum .mc-chev{transform:rotate(180deg)}
 @media(max-width:640px){.mc-key{margin-left:0}.mc-cnt{flex-basis:100%;margin-left:2px}}
 @media(hover:hover){.mc-k .info,.mc-hero .info,.mc-t .info,.mc-sec .info{opacity:0;transition:opacity .15s}.mc-c:hover .info,.mc-c:focus-within .info,.mc-c .info[aria-expanded=true]{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mc-in{transition:none}}
+#hArt .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#hQ{width:180px}
+.hKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 16px}.hKpi div{background:#0f1430;border:1px solid #232c55;border-radius:14px;padding:12px 16px}.hKpi b{display:block;font-size:24px;font-weight:800}.hKpi span{color:var(--fog);font-size:12.5px}.hKpi .hKn{display:flex;gap:10px;align-items:center;min-width:0}.hKn>span{min-width:0}.hKn b{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hKn span span{display:block}
+.hT td{padding:9px 10px;border-top:1px solid #1a2149;text-align:right;white-space:nowrap}.hT .l{text-align:left}.hT .c{text-align:center;width:44px}.hT .rk{color:var(--fog);width:36px}
+.hT th button.on{color:var(--text)}.hRow{cursor:pointer}.hRow:hover td{background:#121939}.hRow.open td{background:#141b3e}.hRow.me td{background:rgba(0,216,244,.07)}.hRow.me td:first-child{box-shadow:inset 3px 0 #00d8f4}
+.hW{font-family:ui-monospace,Menlo,monospace;font-size:13px;display:inline-flex;gap:8px;align-items:center}.hYou{font-family:inherit;font-size:11px;font-weight:800;color:#00d8f4;border:1px solid #00d8f4;border-radius:999px;padding:1px 7px}
+.hDots{display:inline-flex;gap:5px}.hDots i{width:26px;height:22px;border-radius:6px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--c);color:#eef1fa;font:700 11px/20px inherit;font-style:normal;text-align:center}.hDots i.no{--c:#2a3462;background:none;border-style:dashed}
+.hPick{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;border:1px solid #33407a;color:#9aa6c4;text-align:center;line-height:26px;font-weight:800}.hPick.on{background:#00d8f4;border-color:#00d8f4;color:#071022}.hPick:focus-visible{outline:2px solid #00d8f4}
+.hX td{padding:0;border-top:none;background:#10163a}.hXin{position:sticky;left:0;width:var(--hw,auto);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 16px 18px;white-space:normal}.hXin.one{grid-template-columns:minmax(0,1fr)}
+.hChart{width:100%;height:auto;display:block}.hKey{display:flex;flex-wrap:wrap;white-space:nowrap;gap:6px 16px;align-items:center;color:var(--fog);font-size:12px;margin:6px 0 0;padding-left:44px}.hKey i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:-10px}.hKey .k1{border-radius:2px;height:3px;background:#7c6cff}.hKey .k2{border:2px solid #eef1fa;width:8px;height:8px}.hKey .k3{background:#3fd68f}
+.hXl{display:grid;gap:10px}.hLu{background:#0c1130;border:1px solid #1f2850;border-radius:14px;padding:10px 12px}.hLuH{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;white-space:nowrap;font-size:13px;color:var(--fog);margin-bottom:8px}.hLuH b{color:var(--text);font-size:14px}.hLuH .up{color:#3fd68f;font-weight:700}
+.hTag{font-weight:800;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:1px 8px}
+.hPicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.hPk{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:6px 4px;border-radius:10px;border-top:3px solid var(--c);background:#11173a}.hPk b{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hPk small{color:var(--fog);font-size:11px}
+.hN{display:inline-flex;gap:10px;align-items:center}.hBa{display:inline-flex;gap:4px;align-items:center}.hBa small{color:var(--fog);font-size:12.5px}.hNo{color:#3a4466}
+.hMore{margin:14px auto 0;display:block}.hEmpty{padding:30px 0;text-align:center}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.hKey{padding-left:0}.hChart.wide{min-width:560px}.hXin.one{overflow-x:auto}.hKpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hXin{grid-template-columns:minmax(0,1fr)}#hQ{width:100%}#hArt .tools{width:100%}.hPicks{grid-template-columns:repeat(5,minmax(52px,1fr))}}
 </style>
 <style>
 :root{--ink:#0b0d14;--panel:#131620;--raise:#202437;--line:#2b3042;--line-soft:#232734;--text:#f4f6fd;--fog:#a7afc6;--dim:#8b92a8;--pink:#b7a3ff;--cyan:#6edfcf;--up:#60dfb1;--down:#ff8f84;--rail:210px;--lav:#b7a3ff;--violet:#7861fa}
@@ -2182,6 +2197,11 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <div id="taBody"></div>
     <details class="how"><summary>How this works</summary><p class="note" id="taNote"></p></details>
   </article>
+  <article class="panel" data-sec="history" id="hArt">
+    <div class="head"><div><h2>History</h2><p class="sub" id="hSub"></p></div>
+      <div class="tools"><div class="seg sm" id="hView" aria-label="Players or creators"><button type="button" data-hv="P" class="on">Players</button><button type="button" data-hv="C">Creators</button></div><input type="search" class="search" id="hQ" autocomplete="off" aria-label="Find" placeholder="Find a wallet…"><button class="btn sm" id="hSave" type="button"><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Image / video</button></div></div>
+    <div id="hBody"></div>
+  </article>
 </section>
 <section id="v-value" role="tabpanel" hidden>
   <article class="panel" id="myAct">
@@ -2337,7 +2357,7 @@ function viewOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if
   if ((a === 'tournaments' || a === 'tour') && b === 'lineup') return 'value';
   return {packs:'packs',roster:'roster',home:'home',lab:'lab',media:'media',draft:'draft',lineup: 'value', value: 'value', creators: 'roster', history: 'creators', cards: 'creators', players: 'players', wallets: 'players', analytics: 'players', radar: 'radar', tournaments: 'tour', tour: 'tour', rewind: 'sim', sim: 'sim'}[a] || 'tour'; }
 /* the Tournament tab is a deck of sections; TSEC is the one open (null: all of them as cards) */
-const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics', 'field'];
+const TSECS = ['overview', 'lineup', 'standings', 'chart', 'analytics', 'field', 'history'];
 let TSEC = null, LASTC = 'creators';
 function secOf(h){ h = (h || '').split('=')[0]; const [a, b] = h.split('/'); if (a === 'lineup' || a === 'value') return 'lineup'; return (a === 'tournaments' || a === 'tour') && TSECS.includes(b) ? b : null; }
 const HASHOF = {packs:'packs',roster:'creators',home:'home',lab:'lab',media:'media',draft:'draft',value: 'tournaments/lineup', creators: 'creators', players: 'wallets', radar: 'radar', charts: 'charts', tour: 'tournaments', sim: 'rewind'};
@@ -3526,7 +3546,7 @@ function openChart(ids){ SEL = []; show('charts'); addSel(ids); scrollTo({top: 0
 /* ---------- share images ---------- */
 /* drawn from the data on a fixed 1600 x 900 canvas, so every image looks the same on any screen */
 const CW = 1600, CH = 900, CS = 2, PAD = 64, INK = '#050812', TXT = '#eef1fa';
-const SITE = /github\.io$|^localhost$|^[\d.]+$|^\[/.test(location.hostname) || !location.hostname ? 'motion-radar-tau.vercel.app' : location.host;
+const SITE = /github\.io$|^localhost$|^[\d.]+$|^\[/.test(location.hostname) || !location.hostname ? 'motionradar.top' : location.host;
 function fnt(g, w, px, fam, st){ g.font = w + ' ' + px + 'px ' + (fam || 'Archivo, sans-serif'); try { g.fontStretch = st || 'normal'; } catch(e) {} }
 function fit(g, s, w){ if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; }
 function rr(g, x, y, w, h, r){ g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
@@ -6066,7 +6086,7 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], stand: [igStand, 'Motion tournament standings']};
+const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -6230,7 +6250,7 @@ function tourRender(){
     if (VIEW === 'value'){ myActive(); try { mcRender(); } catch(e) {} }
     try { tiersRender(); } catch(e) {}
     deckRender();
-    if (TSEC === 'analytics') anaRender(); if(TSEC==='field') NX.field();if(TSEC==='overview')NX.showRace();if(VIEW==='tour') NX.subnav('tour');
+    if (TSEC === 'analytics') anaRender(); if (TSEC === 'history') histRender(); if(TSEC==='field') NX.field();if(TSEC==='overview')NX.showRace();if(VIEW==='tour') NX.subnav('tour');
   }
 }
 function tourRender0(){
@@ -6569,7 +6589,8 @@ function deckRender(){
     B('lineup', 'My lineup', I.me ? '#' + I.me.pos : x && x.lineup ? nf(x.lineup) : '') +
     B('standings', 'Standings', last ? nf(I.N) : '') +
     B('chart', 'Chart', I.fr && I.fr.length ? nf(I.fr.length) : '') +
-    B('analytics', 'Analytics', '');
+    B('analytics', 'Analytics', '') +
+    B('history', 'History', typeof HS !== 'undefined' && HS.D ? String(HS.D.T.length) : '');
   const a = el.querySelector('.on'); if (a && el.scrollWidth > el.clientWidth + 4) el.scrollLeft = Math.max(0, a.offsetLeft - el.offsetLeft - 12);
 }
 async function tvShowCreator(id, tid){
@@ -7053,6 +7074,12 @@ async function igOpen(kind, w){
     await cardFonts(); let img; try { img = await svgImage(svg); } catch(e) { toast('Could not draw that chart'); return; }
     IG = {kind, w: null, key: w, img, save: M.save, at: M.save[2], t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', M.save[0] + ', animated');
+    $('ig').showModal(); igLoop(); return;
+  }
+  if (kind === 'hist'){
+    if (!HS.D) return; const hl = hPicked(); if (!hl || !hl.length) return;
+    await cardFonts(); IG = {kind, w: null, hv: HS.v, hl, at: Date.parse(HS.D.T[HS.D.T.length - 1].asOf), t0: performance.now(), raf: 0, dur: 3.4};
+    $('igWw').hidden = true; $('igM').textContent = ''; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     $('ig').showModal(); igLoop(); return;
   }
   if (kind === 'over' || kind === 'stand'){
@@ -9974,6 +10001,228 @@ $('mcDlgX').onclick = () => $('mcDlg').close();
 $('mcDlg').addEventListener('click', e => { if (e.target === $('mcDlg')) $('mcDlg').close(); });
 document.querySelectorAll('#mcDlgW button').forEach(b => b.onclick = async () => { MC.dlg.w = b.dataset.w; if (b.dataset.w === 'all') await loadAll(); mcDlgDraw(); });
 document.querySelectorAll('#mcDlgM button').forEach(b => b.onclick = () => { MC.dlg.m = b.dataset.m; mcDlgDraw(); });
+
+/* ---------- Tournaments › History: every finished tournament, by player and by creator ----------
+   Players: place, points, prize and lineup in each finished tournament (Motion's final standings).
+   Creators: general leaderboard rank at lineup lock (the saved update just before it) against the creator's final rank in the tournament. */
+var HS = {v: 'P', q: '', sort: {P: ['avg', 1], C: ['chg', -1]}, open: new Set(), pick: {P: new Set(), C: new Set()}, more: false, D: null, key: '', busy: false};
+const H_TIER = p => p <= 3 ? '#ffc23d' : p <= 10 ? '#00d8f4' : p <= 25 ? '#4da3ff' : p <= 50 ? '#c084ff' : '#3a4466';
+const H_TIERT = p => p <= 3 ? 'podium' : p <= 10 ? '#4–10' : p <= 25 ? '#11–25' : p <= 50 ? '#26–50' : 'no prize';
+const hMoney = v => v ? v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–';
+const hNum = s => Number(String(s).replace(/,/g, '')) || 0;
+const hShort = w => w.slice(0, 6) + '…' + w.slice(-4);
+const hBoost = r => { const k = [1, 1.5, 2, 2.5]; let j = 0; k.forEach((m, i) => { if (Math.abs(m - r) < Math.abs(k[j] - r)) j = i; }); return j; };
+function hRankAt(t){ let s = null; for (const x of SNAPS) { if (Date.parse(x.asOf) <= t) s = x; else break; } return s ? new Map(s.rows.map(r => [r[0], r[2]])) : null; }
+async function histData(){
+  const now = Date.now(), L = (TOUR.list || []).filter(t => Date.parse(t.endsAt) < now).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const key = L.map(t => t.tournamentId).join() + '|' + SNAPS.length + '|' + myW();
+  if (HS.D && HS.key === key) return HS.D;
+  const T = [];
+  for (const t of L){
+    const d = await tourDoc(t.tournamentId); if (!d || !d.snaps || !d.snaps.length) continue;
+    const s = d.snaps.slice().reverse().find(x => Array.isArray(x.users) && x.users.length && Array.isArray(x.talents) && x.talents.length); if (!s) continue;
+    const base = new Map(s.talents.map(c => [c.talentId, numOr(c.talentBaseScore, 0)]));
+    const end = Date.parse(t.endsAt), tiers = (TIERS[end] || []).map(r => [r[0], r[1], hNum(r[2])]);
+    const prize = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[2] : 0; };
+    const users = s.users.map(u => {
+      const w = String(u.walletAddress || '').toLowerCase(), place = numOr(u.lineupTournamentRank), v = numOr(u.lineupFinalScore, 0);
+      const picks = (u.lineup || []).map(q => { const b = base.get(q.talentId), pts = numOr(q.talentFinalScore, 0); return {id: q.talentId, pts, j: b ? hBoost(pts / b) : 0}; }).sort((a, b) => b.pts - a.pts);
+      return isAddr(w) && place ? {w, place, v, picks, usd: prize(place)} : null;
+    }).filter(Boolean);
+    const picked = new Map(); users.forEach(u => u.picks.forEach(p => picked.set(p.id, (picked.get(p.id) || 0) + 1)));
+    const lock = Date.parse(t.lineupLocksAt), before = hRankAt(lock);
+    const cr = s.talents.map(c => ({id: c.talentId, name: nameOf(c.talentName), after: numOr(c.rank), before: before ? before.get(c.talentId) ?? null : null, picked: picked.get(c.talentId) || 0, base: numOr(c.talentBaseScore, 0)}));
+    T.push({id: t.tournamentId, no: tourNo(t.tournamentId), t, lock, start: Date.parse(t.startsAt), end, N: users.length, users, cr, final: s.mode === 'final', asOf: s.asOf});
+  }
+  const P = new Map();
+  T.forEach((x, i) => x.users.forEach(u => { let p = P.get(u.w); if (!p){ p = {w: u.w, res: T.map(() => null)}; P.set(u.w, p); } p.res[i] = u; }));
+  const players = [...P.values()].map(p => { const r = p.res.filter(Boolean); return Object.assign(p, {played: r.length, avg: r.reduce((a, x) => a + x.place, 0) / r.length, best: Math.min(...r.map(x => x.place)), pts: r.reduce((a, x) => a + x.v, 0), usd: r.reduce((a, x) => a + x.usd, 0)}); });
+  const C = new Map();
+  T.forEach((x, i) => x.cr.forEach(c => { let k = C.get(c.id); if (!k){ k = {id: c.id, name: c.name, res: T.map(() => null)}; C.set(c.id, k); } k.res[i] = c; k.name = c.name; }));
+  const creators = [...C.values()].map(k => { const r = k.res.filter(x => x && x.before != null && x.after != null); const ch = r.map(x => x.before - x.after);
+    return Object.assign(k, {n: r.length, chg: ch.length ? ch.reduce((a, b) => a + b, 0) / ch.length : null, avgAfter: r.length ? r.reduce((a, x) => a + x.after, 0) / r.length : null, picked: k.res.reduce((a, x) => a + (x ? x.picked : 0), 0), entries: T.reduce((a, x, i) => a + (k.res[i] ? x.N : 0), 0)}); });
+  HS.D = {T, players, creators}; HS.key = key; return HS.D;
+}
+const hInfo = {
+  avg: ['Avg place', 'The average final place over the finished tournaments this wallet entered. Lower is better.'],
+  best: ['Best', 'The best final place this wallet reached.'],
+  pts: ['Points', 'All tournament points added up, from Motion\'s final standings.'],
+  usd: ['Prizes', 'USDnr won, from the prize schedule Motion publishes with each tournament. BLEND is paid on top.'],
+  dots: ['Tournaments', 'One square per finished tournament, coloured by the prize tier reached: gold podium, cyan #4–10, blue #11–25, violet #26–50, grey no prize. An empty square: not entered.'],
+  lock: ['At lock → Final', 'The creator\'s rank on Motion\'s general leaderboard at lineup lock, then their final rank in the tournament.'],
+  chg: ['Avg change', 'Places gained from the general rank at lock to the final tournament rank, averaged over tournaments. Plus means they did better in the tournament.'],
+  picked: ['Picked', 'Share of all lineups in those tournaments that included this creator.']
+};
+const hI = k => ibtn(hInfo[k][0], hInfo[k][1]);
+function hSortBtn(v, k, label){ const [sk, sd] = HS.sort[v]; return '<button type="button" data-hsort="' + k + '"' + (sk === k ? ' aria-sort="' + (sd > 0 ? 'ascending' : 'descending') + '" class="on"' : '') + '>' + label + (sk === k ? (sd > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }
+function hRowsP(D){
+  const me = myW(), q = HS.q.trim().toLowerCase(), [k, d] = HS.sort.P;
+  let L = D.players.filter(p => !q || p.w.includes(q));
+  L.sort((a, b) => ((a[k] ?? 1e9) - (b[k] ?? 1e9)) * d || a.avg - b.avg || b.played - a.played);
+  const rank = new Map(D.players.slice().sort((a, b) => a.avg - b.avg || b.played - a.played).map((p, i) => [p.w, i + 1]));
+  const mine = L.find(p => p.w === me); if (mine && !q) L = [mine].concat(L.filter(p => p !== mine));
+  return {L, rank};
+}
+function hDots(res, T){ return '<span class="hDots">' + res.map((r, i) => r ? '<i style="--c:' + H_TIER(r.place) + '" title="' + esc(tourName(T[i].t) + ' · #' + r.place + ' of ' + T[i].N) + '">' + (r.place <= 99 ? r.place : '') + '</i>' : '<i class="no" title="' + esc(tourName(T[i].t) + ' · not entered') + '"></i>').join('') + '</span>'; }
+function hPlaceChart(p, T){
+  const W = 520, H = 250, l = 46, r = 30, t = 26, b = 30, n = T.length, maxP = Math.max(10, ...T.map(x => x.N));
+  const X = i => n < 2 ? (l + W - r) / 2 : l + 30 + i * (W - l - r - 60) / (n - 1), Y = v => t + (Math.log(v) / Math.log(maxP)) * (H - t - b);
+  const pts = p.res.map((x, i) => x ? [X(i), Y(x.place), x.place] : null);
+  let path = '', on = false; pts.forEach(q => { if (q){ path += (on ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); on = true; } else on = false; });
+  const grid = [1, 10, 25, 50, 100, 200].filter(v => v <= maxP).map(v => '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#1f2850" stroke-dasharray="' + (v === 50 ? '0' : '3 4') + '"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#7d89aa">#' + v + '</text>').join('');
+  return '<svg class="hChart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Place in each tournament">' + grid + T.map((x, i) => '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11.5" fill="#8e9bb8">' + esc(tourName(x.t).replace('Tournament ', 'T')) + '</text>').join('') +
+    '<path d="' + path + '" fill="none" stroke="#00d8f4" stroke-width="2.6" stroke-linejoin="round"/>' +
+    pts.map(q => q ? '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="6" fill="' + H_TIER(q[2]) + '" stroke="#0b1029" stroke-width="2"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] - 11).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#eef1fa">#' + q[2] + '</text>' : '').join('') + '</svg>';
+}
+function hLineups(p, T){
+  return p.res.map((x, i) => x ? '<div class="hLu"><div class="hLuH"><b>' + esc(tourName(T[i].t)) + '</b><span class="hTag" style="--c:' + H_TIER(x.place) + '">#' + x.place + '</span><span>' + nf(x.v) + ' pts</span>' + (x.usd ? '<span class="up">' + hMoney(x.usd) + ' USDnr</span>' : '') + '</div><div class="hPicks">' +
+    x.picks.map(q => { const nm = (T[i].cr.find(c => c.id === q.id) || HS.D.creators.find(c => c.id === q.id) || {}).name || '?'; return '<span class="hPk" style="--c:' + RCOL[q.j] + '" title="' + esc(nm + ' · ' + RARITY[q.j][0] + ' ×' + RARITY[q.j][1]) + '">' + avatar(nm, 34) + '<b>' + esc(nm) + '</b><small>' + nf(q.pts) + '</small></span>'; }).join('') + '</div></div>' : '').join('');
+}
+function hRankChart(c, T){
+  const W = 760, H = 210, l = 44, r = 16, t = 14, b = 28;
+  const S = SNAPS.filter(s => s.rows.length), t0 = Date.parse(S[0].asOf), t1 = Date.parse(S[S.length - 1].asOf), N = Math.max(...S.map(s => s.rows.length));
+  const X = v => l + (v - t0) / Math.max(1, t1 - t0) * (W - l - r), Y = v => t + (v - 1) / Math.max(1, N - 1) * (H - t - b);
+  let path = '', on = false;
+  S.forEach(s => { const row = s.rows.find(x => x[0] === c.id); if (row && row[2] != null){ path += (on ? 'L' : 'M') + X(Date.parse(s.asOf)).toFixed(1) + ' ' + Y(row[2]).toFixed(1); on = true; } else on = false; });
+  const bands = T.map((x, i) => { const a = X(Math.max(t0, x.lock)), z = X(Math.min(t1, x.end)), q = c.res[i]; if (z <= a) return '';
+    return '<rect x="' + a.toFixed(1) + '" y="' + t + '" width="' + (z - a).toFixed(1) + '" height="' + (H - t - b) + '" fill="rgba(124,108,255,.12)"/><text x="' + ((a + z) / 2).toFixed(1) + '" y="' + (t + 13) + '" text-anchor="middle" font-size="11" fill="#a99cff">' + esc(tourName(x.t).replace('Tournament ', 'T')) + '</text>' +
+      (q && q.before != null ? '<circle cx="' + a.toFixed(1) + '" cy="' + Y(q.before).toFixed(1) + '" r="5" fill="#0b1029" stroke="#eef1fa" stroke-width="2"/>' : '') +
+      (q && q.after != null ? '<line x1="' + a.toFixed(1) + '" y1="' + Y(q.before ?? q.after).toFixed(1) + '" x2="' + z.toFixed(1) + '" y2="' + Y(q.after).toFixed(1) + '" stroke="' + (q.before == null || q.after <= q.before ? UP : DOWN) + '" stroke-width="2" stroke-dasharray="5 4"/><circle cx="' + z.toFixed(1) + '" cy="' + Y(q.after).toFixed(1) + '" r="6.5" fill="' + (q.before == null || q.after <= q.before ? UP : DOWN) + '" stroke="#0b1029" stroke-width="2"/><text x="' + (z - 9).toFixed(1) + '" y="' + (Y(q.after) + (Y(q.after) < t + 30 ? 18 : -10)).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="700" fill="#eef1fa">#' + q.after + '</text>' : ''); }).join('');
+  const grid = [1, 10, 20, 40, 60, N].filter((v, i, a) => v <= N && a.indexOf(v) === i).map(v => '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#1f2850" stroke-dasharray="3 4"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#7d89aa">#' + v + '</text>').join('');
+  const days = []; for (let d = Math.ceil(t0 / 864e5) * 864e5; d <= t1; d += 864e5 * 7) days.push(d);
+  return '<svg class="hChart wide" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="General rank over time with tournaments">' + bands + grid + days.map(d => '<text x="' + X(d).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#8e9bb8">' + new Date(d).toLocaleDateString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'short'}) + '</text>').join('') +
+    '<path d="' + path + '" fill="none" stroke="#7c6cff" stroke-width="2.4" stroke-linejoin="round"/></svg>' +
+    '<p class="hKey"><i class="k1"></i>General rank <i class="k2"></i>At lock <i class="k3"></i>Final in tournament</p>';
+}
+function hSlope(q){
+  if (!q) return '<span class="hNo">–</span>';
+  if (q.before == null) return '<span class="hBa"><b>#' + q.after + '</b></span>';
+  const d = q.before - q.after, col = d > 0 ? UP : d < 0 ? DOWN : FOG;
+  return '<span class="hBa" title="General #' + q.before + ' at lock, #' + q.after + ' final"><small>#' + q.before + '</small><svg width="22" height="12" aria-hidden="true"><path d="M2 ' + (d > 0 ? 10 : d < 0 ? 2 : 6) + 'L20 ' + (d > 0 ? 2 : d < 0 ? 10 : 6) + '" stroke="' + col + '" stroke-width="2" stroke-linecap="round"/></svg><b style="color:' + col + '">#' + q.after + '</b></span>';
+}
+async function histRender(){
+  const el = $('hBody'); if (!el || TSEC !== 'history') return;
+  if (!SNAPS.length || !TOUR.list){ el.innerHTML = '<p class="sub hEmpty">Loading…</p>'; return; }
+  if (HS.busy) return; HS.busy = true;
+  let D; try { D = await histData(); } finally { HS.busy = false; }
+  document.querySelectorAll('#hView button').forEach(b => b.classList.toggle('on', b.dataset.hv === HS.v));
+  $('hQ').placeholder = HS.v === 'P' ? 'Find a wallet…' : 'Find a creator…';
+  if (!D.T.length){ el.innerHTML = '<p class="sub hEmpty">History starts when the first tournament finishes.</p>'; $('hSub').textContent = ''; return; }
+  const T = D.T, NP = D.players.length, rep = D.players.filter(p => p.played > 1).length, paid = D.players.reduce((a, p) => a + p.usd, 0);
+  $('hSub').textContent = T.length + ' finished tournament' + (T.length > 1 ? 's' : '') + ' · final standings · ' + uDayS(Date.parse(T[T.length - 1].asOf));
+  const upC = D.creators.filter(c => c.chg != null).sort((a, b) => b.chg - a.chg), topP = D.creators.slice().sort((a, b) => b.picked - a.picked)[0];
+  const kpi = HS.v === 'P' ? '<div class="hKpi"><div><b>' + T.length + '</b><span>Tournaments</span></div><div><b>' + nf(NP) + '</b><span>Players</span></div><div><b>' + nf(rep) + '</b><span>Played 2+</span></div><div><b>' + hMoney(paid) + '</b><span>USDnr paid</span></div></div>'
+    : '<div class="hKpi"><div><b>' + D.creators.length + '</b><span>Creators</span></div><div><b>' + Math.round(upC.filter(c => c.chg > 0).length / Math.max(1, upC.length) * 100) + '%</b><span>Beat their lock rank</span></div><div class="hKn">' + (upC[0] ? avatar(upC[0].name, 30) + '<span><b>' + esc(upC[0].name) + '</b><span>Most gained · +' + Math.round(upC[0].chg * 10) / 10 + '</span></span>' : '') + '</div><div class="hKn">' + (topP ? avatar(topP.name, 30) + '<span><b>' + esc(topP.name) + '</b><span>Most picked · ' + nf(topP.picked) + ' lineups</span></span>' : '') + '</div></div>';
+  const pk = HS.pick[HS.v], me = myW();
+  let body;
+  if (HS.v === 'P'){
+    const {L, rank} = hRowsP(D), shown = HS.more ? L : L.slice(0, 50);
+    body = '<div class="scroll"><table class="vt hT"><thead><tr><th class="l">#</th><th class="l">Wallet</th><th class="l">Tournaments' + hI('dots') + '</th><th>' + hSortBtn('P', 'avg', 'Avg place') + hI('avg') + '</th><th>' + hSortBtn('P', 'best', 'Best') + '</th><th>' + hSortBtn('P', 'played', 'Played') + '</th><th>' + hSortBtn('P', 'pts', 'Points') + hI('pts') + '</th><th>' + hSortBtn('P', 'usd', 'Prizes') + hI('usd') + '</th><th class="c"><span class="vh">Add to image</span></th></tr></thead><tbody>' +
+      shown.map(p => { const o = HS.open.has(p.w), you = p.w === me;
+        return '<tr class="hRow' + (you ? ' me' : '') + (o ? ' open' : '') + '" data-hk="' + p.w + '" tabindex="0" aria-expanded="' + o + '"><td class="l rk">' + rank.get(p.w) + '</td><td class="l"><span class="hW">' + esc(hShort(p.w)) + (you ? '<span class="hYou">You</span>' : '') + '</span></td><td class="l">' + hDots(p.res, T) + '</td><td><b>' + (Math.round(p.avg * 10) / 10) + '</b></td><td>#' + p.best + '</td><td>' + p.played + '/' + T.length + '</td><td>' + nf(p.pts) + '</td><td' + (p.usd ? ' class="up"' : '') + '>' + hMoney(p.usd) + '</td><td class="c"><button type="button" class="hPick' + (pk.has(p.w) ? ' on' : '') + '" data-hpick="' + p.w + '" aria-pressed="' + pk.has(p.w) + '" aria-label="Add ' + esc(hShort(p.w)) + ' to the image">' + (pk.has(p.w) ? '✓' : '+') + '</button></td></tr>' +
+          (o ? '<tr class="hX"><td colspan="9"><div class="hXin"><div class="hXc">' + hPlaceChart(p, T) + '</div><div class="hXl">' + hLineups(p, T) + '</div></div></td></tr>' : ''); }).join('') + '</tbody></table></div>' +
+      (L.length > 50 ? '<button type="button" class="btn sm hMore" data-hmore>' + (HS.more ? 'Show top 50' : 'Show all ' + nf(L.length)) + '</button>' : '') + (L.length ? '' : '<p class="sub hEmpty">No wallet matches.</p>');
+  } else {
+    const q = HS.q.trim().toLowerCase(), [k, d] = HS.sort.C;
+    const L = D.creators.filter(c => !q || c.name.toLowerCase().includes(q)).sort((a, b) => ((a[k] ?? (d > 0 ? 1e9 : -1e9)) - (b[k] ?? (d > 0 ? 1e9 : -1e9))) * d || a.name.localeCompare(b.name));
+    body = '<div class="scroll"><table class="vt hT"><thead><tr><th class="l">Creator</th>' + T.map(x => '<th class="l">' + esc(tourName(x.t).replace('Tournament ', 'T')) + (x === T[0] ? hI('lock') : '') + '</th>').join('') + '<th>' + hSortBtn('C', 'chg', 'Avg change') + hI('chg') + '</th><th>' + hSortBtn('C', 'avgAfter', 'Avg final') + '</th><th>' + hSortBtn('C', 'picked', 'Picked') + hI('picked') + '</th><th class="c"><span class="vh">Add to image</span></th></tr></thead><tbody>' +
+      L.map(c => { const o = HS.open.has(c.id), ch = c.chg;
+        return '<tr class="hRow' + (o ? ' open' : '') + '" data-hk="' + c.id + '" tabindex="0" aria-expanded="' + o + '"><td class="l"><span class="hN">' + avatar(c.name, 30) + '<b>' + esc(c.name) + '</b></span></td>' + c.res.map(hSlope).map(s => '<td class="l">' + s + '</td>').join('') +
+          '<td><b style="color:' + (ch > 0 ? UP : ch < 0 ? DOWN : FOG) + '">' + (ch == null ? '–' : (ch > 0 ? '+' : '') + (Math.round(ch * 10) / 10)) + '</b></td><td>' + (c.avgAfter == null ? '–' : '#' + Math.round(c.avgAfter * 10) / 10) + '</td><td>' + (c.entries ? Math.round(c.picked / c.entries * 1000) / 10 + '%' : '–') + '</td><td class="c"><button type="button" class="hPick' + (pk.has(c.id) ? ' on' : '') + '" data-hpick="' + c.id + '" aria-pressed="' + pk.has(c.id) + '" aria-label="Add ' + esc(c.name) + ' to the image">' + (pk.has(c.id) ? '✓' : '+') + '</button></td></tr>' +
+          (o ? '<tr class="hX"><td colspan="' + (T.length + 5) + '"><div class="hXin one">' + hRankChart(c, T) + '</div></td></tr>' : ''); }).join('') + '</tbody></table></div>' + (L.length ? '' : '<p class="sub hEmpty">No creator matches.</p>');
+  }
+  const n = pk.size;
+  $('hSave').lastChild.textContent = n ? 'Image / video · ' + n : 'Image / video';
+  el.innerHTML = kpi + body;
+  const sc = el.querySelector('.scroll'); if (sc) sc.style.setProperty('--hw', sc.clientWidth + 'px');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#hArt')) return;
+  const v = e.target.closest('[data-hv]'); if (v){ HS.v = v.dataset.hv; HS.open.clear(); HS.more = false; $('hQ').value = HS.q = ''; histRender(); return; }
+  const s = e.target.closest('[data-hsort]'); if (s){ const k = s.dataset.hsort, cur = HS.sort[HS.v]; HS.sort[HS.v] = cur[0] === k ? [k, -cur[1]] : [k, ['avg', 'best', 'avgAfter'].includes(k) ? 1 : -1]; histRender(); return; }
+  const p = e.target.closest('[data-hpick]'); if (p){ const set = HS.pick[HS.v], k = p.dataset.hpick; if (set.has(k)) set.delete(k); else if (set.size >= 5){ toast('Up to 5 in one image'); return; } else set.add(k); histRender(); return; }
+  if (e.target.closest('[data-hmore]')){ HS.more = !HS.more; histRender(); return; }
+  if (e.target.closest('#hSave')){ igOpen('hist'); return; }
+  if (e.target.closest('.info, a, button, input')) return;
+  const r = e.target.closest('tr.hRow'); if (r){ const k = r.dataset.hk; HS.open.has(k) ? HS.open.delete(k) : HS.open.add(k); histRender(); }
+});
+document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr.hRow'); if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); r.click(); } });
+document.addEventListener('input', e => { if (e.target.id === 'hQ'){ HS.q = e.target.value; HS.more = false; histRender(); } });
+
+/* the share card: picked wallets or creators (or a sensible default), animated */
+function hPicked(){
+  const D = HS.D; if (!D) return null;
+  if (HS.v === 'P'){
+    let L = [...HS.pick.P].map(w => D.players.find(p => p.w === w)).filter(Boolean);
+    if (!L.length){ const me = D.players.find(p => p.w === myW()); L = (me ? [me] : []).concat(D.players.filter(p => p !== me && p.played === D.T.length).sort((a, b) => a.avg - b.avg).slice(0, me ? 4 : 5)); }
+    return L.slice(0, 5);
+  }
+  let L = [...HS.pick.C].map(id => D.creators.find(c => c.id === id)).filter(Boolean);
+  if (!L.length) L = D.creators.filter(c => c.chg != null).sort((a, b) => b.chg - a.chg).slice(0, 5);
+  return L.slice(0, 5);
+}
+const H_COL = ['#00d8f4', '#ff3877', '#ffc23d', '#3fd68f', '#c084ff'];
+function igHist(g, t){
+  const D = HS.D, L = IG.hl || [], T = D.T, me = myW();
+  if (IG.hv === 'P'){
+    cardHead(g, 'Motion tournament history', L.length + ' wallet' + (L.length > 1 ? 's' : '') + ' across ' + T.length + ' finished tournaments', Date.parse(T[T.length - 1].asOf));
+    const bx = PAD, by = 236, bw = 900, bh = CH - by - 96; cardPanel(g, bx, by, bw, bh);
+    const maxP = Math.max(10, ...T.map(x => x.N)), l = bx + 86, r = bx + bw - 50, tp = by + 46, bt = by + bh - 64, il = l + 70, ir = r - 70;
+    const X = i => T.length < 2 ? (l + r) / 2 : il + i * (ir - il) / (T.length - 1), Y = v => tp + Math.log(v) / Math.log(maxP) * (bt - tp);
+    g.textBaseline = 'middle'; fnt(g, 600, 15);
+    [1, 3, 10, 25, 50, 100].filter(v => v <= maxP).forEach(v => { g.strokeStyle = v === 50 ? '#2c376b' : '#1c2550'; g.setLineDash(v === 50 ? [] : [4, 6]); g.lineWidth = 1.4; g.beginPath(); g.moveTo(l, Y(v)); g.lineTo(r, Y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = '#7d89aa'; g.textAlign = 'right'; g.fillText('#' + v, l - 16, Y(v)); });
+    g.textAlign = 'center'; fnt(g, 700, 17); T.forEach((x, i) => { g.fillStyle = '#c5cde3'; g.fillText(tourName(x.t), X(i), bt + 38); });
+    const k = igW(t, .35, 1.6);
+    L.forEach((p, n) => {
+      const col = H_COL[n], pts = p.res.map((x, i) => x ? [X(i), Y(x.place), x.place] : null);
+      g.save(); g.beginPath(); g.rect(l - 20, by, (r - l + 40) * k + 20, bh); g.clip();
+      g.strokeStyle = col; g.lineWidth = p.w === me ? 5 : 3.5; g.lineJoin = 'round'; g.beginPath(); let on = false;
+      pts.forEach(q => { if (q){ on ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); on = true; } else on = false; }); g.stroke();
+      pts.forEach((q, i) => { if (!q) return; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
+        if (k > .97){ fnt(g, 800, 16); g.textBaseline = 'middle'; g.textAlign = i === 0 ? 'right' : 'left'; g.lineWidth = 5; g.strokeStyle = '#0d1230'; const tx = q[0] + (i === 0 ? -16 : 16); g.strokeText('#' + q[2], tx, q[1]); g.fillStyle = col; g.fillText('#' + q[2], tx, q[1]); } });
+      g.restore();
+    });
+    const lx = bx + bw + 28, lw = CW - PAD - lx, rh = Math.min(104, (bh - 46) / Math.max(1, L.length));
+    g.textAlign = 'left'; fnt(g, 650, 15); g.fillStyle = FOG; g.textBaseline = 'alphabetic'; g.fillText('Avg place · best · prizes', lx, by + 22);
+    L.forEach((p, n) => {
+      const y = by + 40 + n * rh, q = igW(t, .25 + n * .1, .5), col = H_COL[n];
+      g.save(); g.globalAlpha = q; g.translate((1 - q) * 30, 0);
+      cardPanel(g, lx, y, lw, rh - 12); g.save(); rr(g, lx, y, lw, rh - 12, 22); g.clip(); g.fillStyle = col; g.fillRect(lx, y, 7, rh - 12); g.restore();
+      g.textBaseline = 'alphabetic'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(p.w === me ? 'You · ' + hShort(p.w) : hShort(p.w), lx + 26, y + 38);
+      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(p.played + ' of ' + T.length + ' played', lx + 26, y + 64);
+      g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = col; g.fillText('#' + (Math.round(p.avg * 10) / 10), lx + lw - 24, y + 40);
+      fnt(g, 650, 16); g.fillStyle = '#c5cde3'; g.fillText('best #' + p.best + (p.usd ? ' · ' + hMoney(p.usd) + ' USDnr' : ''), lx + lw - 24, y + 66); g.textAlign = 'left';
+      g.restore();
+    });
+    igFoot(g, 'Unofficial. Final standings and prizes as Motion publishes them.');
+    return;
+  }
+  cardHead(g, 'Creators: general rank vs tournament finish', 'rank on Motion\'s general leaderboard at lineup lock → final tournament rank', Date.parse(T[T.length - 1].asOf));
+  const N = Math.max(...T.map(x => x.cr.length)), by = 296, rowH = Math.min(118, (CH - by - 100) / Math.max(1, L.length)), nameW = 330, gx = PAD + nameW, gw = CW - PAD - gx - 150;
+  const X = v => gx + (N - v) / (N - 1) * gw;
+  g.textBaseline = 'alphabetic'; fnt(g, 600, 15); g.fillStyle = FOG; g.textAlign = 'left'; g.fillText('#' + N, gx - 4, by - 18); g.textAlign = 'right'; g.fillText('#1', gx + gw + 4, by - 18); g.textAlign = 'center'; g.fillText('better rank →', gx + gw / 2, by - 18);
+  g.textAlign = 'right'; g.fillText('Avg change', CW - PAD, by - 18);
+  L.forEach((c, n) => {
+    const y = by + n * rowH, h = rowH - 12, q = igW(t, .2 + n * .1, .5), cy = y + h / 2;
+    g.save(); g.globalAlpha = q; cardPanel(g, PAD, y, CW - PAD * 2, h);
+    cardAvatar(g, c.name, PAD + 44, cy, 26, '#2a3462'); g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(c.name.length > 18 ? c.name.slice(0, 17) + '…' : c.name, PAD + 86, cy);
+    g.strokeStyle = '#1f2850'; g.lineWidth = 2; g.beginPath(); g.moveTo(gx, cy); g.lineTo(gx + gw, cy); g.stroke();
+    const sub = Math.min(1, T.length > 1 ? 1 : 1), off = T.length > 1 ? (h - 34) / (T.length - 1) : 0;
+    T.forEach((x, i) => { const r = c.res[i]; if (!r || r.after == null) return;
+      const yy = T.length > 1 ? y + 17 + i * off : cy, a = r.before != null ? X(r.before) : X(r.after), z = X(r.after), k2 = igW(t, .5 + n * .1 + i * .08, .7), zz = a + (z - a) * k2, col = r.before == null || r.after <= r.before ? UP : DOWN;
+      g.strokeStyle = col; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(a, yy); g.lineTo(zz, yy); g.stroke();
+      if (r.before != null){ g.beginPath(); g.arc(a, yy, 6, 0, 7); g.fillStyle = '#0b1029'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#eef1fa'; g.stroke(); }
+      g.beginPath(); g.arc(zz, yy, 7.5, 0, 7); g.fillStyle = col; g.fill();
+      fnt(g, 700, 13); g.fillStyle = '#9aa6c4'; g.textAlign = 'right'; g.fillText(tourName(x.t).replace('Tournament ', 'T'), gx - 14, yy);
+      if (k2 > .95){ fnt(g, 800, 15); g.fillStyle = TXT; g.textAlign = zz >= a ? 'left' : 'right'; g.fillText('#' + r.after, zz + (zz >= a ? 14 : -14), yy); }
+    });
+    const ch = c.chg; g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = ch > 0 ? UP : ch < 0 ? DOWN : FOG; g.fillText(ch == null ? '–' : (ch > 0 ? '+' : '') + Math.round(ch * 10) / 10, CW - PAD - 24, cy);
+    g.restore();
+  });
+  fnt(g, 600, 15); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#9aa6c4'; g.fillText('○ general rank at lock   ● final tournament rank', PAD, CH - 74);
+  igFoot(g, 'Unofficial. Public Motion leaderboard and Motion\'s final tournament standings.');
+}
+
 </script>
 </body>
 </html>
