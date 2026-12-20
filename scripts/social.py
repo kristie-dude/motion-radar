@@ -14,7 +14,7 @@ Saved, in the private repo (checked out at ./private):
 And in this public repo, a summary for the site (no raw history):
   data/social.json              per creator: handles, posting days and hours, posts per week, recent YouTube posts
 """
-import datetime as dt, json, os, time, urllib.parse, urllib.request
+import datetime as dt, html, json, os, time, urllib.parse, urllib.request
 
 SITE = os.environ.get("SOCIAL_SITE", "https://motionradar.top")
 PRIVATE = os.environ.get("PRIVATE_DIR", "private")
@@ -166,8 +166,11 @@ def summary(H, Y, t0):
         if h.get("yt") and V:
             recent = [v for v in V if v[0] >= end - WINDOW]
             days, hours = rhythm([v[0] for v in recent])
-            last = [[iso(dt.datetime.fromtimestamp(v[0], dt.timezone.utc)), v[1], v[2][:90], v[3][-1][1] if v[3] else None, v[3][-1][2] if v[3] else None] for v in V[:8]]
-            c["yt"] = {"n30": len(recent), "days": days, "hours": hours, "last": last, "lastAt": last[0][0],
+            last = [[iso(dt.datetime.fromtimestamp(v[0], dt.timezone.utc)), v[1], html.unescape(v[2])[:90], v[3][-1][1] if v[3] else None, v[3][-1][2] if v[3] else None] for v in V[:8]]
+            # the feed shows the last 15 uploads only: while saved history is younger than 30 days, a busy channel's count is a minimum
+            first = min((o[0][0] for v in V for o in [v[3]] if o), default=t0)
+            more = len(recent) == len(V) and ts(first) > end - WINDOW
+            c["yt"] = {"n30": len(recent), "more": more, "days": days, "hours": hours, "last": last, "lastAt": last[0][0],
                        "since": iso(dt.datetime.fromtimestamp(V[-1][0], dt.timezone.utc))}
         if h.get("tt"):
             pts = [(ts(t), r[cid]) for t, r in reads if cid in r and ts(t)]
