@@ -196,7 +196,7 @@ def summary(H, Y, t0):
         if ts(X.get("at") or "") and end - ts(X["at"]) < 3 * 86400:
             for cid, x in (X.get("c") or {}).items():
                 if cid in out:
-                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last")}
+                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last", "t")}
     # Instagram: read in a browser (social/instagram/YYYY-MM-DD.json); post times come from the post ids
     gd = os.path.join(DIR, "instagram")
     gf = sorted(f for f in os.listdir(gd) if f.endswith(".json"))[-1:] if os.path.isdir(gd) else []
@@ -215,7 +215,7 @@ def summary(H, Y, t0):
                 days, hours = rhythm([p[0] for p in recent])
                 out[cid]["ig"] = {"at": g["at"], "n30": len(recent), "more": more, "span": span, "reels": sum(r for _, r in recent),
                                   "days": days, "hours": hours, "followers": g.get("followers"), "posts": g.get("posts"),
-                                  "last": [iso(dt.datetime.fromtimestamp(p[0], dt.timezone.utc)) for p in T[:8]],
+                                  "last": [iso(dt.datetime.fromtimestamp(p[0], dt.timezone.utc)) for p in T[:8]], "t": [int(p[0]) for p in recent],
                                   "lastAt": iso(dt.datetime.fromtimestamp(T[0][0], dt.timezone.utc)) if T else None}
     write(PUBLIC, {"v": 1, "at": t0, "window": 30, "c": out})
     print("social: summary for %d creators" % len(out))
