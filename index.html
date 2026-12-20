@@ -10103,7 +10103,7 @@ function hSlope(q){
 async function histRender(){
   const el = $('hBody'); if (!el || TSEC !== 'history') return;
   if (!SNAPS.length || !TOUR.list){ el.innerHTML = '<p class="sub hEmpty">Loading…</p>'; return; }
-  if (HS.busy) return; HS.busy = true;
+  if (HS.busy) return; HS.busy = true; if (!HS.D) el.innerHTML = '<p class="sub hEmpty">Loading tournament history…</p>';
   let D; try { D = await histData(); } finally { HS.busy = false; }
   document.querySelectorAll('#hView button').forEach(b => b.classList.toggle('on', b.dataset.hv === HS.v));
   $('hQ').placeholder = HS.v === 'P' ? 'Find a wallet…' : 'Find a creator…';
@@ -10198,7 +10198,7 @@ function igHist(g, t){
     return;
   }
   cardHead(g, 'Creators: general rank vs tournament finish', 'rank on Motion\'s general leaderboard at lineup lock → final tournament rank', Date.parse(T[T.length - 1].asOf));
-  const N = Math.max(...T.map(x => x.cr.length)), by = 296, rowH = Math.min(118, (CH - by - 100) / Math.max(1, L.length)), nameW = 330, gx = PAD + nameW, gw = CW - PAD - gx - 150;
+  const N = Math.max(...T.map(x => x.cr.length)), rowH = Math.min(140, (CH - 296 - 110) / Math.max(1, L.length)), by = 296 + Math.max(0, (CH - 296 - 110 - rowH * L.length) / 2), nameW = 330, gx = PAD + nameW, gw = CW - PAD - gx - 150;
   const X = v => gx + (N - v) / (N - 1) * gw;
   g.textBaseline = 'alphabetic'; fnt(g, 600, 15); g.fillStyle = FOG; g.textAlign = 'left'; g.fillText('#' + N, gx - 4, by - 18); g.textAlign = 'right'; g.fillText('#1', gx + gw + 4, by - 18); g.textAlign = 'center'; g.fillText('better rank →', gx + gw / 2, by - 18);
   g.textAlign = 'right'; g.fillText('Avg change', CW - PAD, by - 18);
