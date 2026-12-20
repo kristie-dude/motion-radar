@@ -10022,12 +10022,12 @@ async function histData(){
     const d = await tourDoc(t.tournamentId); if (!d || !d.snaps || !d.snaps.length) continue;
     const s = d.snaps.slice().reverse().find(x => Array.isArray(x.users) && x.users.length && Array.isArray(x.talents) && x.talents.length); if (!s) continue;
     const base = new Map(s.talents.map(c => [c.talentId, numOr(c.talentBaseScore, 0)]));
-    const end = Date.parse(t.endsAt), tiers = (TIERS[end] || []).map(r => [r[0], r[1], hNum(r[2])]);
-    const prize = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[2] : 0; };
+    const end = Date.parse(t.endsAt), tiers = (TIERS[end] || []).map(r => [r[0], r[1], hNum(r[2]), hNum(r[3])]);
+    const prize = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[2] : 0; }, blendOf = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[3] : 0; };
     const users = s.users.map(u => {
       const w = String(u.walletAddress || '').toLowerCase(), place = numOr(u.lineupTournamentRank), v = numOr(u.lineupFinalScore, 0);
       const picks = (u.lineup || []).map(q => { const b = base.get(q.talentId), pts = numOr(q.talentFinalScore, 0); return {id: q.talentId, pts, j: b ? hBoost(pts / b) : 0}; }).sort((a, b) => b.pts - a.pts);
-      return isAddr(w) && place ? {w, place, v, picks, usd: prize(place)} : null;
+      return isAddr(w) && place ? {w, place, v, picks, usd: prize(place), blend: blendOf(place)} : null;
     }).filter(Boolean);
     const picked = new Map(); users.forEach(u => u.picks.forEach(p => picked.set(p.id, (picked.get(p.id) || 0) + 1)));
     const lock = Date.parse(t.lineupLocksAt), before = hRankAt(lock);
@@ -10036,7 +10036,7 @@ async function histData(){
   }
   const P = new Map();
   T.forEach((x, i) => x.users.forEach(u => { let p = P.get(u.w); if (!p){ p = {w: u.w, res: T.map(() => null)}; P.set(u.w, p); } p.res[i] = u; }));
-  const players = [...P.values()].map(p => { const r = p.res.filter(Boolean); return Object.assign(p, {played: r.length, avg: r.reduce((a, x) => a + x.place, 0) / r.length, best: Math.min(...r.map(x => x.place)), pts: r.reduce((a, x) => a + x.v, 0), usd: r.reduce((a, x) => a + x.usd, 0)}); });
+  const players = [...P.values()].map(p => { const r = p.res.filter(Boolean); return Object.assign(p, {played: r.length, avg: r.reduce((a, x) => a + x.place, 0) / r.length, best: Math.min(...r.map(x => x.place)), pts: r.reduce((a, x) => a + x.v, 0), usd: r.reduce((a, x) => a + x.usd, 0), blend: r.reduce((a, x) => a + x.blend, 0)}); });
   const C = new Map();
   T.forEach((x, i) => x.cr.forEach(c => { let k = C.get(c.id); if (!k){ k = {id: c.id, name: c.name, res: T.map(() => null)}; C.set(c.id, k); } k.res[i] = c; k.name = c.name; }));
   const creators = [...C.values()].map(k => { const r = k.res.filter(x => x && x.before != null && x.after != null); const ch = r.map(x => x.before - x.after);
@@ -10154,7 +10154,7 @@ function hPicked(){
   const D = HS.D; if (!D) return null;
   if (HS.v === 'P'){
     let L = [...HS.pick.P].map(w => D.players.find(p => p.w === w)).filter(Boolean);
-    if (!L.length){ const me = D.players.find(p => p.w === myW()); L = (me ? [me] : []).concat(D.players.filter(p => p !== me && p.played === D.T.length).sort((a, b) => a.avg - b.avg).slice(0, me ? 4 : 5)); }
+    if (!L.length){ const me = D.players.find(p => p.w === myW()); L = (me ? [me] : []).concat(D.players.filter(p => p !== me).sort((a, b) => b.usd - a.usd).slice(0, me ? 4 : 5)); }
     return L.slice(0, 5);
   }
   let L = [...HS.pick.C].map(id => D.creators.find(c => c.id === id)).filter(Boolean);
@@ -10165,7 +10165,7 @@ const H_COL = ['#00d8f4', '#ff3877', '#ffc23d', '#3fd68f', '#c084ff'];
 function igHist(g, t){
   const D = HS.D, L = IG.hl || [], T = D.T, me = myW();
   if (IG.hv === 'P'){
-    cardHead(g, 'Motion tournament history', L.length + ' wallet' + (L.length > 1 ? 's' : '') + ' across ' + T.length + ' finished tournaments', Date.parse(T[T.length - 1].asOf));
+    cardHead(g, 'Motion tournament earnings', L.length + ' wallet' + (L.length > 1 ? 's' : '') + ' · place in each of ' + T.length + ' finished tournaments', Date.parse(T[T.length - 1].asOf));
     const bx = PAD, by = 236, bw = 900, bh = CH - by - 96; cardPanel(g, bx, by, bw, bh);
     const maxP = Math.max(10, ...T.map(x => x.N)), l = bx + 86, r = bx + bw - 50, tp = by + 46, bt = by + bh - 64, il = l + 70, ir = r - 70;
     const X = i => T.length < 2 ? (l + r) / 2 : il + i * (ir - il) / (T.length - 1), Y = v => tp + Math.log(v) / Math.log(maxP) * (bt - tp);
@@ -10183,15 +10183,15 @@ function igHist(g, t){
       g.restore();
     });
     const lx = bx + bw + 28, lw = CW - PAD - lx, rh = Math.min(104, (bh - 46) / Math.max(1, L.length));
-    g.textAlign = 'left'; fnt(g, 650, 15); g.fillStyle = FOG; g.textBaseline = 'alphabetic'; g.fillText('Avg place · best · prizes', lx, by + 22);
+    g.textAlign = 'left'; fnt(g, 650, 15); g.fillStyle = FOG; g.textBaseline = 'alphabetic'; g.fillText('Total earnings', lx, by + 22);
     L.forEach((p, n) => {
       const y = by + 40 + n * rh, q = igW(t, .25 + n * .1, .5), col = H_COL[n];
       g.save(); g.globalAlpha = q; g.translate((1 - q) * 30, 0);
       cardPanel(g, lx, y, lw, rh - 12); g.save(); rr(g, lx, y, lw, rh - 12, 22); g.clip(); g.fillStyle = col; g.fillRect(lx, y, 7, rh - 12); g.restore();
       g.textBaseline = 'alphabetic'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(p.w === me ? 'You · ' + hShort(p.w) : hShort(p.w), lx + 26, y + 38);
-      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText(p.played + ' of ' + T.length + ' played', lx + 26, y + 64);
-      g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = col; g.fillText('#' + (Math.round(p.avg * 10) / 10), lx + lw - 24, y + 40);
-      fnt(g, 650, 16); g.fillStyle = '#c5cde3'; g.fillText('best #' + p.best + (p.usd ? ' · ' + hMoney(p.usd) + ' USDnr' : ''), lx + lw - 24, y + 66); g.textAlign = 'left';
+      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('avg #' + (Math.round(p.avg * 10) / 10) + ' · best #' + p.best + ' · ' + p.played + '/' + T.length + ' played', lx + 26, y + 64);
+      g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = col; const ux = lx + lw - 24, ut = p.usd ? hMoney(p.usd) : '0'; g.fillText(ut, ux - 62, y + 40); fnt(g, 700, 15); g.fillStyle = '#c5cde3'; g.fillText('USDnr', ux, y + 40);
+      fnt(g, 650, 16); g.fillStyle = PINK; g.fillText(p.blend ? '+ ' + nf(p.blend) + ' BLEND' : '', ux, y + 66); g.textAlign = 'left';
       g.restore();
     });
     igFoot(g, 'Unofficial. Final standings and prizes as Motion publishes them.');
