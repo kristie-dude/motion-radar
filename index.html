@@ -10206,10 +10206,10 @@ function igHist(g, t){
     const y = by + n * rowH, h = rowH - 12, q = igW(t, .2 + n * .1, .5), cy = y + h / 2;
     g.save(); g.globalAlpha = q; cardPanel(g, PAD, y, CW - PAD * 2, h);
     cardAvatar(g, c.name, PAD + 44, cy, 26, '#2a3462'); g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(c.name.length > 18 ? c.name.slice(0, 17) + '…' : c.name, PAD + 86, cy);
-    g.strokeStyle = '#1f2850'; g.lineWidth = 2; g.beginPath(); g.moveTo(gx, cy); g.lineTo(gx + gw, cy); g.stroke();
-    const sub = Math.min(1, T.length > 1 ? 1 : 1), off = T.length > 1 ? (h - 34) / (T.length - 1) : 0;
+    g.strokeStyle = '#1f2850'; g.lineWidth = 1.5; T.forEach((x, i) => { const yy = T.length > 1 ? y + 26 + i * (h - 52) / (T.length - 1) : cy; g.beginPath(); g.moveTo(gx, yy); g.lineTo(gx + gw, yy); g.stroke(); });
+    const sub = Math.min(1, T.length > 1 ? 1 : 1), off = T.length > 1 ? (h - 52) / (T.length - 1) : 0;
     T.forEach((x, i) => { const r = c.res[i]; if (!r || r.after == null) return;
-      const yy = T.length > 1 ? y + 17 + i * off : cy, a = r.before != null ? X(r.before) : X(r.after), z = X(r.after), k2 = igW(t, .5 + n * .1 + i * .08, .7), zz = a + (z - a) * k2, col = r.before == null || r.after <= r.before ? UP : DOWN;
+      const yy = T.length > 1 ? y + 26 + i * off : cy, a = r.before != null ? X(r.before) : X(r.after), z = X(r.after), k2 = igW(t, .5 + n * .1 + i * .08, .7), zz = a + (z - a) * k2, col = r.before == null || r.after <= r.before ? UP : DOWN;
       g.strokeStyle = col; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(a, yy); g.lineTo(zz, yy); g.stroke();
       if (r.before != null){ g.beginPath(); g.arc(a, yy, 6, 0, 7); g.fillStyle = '#0b1029'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#eef1fa'; g.stroke(); }
       g.beginPath(); g.arc(zz, yy, 7.5, 0, 7); g.fillStyle = col; g.fill();
