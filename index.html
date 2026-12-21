@@ -6238,7 +6238,9 @@ function tourFrames(t, doc){
     if (!L.length && C.size && ent.length) L = score(C);
     if (L.length || C.size){ const raw = new Map((Array.isArray(s.talents) ? s.talents : []).filter(r => r && isId(r.talentId)).map(r => [r.talentId, r])); off.push({t: tt, L, C: [...C].map(([id, v]) => ({id, v, r: raw.get(id)}))}); }
   }
-  if (off.length){ off.sort((a, b) => a.t - b.t); return {src: 'official', frames: off.filter((f, i) => i === off.length - 1 || off[i + 1].t !== f.t)}; }
+  if (off.length){ off.sort((a, b) => a.t - b.t); /* Motion publishes a first update at the start with every score at 0 (points are first calibrated about 4 hours in): ranks there are meaningless ties, so such updates are left out */
+    const scored = f => (f.L || []).some(x => x.v > 0) || (f.C || []).some(x => x.v > 0);
+    return {src: 'official', frames: off.filter((f, i) => (i === off.length - 1 || off[i + 1].t !== f.t) && scored(f))}; }
   const est = SNAPS.filter(s => { const tt = Date.parse(s.asOf); return tt >= start && tt <= end; }).map(s => {
     const C = new Map(); for (const r of s.rows) if (r[5] != null) C.set(r[0], r[5]);
     return {t: Date.parse(s.asOf), L: score(C), C: [...C].map(([id, v]) => ({id, v}))};
@@ -6624,7 +6626,7 @@ function tvEvery(k){
   const left=sc.dataset.view===key&&!wasRight?sc.scrollLeft:null;
   sc.dataset.view=key;
   const fr = I && I.fr ? I.fr.filter(f => (k === 'L' ? f.L : f.C).length) : [];
-  if (!fr.length){ el.innerHTML = '<tbody><tr><td class="na" style="padding:16px">Places show after Motion\'s first tournament update.</td></tr></tbody>'; $('tvEvAll').hidden = true; return; }
+  if (!fr.length){ el.innerHTML = '<tbody><tr><td class="na" style="padding:16px">Places show after Motion\'s first scored update, about 4 hours after the start.</td></tr></tbody>'; $('tvEvAll').hidden = true; return; }
   const lin = k === 'L', me = myW(), list = f => lin ? f.L.map(x => ({k: x.w, v: x.v})) : f.C.map(q => ({k: q.id, v: q.v}));
   const R = fr.map(f => { const L = list(f), o = L.slice().sort((a, b) => b.v - a.v), rk = new Map(), v = new Map(); o.forEach((x, i) => { rk.set(x.k, i + 1); v.set(x.k, x.v); }); return {t: f.t, rk, v}; });
   const lastR = R[R.length - 1], keys = [...lastR.rk.keys()].sort((a, b) => lastR.rk.get(a) - lastR.rk.get(b));
@@ -6641,7 +6643,7 @@ function tvEvery(k){
   el.innerHTML = head + '<tbody>' + keys.slice(0, top).map(row).join('') + (show.length > top ? '<tr class="gap"><td colspan="' + (cols.length + 2) + '">⋯</td></tr>' + show.slice(top).map(row).join('') : '') + '</tbody>';
   TOUR.ev = {R, lin, name};
   $('tvEvAll').hidden = keys.length <= 25; $('tvEvAll').textContent = all ? 'Show the top 25' : 'Show all ' + nf(keys.length) + (lin ? ' lineups' : ' creators');
-  $('tvStSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · place at every Motion update · ' + R.length + ' updates' + (miss.size ? ' · ' + miss.size + ' unavailable' : '');
+  $('tvStSub').textContent = (lin ? 'Lineups' : 'Creators') + ' · place at every Motion update · ' + R.length + (R.length === 1 ? ' update' : ' updates') + (miss.size ? ' · ' + miss.size + ' unavailable' : '');
   sc.scrollLeft=left??sc.scrollWidth;
 }
 $('tvEvAll').onclick = () => { TOUR.evAll = !TOUR.evAll; tvEvery(TOUR.stk === 'C' ? 'C' : 'L'); };
@@ -6660,7 +6662,7 @@ function myActive(){
   const lk = Date.now() >= Date.parse(I.t.lineupLocksAt || I.t.startsAt);
   $('myActSub').textContent = tourName(I.t) + (lk ? ' · locked' : ' · can change until the lock') + (I.last ? ' · ' + dayf(I.last.t) + ', ' + hhmm(I.last.t) + ' update' : '');
   if (!w){ box.innerHTML = '<p class="an-none">Add your wallet below to see the lineup you entered.</p>'; return; }
-  if (!I.last || !I.rows){ box.innerHTML = '<p class="an-none">' + (Date.now() < Date.parse(I.t.startsAt) ? 'Places show after Motion\'s first tournament update.' : 'Waiting for Motion\'s first update.') + '</p>'; return; }
+  if (!I.last || !I.rows){ box.innerHTML = '<p class="an-none">' + (Date.now() < Date.parse(I.t.startsAt) ? 'Places show after Motion\'s first scored update, about 4 hours after the start.' : 'Waiting for Motion\'s first update.') + '</p>'; return; }
   const x = I.rows.find(y => y.w === w);
   if (!x){ box.innerHTML = '<p class="an-none">Your wallet has no lineup in ' + esc(tourName(I.t)) + '. Open the builder to plan with your cards.</p>'; return; }
   const Cm = new Map(I.last.C.map(q => [q.id, q.v])), E = tourPicks(x, Cm), st = E ? E.reduce((a, p) => a + (p.st || 0), 0) : null;
