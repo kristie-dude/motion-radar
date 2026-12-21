@@ -186,7 +186,7 @@ def summary(H, Y, t0):
                     likes7 = last[1] - week[0][1][1]
                 days, hours = rhythm(posts)
                 c["tt"] = {"videos": last[0], "followers": last[2], "n30": len(posts), "days": days, "hours": hours,
-                           "likes7": likes7, "since": iso(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), "reads": len(pts)}
+                           "likes7": likes7, "since": iso(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), "reads": len(pts), "t": [int(x) for x in posts]}
         out[cid] = c
     # X: read once a day in a browser (social/x/YYYY-MM-DD.json); the newest read, if under 3 days old
     xd = os.path.join(DIR, "x")
