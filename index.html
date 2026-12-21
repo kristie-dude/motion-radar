@@ -8542,7 +8542,11 @@ const actPick=new Set()
 const ACT_P={x:{n:'X',col:'#e7e9ee',icon:'x'},yt:{n:'YouTube',col:'#ff4e45',icon:'youtube'},tt:{n:'TikTok',col:'#25f4ee',icon:'tiktok'},ig:{n:'Instagram',col:'#e1306c',icon:'instagram'}}
 /* posts per week over the window picked in the time bar (at least 1 day; All = 30 days, the saved posting window).
    Never stretches a short burst over a longer period: when the data covers less than the window, the count is a minimum (+). */
-const actWin=()=>{const h=periodHours[period]||168;return Number.isFinite(h)?Math.max(1,Math.min(30,h/24)):30}
+const actWin=()=>{const h=periodHours[period]||168;return Number.isFinite(h)?Math.max(4/24,Math.min(30,h/24)):30}
+/* one label for a posting rate: a count under a day, otherwise per day or per week; ≈ = 30-day average (no post times yet), + = at least */
+function actFmt(s){if(!s)return '–';if(s.win<1)return s.n+(s.more?'+':'')+' in '+Math.round(s.win*24)+'h';const w=s.week;return (s.est?'≈':'')+(w>=7?(Math.round(w/7*10)/10)+'/day':(Math.round(w*10)/10)+'/wk')+(s.more?'+':'')}
+window.actFmt=actFmt
+const actWl=()=>{const W=actWin();return W>=30?'30 days':W<1?Math.round(W*24)+'h':W<2?'24h':W+' days'}
 function actStats(c,p){
  const d=c&&c[p];if(!d)return null
  const W=actWin(),at=Date.parse((d.at)||SOC.at),inW=ts=>ts.filter(t=>t>=at-W*864e5).length
@@ -8559,12 +8563,14 @@ function actStats(c,p){
   return out(d.n30,!!d.more,ex)}
  if(p==='ig'){if(d.t)return out(inW(d.t.map(x=>x*1000)),!!d.more&&(d.span||30)<W,{cover:d.span||30})
   return out(d.n30,!!d.more,{cover:d.span||30})}
- if(p==='tt'){const since=(Date.parse(SOC.at)-Date.parse(d.since))/864e5;return Object.assign(out(d.n30,false,{likes:d.likes7,since:d.since}),{week:d.n30/Math.max(1,Math.min(W,since))*7})}
+ if(p==='tt'){const since=(Date.parse(SOC.at)-Date.parse(d.since))/864e5,ex={likes:d.likes7,since:d.since}
+  if(d.t)return out(inW(d.t.map(x=>x*1000)),since<W,ex)
+  return Object.assign(out(d.n30,since<W,ex),{est:since>=W})}
 }
 const CMP_COL=['#00d8f4','#ff5fa2','#ffc24b']
 function actCompare(L){
  if(L.length<2)return ''
- const W=actWin(),wl=W>=30?'30 days':W<2?'day':W+' days',fmtW=w=>w==null?'–':w>=7?(Math.round(w/7*10)/10)+'/day':(Math.round(w*10)/10)+'/wk'
+ const W=actWin(),wl=actWl(),fmtW=w=>w==null?'–':w>=7?(Math.round(w/7*10)/10)+'/day':(Math.round(w*10)/10)+'/wk'
  const plats=['x','ig','yt','tt'].filter(p=>L.some(r=>SOC.c[r.id]&&SOC.c[r.id][p]))
  const st=(r,p)=>actStats(SOC.c[r.id],p),C=i=>CMP_COL[i]
  const short=v=>v==null?'–':v>=1e6?(Math.round(v/1e5)/10)+'M':v>=1e4?Math.round(v/1e3)+'K':v>=1e3?(Math.round(v/100)/10)+'K':String(Math.round(v))
@@ -8573,7 +8579,7 @@ function actCompare(L){
  const M=[]
  plats.forEach(p=>{const n=ACT_P[p].n
   M.push([n,p,null])
-  M.push(['Posts',p,r=>{const s=st(r,p);return s?s.week:null},v=>fmtW(v)+'',1])
+  M.push(['Posts',p,r=>{const s=st(r,p);return s?s.week:null},(v,r)=>actFmt(st(r,p)),1])
   if(p==='x'){M.push(['Avg views',p,r=>{const d=SOC.c[r.id].x;return d&&d.views&&d.views[0]!=null?d.views[0]:null},short,1]);M.push(['Avg likes',p,r=>{const d=SOC.c[r.id].x;return d&&d.avg?d.avg[2]:null},short,1]);M.push(['Avg replies',p,r=>{const d=SOC.c[r.id].x;return d&&d.avg?d.avg[0]:null},short,1]);M.push(['Avg reposts',p,r=>{const d=SOC.c[r.id].x;return d&&d.avg?d.avg[1]:null},short,1])}
   if(p==='yt')M.push(['Views / video',p,r=>{const s=st(r,p);return s?s.eng:null},short,1])
   if(p==='tt'){M.push(['Followers',p,r=>SOC.c[r.id].tt?SOC.c[r.id].tt.followers:null,short,1]);M.push(['Likes, 7d',p,r=>SOC.c[r.id].tt?SOC.c[r.id].tt.likes7:null,short,1])}
@@ -8584,7 +8590,7 @@ function actCompare(L){
  const body=M.map(([lab,p,get,fmt,hi])=>{
   if(!get)return '<div class="cmpSec">'+platformIcon(ACT_P[p].icon)+'<b>'+ACT_P[p].n+'</b></div>'
   const v=L.map(r=>{const d=SOC.c[r.id];return d&&d[p]?get(r):null}),ok=v.filter(x=>x!=null),best=ok.length>1?Math.max(...ok):null
-  return '<div class="cmpRow" style="--n:'+L.length+'"><span class="cmpLab">'+lab+(lab==='Posts'?' <small>'+wl+'</small>':'')+'</span>'+v.map((x,i)=>'<span class="cmpVal'+(x!=null&&x===best?' best':'')+'" style="--c:'+C(i)+'">'+(x==null?'–':fmt(x))+'</span>').join('')+'</div>'}).join('')
+  return '<div class="cmpRow" style="--n:'+L.length+'"><span class="cmpLab">'+lab+(lab==='Posts'?' <small>'+wl+'</small>':'')+'</span>'+v.map((x,i)=>'<span class="cmpVal'+(x!=null&&x===best?' best':'')+'" style="--c:'+C(i)+'">'+(x==null?'–':fmt(x,L[i]))+'</span>').join('')+'</div>'}).join('')
  // charts (SVG)
  const legend='<div class="cmpLeg">'+L.map((r,i)=>'<span><i style="background:'+C(i)+'"></i>'+esc(r.name)+'</span>').join('')+'</div>'
  const grouped=(cats,vals,fmt)=>{const w=640,h=200,pad=28,gw=(w-pad)/cats.length,bw=Math.min(26,(gw-16)/L.length),mx=Math.max(1e-9,...vals.flat().filter(x=>x!=null))
@@ -8636,8 +8642,8 @@ function actLab(a){
  const shown=actAll?ord:ord.slice(0,15),mw=Math.max(...vol.map(x=>x.s.week),0.1)
  const hasReach=actP!=='ig'
  const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><label class="acChk"><input type="checkbox" data-change="actMine"'+(actMine?' checked':'')+'> My creators</label><label class="acChk"><input type="checkbox" data-change="actPicked"'+(actPicked?' checked':'')+(actPick.size?'':' disabled')+'> Picked only</label>'+(actPick.size>=2&&actPick.size<=3?'<button type="button" class="btn sm'+(actCmp?' on':'')+'" data-nx="actCmp">'+(actCmp?'Hide compare':'Compare '+actPick.size)+'</button>':actPick.size>3?'<span class="acHint">Pick 2–3 to compare</span>':'')+'<span class="acCard">'+tabs('actScope',{one:P.n+' only',all:'All platforms'},actScope)+select('actCard',{pick:actPick.size?'Picked · '+actPick.size:'Picked (none yet)',top5:'Top 5 · '+P.n,top1all:actScope==='one'?'Top 1 · '+P.n:'Top 1 on each platform',top5all:actScope==='one'?'Top 5 · '+P.n+' (list)':'Top 5 on each platform'},actCard,'')+'<button type="button" class="btn sm" data-nx="actImg">Image / video</button>'+(actPick.size?'<button type="button" class="btn sm flat" data-nx="actClear">Clear picks</button>':'')+'</span></div>'
- const volH='<section class="nxBox">'+header('Posting volume'+ibtn('Posting volume','Posts per week on '+P.n+(actP==='x'?', counted over the period picked in the time bar (All = 30 days). + means at least: the profile page did not reach back over the whole period, so older posts in it were not seen.':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),'Last '+(actWin()>=30?'30 days':actWin()<2?'day':actWin()+' days')+' · '+(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'Posts per week, highest first')+' · tick up to 5 for an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''))+
-  ctl+'<div class="acVol">'+shown.map(({r,s})=>'<div class="acRow">'+rawBtn('actPick',actPick.has(r.id)?'✓':'',r.id,'acPk'+(actPick.has(r.id)?' on':''),(actPick.has(r.id)?'Unpick ':'Pick ')+r.name+' for the image')+'<button type="button" class="acVr" data-nx="creator" data-arg="'+esc(r.id)+'">'+avatar(r.name,26)+'<b>'+esc(r.name)+'</b><span class="acBar"><i style="width:'+(s.week/mw*100).toFixed(1)+'%;background:'+P.col+'"></i></span><em>'+fmtW(s.week)+(s.more?'+':'')+'</em><small>'+(s.eng!=null?num(Math.round(s.eng))+' '+s.engL+' / post':s.likes!=null?num(Math.round(s.likes))+(actP==='tt'?' likes, 7d':' likes / post'):'')+'</small></button></div>').join('')+'</div>'+(shown.length?'':'<p class="nxSub">No creator matches.</p>')+
+ const volH='<section class="nxBox">'+header('Posting volume'+ibtn('Posting volume','Posts per week on '+P.n+(actP==='x'?', counted over the period picked in the time bar (All = 30 days). + means at least: the profile page did not reach back over the whole period, so older posts in it were not seen.':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),'Last '+actWl()+' · '+(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'Posts per week, highest first')+' · tick up to 5 for an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''))+
+  ctl+'<div class="acVol">'+shown.map(({r,s})=>'<div class="acRow">'+rawBtn('actPick',actPick.has(r.id)?'✓':'',r.id,'acPk'+(actPick.has(r.id)?' on':''),(actPick.has(r.id)?'Unpick ':'Pick ')+r.name+' for the image')+'<button type="button" class="acVr" data-nx="creator" data-arg="'+esc(r.id)+'">'+avatar(r.name,26)+'<b>'+esc(r.name)+'</b><span class="acBar"><i style="width:'+(s.week/mw*100).toFixed(1)+'%;background:'+P.col+'"></i></span><em>'+actFmt(s)+'</em><small>'+(s.eng!=null?num(Math.round(s.eng))+' '+s.engL+' / post':s.likes!=null?num(Math.round(s.likes))+(actP==='tt'?' likes, 7d':' likes / post'):'')+'</small></button></div>').join('')+'</div>'+(shown.length?'':'<p class="nxSub">No creator matches.</p>')+
   (ord.length>15?'<button type="button" class="btn sm acMore" data-nx="actAll">'+(actAll?'Show top 15':'Show all '+ord.length)+'</button>':'')+'</section>'
  // 2. weekday heat map (share of each creator's posts) + hours of all creators
  const short=vol.filter(x=>x.s.n>0&&x.s.cover!=null&&x.s.cover<7),hm=vol.filter(x=>x.s.n>0&&!(x.s.cover!=null&&x.s.cover<7)).slice(0,actAll?99:15)
@@ -8691,16 +8697,16 @@ async function activityPane(r){
   tt='<section class="acBox">'+'<div class="acHead">'+platformIcon('tiktok')+'<h3>TikTok</h3><span class="sub">new videos seen since '+since+' · read every 2 hours</span></div>'+
   '<div class="acTiles">'+tile(num(t.videos),'Videos')+tile(num(t.n30),'New since '+since)+tile(t.likes7!=null?(t.likes7>=0?'+':'')+num(t.likes7):'–','Likes gained, 7 days')+tile(t.followers!=null?num(t.followers):'–','Followers')+'</div>'+
   (t.n30?'<div class="acGrid"><div>'+actDays(t.days,'#25f4ee')+'</div><div>'+actHours(t.hours,'#25f4ee')+'</div></div><p class="note acNote">Post times are placed within the 2-hour gap between two reads.</p>':'<p class="note acNote">No new video since tracking started. Posting days and hours appear after the first one.</p>')+'</section>'}
- if(c.x){const x=c.x,rate=x.n&&x.span?x.n/Math.max(1,x.span):0,av=x.avg||[],rt=rate>=1?(Math.round(rate*10)/10)+'/day':rate?(Math.round(rate*7*10)/10)+'/week':'0'
+ if(c.x){const x=c.x,av=x.avg||[],rt=actFmt(actStats(c,'x'))
   xx='<section class="acBox">'+'<div class="acHead">'+platformIcon('x')+'<h3>X</h3><span class="sub">'+(x.span<30?'last '+(Math.round(x.span*10)/10)+' days of posts':'last 30 days')+' · read '+esc(ago(x.at))+'</span></div>'+
-  '<div class="acTiles">'+tile(rt,'Posts')+tile(x.views&&x.views[0]!=null?num(x.views[0]):'–','Avg views'+(x.views&&x.views[1]?', '+x.views[1]+' posts':''))+tile(av[2]!=null?num(av[2]):'–','Avg likes')+tile(av[0]!=null?num(av[0])+' · '+num(av[1]):'–','Avg replies · reposts')+'</div>'+
+  '<div class="acTiles">'+tile(rt,'Posts · '+actWl())+tile(x.views&&x.views[0]!=null?num(x.views[0]):'–','Avg views'+(x.views&&x.views[1]?', '+x.views[1]+' posts':''))+tile(av[2]!=null?num(av[2]):'–','Avg likes')+tile(av[0]!=null?num(av[0])+' · '+num(av[1]):'–','Avg replies · reposts')+'</div>'+
   (x.n?'<div class="acGrid"><div>'+actDays(x.days,'#e7e9ee')+'</div><div>'+actHours(x.hours,'#e7e9ee')+'</div></div>':'<p class="note acNote">No posts in the last 30 days.</p>')+
   '<div class="acPosts">'+(x.last||[]).slice(0,6).map(p=>'<a href="https://x.com/'+esc(c.h.x)+'/status/'+esc(p[1])+'" target="_blank" rel="noopener noreferrer"><span class="acT">'+day(Date.parse(p[0]))+' · '+clock(Date.parse(p[0]))+' UTC</span><span>'+(p[6]!=null?num(p[6])+' views':num(p[3])+' replies')+'</span><span>'+num(p[4])+' reposts</span><span>'+num(p[2])+' likes</span></a>').join('')+'</div>'+
   (x.span<30&&x.n?'<p class="note acNote">Busy account: the profile page showed '+x.n+' posts, covering '+(Math.round(x.span*10)/10)+' days.</p>':'')+'</section>'}
  let ig=''
- if(c.ig){const g=c.ig,rate=g.n30/Math.max(1,g.span||30),rt=rate>=1?(Math.round(rate*10)/10)+'/day':rate?(Math.round(rate*7*10)/10)+'/week':'0'
+ if(c.ig){const g=c.ig,rt=actFmt(actStats(c,'ig'))
   ig='<section class="acBox">'+'<div class="acHead">'+platformIcon('instagram')+'<h3>Instagram</h3><span class="sub">'+(g.more?'last '+g.span+' days of posts':'last 30 days')+' · read '+esc(ago(g.at))+'</span></div>'+
-  '<div class="acTiles">'+tile(rt,'Posts')+tile(g.posts!=null?num(g.posts):'–','Posts, all time')+tile(g.followers!=null?num(g.followers):'–','Followers')+tile(g.lastAt?esc(ago(g.lastAt)):'–','Last post')+'</div>'+
+  '<div class="acTiles">'+tile(rt,'Posts · '+actWl())+tile(g.posts!=null?num(g.posts):'–','Posts, all time')+tile(g.followers!=null?num(g.followers):'–','Followers')+tile(g.lastAt?esc(ago(g.lastAt)):'–','Last post')+'</div>'+
   (g.n30?'<div class="acGrid"><div>'+actDays(g.days,'#e1306c')+'</div><div>'+actHours(g.hours,'#e1306c')+'</div></div>':'<p class="note acNote">No posts in the last 30 days.</p>')+
   (g.more?'<p class="note acNote">Busy account: the profile page showed '+g.n30+' posts, covering '+g.span+' days.</p>':'')+'</section>'}
  el.innerHTML='<section>'+header('Activity','Public posting history · saved every 2 hours · '+date(Date.parse(SOC.at)),(xx||ig||yt||tt)?'<button type="button" class="btn sm" data-nx="actImg1" data-arg="'+esc(r.id)+'">Image / video</button>':'')+links+'</section>'+xx+ig+yt+tt+(xx||ig||yt||tt?'':empty('No posting activity saved yet.'))
@@ -10395,12 +10401,12 @@ function igAct(g, t){
       fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(ACT_P[p].n, x + 50, gy + 48);
       if (one){ const a = by[ids[0]], s = actStats(a.c, p), cy = gy + gh / 2 - 10;
         cardAvatar(g, a.name, x + cw / 2, cy - 40, 62, col); g.textAlign = 'center'; fnt(g, 800, 24, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(a.name.length > 17 ? a.name.slice(0, 16) + '…' : a.name, x + cw / 2, cy + 64);
-        fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = col; g.fillText(actRate(s.week) + (s.more ? '+' : ''), x + cw / 2, cy + 124); }
+        fnt(g, 850, 44, null, 'semi-expanded'); g.fillStyle = col; g.fillText(window.actFmt(s), x + cw / 2, cy + 124); }
       else { const rh = (gh - 80) / 5;
         ids.forEach((id, n) => { const a = by[id], s = actStats(a.c, p), y = gy + 76 + n * rh, cy = y + rh / 2 - 6, k = igW(t, .4 + i * .08 + n * .06, .6);
           cardAvatar(g, a.name, x + 46, cy, 22, '#2a3462'); g.textAlign = 'left'; g.textBaseline = 'middle'; fnt(g, 750, 19); g.fillStyle = TXT; g.fillText(a.name.length > 15 ? a.name.slice(0, 14) + '…' : a.name, x + 78, cy - 12);
           const bw = cw - 104; g.fillStyle = '#1c2550'; rr(g, x + 78, cy + 8, bw - 90, 10, 5); g.fill(); g.fillStyle = col; rr(g, x + 78, cy + 8, Math.max(8, (bw - 90) * s.week / mx * k), 10, 5); g.fill();
-          g.textAlign = 'right'; fnt(g, 800, 18, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(actRate(s.week) + (s.more ? '+' : ''), x + cw - 22, cy + 13); g.textBaseline = 'alphabetic'; }); }
+          g.textAlign = 'right'; fnt(g, 800, 18, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(window.actFmt(s), x + cw - 22, cy + 13); g.textBaseline = 'alphabetic'; }); }
       g.restore();
     });
     igFoot(g, 'Unofficial. Public posts only, read from each platform\'s public pages.');
@@ -10418,7 +10424,7 @@ function igAct(g, t){
       g.save(); g.globalAlpha = q; cardPanel(g, x, y, pw, ph);
       g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = p === 'x' ? '#00d8f4' : col; g.beginPath(); g.arc(x + 34, y + 38, 8, 0, 7); g.fill();
       fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(ACT_P[p].n, x + 52, y + 46);
-      fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = p === 'x' ? '#00d8f4' : col; g.fillText(actRate(s.week) + (s.more ? '+' : ''), x + 26, y + 100);
+      fnt(g, 850, 40, null, 'semi-expanded'); g.fillStyle = p === 'x' ? '#00d8f4' : col; g.fillText(window.actFmt(s), x + 26, y + 100);
       const facts = [];
       if (p === 'x'){ if (d.views && d.views[0] != null) facts.push(short(d.views[0]) + ' views'); if (d.avg && d.avg[2] != null) facts.push(short(d.avg[2]) + ' likes / post'); }
       if (p === 'yt' && s.eng != null) facts.push(short(Math.round(s.eng)) + ' views / video');
@@ -10447,7 +10453,7 @@ function igAct(g, t){
     P.forEach((p, i) => { const s = actStats(a.c, p), x = cx + i * cw, bw = cw - 150, k = igW(t, .45 + n * .08 + i * .05, .7);
       g.fillStyle = '#1c2550'; rr(g, x, cy - 7, bw, 14, 7); g.fill();
       if (s && ok(a.c, p)){ g.fillStyle = ACT_P[p].col; rr(g, x, cy - 7, Math.max(10, bw * s.week / mx[p] * k), 14, 7); g.fill(); }
-      fnt(g, 800, 20, null, 'semi-expanded'); g.textAlign = 'left'; g.fillStyle = s && ok(a.c, p) ? TXT : FOG; g.fillText(s && ok(a.c, p) ? actRate(s.week) + (s.more ? '+' : '') : '–', x + bw + 14, cy); });
+      fnt(g, 800, 20, null, 'semi-expanded'); g.textAlign = 'left'; g.fillStyle = s && ok(a.c, p) ? TXT : FOG; g.fillText(s && ok(a.c, p) ? window.actFmt(s) : '–', x + bw + 14, cy); });
     g.restore();
   });
   igFoot(g, 'Unofficial. Public posts only. Bars compare the creators shown, per platform.');
