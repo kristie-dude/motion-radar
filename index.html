@@ -7751,7 +7751,7 @@ function breadth(a){
  return '<section class="nxBox">'+header('Movement by update','Share of the filtered field climbing above the line and falling below. Last '+cols.length+' updates.')+'<div class="breadth">'+cols.join('')+'</div><div class="nxBetween nxSmall">'+date(times[start])+'<span>'+date(times.at(-1))+'</span></div></section>'
 }
 
-let prior='',mode='build',pool=read('pool',myW()||hasMine()?'owned':'all'),plans=[],swaps=[],custom=false,hiddenCols=read('hiddenCols',[]),fine=false
+let REPLAN=false,prior='',mode='build',pool=read('pool',myW()||hasMine()?'owned':'all'),plans=[],swaps=[],custom=false,hiddenCols=read('hiddenCols',[]),fine=false
 const link=(route,title,on=false)=>'<a class="nxBtn '+(on?'active':'')+'" href="#'+route+'">'+title+'</a>'
 const notice='Seven-day Motion Scores are estimates. Tournament scoring starts from zero, so points and ranks can change.'
 const warning=()=>'<aside class="studioNote" role="note"><strong>General leaderboard estimate</strong><span>'+notice+'</span></aside>'
@@ -8355,7 +8355,7 @@ function walletUpdate(selectOwned){ if(VIEW==="packs"&&DATA)refresh();
  const picks=x?.ent?.picks?.map(({id,j})=>({id,j}))||[]
  save('walletCards',{w:myW(),tour:AN.tour,at:AN.at,own:x?.own||{},pool:x?.pool||x?.own||{},unknown:x?.unknown||0,ent:picks.length?{picks}:null})
  }
- plans=[]
+ REPLAN=REPLAN||plans.length>0;plans=[]
  if(VIEW==='draft'&&DATA){collect();refresh()}
 }
 function inventoryInfo(){
@@ -9135,7 +9135,7 @@ async function upcoming(){
  if(fetchPlans)return
  fetchPlans=getJSON('data/tournaments/index.json').then(addPrizes).then(doc=>{
  futureEvents=doc.tournaments.filter(t=>/^0x[0-9a-f]{64}$/.test(t.tournamentId)&&Number.isFinite(Date.parse(t.startsAt))&&t.constraints&&Number.isInteger(t.constraints.starCap)&&t.constraints.starCap>=5&&t.constraints.starCap<=40)
- if(GRP(VIEW)==='nx'){plans=[];refresh();if(dlg.open&&dlg.classList.contains('prDialog')&&getRow(focusId))detail(getRow(focusId))}
+ if(GRP(VIEW)==='nx'){REPLAN=REPLAN||plans.length>0;plans=[];refresh();if(dlg.open&&dlg.classList.contains('prDialog')&&getRow(focusId))detail(getRow(focusId))}
  }).catch(()=>{fetchPlans=null})
 }
 const eventList=()=>[...new Map([...futureEvents,...(TOUR.list||[])].map(t=>[t.tournamentId,t])).values()].sort((a,b)=>Date.parse(b.startsAt)-Date.parse(a.startsAt))
@@ -9551,10 +9551,12 @@ async function handleMedia(a,v){
  }
 }
 
+window.__mrT={plans:()=>plans.length,stale:()=>{archiveKey=null;refresh()},wallet:()=>{REPLAN=REPLAN||plans.length>0;plans=[];refresh()}}
 function refresh(){
  planCache=null
  if(!DATA||GRP(VIEW)!=='nx')return
- if(archiveKey!==DATA){plans=[];collect()}
+ if(archiveKey!==DATA){REPLAN=REPLAN||plans.length>0;plans=[];collect()}
+ if(REPLAN&&VIEW==='draft'&&!plans.length){REPLAN=false;try{const tt=window.toast;window.toast=()=>{};optimize();window.toast=tt}catch(e){}}
  syncTarget()
  if($('ppsMount')?.contains($('ppsP')))$('v-creators').append($('ppsP'))
  plots.clear()
