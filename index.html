@@ -7097,10 +7097,10 @@ async function igOpen(kind, w){
   }
   if (kind === 'act'){
     const A = window.MRA; if (!A) return; await A.loadSocial(); const SOC = A.SOC; if (!SOC || !SOC.c) return;
-    const pool = (A.pool || Object.keys(SOC.c)).filter(id => SOC.c[id]), card = w ? 'one' : A.card;
+    const pool = (A.pool || Object.keys(SOC.c)).filter(id => SOC.c[id]), card = w ? 'one' : (A.force || A.card); A.force = null;
     const okP = (c, p) => c[p] && !(p === 'tt' && (Date.parse(SOC.at) - Date.parse(c.tt.since)) / 864e5 < 7);
     const topOn = (p, n) => pool.map(id => [id, okP(SOC.c[id], p) && A.actStats(SOC.c[id], p)]).filter(x => x[1] && x[1].n > 0).sort((a, b) => b[1].week - a[1].week).slice(0, n).map(x => x[0]);
-    let ids = w ? [w] : card === 'pick' ? [...A.pick].filter(id => SOC.c[id]) : card === 'top5' ? topOn(A.p, 5) : [];
+    let ids = w ? [w] : card === 'heat' ? A.heat.filter(id => SOC.c[id]).slice(0, 15) : card === 'pick' ? [...A.pick].filter(id => SOC.c[id]) : card === 'top5' ? topOn(A.p, 5) : [];
     let groups = null;
     const only = !w && A.scope === 'one' ? A.p : null;
     if (card === 'top1all' || card === 'top5all'){ groups = ACT_ORDER.filter(p => !only || p === only).map(p => [p, topOn(p, card === 'top1all' ? 1 : 5)]).filter(x => x[1].length); ids = [...new Set(groups.flatMap(x => x[1]))]; }
@@ -8652,7 +8652,8 @@ function actLab(a){
  // 2. weekday heat map (share of each creator's posts) + hours of all creators
  const short=shown.filter(x=>x.s.n>0&&x.s.cover!=null&&x.s.cover<7),hm=shown.filter(x=>(x.s.days||[]).some(v=>v>0))
  const tot=Array(24).fill(0),totD=Array(7).fill(0);posting.forEach(x=>{const th=(x.s.hours||[]).reduce((a,b)=>a+b,0)||1,td=(x.s.days||[]).reduce((a,b)=>a+b,0)||1;(x.s.hours||[]).forEach((v,i)=>tot[i]+=v/th*100);(x.s.days||[]).forEach((v,i)=>totD[i]+=v/td*100)});const pct=a=>{const t=a.reduce((x,y)=>x+y,0)||1;return a.map(v=>Math.round(v/t*100))}
- const heat='<section class="nxBox">'+header('When they post'+ibtn('When they post','Each row is one creator: the darker the cell, the bigger the share of that creator\'s posts on that weekday. Days are in UTC.'),'Posts by weekday (UTC), last 30 days · same creators and order as Posting volume')+
+ ACT_HEAT=hm.map(x=>x.r.id)
+ const heat='<section class="nxBox">'+header('When they post'+ibtn('When they post','Each row is one creator: the darker the cell, the bigger the share of that creator\'s posts on that weekday. Days are in UTC.'),'Posts by weekday (UTC), last 30 days · same creators and order as Posting volume','<button type="button" class="btn sm" data-nx="actHeatImg">Image / video</button>')+
   (hm.length?'<div class="acHeat"><span></span>'+DAYN.map(d=>'<span class="acHd">'+d+'</span>').join('')+hm.map(({r,s})=>{const t=s.days.reduce((a,b)=>a+b,0)||1;const sh=s.cover!=null&&s.cover<7;return '<button type="button" class="acHn'+(sh?' short':'')+'" data-nx="creator" data-arg="'+esc(r.id)+'"'+(sh?' title="Only the last '+s.cover+' days are visible on the profile page"':'')+'>'+avatar(r.name,22)+'<b>'+esc(r.name)+'</b>'+(sh?'<small class="acCov">'+s.cover+'d</small>':'')+'</button>'+s.days.map((v,i)=>'<i title="'+esc(r.name)+' · '+DAYN[i]+' · '+v+' post'+(v===1?'':'s')+'" style="background:'+(v?'color-mix(in srgb,'+P.col+' '+Math.min(100,Math.round(18+82*v/t*2.2))+'%,#121939)':'#10163a')+';color:'+(v/t>.3?'#0b1029':'#dfe5f7')+'">'+(v||'')+'</i>').join('')}).join('')+'</div>':'<p class="nxSub">No posts seen yet.</p>')+
   (ord.length>15?'<button type="button" class="btn sm acMore" data-nx="actAll">'+(actAll?'Show top 15':'Show all '+ord.length)+'</button>':'')+(short.length?'<p class="note acNote">Names marked with days (e.g. 2d): the profile page only showed that many days of posts, so their row covers those days only.</p>':'')+(posting.length?'<div class="acAll"><div><h3>All creators by weekday, % of posts</h3>'+actDays(pct(totD),P.col)+'</div><div><h3>All creators by hour, UTC</h3>'+actHours(pct(tot),P.col)+'</div></div><p class="note acNote">Each creator counts equally, so a few very busy accounts don\'t decide the pattern.</p>':'')+'</section>'
  // 3. volume vs reach scatter (log scales)
@@ -8674,10 +8675,10 @@ function actLab(a){
 }
 
 /* Activity: each creator's public posting rhythm, saved every 2 hours by the collector (data/social.json) */
-let SOC=null,SOCP=null,ACT_POOL=null
+let SOC=null,SOCP=null,ACT_POOL=null,ACT_HEAT=[]
 const loadSocial=()=>SOCP||(SOCP=getJSON('data/social.json').then(d=>(SOC=d&&d.c?d:{c:{}})).catch(()=>(SOC={c:{}})))
 const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-window.MRA={get scope(){return actScope},get pool(){return ACT_POOL},get card(){return actCard},loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
+window.MRA={force:null,get heat(){return ACT_HEAT},get scope(){return actScope},get pool(){return ACT_POOL},get card(){return actCard},loadSocial,actStats:(c,p)=>actStats(c,p),ACT_P,DAYN,pick:actPick,get SOC(){return SOC},get p(){return actP}}
 const hLink={x:h=>'https://x.com/'+h.replace(/^@/,''),ig:h=>'https://www.instagram.com/'+h.replace(/^@/,'')+'/',tt:h=>'https://www.tiktok.com/@'+h.replace(/^@/,''),yt:h=>'https://www.youtube.com/'+(h[0]==='@'?h:'@'+h)}
 const hIcon={x:'x',ig:'instagram',tt:'tiktok',yt:'youtube'}
 function ago(t){const s=(Date.now()-Date.parse(t))/1000;if(!(s>=0))return '';return s<3600?Math.max(1,Math.round(s/60))+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'}
@@ -9690,6 +9691,7 @@ document.addEventListener('click',async e=>{
  case 'actSort':actSort=v;break
  case 'actPick':if(actPick.has(v))actPick.delete(v);else if(actPick.size>=5){toast('Up to 5 in one image');return}else actPick.add(v);break
  case 'actImg':igOpen('act');return
+ case 'actHeatImg':window.MRA.force='heat';igOpen('act');return
  case 'actScope':actScope=v;break
  case 'actCmp':actCmp=!actCmp;if(actCmp)setTimeout(()=>document.getElementById('acCmp')?.scrollIntoView({behavior:'smooth',block:'start'}),60);break
  case 'actClear':actPick.clear();actCmp=false;actPicked=false;if(actCard==='pick')actCard='top5';break
@@ -10393,6 +10395,26 @@ const ACT_ORDER = ['x', 'ig', 'yt', 'tt'];
 function actRate(w){ return w == null ? '–' : w >= 7 ? (Math.round(w / 7 * 10) / 10) + '/day' : (Math.round(w * 10) / 10) + '/wk'; }
 function igAct(g, t){
   const {ACT_P, DAYN} = window.MRA, actStats = window.MRA.actStats;
+  if (IG.card === 'heat'){
+    const p = IG.p, col = p === 'x' ? '#00d8f4' : ACT_P[p].col, L = IG.al || [];
+    cardHead(g, 'When they post on ' + ACT_P[p].n, 'posts by weekday, UTC · last 30 days', IG.at);
+    const top = 330, nameW = 380, gx = PAD + nameW, cw = (CW - PAD - gx) / 7, rh = Math.min(70, (CH - top - 96) / Math.max(1, L.length));
+    g.textAlign = 'center'; g.textBaseline = 'middle'; fnt(g, 700, 18); g.fillStyle = FOG;
+    DAYN.forEach((d, i) => g.fillText(d, gx + i * cw + cw / 2, top - 24));
+    L.forEach((a, n) => {
+      const s = actStats(a.c, p), days = (s && s.days) || [0,0,0,0,0,0,0], t0 = days.reduce((x, y) => x + y, 0) || 1, y = top + n * rh, cy = y + rh / 2, q = igW(t, .1 + n * .05, .45);
+      g.save(); g.globalAlpha = q;
+      cardAvatar(g, a.name, PAD + 24, cy, Math.min(24, rh / 2 - 3), '#2a3462'); g.textAlign = 'left'; fnt(g, 750, Math.min(26, rh * .52)); g.fillStyle = TXT;
+      g.fillText(a.name.length > 22 ? a.name.slice(0, 21) + '…' : a.name, PAD + 58, cy);
+      days.forEach((v, i) => { const x = gx + i * cw + 3, sh = v / t0;
+        g.fillStyle = '#141b45'; rr(g, x, y + 2, cw - 6, rh - 4, 8); g.fill();
+        if (v){ g.globalAlpha = q * Math.min(1, .25 + sh * 2.2); g.fillStyle = col; rr(g, x, y + 2, cw - 6, rh - 4, 8); g.fill(); g.globalAlpha = q;
+          g.textAlign = 'center'; fnt(g, 800, Math.min(26, rh * .52)); g.fillStyle = sh > .3 ? '#0b1029' : TXT; g.fillText(v, x + (cw - 6) / 2, cy); } });
+      g.restore();
+    });
+    igFoot(g, 'Unofficial. Public posts only. Brighter = bigger share of that creator\'s posts.');
+    return;
+  }
   if (IG.groups){
     const by = {}; (IG.al || []).forEach(a => by[a.id] = a); const G = IG.groups, one = IG.card === 'top1all';
     const on1 = G.length === 1 ? ' on ' + ACT_P[G[0][0]].n : ' on each platform';
