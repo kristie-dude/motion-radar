@@ -1,9 +1,8 @@
+# Checks the live site (this branch) with the collector's newest data from main, on every push.
 name: Site checks
 on:
   push:
-    branches: [main]
-    paths: ['index.html', 'tests/**', '.github/workflows/test.yml']
-  pull_request:
+    branches: [preview/radar-research]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,9 +12,13 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Use the newest saved data
+        run: |
+          git fetch -q --depth 1 origin main
+          rm -rf data && git archive FETCH_HEAD data | tar x
       - uses: actions/setup-node@v4
         with:
           node-version: 20

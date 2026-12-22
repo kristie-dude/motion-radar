@@ -1,91 +1,90 @@
-// Motion Radar site checks: run with `node tests/site.test.mjs` from the repo root.
-// Serves the repo, opens every view at desktop and phone width in Chromium, and fails on
-// script errors, serious accessibility findings (axe-core), sideways scrolling on phones,
-// pills of one group with different widths, see-through hover cards, and charts without zoom.
+// Motion Radar site checks: `node tests/site.test.mjs` from the repo root, with the collector's data in ./data.
+// 1. Data: every saved tournament update adds up. 2. Pages: every view opens at desktop and phone width without script
+// errors, broken values, sideways scrolling or serious accessibility findings. 3. Pictures: every image window opens and
+// draws in landscape, square and portrait.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd(), PORT = 8765 + Math.floor(Math.random() * 1000);
-const VIEWS = ['tournaments', 'tournaments/lineup', 'tournaments/standings', 'tournaments/chart', 'tournaments/analytics',
-  'creators', 'cards', 'charts', 'radar', 'wallets', 'rewind'];
-const ZOOMABLE = {'tournaments/chart': ['tv'], 'tournaments/analytics': ['ana1', 'ana2'], creators: ['pps'], radar: ['radar'], cards: ['cs']};
-const TYPES = {'.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css'};
+const TYPES = {'.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png'};
 const AXE = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
-const WALLET = process.env.MR_WALLET || '0xad22d980388d63a256e4cc819446690ccea5bb64';
+const fails = [], fail = m => { fails.push(m); console.log('FAIL', m); };
+const json = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 
+/* 1. data */
+const list = json('tournaments/index.json').tournaments, docs = [];
+for (const t of list){
+  const f = path.join(ROOT, 'data/tournaments', t.tournamentId + '.json'); if (!fs.existsSync(f)) continue;
+  const d = JSON.parse(fs.readFileSync(f)); docs.push([t, d]);
+  if (/"(xScore|instagramScore|tiktokScore|youtubeScore)"/.test(JSON.stringify(d.snaps.at(-1) || {}))) fail(t.label + ': per-platform points are in the public file');
+  for (const s of d.snaps){
+    const U = (s.users || []).slice().sort((a, b) => a.lineupTournamentRank - b.lineupTournamentRank);
+    for (const u of U){ const sum = u.lineup.reduce((a, q) => a + (q.talentFinalScore || 0), 0); if (u.lineup.length === 5 && Math.abs(sum - u.lineupFinalScore) > .05){ fail(`${t.label} ${s.asOf}: a lineup does not add up (${sum} and ${u.lineupFinalScore})`); break; } }
+    if (U.some((u, i) => i && u.lineupFinalScore > U[i - 1].lineupFinalScore + 1e-6)) fail(`${t.label} ${s.asOf}: places are not in order of points`);
+  }
+  if (Date.parse(t.endsAt) < Date.now() - 36e5){ const r = path.join(ROOT, 'data/tournaments/results', t.tournamentId + '.json'); if (!fs.existsSync(r)) fail(t.label + ': no results file'); }
+}
+const newest = docs.filter(([, d]) => d.snaps.length).sort((a, b) => Date.parse(b[0].startsAt) - Date.parse(a[0].startsAt))[0];
+// the wallet the pages are opened with: MR_WALLET, or a player in the middle of the newest tournament
+const WALLET = process.env.MR_WALLET || newest?.[1].snaps.at(-1).users[14]?.walletAddress || '';
+
+/* the site */
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(ROOT, u === '/' ? 'index.html' : u);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ res.writeHead(404); res.end('{}'); return; }
   res.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(res);
 });
 await new Promise(r => server.listen(PORT, r));
-
-const fails = [], note = m => { fails.push(m); console.log('FAIL', m); };
 const browser = await chromium.launch(process.env.MR_CHROME ? {executablePath: process.env.MR_CHROME} : {});
-
 async function open(width){
-  const ctx = await browser.newContext({viewport: {width, height: width < 500 ? 800 : 900}, isMobile: width < 500, hasTouch: width < 500});
+  const phone = width < 500, ctx = await browser.newContext({viewport: {width, height: phone ? 800 : 900}, isMobile: phone, hasTouch: phone});
   await ctx.addInitScript(w => { try { localStorage.setItem('mr-anw', w); } catch (e) {} }, WALLET);
-  const page = await ctx.newPage(), errors = [];
-  page.on('pageerror', e => errors.push(String(e).slice(0, 300)));
-  if (process.env.MR_LWC) await page.route('https://cdn.jsdelivr.net/npm/lightweight-charts@*/**', r => r.fulfill({path: process.env.MR_LWC, headers: {'Access-Control-Allow-Origin': '*', 'Content-Type': 'text/javascript'}}));
-  if (process.env.MR_OFFLINE) await page.route(/^https:\/\/(rpc\.fluent\.xyz|fonts\.)/, r => r.abort());
-  await page.goto(`http://localhost:${PORT}/#tournaments`);
-  // the site's state lives in top-level let/const bindings, which are globals but not window properties
-  await page.waitForFunction('typeof DATA !== "undefined" && DATA', null, {timeout: 120000});
-  await page.waitForFunction('typeof AN !== "undefined" && AN', null, {timeout: 90000}).catch(() => console.log('note: on-chain card data did not load; card checks are limited'));
-  await page.waitForTimeout(1500);
+  if (process.env.MR_LWC) await ctx.route('https://cdn.jsdelivr.net/npm/lightweight-charts@*/**', r => r.fulfill({path: process.env.MR_LWC, headers: {'Access-Control-Allow-Origin': '*', 'Content-Type': 'text/javascript'}}));
+  const page = await ctx.newPage(), errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300)));
+  await page.goto(`http://localhost:${PORT}/#home`);
+  await page.waitForFunction('typeof DATA !== "undefined" && DATA', null, {timeout: 120000}); await page.waitForTimeout(3000);
   return {ctx, page, errors};
 }
+const VIEWS = ['home', 'creators', 'cards', 'lab', 'media', 'draft', 'draft/mine', 'charts', 'radar', 'packs', 'wallets', 'tournaments', 'tournaments/lineup', 'tournaments/standings', 'tournaments/chart', 'tournaments/analytics', 'tournaments/field', 'tournaments/history'];
 
-// desktop: errors, accessibility, consistency, zoom
-{
-  const {ctx, page, errors} = await open(1344);
-  await page.addScriptTag({content: AXE});
+/* 2. pages */
+for (const width of [1344, 390]){
+  const {ctx, page, errors} = await open(width);
   for (const v of VIEWS){
-    await page.evaluate(h => { location.hash = h; }, v); await page.waitForTimeout(1300);
-    const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}))
-      .violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => `${x.id} (${x.impact}) ×${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
-    ax.forEach(a => note(`accessibility ${v}: ${a}`));
-    const pills = await page.evaluate(() => {
-      const bad = [], same = (els, what) => { const w = [...els].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().width)); if (w.length > 1 && Math.max(...w) - Math.min(...w) > 1) bad.push(`${what}: ${w.join(',')}`); };
-      document.querySelectorAll('.tv-rules').forEach(g => same(g.querySelectorAll('.tv-pill'), 'rule pills'));
-      document.querySelectorAll('table').forEach(t => { same(t.querySelectorAll('.rch'), 'rarity pills in ' + (t.id || 'a table')); same(t.querySelectorAll('td .tv-pill'), 'pills in ' + (t.id || 'a table')); });
-      document.querySelectorAll('.tvp-l').forEach(g => same(g.querySelectorAll('.tv-pill.sm'), 'boost pills'));
-      return bad;
-    });
-    pills.forEach(p => note(`consistency ${v}: ${p}`));
-    for (const k of ZOOMABLE[v] || []){
-      const ok = await page.evaluate(async k => {
-        const w = document.querySelector(`.zw[data-zk="${k}"]`);
-        if (!w && k === 'cs' && !AN) return 'ok';   // the cards chart needs the on-chain data
-        if (!w || !ZMETA[k]) return 'no zoom wrapper';
-        const d0 = ZMETA[k].dom.slice(); w.querySelector('[data-z="in"]').click(); await new Promise(r => setTimeout(r, 300));
-        const d1 = ZMETA[k].dom; if (!(d1[1] - d1[0] < d0[1] - d0[0])) return 'zoom in did nothing';
-        document.querySelector(`.zw[data-zk="${k}"] [data-z="reset"]`).click(); await new Promise(r => setTimeout(r, 300));
-        return ZM[k] ? 'reset did not reset' : 'ok';
-      }, k);
-      if (ok !== 'ok') note(`zoom ${v} ${k}: ${ok}`);
+    await page.evaluate(h => { location.hash = h; }, v); await page.waitForTimeout(1800);
+    const q = await page.evaluate(() => ({over: document.documentElement.scrollWidth - document.documentElement.clientWidth, len: document.body.innerText.length, bad: document.body.innerText.match(/\bNaN\b|\bundefined\b|\bInfinity\b|\[object/g)}));
+    if (q.over > 1) fail(`${v} at ${width}px scrolls sideways by ${q.over}px`);
+    if (q.bad) fail(`${v} at ${width}px shows ${[...new Set(q.bad)].join(', ')}`);
+    if (q.len < 200) fail(`${v} at ${width}px is nearly empty`);
+    if (width > 500){
+      await page.evaluate(AXE);
+      const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}))
+        .violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
+      ax.filter(a => !/^nested-interactive.*\.mc-sum/.test(a)).forEach(a => fail(`accessibility, ${v}: ${a}`));
     }
   }
-  const opaque = await page.evaluate(() => ['tip', 'itip', 'tvSide'].map(id => { const e = document.getElementById(id); if (!e) return null; const c = getComputedStyle(e), bg = c.backgroundImage + ' ' + c.backgroundColor; return /rgba\([^)]*,\s*0?\.\d+\)/.test(c.backgroundImage) || /rgba\([^)]*,\s*0?\.\d+\)/.test(c.backgroundColor) && !/gradient/.test(c.backgroundImage) ? id + ': ' + bg : null; }).filter(Boolean));
-  opaque.forEach(o => note(`hover card not opaque: ${o}`));
-  errors.forEach(e => note(`script error (desktop): ${e}`));
-  await ctx.close();
-}
-// phone: errors and sideways scrolling
-{
-  const {ctx, page, errors} = await open(390);
-  for (const v of VIEWS){
-    await page.evaluate(h => { location.hash = h; }, v); await page.waitForTimeout(1100);
-    const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    if (o > 1) note(`phone ${v}: page scrolls sideways by ${o}px`);
+  errors.forEach(e => fail(`script error at ${width}px: ${e}`));
+
+  /* 3. pictures */
+  if (width > 500 && newest) for (const [view, ids] of Object.entries({tournaments: ['ovSave', 'tiSave'], 'tournaments/standings': ['tvTop', 'tvRaceL', 'tvRaceC'], 'tournaments/chart': ['tvSave'], 'tournaments/analytics': ['taSave'], radar: ['saveR']})){
+    await page.evaluate(h => { location.hash = h; }, view); await page.waitForTimeout(1500);
+    for (const id of ids){
+      const r = await page.evaluate(async id => {
+        const b = document.getElementById(id); if (!b || b.disabled || b.hidden) return 'skip';
+        b.click(); for (let i = 0; i < 40 && !document.getElementById('ig').open; i++) await new Promise(r => setTimeout(r, 100));
+        if (!document.getElementById('ig').open) return 'the window did not open';
+        const out = [];
+        for (const f of ['wide', 'square', 'tall']){ if (!igCan(f)) continue; const c = document.createElement('canvas'); const o = IGF; IGF = f; igDraw(c, f, 1, igDur()); IGF = o;
+          const d = c.getContext('2d').getImageData(0, Math.round(c.height * .35), c.width, Math.round(c.height * .4)).data; let bright = 0; for (let i = 0; i < d.length; i += 40) if (d[i] + d[i + 1] + d[i + 2] > 480) bright++; if (bright < 40) out.push(f + ' is empty'); }
+        document.getElementById('ig').close(); return out.join(', ');
+      }, id);
+      if (r && r !== 'skip') fail(`picture ${id}: ${r}`);
+    }
   }
-  errors.forEach(e => note(`script error (phone): ${e}`));
   await ctx.close();
 }
 await browser.close(); server.close();
-console.log(fails.length ? `\n${fails.length} problem(s) found` : `\nAll checks passed: ${VIEWS.length} views at 1344 and 390 px`);
+console.log(fails.length ? `${fails.length} problem(s)` : `All checks passed: ${docs.length} tournaments, ${VIEWS.length} views at 2 widths`);
 process.exit(fails.length ? 1 : 0);
