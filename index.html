@@ -2175,6 +2175,29 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .optActions{display:flex;align-items:center;gap:6px;grid-row:1/3;grid-column:3}.optActions .nxBtn{flex:1}.optActions .nxMini{flex:none}
 @media(max-width:560px){.optActions{grid-column:2}}
 #nxNav{overflow-y:auto}
+</style><style>
+/* My tournament on one screen */
+.tv-hero.slim{gap:10px;grid-template-columns:minmax(0,1fr)}.tv-fx{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--fog)}.tv-fx b{color:var(--text);font-variant-numeric:tabular-nums}
+.tv-more summary{cursor:pointer;font-size:13px;color:#b9b1ff;width:max-content}.tv-more[open]>.tv-rules{margin:14px 0 16px}
+@media(min-width:901px){.tv-hero.slim{position:relative}.tv-hero.slim .tv-more:not([open]){position:absolute;right:0;top:7px}}
+.mtGrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:26px;align-items:start}#raceMount{padding:18px 0 6px}#raceMount .mtGrid h3{margin:0;font-size:15px;font-weight:670}
+.fcBox .nxSub{margin:3px 0 0}.fcChart{display:block;width:100%;height:auto;margin:8px 0 2px}.fcChart text{font:600 11px Archivo,system-ui,sans-serif;fill:#8e9bb8;font-variant-numeric:tabular-nums}.fcChart .fcS{fill:#c3cae0}.fcChart .fcM{fill:#c6bfff;font-weight:750}.fcChart .fcNow{fill:#fff;font-size:13px;font-weight:800;paint-order:stroke;stroke:#12151f;stroke-width:4px}
+.fcOdds{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px;margin-top:8px}.fcOdds>div{display:grid;grid-template-columns:1fr auto;gap:6px 8px;font-size:12.5px;color:#c3cae0}.fcOdds b{color:var(--text);font-variant-numeric:tabular-nums}.fcOdds>div>i{grid-column:1/-1;grid-row:2;height:5px;border-radius:3px;background:#262d42;overflow:hidden}.fcOdds i i{display:block;height:100%;border-radius:3px;background:#9381f9}
+.mtBox{min-width:0;border-left:1px solid #2b3041;padding-left:24px}.mtHd{display:grid;grid-template-columns:minmax(0,1fr) 64px 72px;gap:12px;align-items:center;min-height:32px;font-size:12px;color:var(--fog)}.mtHd>span{text-align:right;white-space:nowrap}.mtHd.sub{margin-top:6px;border-top:1px solid #2b3041;padding-top:8px}#raceMount .mtHd.sub h3{font-size:13px;color:#c3cae0;font-weight:600}
+.mtRow{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) 64px 72px;gap:12px;align-items:center;padding:6px 0;border-radius:8px}.mtRow:hover b{color:#cfc8ff}.mtRow:focus-visible{outline:2px solid #9381f9;outline-offset:2px}
+.mtAv{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--tier);box-sizing:border-box}.mtN{min-width:0}.mtN b,.mtN small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtN b{font-size:13.5px}.mtN small{font-size:12px;color:var(--fog);margin-top:1px}.mtN em{font-style:normal}
+.mtP{text-align:right;font-variant-numeric:tabular-nums}.mtP b{font-size:14px;display:block}.mtP small{font-size:11.5px;color:var(--fog)}.mtP>i{display:block;height:4px;border-radius:2px;background:#262d42;margin-top:5px;overflow:hidden}.mtP>i>i{display:block;height:100%;background:var(--tier);border-radius:2px}
+.mtDots{display:grid;grid-template-columns:repeat(5,9px);gap:5px;justify-content:end}.mtDots i{width:9px;height:9px;border-radius:50%;background:#2a3147}.mtDots i.on{background:#9381f9}
+@media(max-width:1080px){.mtGrid{grid-template-columns:minmax(0,1fr);gap:20px}.mtBox{border-left:0;padding-left:0;border-top:1px solid #2b3041;padding-top:14px}}
+@media(max-width:700px){.vcCols,.vcNames{gap:4px}.vcNames b{font-size:11px;overflow-wrap:normal}.fcBt{display:none}.fcChart text{font-size:11.5px}.fcOdds{gap:12px;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}.fcOdds>div{font-size:12px}}
+#raceMount .mtN small{margin:1px 0 0}#raceMount .mtHd .mtT{font-size:12px;font-weight:500;color:var(--fog);text-align:right;white-space:nowrap}.mtP small{line-height:1.1;display:block;margin:0!important}.mtRow.miss{padding:4px 0}#raceMount .hubHeat>span{max-width:none}
+@media(min-width:901px){.slimOv{position:relative}.slimOv>.head{position:absolute;right:21px;top:21px;margin:0;z-index:1}.slimOv>.head h2{display:none}.slimOv .tv-hero.slim{min-height:38px;align-content:center;padding-right:300px}.slimOv .tv-hero.slim .tv-more:not([open]){right:168px;top:10px}.slimOv .tv-hero.slim:has(.tv-more[open]){padding-right:0}.slimOv .tv-hero.slim:has(.tv-more[open]) .tv-st{padding-right:170px;min-height:38px}}
+.mvRow .nxTabs{margin:0}#raceMount .mtGrid .mtHd:first-child h3:first-child{color:var(--text)}.hubRaceChart.in text{font:600 11px Archivo,system-ui,sans-serif}
+/* Points / star columns on Overview */
+.mvRow{align-items:stretch}.vcBox{display:flex;flex-direction:column}.vcPlot{flex:1;display:flex;flex-direction:column;min-height:270px;margin-top:14px}.vcCols{flex:1;margin-top:66px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;border-bottom:1px solid #343c54}
+.vcCol{all:unset;cursor:pointer;position:relative;display:block;min-width:0;grid-row:1}.vcCol i{position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#9b87ff,#5a48b8)}.vcCol:hover i{background:#a996ff}.vcCol:focus-visible i{outline:2px solid #fff;outline-offset:2px}.vcCol>b,.vcCol>:not(b):not(i){position:absolute;left:50%;transform:translateX(-50%)}.vcCol>:not(b):not(i){bottom:calc(100% + 6px)}.vcCol>b{bottom:calc(100% + 44px);font-size:15px;font-variant-numeric:tabular-nums}
+.vcMid{position:absolute;left:0;right:0;border-top:1.5px dashed #96a1c2;z-index:2;pointer-events:none}
+.vcNames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-top:9px;text-align:center}.vcNames b{display:block;font-size:12px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;min-height:30px}.vcNames small{font-size:12px;color:var(--fog)}
 </style></head>
 <body><script src="/portraits.js"></script><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -2490,14 +2513,14 @@ const archiveFallback=new Set(),archiveReads=new Map();
 async function getJSON(u){
   // Every deploy except main lags the scheduled archive on main (branch previews and motionradar.top, which serves a
   // preview branch): read the public snapshot files from main itself, and fall back to this deploy's copy only if that fails.
-  if(ARCHIVE_MAIN&&/^data\/(?:tournaments\/)?(?:index|creators|chain|cards|social|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
+  if(ARCHIVE_MAIN&&/^data\/(?:tournaments\/(?:results\/)?)?(?:index|paths|creators|chain|cards|social|[0-9]{4}-[0-9]{2}|0x[0-9a-f]{64})\.json$/.test(u)){
     try{
       const url='https://raw.githubusercontent.com/kristie-dude/motion-radar/main/'+u+'?v='+Math.floor(Date.now()/300000)
       if(!archiveReads.has(url))archiveReads.set(url,fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).finally(()=>archiveReads.delete(url)))
       const latest=await archiveReads.get(url)
       if(latest){
         const j=latest
-        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'||u==='data/social.json'?j?.c:(j?.snapshots||j?.snaps)?.length){archiveFallback.delete(u);return j}
+        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'||u==='data/social.json'?j?.c:u.endsWith('/paths.json')?j?.t?.length:(j?.snapshots||j?.snaps)?.length){archiveFallback.delete(u);return j}
       }
     }catch{}
     archiveFallback.add(u)
@@ -3575,12 +3598,20 @@ function ikey(){
   if (LOWER !== 'off') k.push(['<span style="color:#5d6a8c">▁▃</span>', '24h change']);
   $('ikey').innerHTML = k.map(([g, l]) => '<span style="display:inline-flex;align-items:center;gap:7px">' + g + l + '</span>').join('') + (CROSSINFO ? '<span style="color:#5d6a8c">' + CROSSINFO + '</span>' : '');
 }
+/* an empty chart opens with my entered five, my draft or the five best creators; Clear leaves it empty */
+let CHOFF = false, CHAUTO = '';
+function chartStart(){
+  if (!DATA || CHOFF || SEL.length && SEL.join() !== CHAUTO) return;
+  const ok = ids => ids.filter(id => DATA.pts[id]).slice(0, 5);
+  let ids = ok(NX.entryIds()); if (ids.length < 5) ids = ok(NX.teamIds()); if (ids.length < 5) ids = ok(DATA.rows.slice().sort((a, b) => (s7(b) || 0) - (s7(a) || 0)).map(r => r.id));
+  SEL = ids; CHAUTO = ids.join();
+}
 function chips(){
   $('chips').innerHTML = SEL.length ? SEL.map((id, i) => '<span class="chip" data-fid="' + id + '"><i style="background:' + SERIES[i] + '"></i>' + esc(DATA.names[id]) + '<button data-rm="' + id + '" aria-label="Remove ' + esc(DATA.names[id]) + '">×</button></span>').join('') : '';
-  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { SEL = SEL.filter(x => x !== b.dataset.rm); syncHash(); refreshCharts(); });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { SEL = SEL.filter(x => x !== b.dataset.rm); CHAUTO = ''; if (!SEL.length) CHOFF = true; syncHash(); refreshCharts(); });
 }
-function refreshCharts(){ if (!DATA) return; chips(); drawChart(); $('rplB').disabled = !MAIN.length; }
-function addSel(ids){ if (!ALL_LOADED && ids.some(id => !DATA.pts[id] && DATA.names[id])){ loadAll().then(() => addSel(ids)); return; } let full = false; for (const id of ids){ if (!DATA.pts[id] || SEL.includes(id)) continue; if (SEL.length >= MAXSEL){ full = true; break; } SEL.push(id); } if (full) toast('Charts compare up to ' + MAXSEL + ' creators'); syncHash(); refreshCharts(); }
+function refreshCharts(){ if (!DATA) return; chartStart(); chips(); drawChart(); $('rplB').disabled = !MAIN.length; }
+function addSel(ids){ if (!ALL_LOADED && ids.some(id => !DATA.pts[id] && DATA.names[id])){ loadAll().then(() => addSel(ids)); return; } let full = false; for (const id of ids){ if (!DATA.pts[id] || SEL.includes(id)) continue; if (SEL.length >= MAXSEL){ full = true; break; } SEL.push(id); } CHAUTO = ''; if (full) toast('Charts compare up to ' + MAXSEL + ' creators'); syncHash(); refreshCharts(); }
 function syncHash(){ const h = '#charts' + (SEL.length ? '=' + SEL.map(id => encodeURIComponent(DATA.names[id])).join(',') : ''); if (location.hash !== h) history.replaceState(null, '', h); remember(); }
 /* the last tab and picks come back on the next visit */
 function remember(){ if (!DATA) return; try { localStorage.setItem('mr-last', JSON.stringify({v: VIEW === 'creators' && CVIEW === 'cards' ? 'cards' : VIEW, sec: TSEC, sel: SEL.map(id => DATA.names[id])})); } catch(e) {} }
@@ -4835,7 +4866,7 @@ function qpMenu(){
   $('qpm').querySelectorAll('[data-qg]').forEach(i => i.onchange = () => { QPSEL = [...$('qpm').querySelectorAll('[data-qg]:checked')].map(x => x.dataset.qg); qpRun(); });
   // changing a count also ticks that group, so the chart shows the change straight away
   $('qpm').querySelectorAll('[data-qn]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.qn; QPN[k] = Math.max(1, Math.min(MAXSEL, QPN[k] + +b.dataset.d)); if (!QPSEL.includes(k)) QPSEL.push(k); qpRun(); qpMenu(); const nb = $('qpm').querySelector('[data-qn="' + k + '"][data-d="' + b.dataset.d + '"]'); (nb && !nb.disabled ? nb : $('qpm').querySelector('[data-qg="' + k + '"]')).focus(); });
-  $('qpClr').onclick = () => { QPSEL = []; QP = null; SEL = []; syncHash(); refreshCharts(); qpMenu(); };
+  $('qpClr').onclick = () => { QPSEL = []; QP = null; SEL = []; CHOFF = true; syncHash(); refreshCharts(); qpMenu(); };
 }
 function qpRun(){
   if (!QPSEL.length){ QP = null; return; }
@@ -4917,7 +4948,7 @@ howInfo();
 let HOWQ = 0; new MutationObserver(() => { if (!HOWQ) HOWQ = requestAnimationFrame(() => { HOWQ = 0; howInfo(); }); }).observe(document.body, {childList: true, subtree: true});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') infoHide(); });
 addEventListener('scroll', () => { if ($('itip').classList.contains('on')) infoHide(); }, {passive: true});
-$('clr').onclick = () => { SEL = []; syncHash(); refreshCharts(); };
+$('clr').onclick = () => { SEL = []; CHOFF = true; syncHash(); refreshCharts(); };
 document.querySelectorAll('.tog[data-ind]').forEach(w => {
   const k = w.dataset.ind, b = w.querySelector('button'), inp = w.querySelector('input');
   b.onclick = () => { IND[k] = !IND[k]; b.setAttribute('aria-pressed', IND[k]); w.classList.toggle('on', IND[k]); drawChart(); };
@@ -5790,7 +5821,7 @@ const igW = (t, a, d) => igE((t - a) / d);
 let IG = null, IGWALLET = false;
 function igHead(g, title, sub){
   cardHead(g, title, sub, null);
-  const at=IG?.at||AN?.at||DATA.tNow; sticker(g, uDay(at), uHM(at) + (['tiers','tchart'].includes(IG?.kind)?' UTC · standings':' UTC · Fluent'));
+  const at=IG?.at||AN?.at||DATA.tNow; sticker(g, uDay(at), uHM(at) + (['tiers','tchart','fc'].includes(IG?.kind)?' UTC · standings':' UTC · Fluent'));
 }
 function igFoot(g, note){
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
@@ -6086,7 +6117,39 @@ function igTiers(g, t){
   g.fillText('Not a guarantee: ' + (D.started ? 'lines move at every update until the finish.' : 'scores restart from 0 at the start.'), PAD, yb + (L && L.nt ? 30 : 0));
   igFoot(g, TSC ? 'Unofficial. Lineups read from Fluent, tournament scores from Motion\'s standings.' : undefined);
 }
-const IG_KINDS = {tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
+/* finish forecast card: my place, the range of similar lineups, my five */
+function igFc(g, t){
+  const F = NX.forecastCard(); if (!F) return; const {d, q, R} = F, nar = NARROW(), fc = q.fc, fz = nar ? 1.35 : 1, ft = (w, px, fam, st) => fnt(g, w, Math.round(px * fz), fam, st);
+  igHead(g, fc ? 'Where my lineup could finish' : 'My place, update by update', F.title + (fc ? ', from ' + fc.n + ' similar lineups in ' + (fc.from === 1 ? 'one earlier tournament' : fc.from + ' earlier tournaments') : ', ' + q.mine.length + ' updates'));
+  const top = 246, bot = CH - 76, px0 = PAD, px1 = nar ? CW - PAD : 1040, pb = nar ? Math.round(top + (bot - top) * (bot - top > 1000 ? .56 : .5)) : bot;
+  cardPanel(g, px0, top, px1 - px0, pb - top);
+  const l = px0 + (nar ? 92 : 74), r = px1 - (fc ? nar ? 210 : 190 : 50), y0 = top + 34, oh = fc && q.odds.length ? nar ? 96 : 84 : 20, y1 = pb - oh - 42;
+  const seen = q.mine.map(v => v[1]).concat(fc ? fc.steps.flatMap(s => s.slice(1)) : [], q.stops.map(s => s[1])), mx = Math.min(Math.max(q.N, 2), Math.max(...seen) + 4);
+  const X = h => l + (r - l) * h / q.end, Y = p => y0 + (y1 - y0) * (p - 1) / (mx - 1), col = {1: '#ffc23d', 10: '#00d8f4', 25: '#a78bfa', 50: '#7d8bb0'};
+  g.textBaseline = 'middle'; ft(750, 19); g.textAlign = 'right';
+  q.stops.forEach(s => { g.strokeStyle = (col[s[1]] || '#7d8bb0') + '88'; g.lineWidth = 1.5; g.setLineDash([7, 8]); g.beginPath(); g.moveTo(l, Y(s[1])); g.lineTo(r, Y(s[1])); g.stroke(); g.setLineDash([]); g.fillStyle = col[s[1]] || '#7d8bb0'; g.fillText('#' + s[1], l - 12, Y(s[1])); });
+  g.textAlign = 'center'; ft(600, 17); g.fillStyle = '#8e9bb8';
+  { const B = [q.s]; for (let x = Math.ceil(q.s / 864e5) * 864e5; x < q.s + q.end * 36e5; x += 864e5) B.push(x); B.forEach((x, i) => { const a = X((x - q.s) / 36e5), b = i + 1 < B.length ? X((B[i + 1] - q.s) / 36e5) : r; if (i){ g.strokeStyle = 'rgba(80,100,170,.2)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a, y0); g.lineTo(a, y1); g.stroke(); } g.fillText(new Date(x + 36e5).toLocaleDateString('en-GB', {weekday: 'short', timeZone: 'UTC'}), (a + b) / 2, y1 + 24); }); }
+  const p1 = igW(t, .1, .9), p2 = igW(t, .8, 1), last = q.mine[q.mine.length - 1], xn = X(last[0]);
+  if (fc){ g.save(); g.beginPath(); g.rect(xn - 2, top, (r - xn + 4) * p2, pb - top); g.clip();
+    const band = (i, j, c) => { g.beginPath(); fc.steps.forEach((s, k) => k ? g.lineTo(X(s[0]), Y(s[i])) : g.moveTo(X(s[0]), Y(s[i]))); fc.steps.slice().reverse().forEach(s => g.lineTo(X(s[0]), Y(s[j]))); g.closePath(); g.fillStyle = c; g.fill(); };
+    band(1, 5, 'rgba(147,129,249,.2)'); band(2, 4, 'rgba(147,129,249,.32)');
+    g.strokeStyle = '#c6bfff'; g.lineWidth = 3; g.lineCap = 'round'; g.setLineDash([3, 10]); g.beginPath(); fc.steps.forEach((s, k) => k ? g.lineTo(X(s[0]), Y(s[3])) : g.moveTo(X(s[0]), Y(s[3]))); g.stroke(); g.setLineDash([]); g.restore();
+    const s = fc.steps[fc.steps.length - 1], E = [[1, 'best 10%'], [3, 'middle'], [5, 'worst 10%']].map(([i, n]) => ({v: Math.round(s[i]), n, y: Y(s[i])})); for (let k = 1; k < 3; k++) E[k].y = Math.max(E[k].y, E[k - 1].y + 50 * fz); if (E[2].y > y1){ const o = E[2].y - y1; E.forEach(e => e.y -= o); }
+    g.globalAlpha = igW(t, 1.6, .4); g.textAlign = 'left'; E.forEach((e, k) => { ft(850, k === 1 ? 30 : 24, null, 'semi-expanded'); g.fillStyle = k === 1 ? '#c6bfff' : TXT; g.fillText('#' + e.v, r + 16, e.y - 6 * fz); ft(600, 15); g.fillStyle = FOG; g.fillText(e.n, r + 17, e.y + 17 * fz); }); g.globalAlpha = 1; }
+  g.save(); g.beginPath(); g.rect(0, top, X(0) + (xn - X(0)) * p1 + 14, pb - top); g.clip(); g.strokeStyle = PINK; g.lineWidth = 6; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); q.mine.forEach((v, k) => k ? g.lineTo(X(v[0]), Y(v[1])) : g.moveTo(X(v[0]), Y(v[1]))); g.stroke();
+  q.mine.forEach((v, k) => { g.beginPath(); g.arc(X(v[0]), Y(v[1]), k === q.mine.length - 1 ? 11 : 6, 0, 7); g.fillStyle = PINK; g.fill(); g.strokeStyle = '#0b1029'; g.lineWidth = 3; g.stroke(); }); g.restore();
+  g.globalAlpha = igW(t, .8, .4); ft(850, 30, null, 'expanded'); g.fillStyle = TXT; { const ty = Y(last[1]) - 28, fl = xn > r - 110; g.textAlign = fl ? 'right' : 'left'; g.fillText('#' + last[1], xn + (fl ? -16 : 16), ty < y0 ? Y(last[1]) + 36 : ty); } g.globalAlpha = 1;
+  if (fc && q.odds.length){ const w = (px1 - px0 - 44) / q.odds.length; q.odds.forEach((o, i) => { const x = px0 + 22 + i * w, bw = w - 26, y = pb - 62; g.globalAlpha = igW(t, 1.5 + i * .12, .4); g.textAlign = 'left'; ft(700, 20); g.fillStyle = TXT; g.fillText(o.lab, x, y); g.textAlign = 'right'; ft(750, 19); g.fillStyle = '#c6bfff'; g.fillText(o.k + ' of ' + fc.n, x + bw, y); igBar(g, x, y + 20, bw, 9, o.k / fc.n * igW(t, 1.6, .6), '#a78bfa'); g.globalAlpha = 1; }); }
+  // my five, best first, with how many of the ten best lineups hold each
+  const bx = nar ? px0 : px1 + 20, bw = CW - PAD - bx, by = nar ? pb + 16 : top, bh = bot - by, rh = (bh - (nar ? 74 : 62)) / Math.max(1, R.mine.length), rs = Math.min(fz, rh / 50), mxp = Math.max(1, ...R.mine.map(p => p.pts || 0)); cardPanel(g, bx, by, bw, bh);
+  g.textAlign = 'left'; ft(750, 21); g.fillStyle = TXT; g.fillText('My five', bx + 24, by + 32); g.textAlign = 'right'; ft(600, 15); g.fillStyle = FOG; g.fillText('in the top ' + R.n, bx + bw - 24, by + 32);
+  R.mine.forEach((p, i) => { const y = by + (nar ? 64 : 54) + rh * (i + .5), a = igW(t, .3 + i * .1, .4), ar = Math.min(nar ? 34 : 26, rh / 2 - 9); g.save(); g.globalAlpha = a; cardAvatar(g, p.name, bx + 24 + ar, y, ar, RCOL[p.j]); g.textBaseline = 'middle'; const tx = bx + 24 + ar * 2 + 18, tw = bw - (tx - bx) - 130;
+    g.textAlign = 'left'; fnt(g, 750, Math.round(20 * rs)); g.fillStyle = TXT; g.fillText(fit(g, p.name, tw - 76 * fz), tx, y - 10 * rs); g.textAlign = 'right'; fnt(g, 850, Math.round(21 * rs), null, 'semi-expanded'); g.fillText(nf((p.pts || 0) * a), tx + tw, y - 10 * rs); igBar(g, tx, y + 9 * rs, tw, 7, (p.pts || 0) / mxp * a, RCOL[p.j]);
+    for (let k = 0; k < R.n; k++){ g.beginPath(); g.arc(bx + bw - 28 - (4 - k % 5) * 17, y - 8 + Math.floor(k / 5) * 17, 5.5, 0, 7); g.fillStyle = k < p.k ? '#a78bfa' : '#26305e'; g.fill(); } g.restore(); });
+  igFoot(g, 'Unofficial. A range from earlier tournaments, not a promise. Places and points from Motion.');
+}
+const IG_KINDS = {fc: [igFc, 'My finish forecast'], tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -6274,17 +6337,20 @@ function tourRender0(){
   // the whole prize pool: every paid place's prize added up
   const pool = poolOf(end);
   const lim = [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => (numOr(v) ?? d) + ' ' + RARITY[j][0]).join(', ');
+  const inPlay = now >= start && !!last && last.L.some(x => x.v > 0) && last.L.some(x => x.w === myW()), moreOpen = !!$('tvHero').querySelector('details[open]');
+  $('tvHero').classList.toggle('slim', inPlay); $('tvHero').parentElement.classList.toggle('slimOv', inPlay);
+  const facts = inPlay ? '<span class="tv-fx">' + [[ents == null ? '–' : nf(ents), 'lineups'], pool && [usd2(pool[0]), 'USDnr'], pool && [nf(pool[1]), 'BLEND'], ['★' + cap, 'cap']].filter(Boolean).map(([a, b]) => '<span><b>' + a + '</b> ' + b + '</span>').join('') + '</span>' : '';
   $('tvHero').innerHTML =
-    '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span></div>' +
-    '<div class="an-kpi">' +
+    '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span>' + facts + '</div>' + (inPlay ? '<details class="tv-more"' + (moreOpen ? ' open' : '') + '><summary>Rules and times</summary>' : '') +
+    (inPlay ? '' : '<div class="an-kpi">' +
       K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far') +
       K(pool ? usd2(pool[0]) : '–', pool ? 'USDnr prize pool for the top ' + T[T.length - 1][1] : 'Prize table not published') +
       K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '') +
       K('★' + cap, 'Star cap for 5 creators') +
-    '</div>' +
+    '</div>') +
     '<div class="tv-rules"><div><span class="lbl">Score boost</span><div class="tv-pills">' + [0, 1, 2, 3].map(j => '<span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>').join('') + '</div></div>' +
       '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4" title="5 different creators">5 creators</span>' + [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
-    '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>';
+    '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>' + (inPlay ? '</details>' : '');
   // standings
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
   $('tvRaceL').title = $('tvRaceC').title = fr.length < 2 ? 'Needs at least 2 updates' : '';
@@ -7075,7 +7141,7 @@ const IG_PARTS = {
   over: [[56, 242, 744, 166], [800, 242, 744, 166], [56, 428, 712, 90], [784, 428, 712, 90], [56, 590, 1488, 140]]
 };
 const igParts = () => { if (!IG || IG.m) return null; const p = IG_PARTS[IG.kind]; return typeof p === 'function' ? p() : p || null; };
-const IG_FLEX = new Set(['tchart', 'tiers', 'stand', 'ana', 'raceL', 'raceC', 'act']);
+const IG_FLEX = new Set(['fc', 'tchart', 'tiers', 'stand', 'ana', 'raceL', 'raceC', 'act']);
 const igFlex = () => !!IG && (IG.m ? !!IG.m.flex : IG_FLEX.has(IG.kind));
 const igCan = f => f !== 'tall' || !!(IG && (IG.m && IG.m.native || igFlex() || igParts()));
 let IGF = 'wide';
@@ -7164,8 +7230,8 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     igShow(); return;
   }
-  if (kind === 'over' || kind === 'stand'){
-    if (!TOUR.info || !TOUR.info.t) return;
+  if (kind === 'over' || kind === 'stand' || kind === 'fc'){
+    if (!TOUR.info || !TOUR.info.t || kind === 'fc' && !NX.forecastCard()) return;
     await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     igShow(); return;
@@ -7189,7 +7255,7 @@ function igLoop(){
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
 function igName(ext){ if (IG.m) return 'motion-radar-' + IG.m.name + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + (igFmt() === 'wide' ? '' : '-' + igFmt()) + '.' + ext;
-  if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
+  if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'fc') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'fc' ? 'my-forecast' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
   return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(IG.at || AN?.at || DATA.tNow).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
@@ -8202,6 +8268,19 @@ function slotHint(){
  if(types.length===RARITY.length&&max.every(n=>n===max[0]))return '<b>Any rarity</b><span>'+label(max[0])+'</span>'
  return types.map(j=>'<span style="color:'+RCOL[j]+'">'+RARITY[j][0]+' · '+label(max[j])+'</span>').join('')
 }
+/* an empty draft opens with the best legal lineup from the chosen pool. It is only shown: nothing is saved until I change it, and Clear empties it */
+let autoKey='',autoTeam='',autoOff=false
+const isAuto=()=>!!autoTeam&&JSON.stringify(draft)===autoTeam
+function autoFill(){
+ if(mode!=='build'||autoOff||!targetId||!list.length||draft.length&&!isAuto())return
+ if(pool==='owned'&&(walletState==='loading'||list.filter(r=>allowed(r.id).length).length<5))return
+ const key=[targetId,pool,DATA.tNow,JSON.stringify(rules().cap),rules().star,AN?.at||''].join()
+ if(key===autoKey&&draft.length)return
+ autoKey=key
+ const g=goal,p=plans,t=window.toast,l=locks;locks=new Set();goal='score'
+ try{window.toast=()=>{};optimize();if(plans[0]?.team){draft=plans[0].team.map(({id,j})=>({id,j}));autoTeam=JSON.stringify(draft)}}catch{}
+ window.toast=t;goal=g;plans=p;locks=l
+}
 function lineupSummary(team,C,total,cost){
  const left=C.star-cost
  const stat=(l,v)=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>'
@@ -8344,6 +8423,7 @@ function optimizerView(team){
 function studio(){
  if(mode==='mine')return tournamentDesk()
  if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio','')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
+ autoFill()
  const team=draftRows(),C=rules(),cost=sum(team,r=>r.stars),total=team.length&&team.every(r=>r.score!=null)?sum(team,r=>r.score):null
  const risk=team.map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
  const high=cost+sum(risk,x=>x.extra)
@@ -8352,7 +8432,7 @@ function studio(){
  const title=intro(({build:'Build your five',opt:'Build your five',test:'Test past results'})[mode],'',mode==='test'?timebar():'')+studioTabs(false)
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=''
- const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup','','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My creators'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
+ const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup',isAuto()?(pool==='owned'?'Best lineup from my cards':'Best possible lineup')+' · latest points. Change any pick or clear it.':'','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My creators'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
  lineupSummary(team,C,total,cost)+fiveCards(team)+
  '<p class="lineNote">Estimates use general leaderboard scores. Tournament points and ranks can change. Drafts are never submitted. <small>'+date(DATA.tNow)+'</small></p>'+
  (issue&&!issue.startsWith('Choose ')?'<p class="lineNote">'+esc(issue)+'</p>':team.length===5&&valid(team,C)?'<p class="nxUp">Lineup complete · Within tournament limits</p>':'')+
@@ -8450,10 +8530,17 @@ function rosterView(){
  return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators','<div class="nxBtns">'+timebar()+exportBtn('race','Image / video')+'</div>')+board()+
  '<div class="nxBetween">'+btn('guide','Metric guide')+link('packs/odds','Creator odds ↗')+link('tournaments/standings','Tournament standings ↗')+'</div><section class="nxBox" id="ppsMount"></section>'
 }
-function highlights(){
+function valueChart(){
+ const all=list.filter(r=>r.value!=null),rows=sorted(all,'value').slice(0,5)
+ if(!rows.length)return ''
+ const max=rows[0].value,mid=median(all.map(r=>r.value).filter(v=>v>0)),k=v=>(v/max*100).toFixed(1)
+ return '<section class="nxBox vcBox">'+header('Points / star'+ibtn('Points / star','Motion Score divided by the star cost, for a Common card. The five best right now. The dashed line is the middle creator.'),'Best value now · dashed: middle creator, '+num(mid,0))+
+ '<div class="vcPlot"><div class="vcCols">'+(mid<max?'<span class="vcMid" style="bottom:'+k(mid)+'%"></span>':'')+rows.map(r=>'<button type="button" class="vcCol" style="height:'+k(r.value)+'%" data-nx="creator" data-arg="'+esc(r.id)+'" data-help="'+esc(r.name)+' · '+num(r.score)+' points · '+r.stars+' ★ · '+num(r.value)+' points / star" aria-label="'+esc(r.name)+', '+num(r.value,0)+' points per star"><b>'+num(r.value,0)+'</b>'+avatar(r.name,34)+'<i></i></button>').join('')+'</div><div class="vcNames">'+rows.map(r=>'<span><b>'+esc(r.name)+'</b><small>'+r.stars+' ★</small></span>').join('')+'</div></div></section>'
+}
+function highlights(joined){
  const records=list.filter(r=>pins.has(r.id))
  const none=!records.length
- return '<div class="nxGrid even'+(none?' solo':'')+'">'+bars('Points / star','General score divided by star cost · Common cards',sorted(list.filter(r=>r.value!=null),'value').slice(0,5),'value')+
+ return '<div class="nxGrid even'+(none||joined?' solo':'')+'">'+(joined?'':valueChart())+
  (none?'<section class="nxBox watchBox slim"><b>Watchlist</b><span class="nxSub">Tap the bookmark on any creator to follow them here.</span>'+link('creators','All creators ↗')+'</section></div>':'<section class="nxBox watchBox">'+header('Watchlist','General scores · Rank and points changes over '+(period==='all'?'all saved updates':periodLabels[period]),link('creators','All creators ↗'))+records.map(watchRow).join('')+'<div class="nxBtns nxGap">'+btn('ideas','Explore signals')+link('draft','Build lineup')+'</div></section></div>')
 }
 let momentumMode='up'
@@ -8958,7 +9045,12 @@ function movement(){
 function dashboard(){
  const active=shared?.length?shared:panels,renderers={event:()=>'<section id="hubEvent" class="nxBox">Checking tournament…</section>',map:movement,moves:signals,value:highlights,compare:()=>'<div class="nxGrid">'+graph()+movers()+'</div>',supply:()=>'<section class="nxBox" id="hubSupply">'+inventoryInfo()+btn('toCollection','Open collection ↗')+'</section>',race:()=>'<section class="nxBox" id="hubRace">Checking prize thresholds…</section>'}
  const up=list.filter(r=>r.move>0).length,down=list.filter(r=>r.move<0).length
- return intro('Creator pulse',date(DATA.tNow)+' · '+list.length+' creators · '+up+' up, '+down+' down','<div class="nxBtns">'+timebar()+btn('prefs',editHub?'Done':'Customize')+'</div>')+(shared?.length?'<div class="nxBtns">Layout preview'+btn('useLayout','Save layout')+btn('leaveLayout','Discard')+'</div>':editHub?preferences():'')+active.map(k=>(shared?.length?previewSizes:compactPanels).includes(k)?'<div class="hubCompact">'+renderers[k]()+'</div>':renderers[k]()).join('')
+ return intro('Creator pulse',date(DATA.tNow)+' · '+list.length+' creators · '+up+' up, '+down+' down','<div class="nxBtns">'+timebar()+btn('prefs',editHub?'Done':'Customize')+'</div>')+(shared?.length?'<div class="nxBtns">Layout preview'+btn('useLayout','Save layout')+btn('leaveLayout','Discard')+'</div>':editHub?preferences():'')+active.map((k,i)=>{
+ // Latest moves and Points / star share one row when they stand next to each other
+ const small=shared?.length?previewSizes:compactPanels,pair=a=>a==='moves'&&!small.includes('moves')&&!small.includes('value'),at=active.indexOf('moves'),next=pair('moves')&&at>=0&&Math.abs(at-active.indexOf('value'))===1&&active.includes('value')
+ if(next&&k==='moves')return '<div class="hubMain mvRow">'+signals()+valueChart()+'</div>'
+ if(next&&k==='value')return highlights(true)
+ return small.includes(k)?'<div class="hubCompact">'+renderers[k]()+'</div>':renderers[k]()}).join('')
 }
 function eventTiers(t){
  const end=Date.parse(t.endsAt)
@@ -8981,15 +9073,15 @@ function eventStrip(d){
  const note=f?'Official snapshot · '+date(f.t)+' · '+f.rows.length+' entries':'Waiting for the first standings update'
  return '<div class="hubStatus"><div><b>'+title+'</b><p class="nxSub">'+note+'</p></div>'+(me?'<div><strong>#'+pos+' '+(prev>=0?delta(prev+1-pos):'')+'</strong> · '+num(me.v)+' pts<p class="nxSub">'+(tier?'Provisional '+esc(tier[2])+' USDnr':d.tiers.length?'Outside prize tiers':'Prizes pending')+(gap!=null?' · '+num(gap,2)+' pts to match '+tierName(next)+' cutoff':'')+'</p></div>':myW()&&f?'<span>No entry in this snapshot</span>':'')+'<div class="nxBtns">'+(myW()?link('draft/mine','My tournaments'):'')+btn('pulseOpen','Tournament ↗',t.tournamentId)+'</div></div>'
 }
-function racePanel(d,full){
+function racePanel(d,full,tools=''){
  const {f,frames,tiers,me,pos}=d
  if(!f||!tiers.length)return empty('Prize thresholds are unavailable for this event.')
  const cuts=tiers.filter(q=>f.rows.length>=q[1]),chosen=prizeStops(d)
  const lines=chosen.map((q,i)=>({name:'#'+q[1],get:a=>a.rows[q[1]-1]?.v,color:['#ffc04e','#23d7ec','#899bff','#96a1c2'][i]}))
  if(me)lines.push({name:'You',color:'#ff3877',player:true,get:a=>a.rows.find(v=>v.w===me.w)?.v})
- const hi=Math.max(1,...frames.flatMap(a=>lines.map(l=>l.get(a)||0))),W=innerWidth<700?400:full?1180:640,HT=innerWidth<700?230:full?270:210,yb=HT-34,x=a=>42+(W-90)*(a.t-frames[0].t)/Math.max(1,f.t-frames[0].t),y=v=>yb-v*(yb-26)/hi
+ const hi=Math.max(1,...frames.flatMap(a=>lines.map(l=>l.get(a)||0))),W=innerWidth<700?400:tools?700:full?1180:640,HT=innerWidth<700?230:tools?372:full?270:210,yb=HT-34,x=a=>42+(W-90)*(a.t-frames[0].t)/Math.max(1,f.t-frames[0].t),y=v=>yb-v*(yb-26)/hi
  const graph=lines.map(l=>'<path fill="none" stroke="'+l.color+'" '+(l.player?'stroke-width="3.5"':'stroke-width="2" stroke-dasharray="5 5"')+' d="'+frames.map((a,i)=>l.get(a)==null?'':(i&&l.get(frames[i-1])!=null&&a.t-frames[i-1].t<=6*H?'L':'M')+x(a)+' '+y(l.get(a))).join(' ')+'"/>').join('')
- return header('Prize race'+ibtn('Prize race','Points of the last paid place in each prize tier at every update, and your lineup. Matching a line may still leave a tie.'),'Points · '+date(f.t))+(full?'':'<div class="hubCuts">'+cuts.map(q=>'<div class="'+(q===d.tier?'mine':'')+'"><small>'+tierName(q)+'</small><b>'+num(f.rows[q[1]-1].v,2)+'</b><small>'+esc(q[2])+' USDnr</small></div>').join('')+'</div>')+(frames.length>1?'<svg class="hubRaceChart'+(full?' full':'')+'" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="Points needed at each payout boundary"><path d="M42 26H'+(W-40)+'M42 '+(26+yb)/2+'H'+(W-40)+'M42 '+yb+'H'+(W-40)+'" stroke="#3b425b"/><text x="0" y="30">'+short(hi)+'</text><text x="0" y="'+(yb+4)+'">0</text>'+graph+'<text x="42" y="'+(HT-8)+'">'+day(frames[0].t)+'</text><text x="'+(W-48)+'" text-anchor="end" y="'+(HT-8)+'">'+day(f.t)+'</text></svg><div class="hubLegend">'+lines.map(l=>'<b class="'+(l.player?'player':'')+'" style="color:'+l.color+'"><i></i>'+l.name+' · '+num(l.get(f))+'</b>').join('')+'</div><details class="hubAllUp"><summary>All updates</summary><div class="hubList">'+frames.map(a=>'<p>'+date(a.t)+' · '+lines.map(l=>l.name+' '+num(l.get(a))).join(' / ')+'</p>').join('')+'</div></details>':'')
+ return header('Prize race'+ibtn('Prize race','Points of the last paid place in each prize tier at every update, and your lineup. Matching a line may still leave a tie.'),'Points · '+date(f.t),tools)+(full?'':'<div class="hubCuts">'+cuts.map(q=>'<div class="'+(q===d.tier?'mine':'')+'"><small>'+tierName(q)+'</small><b>'+num(f.rows[q[1]-1].v,2)+'</b><small>'+esc(q[2])+' USDnr</small></div>').join('')+'</div>')+(frames.length>1?'<svg class="hubRaceChart'+(full?' full':'')+(tools?' in':'')+'" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="Points needed at each payout boundary"><path d="M42 26H'+(W-40)+'M42 '+(26+yb)/2+'H'+(W-40)+'M42 '+yb+'H'+(W-40)+'" stroke="#3b425b"/><text x="0" y="30">'+short(hi)+'</text><text x="0" y="'+(yb+4)+'">0</text>'+graph+'<text x="42" y="'+(HT-8)+'">'+day(frames[0].t)+'</text><text x="'+(W-48)+'" text-anchor="end" y="'+(HT-8)+'">'+day(f.t)+'</text></svg><div class="hubLegend">'+lines.map(l=>'<b class="'+(l.player?'player':'')+'" style="color:'+l.color+'"><i></i>'+l.name+' · '+num(l.get(f))+'</b>').join('')+'</div><details class="hubAllUp"><summary>All updates</summary><div class="hubList">'+frames.map(a=>'<p>'+date(a.t)+' · '+lines.map(l=>l.name+' '+num(l.get(a))).join(' / ')+'</p>').join('')+'</div></details>':'')
 }
 function leaders(d){
  if(!d.f?.creators.length)return ''
@@ -9051,11 +9143,88 @@ async function loadHub(){
  if(race?.isConnected)race.innerHTML=(el?'':tabs)+racePanel(d)+leaders(d)+myGrid(d)
  }catch{if(ticket===pulseRequest)for(const n of [el,race])if(n?.isConnected)n.textContent='Tournament data unavailable.'}
 }
+/* finish forecast: where lineups that held about the same place at the same hour of the finished tournaments ended up.
+   data/tournaments/paths.json: per tournament h = hours since the start, r = one row of places per lineup, without wallets */
+let PATHS=null,pathsBusy=null,raceV='place'
+const loadPaths=()=>pathsBusy||(pathsBusy=getJSON('data/tournaments/paths.json').then(j=>{PATHS=(j&&Array.isArray(j.t)?j.t:[]).filter(x=>x&&Array.isArray(x.h)&&Array.isArray(x.r)&&x.n>0&&x.r.every(r=>Array.isArray(r)&&r.length===x.h.length))}).catch(()=>{PATHS=[]}))
+/* places are matched like for like at the top and scaled to this tournament's field towards the bottom. Forecasting each
+   of the first two tournaments from the other this way, 82% of lineups finished inside the light area (1,974 checks) */
+function forecast(pos,hour,skip,N){
+ const T=(PATHS||[]).filter(t=>t.id!==skip).map(t=>({t,k:t.h.reduce((b,h,i)=>Math.abs(h-hour)<Math.abs(t.h[b]-hour)?i:b,0)})).filter(x=>Math.abs(x.t.h[x.k]-hour)<=3&&x.k<x.t.h.length-1)
+ const fit=(v,n)=>v?Math.min(N,Math.max(1,Math.round(v*(1+(N/n-1)*v/n)))):0
+ let w=Math.max(3,Math.round(pos*.15)),S=[]
+ for(;w<=30;w++){S=T.flatMap(({t,k})=>t.r.filter(r=>r[k]>0&&Math.abs(fit(r[k],t.n)-pos)<=w).map(r=>({t,r})));if(S.length>=12)break}
+ if(S.length<12)return null
+ const qs=v=>{v.sort((a,b)=>a-b);return [.1,.25,.5,.75,.9].map(p=>{const i=p*(v.length-1),a=Math.floor(i);return v[a]+(v[Math.min(a+1,v.length-1)]-v[a])*(i-a)})}
+ const end=Math.max(...T.map(x=>x.t.h.at(-1))),steps=[[hour,...Array(5).fill(pos)]]
+ for(let h=hour+4;h<end-1;h+=4){const v=S.map(({t,r})=>{const k=t.h.findIndex(x=>Math.abs(x-h)<=2);return k<0?0:fit(r[k],t.n)}).filter(Boolean);if(v.length>=S.length*.7)steps.push([h,...qs(v)])}
+ const fin=S.map(({t,r})=>fit(r.at(-1),t.n)).filter(Boolean)
+ steps.push([end,...qs(fin)])
+ return {steps,fin,n:fin.length,w,end,from:T.length}
+}
+function forecastFacts(d){
+ const s=Date.parse(d.t.startsAt),hr=t=>(t-s)/36e5,mine=d.frames.map(a=>{const p=a.rows.findIndex(x=>x.w===myW());return p<0||!(a.rows[0].v>0)?null:[hr(a.t),p+1]}).filter(Boolean)
+ const live=Date.now()<Date.parse(d.t.endsAt)&&mine.length,last=mine.at(-1)
+ const fc=live&&last?forecast(last[1],last[0],d.t.tournamentId,d.f.rows.length):null
+ const stops=d.f&&d.tiers.length?prizeStops(d):[]
+ const odds=fc?stops.map(q=>({to:q[1],lab:q===stops.at(-1)?'Paid':q[1]===1?'Win':'Top '+q[1],k:fc.fin.filter(v=>v<=q[1]).length})).filter(o=>o.k||o.to>=10):[]
+ return {mine,fc,stops,odds,end:hr(Date.parse(d.t.endsAt)),s,N:d.f?.rows.length||0}
+}
+function placeChart(d,q){
+ const nar=innerWidth<700,W=nar?400:700,HT=nar?290:372,l=nar?34:40,r=nar?74:112,top=16,b=28
+ const seen=[...q.mine.map(x=>x[1]),...(q.fc?q.fc.steps.flatMap(s=>s.slice(1)):[]),...q.stops.map(x=>x[1])],max=Math.min(Math.max(q.N,2),Math.max(...seen)+4)
+ const X=h=>l+(W-l-r)*h/q.end,Y=p=>top+(HT-top-b)*(p-1)/(max-1),P=a=>a.map((v,i)=>(i?'L':'M')+X(v[0]).toFixed(1)+' '+Y(v[1]).toFixed(1)).join('')
+ const col={1:'#ffc04e',10:'#23d7ec',25:'#899bff',50:'#96a1c2'}
+ const grid=q.stops.map(s=>'<path d="M'+l+' '+Y(s[1]).toFixed(1)+'H'+(W-r)+'" stroke="'+(col[s[1]]||'#96a1c2')+'" stroke-opacity=".55" stroke-dasharray="4 5"/><text x="'+(l-7)+'" y="'+(Y(s[1])+4).toFixed(1)+'" text-anchor="end" style="fill:'+(col[s[1]]||'#96a1c2')+'">#'+s[1]+'</text>').join('')
+ const days=[];for(let t=Math.ceil(q.s/864e5)*864e5;t<q.s+q.end*36e5;t+=864e5)days.push((t-q.s)/36e5)
+ const ax=days.map(h=>'<path d="M'+X(h).toFixed(1)+' '+top+'V'+(HT-b)+'" stroke="#2a3044"/>').join('')+[q.s,...days.map(h=>q.s+h*36e5)].map((t,i,a)=>{const h0=(t-q.s)/36e5,h1=i+1<a.length?(a[i+1]-q.s)/36e5:q.end,m=(X(h0)+X(h1))/2;return '<text x="'+m.toFixed(1)+'" y="'+(HT-8)+'" text-anchor="middle">'+new Date(t+36e5).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+'</text>'}).join('')
+ const band=(i,j)=>q.fc?P(q.fc.steps.map(s=>[s[0],s[i]]))+P(q.fc.steps.slice().reverse().map(s=>[s[0],s[j]])).replace('M','L')+'Z':''
+ let end=''
+ if(q.fc){const s=q.fc.steps.at(-1),ys=[[1,'best 10%'],[3,'middle'],[5,'worst 10%']].map(([i,t])=>({v:Math.round(s[i]),t,y:Y(s[i])}));for(let k=1;k<3;k++)ys[k].y=Math.max(ys[k].y,ys[k-1].y+(nar?30:18));const over=ys[2].y-(HT-b);if(over>0)ys.forEach((o,k)=>o.y=Math.min(o.y,HT-b-(2-k)*(nar?30:18)))
+  end=ys.map((o,k)=>'<text x="'+(W-r+9)+'" y="'+(o.y+4).toFixed(1)+'" class="'+(k===1?'fcM':'fcS')+'">#'+o.v+(nar?'<tspan x="'+(W-r+9)+'" dy="13">'+o.t+'</tspan>':'  '+o.t)+'</text>').join('')}
+ const now=q.mine.at(-1),flip=now&&X(now[0])>W-r-70,lx=now?X(now[0])+(flip?-11:11):0,ly=now?Y(now[1])-13<top+8?Y(now[1])+22:Y(now[1])-13:0
+ return '<svg class="fcChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="Your place at each update'+(now?', now number '+now[1]:'')+(q.fc?'. Similar lineups finished mostly between place '+Math.round(q.fc.steps.at(-1)[1])+' and '+Math.round(q.fc.steps.at(-1)[5]):'')+'">'+ax+grid+
+ (q.fc?'<path d="'+band(1,5)+'" fill="#9381f9" fill-opacity=".16"/><path d="'+band(2,4)+'" fill="#9381f9" fill-opacity=".28"/><path d="'+P(q.fc.steps.map(s=>[s[0],s[3]]))+'" fill="none" stroke="#b9b1ff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>':'')+
+ '<path d="'+P(q.mine)+'" fill="none" stroke="#ff3877" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+
+ q.mine.map((v,i)=>'<circle cx="'+X(v[0]).toFixed(1)+'" cy="'+Y(v[1]).toFixed(1)+'" r="'+(i===q.mine.length-1?6:3.6)+'" fill="#ff3877" stroke="#12151f" stroke-width="2" data-help="'+esc(date(q.s+v[0]*36e5))+' · #'+v[1]+'"/>').join('')+
+ (now?'<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+(flip?'end':'start')+'" class="fcNow">'+(q.fc?'Now ':'')+'#'+now[1]+'</text>':'')+end+'</svg>'
+}
+/* my five next to the ten best lineups: who I share with them, and who they have that I don't */
+function rivals(d){
+ const Cm=new Map(d.f.creators.map(c=>[c.id,c.v])),mine=(tourPicks(d.me,Cm,d.t.tournamentId)||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0))
+ const top=d.f.rows.slice(0,10).filter(x=>x.w!==d.me.w),cnt={},pf=d.frames.at(-2)
+ top.forEach(x=>(x.p||[]).forEach(([id])=>cnt[id]=(cnt[id]||0)+1))
+ const rk=(f,id)=>{const i=f?f.creators.findIndex(c=>c.id===id):-1;return i<0?null:i+1}
+ const info=id=>({k:cnt[id]||0,r:rk(d.f,id),m:pf&&rk(pf,id)&&rk(d.f,id)?rk(pf,id)-rk(d.f,id):0})
+ const miss=Object.keys(cnt).filter(id=>!d.ids.includes(id)).sort((a,b)=>cnt[b]-cnt[a]||(Cm.get(b)||0)-(Cm.get(a)||0)).slice(0,3).map(id=>({id,name:DATA.names[id]||TOUR.names[id]||'Creator',pts:Cm.get(id),...info(id)}))
+ return {mine:mine.map(p=>({...p,...info(p.id)})),miss,n:top.length}
+}
+function mineBox(d){
+ const R=rivals(d),max=Math.max(1,...R.mine.map(p=>p.pts||0))
+ const dots=k=>'<span class="mtDots" role="img" aria-label="'+k+' of '+R.n+'">'+Array.from({length:R.n},(_,i)=>'<i'+(i<k?' class="on"':'')+'></i>').join('')+'</span>'
+ const row=(p,own)=>'<button type="button" class="mtRow'+(own?'':' miss')+'" data-nx="creator" data-arg="'+esc(p.id)+'" data-help="'+esc(p.name)+(own?' · '+RARITY[p.j][0]+' ×'+RARITY[p.j][1]+' · '+num(p.base)+' tournament points before the boost':' · '+num(p.pts)+' tournament points, before any boost')+' · in '+p.k+' of '+R.n+' top lineups" style="--tier:'+(own?RCOL[p.j]:'#39415a')+'"><span class="mtAv">'+avatar(p.name,30)+'</span><span class="mtN"><b>'+esc(p.name)+'</b><small>'+(p.r?'#'+p.r+(p.m?' <em class="'+(p.m>0?'nxUp':'nxDown')+'">'+(p.m>0?'▲':'▼')+Math.abs(p.m)+'</em>':''):'no points yet')+(own?' · '+RARITY[p.j][0]:'')+'</small></span><span class="mtP"><b>'+num(p.pts,0)+'</b>'+(own?'<i><i style="width:'+(100*(p.pts||0)/max).toFixed(1)+'%"></i></i>':'<small>base</small>')+'</span>'+dots(p.k)+'</button>'
+ return '<section class="mtBox"><div class="mtHd"><h3>My five</h3><span>Points</span><h3 class="mtT">Top 10'+ibtn('Top 10','How many of the ten best lineups right now hold this creator, whatever the rarity. Your own lineup is left out. Points of your five include the card boost; the creators below are shown with their points before any boost.')+'</h3></div>'+R.mine.map(p=>row(p,true)).join('')+(R.miss.length?'<div class="mtHd sub"><h3>In the top 10, not in mine</h3></div>'+R.miss.map(p=>row(p,false)).join(''):'')+'</section>'
+}
+function myEvent(d){
+ const q=forecastFacts(d),view=q.mine.length?raceV:'points'
+ const tools='<div class="nxBtns">'+(q.mine.length?tabs('raceV',{place:'Place',points:'Points'},view):'')+(view==='place'?btn('fcCard',icon('down')+'<span class="fcBt">Image / video</span>','','nxBtn','Image / video'):'')+'</div>'
+ const from=q.fc?q.fc.from===1?'one finished tournament':q.fc.from+' finished tournaments':''
+ const left=view==='place'?'<div class="fcBox">'+header((q.fc?'Finish forecast':'My place')+(q.fc?ibtn('Finish forecast','The line is your place at every update. The shaded area is where lineups that held about your place (within '+q.fc.w+') at the same hour of '+from+' went afterwards: the dark part is the middle half, the light part leaves out the best and worst 10%. '+q.fc.n+' lineups are behind it. Checked on Tournaments 1 and 2, each forecast from the other: about 8 in 10 lineups finished inside the shaded area. A range to expect, not a promise.'):''),q.fc?'From '+q.fc.n+' lineups near #'+d.pos+' at this hour':'Place at each update',tools)+placeChart(d,q)+
+  (q.odds.length?'<div class="fcOdds">'+q.odds.map(o=>'<div><span>'+o.lab+'</span><i><i style="width:'+(100*o.k/q.fc.n).toFixed(0)+'%"></i></i><b>'+o.k+' of '+q.fc.n+'</b></div>').join('')+'</div>':'')+'</div>':'<div class="fcBox">'+racePanel(d,true,tools)+'</div>'
+ return '<div class="mtGrid">'+left+(d.me.p?mineBox(d):'')+'</div>'
+}
 function showRace(){
  const e=$('raceMount'),t=TOUR.info?.t
  if(!e||!t)return
  const d=eventFacts(t,TOUR.docs[t.tournamentId])
- e.innerHTML=racePanel(d,true)+leaders(d)+myGrid(d)
+ if(!PATHS)loadPaths().then(()=>{if(VIEW==='tour')showRace()})
+ e.innerHTML=(d.me&&d.f?myEvent(d):racePanel(d,true)+leaders(d))+myGrid(d)
+}
+/* the forecast as a picture: my line, the range and my five */
+function forecastCard(){
+ const t=TOUR.info?.t;if(!t)return null
+ const d=eventFacts(t,TOUR.docs[t.tournamentId]);if(!d.me||!d.f)return null
+ return {d,q:forecastFacts(d),R:rivals(d),title:eventTitle(t)}
 }
 
 let targetId=read('target',''),futureEvents=[],fetchPlans=null,locks=new Set(),showPairs=false
@@ -9628,6 +9797,8 @@ document.addEventListener('click',async e=>{
  case 'compactPanel':compactPanels=compactPanels.includes(v)?compactPanels.filter(x=>x!==v):[...compactPanels,v];save('compactPanels',compactPanels);break
  case 'toCollection':pool='owned';save('pool',pool);go('draft');scrollTo(0,0);return
  case 'pulseEvent':pulseId=v;loadHub();return
+ case 'raceV':raceV=v;showRace();return
+ case 'fcCard':igOpen('fc');return
  case 'pulseOpen':{
  if(!(TOUR.list||[]).some(t=>t.tournamentId===v))return
  if(TOUR.sel!==v){TOUR.sel=v;TOUR.pick={L:null,C:null};TOUR.qp={L:[],C:[]};TOUR.open.clear()}
@@ -9753,7 +9924,7 @@ document.addEventListener('click',async e=>{
  const search=$('nxFilter')
  if(search){search.scrollIntoView({block:'center'});search.focus({preventScroll:true});search.select()}
  return}
- case 'clearDraft':applyTeam([]);break
+ case 'clearDraft':autoOff=true;autoTeam='';applyTeam([]);break
  default:await handleMedia(a,v,b);return
  }
  refresh()
@@ -9839,7 +10010,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {mintHistory,showRace,previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {mintHistory,showRace,forecastCard,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
