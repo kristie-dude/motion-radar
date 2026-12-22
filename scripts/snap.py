@@ -36,7 +36,8 @@ SUMMARIES = os.environ.get("SUMMARY_SRC", "https://api.motion.game/analytics/tal
 URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard")
 # since 10 Dec 2026 Motion refuses requests from GitHub's servers, so every api.motion.game address is first asked
 # through the site's own relay (api/motion.js on Vercel), then directly; RELAY="" turns the relay off
-RELAY = os.environ.get("RELAY", "https://motion-radar-tau.vercel.app/api/motion?path=")
+# more than one relay can be given (space-separated); the next one is used when one does not answer
+RELAY = os.environ.get("RELAY", "https://motionradar.top/api/motion?path= https://motion-radar-tau.vercel.app/api/motion?path=").split()
 API = "https://api.motion.game"
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
 # the daily activity log goes to a private repo (kristie-dude/motion-radar-data), checked out at ./private by the
@@ -130,8 +131,8 @@ def first_of(urls, tries=3):
     err = None
     seq = []
     for u in urls:
-        if RELAY and u.startswith(API + "/"):
-            seq.append(RELAY + urllib.parse.quote(u[len(API):], safe=""))
+        if u.startswith(API + "/"):
+            seq += [r + urllib.parse.quote(u[len(API):], safe="") for r in RELAY]
         seq.append(u)
     for u in seq:
         try:
@@ -141,7 +142,7 @@ def first_of(urls, tries=3):
             continue
         if d is not None:
             return d
-        if RELAY and u.startswith(RELAY):
+        if RELAY and u.startswith(tuple(RELAY)):
             return None   # the relay reached Motion, and Motion has no such update
         err = None
     if err:
@@ -604,9 +605,13 @@ def push(message):
     git = lambda *a: subprocess.run(["git", *a], check=True)
     git("add", "-A", DATA)
     git("commit", "-q", "-m", message)
-    for attempt in range(3):
+    for attempt in range(4):
+        # a rebase left half-done by an earlier try would block every later one
+        if os.path.isdir(".git/rebase-merge") or os.path.isdir(".git/rebase-apply"):
+            subprocess.run(["git", "rebase", "--abort"])
         try:
-            git("pull", "--rebase", "-q")
+            # when the same file also changed on GitHub, this run's newer copy of the data file is kept
+            git("pull", "--rebase", "-X", "theirs", "-q")
             git("push", "-q")
             break
         except subprocess.CalledProcessError:
@@ -627,9 +632,11 @@ def push_private(message):
         if subprocess.run(["git", "-C", PRIVATE, "diff", "--cached", "--quiet"]).returncode == 0:
             return
         git("commit", "-q", "-m", message)
-        for attempt in range(3):
+        for attempt in range(4):
+            if any(os.path.isdir(os.path.join(PRIVATE, ".git", d)) for d in ("rebase-merge", "rebase-apply")):
+                subprocess.run(["git", "-C", PRIVATE, "rebase", "--abort"])
             try:
-                git("pull", "--rebase", "-q")
+                git("pull", "--rebase", "-X", "theirs", "-q")
                 git("push", "-q")
                 return
             except subprocess.CalledProcessError:

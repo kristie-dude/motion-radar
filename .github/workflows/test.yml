@@ -1,9 +1,6 @@
+# The live site is on the branch preview/radar-research, which has its own copy of this workflow and runs it on every push.
 name: Site checks
 on:
-  push:
-    branches: [main]
-    paths: ['index.html', 'tests/**', '.github/workflows/test.yml']
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

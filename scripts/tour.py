@@ -24,7 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-HOSTS = os.environ.get("TOUR_SRC", "https://motion-radar-tau.vercel.app/api/motion?path= https://api.motion.game https://motion.game/api").split()
+HOSTS = os.environ.get("TOUR_SRC", "https://motionradar.top/api/motion?path= https://motion-radar-tau.vercel.app/api/motion?path= https://api.motion.game https://motion.game/api").split()
 DATA = os.path.join(os.environ.get("DATA_DIR", "data"), "tournaments")
 INDEX = os.path.join(DATA, "index.json")
 PUSH = os.environ.get("PUSH", "1") == "1"
@@ -172,6 +172,25 @@ def record(t):
     return "%s %s" % (t.get("label") or tid[:10], snap["asOf"] or snap["at"])
 
 
+def results(t):
+    """One small file per finished tournament, data/tournaments/results/<id>.json: only the last standings, in the same
+    shape as a saved update, with the fields the History tab reads. The full file holds every update and is far bigger."""
+    tid = t["tournamentId"].lower()
+    doc = read(os.path.join(DATA, tid + ".json"), {})
+    s = next((x for x in reversed(doc.get("snaps") or []) if x.get("users") and x.get("talents")), None)
+    if not s:
+        return
+    pick = lambda o, ks: {k: o.get(k) for k in ks}
+    out = {"v": 1, "id": tid, "snaps": [dict(pick(s, ("asOf", "at", "mode", "userStatus", "talentStatus")),
+           users=[dict(pick(u, ("walletAddress", "lineupTournamentRank", "lineupFinalScore")),
+                       lineup=[pick(q, ("talentId", "talentFinalScore")) for q in u.get("lineup") or []]) for u in s["users"]],
+           talents=[pick(c, ("talentId", "talentName", "rank", "talentBaseScore")) for c in s["talents"]])]}
+    path = os.path.join(DATA, "results", tid + ".json")
+    if read(path, None) != out:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write(path, out)
+
+
 def late(t, t0):
     """A message when a running tournament has had no new update saved for too long, else None."""
     start, end = when(t.get("startsAt")), when(t.get("endsAt"))
@@ -311,6 +330,10 @@ def main():
             m = late(t, t0)
             if m:
                 lates.append(m)
+    for t in index:
+        end = when(t.get("endsAt"))
+        if end and end < t0 and (t0 < end + dt.timedelta(days=3) or not os.path.exists(os.path.join(DATA, "results", t["tournamentId"].lower() + ".json"))):
+            results(t)
     write(INDEX, {"v": 1, "tournaments": index})
     alerts(lates)
     push("tournament " + "; ".join(saved) if saved else "tournament details")   # commits only when a file changed

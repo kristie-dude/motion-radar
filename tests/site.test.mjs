@@ -13,7 +13,12 @@ const VIEWS = ['tournaments', 'tournaments/lineup', 'tournaments/standings', 'to
 const ZOOMABLE = {'tournaments/chart': ['tv'], 'tournaments/analytics': ['ana1', 'ana2'], creators: ['pps'], radar: ['radar'], cards: ['cs']};
 const TYPES = {'.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css'};
 const AXE = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
-const WALLET = process.env.MR_WALLET || '0xad22d980388d63a256e4cc819446690ccea5bb64';
+// the wallet the checks look at: MR_WALLET, or the leader of the newest saved tournament
+const WALLET = process.env.MR_WALLET || (() => {
+  const dir = path.join(ROOT, 'data/tournaments'), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^0x.*\.json$/.test(f)) : [];
+  const docs = files.map(f => JSON.parse(fs.readFileSync(path.join(dir, f)))).filter(d => d.snaps?.length).sort((a, b) => String(b.meta?.startsAt).localeCompare(String(a.meta?.startsAt)));
+  return docs[0]?.snaps.at(-1).users[0]?.walletAddress || '0x0000000000000000000000000000000000000001';
+})();
 
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(ROOT, u === '/' ? 'index.html' : u);

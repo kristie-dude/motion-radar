@@ -22,6 +22,7 @@ DIR = os.path.join(PRIVATE, "social")
 PUBLIC = os.path.join(os.environ.get("DATA_DIR", "data"), "social.json")
 EVERY = int(os.environ.get("SOCIAL_EVERY_MIN", "120")) * 60
 KEEP_OBS = 60          # reads kept per video (2-hourly at first, then thinned to daily)
+KEEP_READ = 21         # days an X or Instagram read stays on the site, marked with its age
 WINDOW = 30 * 86400    # posting rhythm counted over the last 30 days
 
 
@@ -188,12 +189,13 @@ def summary(H, Y, t0):
                 c["tt"] = {"videos": last[0], "followers": last[2], "n30": len(posts), "days": days, "hours": hours,
                            "likes7": likes7, "since": iso(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), "reads": len(pts), "t": [int(x) for x in posts]}
         out[cid] = c
-    # X: read once a day in a browser (social/x/YYYY-MM-DD.json); the newest read, if under 3 days old
+    # X: read in a browser now and then (social/x/YYYY-MM-DD.json). The newest read stays on the site until the next
+    # one, with its own time ("at") shown; after KEEP_READ days it is dropped
     xd = os.path.join(DIR, "x")
     xf = sorted(f for f in os.listdir(xd) if f.endswith(".json"))[-1:] if os.path.isdir(xd) else []
     if xf:
         X = read(os.path.join(xd, xf[0]), {})
-        if ts(X.get("at") or "") and end - ts(X["at"]) < 3 * 86400:
+        if ts(X.get("at") or "") and end - ts(X["at"]) < KEEP_READ * 86400:
             for cid, x in (X.get("c") or {}).items():
                 if cid in out:
                     out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last", "t")}
@@ -202,7 +204,7 @@ def summary(H, Y, t0):
     gf = sorted(f for f in os.listdir(gd) if f.endswith(".json"))[-1:] if os.path.isdir(gd) else []
     if gf:
         G = read(os.path.join(gd, gf[0]), {})
-        if ts(G.get("at") or "") and end - ts(G["at"]) < 3 * 86400:
+        if ts(G.get("at") or "") and end - ts(G["at"]) < KEEP_READ * 86400:
             for cid, g in (G.get("c") or {}).items():
                 if cid not in out:
                     continue
