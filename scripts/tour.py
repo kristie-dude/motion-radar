@@ -191,6 +191,31 @@ def results(t):
         write(path, out)
 
 
+def paths(index, t0):
+    """data/tournaments/paths.json: the place of every lineup at every update of the finished tournaments, without wallets.
+    The site's finish forecast reads it. One entry per tournament: h = hours since the start, r = one row of places per
+    lineup in the same order (0 = not placed yet). The last column is the final place."""
+    path = os.path.join(DATA, "paths.json")
+    have = {x["id"]: x for x in read(path, {}).get("t", [])}
+    out = []
+    for t in sorted(index, key=lambda x: x.get("startsAt") or ""):
+        tid, start, end = t["tournamentId"].lower(), when(t.get("startsAt")), when(t.get("endsAt"))
+        if not start or not end or t0 < end:
+            continue
+        if tid in have and t0 > end + dt.timedelta(days=3):
+            out.append(have[tid])
+            continue
+        doc = read(os.path.join(DATA, tid + ".json"), {})
+        S = [s for s in doc.get("snaps") or [] if any((u.get("lineupFinalScore") or 0) > 0 for u in s.get("users") or [])]
+        if len(S) < 6:
+            continue
+        H = [round((when(s.get("asOf") or s["at"]) - start).total_seconds() / 3600, 1) for s in S]
+        P = [{u["walletAddress"]: u.get("lineupTournamentRank") or 0 for u in s["users"]} for s in S]
+        out.append({"id": tid, "n": len(P[-1]), "h": H, "r": sorted(([p.get(w, 0) for p in P] for w in P[-1]), key=lambda r: r[-1])})
+    if out and read(path, {}).get("t") != out:
+        write(path, {"v": 1, "t": out})
+
+
 def late(t, t0):
     """A message when a running tournament has had no new update saved for too long, else None."""
     start, end = when(t.get("startsAt")), when(t.get("endsAt"))
@@ -334,6 +359,10 @@ def main():
         end = when(t.get("endsAt"))
         if end and end < t0 and (t0 < end + dt.timedelta(days=3) or not os.path.exists(os.path.join(DATA, "results", t["tournamentId"].lower() + ".json"))):
             results(t)
+    try:
+        paths(index, t0)
+    except (KeyError, TypeError, ValueError) as e:
+        print("paths.json not written:", e)   # never stops the standings from being saved
     write(INDEX, {"v": 1, "tournaments": index})
     alerts(lates)
     push("tournament " + "; ".join(saved) if saved else "tournament details")   # commits only when a file changed
