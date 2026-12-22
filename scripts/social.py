@@ -198,7 +198,7 @@ def summary(H, Y, t0):
         if ts(X.get("at") or "") and end - ts(X["at"]) < KEEP_READ * 86400:
             for cid, x in (X.get("c") or {}).items():
                 if cid in out:
-                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last", "t")}
+                    out[cid]["x"] = {k: x.get(k) for k in ("at", "n", "span", "days", "hours", "avg", "views", "last", "t", "lk", "vw")}
     # Instagram: read in a browser (social/instagram/YYYY-MM-DD.json); post times come from the post ids
     gd = os.path.join(DIR, "instagram")
     gf = sorted(f for f in os.listdir(gd) if f.endswith(".json"))[-1:] if os.path.isdir(gd) else []
