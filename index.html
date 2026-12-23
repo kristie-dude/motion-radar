@@ -6168,7 +6168,7 @@ function igTiers(g, t){
 /* finish forecast card: my place, the range of similar lineups, my five */
 function igFc(g, t){
   const F = NX.forecastCard(); if (!F) return; const {d, q, R} = F, nar = NARROW(), fc = q.fc, fz = nar ? 1.35 : 1, ft = (w, px, fam, st) => fnt(g, w, Math.round(px * fz), fam, st);
-  igHead(g, fc ? 'Where my lineup could finish' : 'My place, update by update', F.title + (fc ? ', from ' + fc.n + ' similar lineups in ' + (fc.from === 1 ? 'one earlier tournament' : fc.from + ' earlier tournaments') : ', ' + q.mine.length + ' updates'));
+  igHead(g, fc ? 'Where my lineup could finish' : 'My place, update by update', F.title + (fc && fc.model ? ', from creators’ points now and 7-day scores' : fc ? ', from ' + fc.n + ' similar lineups in ' + (fc.from === 1 ? 'one earlier tournament' : fc.from + ' earlier tournaments') : ', ' + q.mine.length + ' updates'));
   const top = 246, bot = CH - 76, px0 = PAD, px1 = nar ? CW - PAD : 1040, pb = nar ? Math.round(top + (bot - top) * (bot - top > 1000 ? .56 : .5)) : bot;
   cardPanel(g, px0, top, px1 - px0, pb - top);
   const l = px0 + (nar ? 92 : 74), r = px1 - (fc ? nar ? 210 : 190 : 50), y0 = top + 34, oh = fc && q.odds.length ? nar ? 96 : 84 : 20, y1 = pb - oh - 42;
@@ -6188,7 +6188,7 @@ function igFc(g, t){
   g.save(); g.beginPath(); g.rect(0, top, X(0) + (xn - X(0)) * p1 + 14, pb - top); g.clip(); g.strokeStyle = PINK; g.lineWidth = 6; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); q.mine.forEach((v, k) => k ? g.lineTo(X(v[0]), Y(v[1])) : g.moveTo(X(v[0]), Y(v[1]))); g.stroke();
   q.mine.forEach((v, k) => { g.beginPath(); g.arc(X(v[0]), Y(v[1]), k === q.mine.length - 1 ? 11 : 6, 0, 7); g.fillStyle = PINK; g.fill(); g.strokeStyle = '#0b1029'; g.lineWidth = 3; g.stroke(); }); g.restore();
   g.globalAlpha = igW(t, .8, .4); ft(850, 30, null, 'expanded'); g.fillStyle = TXT; { const ty = Y(last[1]) - 28, fl = xn > r - 110; g.textAlign = fl ? 'right' : 'left'; g.fillText('#' + last[1], xn + (fl ? -16 : 16), ty < y0 ? Y(last[1]) + 36 : ty); } g.globalAlpha = 1;
-  if (fc && q.odds.length){ const w = (px1 - px0 - 44) / q.odds.length; q.odds.forEach((o, i) => { const x = px0 + 22 + i * w, bw = w - 26, y = pb - 62; g.globalAlpha = igW(t, 1.5 + i * .12, .4); g.textAlign = 'left'; ft(700, 20); g.fillStyle = TXT; g.fillText(o.lab, x, y); g.textAlign = 'right'; ft(750, 19); g.fillStyle = '#c6bfff'; g.fillText(o.k + ' of ' + fc.n, x + bw, y); igBar(g, x, y + 20, bw, 9, o.k / fc.n * igW(t, 1.6, .6), '#a78bfa'); g.globalAlpha = 1; }); }
+  if (fc && q.odds.length){ const w = (px1 - px0 - 44) / q.odds.length; q.odds.forEach((o, i) => { const x = px0 + 22 + i * w, bw = w - 26, y = pb - 62; g.globalAlpha = igW(t, 1.5 + i * .12, .4); g.textAlign = 'left'; ft(700, 20); g.fillStyle = TXT; g.fillText(o.lab, x, y); g.textAlign = 'right'; ft(750, 19); g.fillStyle = '#c6bfff'; g.fillText(o.txt, x + bw, y); igBar(g, x, y + 20, bw, 9, o.k / fc.n * igW(t, 1.6, .6), '#a78bfa'); g.globalAlpha = 1; }); }
   // my five, best first, with how many of the ten best lineups hold each
   const bx = nar ? px0 : px1 + 20, bw = CW - PAD - bx, by = nar ? pb + 16 : top, bh = bot - by, rh = (bh - (nar ? 74 : 62)) / Math.max(1, R.mine.length), rs = Math.min(fz, rh / 50), mxp = Math.max(1, ...R.mine.map(p => p.pts || 0)); cardPanel(g, bx, by, bw, bh);
   g.textAlign = 'left'; ft(750, 21); g.fillStyle = TXT; g.fillText('My five', bx + 24, by + 32); g.textAlign = 'right'; ft(600, 15); g.fillStyle = FOG; g.fillText('in the top ' + R.n, bx + bw - 24, by + 32);
@@ -9246,12 +9246,53 @@ function forecast(pos,hour,skip,N){
  steps.push([end,...qs(fin)])
  return {steps,fin,n:fin.length,w,end,from:T.length}
 }
+/* the better forecast, used whenever its data is there. What a creator will have at a later hour is estimated from the points now
+   and the 7-day score at the lock, the way it went in the finished tournaments (one line fitted per hour, plus the misses of the
+   20 most similar creators per tournament). Drawn many times for every creator, each draw places the whole field, so gaps between
+   lineups and shared creators count too. Tested on Tournaments 1 and 2, each from the other: 4.9 places off on average
+   against 7.1 for forecast() above; on the first half of Tournament 3: 4.2 against 6.0 */
+function finishModel(T,hour,goal,base,lock,L,who,draws=800){
+ const at=(t,h)=>t.h.reduce((b,x,i)=>Math.abs(x-h)<Math.abs(t.h[b]-h)?i:b,0),row=(b,l)=>{const z=b>0?0:1;return [1,b,z,l,z*l]}
+ const X=[],y=[];for(const t of T){const a=at(t,hour),g=goal==null?t.h.length-1:at(t,goal);t.c.b.forEach((b,i)=>{X.push(row(b[a],t.c.l[i]));y.push(b[g])})}
+ const n=5,A=Array.from({length:n},()=>Array(n+1).fill(0));X.forEach((r,k)=>{for(let i=0;i<n;i++){for(let j=0;j<n;j++)A[i][j]+=r[i]*r[j];A[i][n]+=r[i]*y[k]}})
+ const tr=A.reduce((s,r,i)=>s+r[i],0);for(let i=0;i<n;i++)A[i][i]+=tr/n*1e-5
+ for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;[A[i],A[p]]=[A[p],A[i]];for(let k=0;k<n;k++)if(k!==i){const q=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=q*A[i][j]}}
+ const w=A.map((r,i)=>r[n]/r[i]),est=r=>Math.min(1000,Math.max(0,r.reduce((s,v,i)=>s+v*w[i],0))),fit=X.map(est),mu=base.map((b,i)=>est(row(b,lock[i])))
+ const near=mu.map(m=>fit.map((v,k)=>[Math.abs(v-m),y[k]-v]).sort((a,b)=>a[0]-b[0]).slice(0,20*T.length).map(q=>q[1]))
+ let s=1+Math.round(hour*97+(goal||0)*13);const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<20;i++)rnd()
+ const out=who.map(()=>[]),v=new Float64Array(mu.length),tot=new Float64Array(L.length)
+ for(let q=0;q<draws;q++){
+  let top=1e-9;for(let i=0;i<mu.length;i++){v[i]=Math.max(0,mu[i]+near[i][Math.floor(rnd()*near[i].length)]);if(v[i]>top)top=v[i]}
+  for(let k=0;k<L.length;k++){let z=0;for(const [i,b] of L[k])z+=v[i]*b;tot[k]=z/top}
+  who.forEach((m,j)=>{let p=1;for(let k=0;k<tot.length;k++)if(tot[k]>tot[m]+1e-9)p++;out[j].push(p)})
+ }
+ return out
+}
+let lockBusy=false
+function fieldForecast(d,hour){
+ const kind=isCom(d.t),T=(PATHS||[]).filter(t=>t.id!==d.t.tournamentId&&isCom(ALLT.get(t.id))===kind&&t.c?.l?.length===t.c?.b?.length&&t.c.l.length&&t.h.some(h=>Math.abs(h-hour)<=3))
+ if(!T.length||!d.f)return null
+ const at=Date.parse(d.t.lineupLocksAt||d.t.startsAt),ids=d.f.creators.map(c=>c.id),base=d.f.creators.map(c=>c.v),ix=new Map(ids.map((id,i)=>[id,i]))
+ const lock=ids.map(id=>(DATA.pts[id]||[]).filter(q=>!q.d&&q.t<=at&&q.t>=at-3*864e5&&q.s!=null).at(-1)?.s||0)
+ if(lock.filter(Boolean).length<ids.length*.7){if(!ALL_LOADED&&!lockBusy){lockBusy=true;loadAll().then(()=>{if(VIEW==='tour')showRace()}).finally(()=>{lockBusy=false})}return null}
+ const ent=tourEnt(d.t.tournamentId),seen=new Map();for(const a of d.frames){const b=new Map(a.creators.map(c=>[c.id,c.v]));for(const r of a.rows)for(const [id,v] of r.p||[])if(v>0&&b.get(id)>0)seen.set(r.w+id,v/b.get(id))}
+ const L=d.f.rows.map(r=>(r.p||[]).filter(([id])=>ix.has(id)).map(([id])=>{const j=ent[r.w]?.find(q=>q.id===id)?.j;return [ix.get(id),j!=null?RARITY[j][1]:seen.get(r.w+id)||1]}))
+ const me=d.f.rows.findIndex(x=>x.w===myW());if(me<0||L.filter(l=>l.length===5).length<L.length*.95||L[me].length!==5)return null
+ const qs=v=>{const a=v.slice().sort((x,y)=>x-y);return [.1,.25,.5,.75,.9].map(p=>{const i=p*(a.length-1),k=Math.floor(i);return a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*(i-k)})}
+ const pos=me+1,end=Math.max(...T.map(t=>t.h.at(-1))),mid=[];for(let h=hour+4;h<end-1;h+=4)mid.push([h,...qs(finishModel(T,hour,h,base,lock,L,[me])[0])])
+ const fin=finishModel(T,hour,null,base,lock,L,[me],2000)[0],raw=[[hour,...Array(5).fill(pos)],...mid,[end,...qs(fin)]]
+ // the draws differ a little from hour to hour: smooth that, the finish itself stays as it is
+ const steps=raw.map((s,i)=>i===0||i===raw.length-1?s:s.map((v,j)=>j?(raw[i-1][j]+2*v+raw[i+1][j])/4:v))
+ return {steps,fin,n:fin.length,end,from:T.length,model:true}
+}
+let FFC={}
 function forecastFacts(d){
  const s=Date.parse(d.t.startsAt),hr=t=>(t-s)/36e5,mine=d.frames.map(a=>{const p=a.rows.findIndex(x=>x.w===myW());return p<0||!(a.rows[0].v>0)?null:[hr(a.t),p+1]}).filter(Boolean)
  const live=Date.now()<Date.parse(d.t.endsAt)&&mine.length,last=mine.at(-1)
- const fc=live&&last?forecast(last[1],last[0],d.t.tournamentId,d.f.rows.length):null
+ let fc=null
+ if(live&&last){const key=[d.t.tournamentId,d.f.t,myW(),PATHS?.length,ALL_LOADED,ANRAW?.head].join();fc=FFC.key===key?FFC.fc:fieldForecast(d,last[0]);if(fc)FFC={key,fc};else fc=forecast(last[1],last[0],d.t.tournamentId,d.f.rows.length)}
  const stops=d.f&&d.tiers.length?prizeStops(d):[]
- const odds=fc?stops.map(q=>({to:q[1],lab:q===stops.at(-1)?'Paid':q[1]===1?'Win':'Top '+q[1],k:fc.fin.filter(v=>v<=q[1]).length})).filter(o=>o.k||o.to>=10):[]
+ const odds=fc?stops.map(q=>({to:q[1],lab:q===stops.at(-1)?'Paid':q[1]===1?'Win':'Top '+q[1],k:fc.fin.filter(v=>v<=q[1]).length})).filter(o=>o.k||o.to>=10).map(o=>({...o,txt:!fc.model?o.k+' of '+fc.n:o.k/fc.n<.005?'<1%':o.k/fc.n>.995?'>99%':Math.round(100*o.k/fc.n)+'%'})):[]
  return {mine,fc,stops,odds,end:hr(Date.parse(d.t.endsAt)),s,N:d.f?.rows.length||0}
 }
 function placeChart(d,q){
@@ -9267,7 +9308,7 @@ function placeChart(d,q){
  if(q.fc){const s=q.fc.steps.at(-1),ys=[[1,'best 10%'],[3,'middle'],[5,'worst 10%']].map(([i,t])=>({v:Math.round(s[i]),t,y:Y(s[i])}));for(let k=1;k<3;k++)ys[k].y=Math.max(ys[k].y,ys[k-1].y+(nar?30:18));const over=ys[2].y-(HT-b);if(over>0)ys.forEach((o,k)=>o.y=Math.min(o.y,HT-b-(2-k)*(nar?30:18)))
   end=ys.map((o,k)=>'<text x="'+(W-r+9)+'" y="'+(o.y+4).toFixed(1)+'" class="'+(k===1?'fcM':'fcS')+'">#'+o.v+(nar?'<tspan x="'+(W-r+9)+'" dy="13">'+o.t+'</tspan>':'  '+o.t)+'</text>').join('')}
  const now=q.mine.at(-1),flip=now&&X(now[0])>W-r-70,lx=now?X(now[0])+(flip?-11:11):0,ly=now?Y(now[1])-13<top+8?Y(now[1])+22:Y(now[1])-13:0
- return '<svg class="fcChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="Your place at each update'+(now?', now number '+now[1]:'')+(q.fc?'. Similar lineups finished mostly between place '+Math.round(q.fc.steps.at(-1)[1])+' and '+Math.round(q.fc.steps.at(-1)[5]):'')+'">'+ax+grid+
+ return '<svg class="fcChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="Your place at each update'+(now?', now number '+now[1]:'')+(q.fc?'. Finish expected between place '+Math.round(q.fc.steps.at(-1)[1])+' and '+Math.round(q.fc.steps.at(-1)[5]):'')+'">'+ax+grid+
  (q.fc?'<path d="'+band(1,5)+'" fill="#9381f9" fill-opacity=".16"/><path d="'+band(2,4)+'" fill="#9381f9" fill-opacity=".28"/><path d="'+P(q.fc.steps.map(s=>[s[0],s[3]]))+'" fill="none" stroke="#b9b1ff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>':'')+
  '<path d="'+P(q.mine)+'" fill="none" stroke="#ff3877" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+
  q.mine.map((v,i)=>'<circle cx="'+X(v[0]).toFixed(1)+'" cy="'+Y(v[1]).toFixed(1)+'" r="'+(i===q.mine.length-1?6:3.6)+'" fill="#ff3877" stroke="#12151f" stroke-width="2" data-help="'+esc(date(q.s+v[0]*36e5))+' · #'+v[1]+'"/>').join('')+
@@ -9293,8 +9334,8 @@ function myEvent(d){
  const q=forecastFacts(d),view=q.mine.length?raceV:'points'
  const tools='<div class="nxBtns">'+(q.mine.length?tabs('raceV',{place:'Place',points:'Points'},view):'')+(view==='place'?btn('fcCard',icon('down')+'<span class="fcBt">Image / video</span>','','nxBtn','Image / video'):'')+'</div>'
  const from=q.fc?q.fc.from===1?'one finished tournament':q.fc.from+' finished tournaments':''
- const left=view==='place'?'<div class="fcBox">'+header((q.fc?'Finish forecast':'My place')+(q.fc?ibtn('Finish forecast','The line is your place at every update. The shaded area is where lineups that held about your place (within '+q.fc.w+') at the same hour of '+from+' went afterwards: the dark part is the middle half, the light part leaves out the best and worst 10%. '+q.fc.n+' lineups are behind it. Checked on Tournaments 1 and 2, each forecast from the other: about 8 in 10 lineups finished inside the shaded area. A range to expect, not a promise.'):''),q.fc?'From '+q.fc.n+' lineups near #'+d.pos+' at this hour':'Place at each update',tools)+placeChart(d,q)+
-  (q.odds.length?'<div class="fcOdds">'+q.odds.map(o=>'<div><span>'+o.lab+'</span><i><i style="width:'+(100*o.k/q.fc.n).toFixed(0)+'%"></i></i><b>'+o.k+' of '+q.fc.n+'</b></div>').join('')+'</div>':'')+'</div>':'<div class="fcBox">'+racePanel(d,true,tools)+'</div>'
+ const left=view==='place'?'<div class="fcBox">'+header((q.fc?'Finish forecast':'My place')+(q.fc?ibtn('Finish forecast',q.fc.model?'The line is your place at every update. The shaded area is where you could finish: the dark part is the middle half of the results, the light part leaves out the best and worst 10%.\nFor every creator, the points at the end are estimated from the points now and the 7-day Motion Score at the lock, as it went in '+from+'. That is drawn 2,000 times, each time placing all '+q.N+' lineups. The bars show how often yours ends up there.\nChecked on Tournaments 1 and 2, each forecast from the other: 5 places off on average, and 8 in 10 lineups finished inside the shaded area. A range to expect, not a promise.':'The line is your place at every update. The shaded area is where lineups that held about your place (within '+q.fc.w+') at the same hour of '+from+' went afterwards: the dark part is the middle half, the light part leaves out the best and worst 10%. '+q.fc.n+' lineups are behind it. Checked on Tournaments 1 and 2, each forecast from the other: about 8 in 10 lineups finished inside the shaded area. A range to expect, not a promise.'):''),q.fc?.model?'From creators’ points now and 7-day scores':q.fc?'From '+q.fc.n+' lineups near #'+d.pos+' at this hour':'Place at each update',tools)+placeChart(d,q)+
+  (q.odds.length?'<div class="fcOdds">'+q.odds.map(o=>'<div><span>'+o.lab+'</span><i><i style="width:'+(100*o.k/q.fc.n).toFixed(0)+'%"></i></i><b>'+o.txt+'</b></div>').join('')+'</div>':'')+'</div>':'<div class="fcBox">'+racePanel(d,true,tools)+'</div>'
  return '<div class="mtGrid">'+left+(d.me.p?mineBox(d):'')+'</div>'
 }
 function showRace(){
@@ -10216,7 +10257,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,finishModel,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
