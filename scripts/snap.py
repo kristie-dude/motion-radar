@@ -55,6 +55,7 @@ MOTION_WALLET = "0x6fd2705066f76c834814ce23018fd403cc95d0c9"   # "Motion Officia
 CARD_META = os.environ.get("CARD_META", "https://cdn.motion.game/metadata/cards/%s.json")
 CHAIN = os.path.join(os.environ.get("DATA_DIR", "data"), "chain.json")
 CARD_NAMES = os.path.join(os.environ.get("DATA_DIR", "data"), "cards.json")
+TOURS = os.path.join(os.environ.get("DATA_DIR", "data"), "tournaments", "index.json")   # written by tour.py
 T_SINGLE = "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62"
 T_BATCH = "0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb"
 T_LINEUP = "0x45a0b6dabeebf675c1d564df79875f2b396a68b5db56796d2a7413f88f9d54b4"
@@ -405,6 +406,20 @@ def talent_id(topic):
     return "%s-%s-%s-%s-%s" % (h[:8], h[8:12], h[12:16], h[16:20], h[20:32])
 
 
+def current_tournament(entries, known):
+    """The tournament lineups are counted for: the one with the newest lineup. When that is a Commons tournament (no Rare,
+    Epic or Legendary card allowed) and the main one of the same week has lineups too, the main one."""
+    newest = max(entries, key=lambda e: (int(e["blockNumber"], 16), int(e["logIndex"], 16)))["topics"][2].lower()
+    commons = lambda t: all((t.get("constraints") or {}).get(k) == 0 for k in ("rareCardCap", "epicCardCap", "legendaryCardCap"))
+    by = {str(t.get("tournamentId")).lower(): t for t in known if isinstance(t, dict)}
+    if newest in by and commons(by[newest]):
+        has = {e["topics"][2].lower() for e in entries}
+        for tid, t in by.items():
+            if tid in has and not commons(t) and t.get("startsAt") == by[newest].get("startsAt"):
+                return tid
+    return newest
+
+
 def chain(names, as_of):
     """Who holds which cards, and which creators players put in their lineups, from Motion's contracts on Fluent.
     Only totals are saved: cards per creator and how many lineups include each creator, never single wallets."""
@@ -457,15 +472,15 @@ def chain(names, as_of):
                 c["players"] += v
                 c["w"].add(who)
     # lineup entries: topics are [event, lineup, tournament, wallet]; each pick names its lineup in topic 1.
-    # The current tournament is the one in the newest entry; each wallet counts once, with its latest lineup.
+    # Each wallet counts once, with its latest lineup.
     entries = logs(LINEUPS, [T_LINEUP], LINEUPS_FROM, head, 50_000)
     picks = {"n": 0, "c": {}}
     if entries:
         key = lambda e: (int(e["blockNumber"], 16), int(e["logIndex"], 16))
-        tour = max(entries, key=key)["topics"][2]
+        tour = current_tournament(entries, read(TOURS, {}).get("tournaments") or [])
         latest = {}
         for e in entries:
-            if e["topics"][2] == tour and (e["topics"][3] not in latest or key(e) > key(latest[e["topics"][3]])):
+            if e["topics"][2].lower() == tour and (e["topics"][3] not in latest or key(e) > key(latest[e["topics"][3]])):
                 latest[e["topics"][3]] = e
         ids = {e["topics"][1] for e in latest.values()}
         for p in logs(LINEUPS, [T_PICK], LINEUPS_FROM, head, 50_000):
