@@ -6240,7 +6240,6 @@ async function tourLoad(fresh){
   if (TOUR.list) return tourMerge(ix);
   const ok = /^0x[0-9a-f]{64}$/;
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
-    .filter(t => Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= Date.now())
     .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}}));
   TOUR.list.sort(tDesc);
   if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
@@ -6249,11 +6248,11 @@ async function tourLoad(fresh){
   if (!LIVE){ const c0 = numOr((TOUR.list.filter(t => Date.parse(t.endsAt) > now).sort(tAsc)[0] || {constraints: {}}).constraints.starCap); if (c0 >= 5 && c0 !== STAR_CAP){ STAR_CAP = c0; if (DATA) try { render(); } catch(e) {} } }
   return false;
 }
-/* while the page stays open: add tournaments whose lineups have opened since, and keep times, status and rules current.
+/* while the page stays open: add tournaments Motion has announced since, and keep times, status and rules current.
    The shown tournament moves to the new one only if it was showing the default one. */
 function tourMerge(ix){
   const ok = /^0x[0-9a-f]{64}$/, now = Date.now();
-  const L = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)) && Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= now);
+  const L = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)));
   if (!L.length) return false;
   const pickDef = () => { const lv = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort(tDesc); return (lv[0] || TOUR.list[0] || {}).tournamentId || null; };
   const def0 = pickDef(), have = new Map(TOUR.list.map(t => [t.tournamentId, t])); let added = false;
@@ -6304,7 +6303,9 @@ function mergeTournamentArchive(old,d){
 }
 async function tourDoc(id, fresh){
   if (!id) return null;
-  if (TOUR.docs[id] && !fresh) return TOUR.docs[id];
+  if (TOUR.docs[id] && !fresh && !TOUR.docs[id].early) return TOUR.docs[id];
+  const ev=ALLT.get(id);
+  if(ev&&Date.parse(ev.lineupLocksAt||ev.startsAt)-864e5>Date.now())return TOUR.docs[id]={snaps:[],early:true};   // nothing is saved until a day before the lock
   const path='data/tournaments/'+id+'.json';
   let d;
   try {
@@ -6405,7 +6406,7 @@ function tourRender0(){
   if (!t){ $('tvHero').innerHTML = '<p class="sub">No tournament on record yet.</p>'; return; }
   const doc = TOUR.docs[t.tournamentId] || {}, c = t.constraints || {}, now = Date.now();
   const lock = Date.parse(t.lineupLocksAt), start = Date.parse(t.startsAt), end = Date.parse(t.endsAt);
-  const phase = now < lock ? ['Lineups open', 'locks', lock] : now < start ? ['Locked', 'starts', start] : now < end ? ['Live', 'ends', end] : ['Finished', 'ended', end];
+  const opens = Date.parse(t.lineupOpensAt), phase = now < opens ? ['Upcoming', 'lineups open', opens] : now < lock ? ['Lineups open', 'locks', lock] : now < start ? ['Locked', 'starts', start] : now < end ? ['Live', 'ends', end] : ['Finished', 'ended', end];
   const left = phase[2] - now, cd = left > 0 ? (left > 864e5 ? Math.floor(left / 864e5) + 'd ' : '') + Math.floor(left % 864e5 / 36e5) + 'h ' + String(Math.floor(left % 36e5 / 6e4)).padStart(2, '0') + 'm' : '';
   const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
   const T = tiersOf(t), ents = numOr(doc.entrants) || (AN ? AN.tour === t.tournamentId ? AN.entrants.size : Object.keys(tourEnt(t.tournamentId)).length : null), cap = numOr(c.starCap) || STAR_CAP;
@@ -6422,7 +6423,7 @@ function tourRender0(){
   $('tvHero').innerHTML =
     '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span>' + facts + '</div>' + (inPlay ? '<details class="tv-more"' + (moreOpen ? ' open' : '') + '><summary>Rules and times</summary>' : '') +
     (inPlay ? '' : '<div class="an-kpi">' +
-      K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far') +
+      (now < opens ? '' : K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far')) +
       K(pool ? usd2(pool[0]) : '–', pool ? 'USDnr prize pool for the top ' + T[T.length - 1][1] : 'Prize table not published') +
       (pool && !pool[1] ? '' : K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '')) +
       K('★' + cap, 'Star cap for 5 creators') +
@@ -6646,7 +6647,7 @@ function igOver(g, t){
   const I = TOUR.info, T = I.T, c = I.t.constraints || {}, now = Date.now();
   cardHead(g, 'Motion ' + tourName(I.t), I.phase[0] === 'Live' ? 'live now: ' + I.phase[1] + ' in ' + I.cd : I.cd ? I.phase[0].toLowerCase() + ': ' + I.phase[1] + ' in ' + I.cd : I.phase[0].toLowerCase(), I.last ? I.last.t : null);
   const pool = poolOf(I.t);
-  const K = [[I.ents == null ? '–' : nf(I.ents), now >= I.lock ? 'locked lineups' : 'lineups entered so far'], [pool ? usd2(pool[0]) : '–', pool ? 'USDnr for the top ' + T[T.length - 1][1] : 'prize table not published'], isCom(I.t) && !(pool && pool[1]) ? ['1×', 'Common cards only'] : [pool ? nf(pool[1]) : '–', pool ? 'BLEND, also for the top ' + T[T.length - 1][1] : ''], ['★' + I.cap, 'star cap for 5 creators']];
+  const K = [now < Date.parse(I.t.lineupOpensAt) ? ['5', 'creators in a lineup'] : [I.ents == null ? '–' : nf(I.ents), now >= I.lock ? 'locked lineups' : 'lineups entered so far'], [pool ? usd2(pool[0]) : '–', pool ? 'USDnr for the top ' + T[T.length - 1][1] : 'prize table not published'], isCom(I.t) && !(pool && pool[1]) ? ['1×', 'Common cards only'] : [pool ? nf(pool[1]) : '–', pool ? 'BLEND, also for the top ' + T[T.length - 1][1] : ''], ['★' + I.cap, 'star cap for 5 creators']];
   const kw = (CW - PAD * 2 - 3 * 20) / 4;
   K.forEach(([v, lab], i) => { const a = igW(t, .1 + i * .1, .5), x = PAD + i * (kw + 20); g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 16); cardPanel(g, x, 250, kw, 150);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 850, 50, null, 'semi-expanded'); g.fillStyle = i === 3 ? '#ffc23d' : TXT; g.fillText(fit(g, v, kw - 48), x + 26, 330); fnt(g, 600, 19); g.fillStyle = FOG; g.fillText(fit(g, lab, kw - 48), x + 26, 370); g.restore(); });
@@ -9151,8 +9152,8 @@ function eventFacts(t,doc){
 }
 function eventStrip(d){
  const {t,f,me,pos,prev,tier,next,gap}=d,now=Date.now(),lock=Date.parse(t.lineupLocksAt),end=Date.parse(t.endsAt)
- const title=esc(eventTitle(t))+' · '+(now<lock?'Locks '+date(lock):now< Date.parse(t.startsAt)?'Locked':now<end?'Ends '+date(end):'Finished')
- const note=f?'Official snapshot · '+date(f.t)+' · '+f.rows.length+' entries':'Waiting for the first standings update'
+ const title=esc(eventTitle(t))+' · '+(now<Date.parse(t.lineupOpensAt)?'Lineups open '+date(Date.parse(t.lineupOpensAt)):now<lock?'Locks '+date(lock):now< Date.parse(t.startsAt)?'Locked':now<end?'Ends '+date(end):'Finished')
+ const note=f?'Official snapshot · '+date(f.t)+' · '+f.rows.length+' entries':now<Date.parse(t.startsAt)?[(isCom(t)?'Common cards only · ':'')+caps(t).star+' ★ cap',poolOf(t)&&num(poolOf(t)[0])+' USDnr'+(poolOf(t)[1]?' + '+num(poolOf(t)[1])+' BLEND':'')+' for the top '+tiersOf(t).at(-1)[1]].filter(Boolean).join(' · '):'Waiting for the first standings update'
  return '<div class="hubStatus"><div><b>'+title+'</b><p class="nxSub">'+note+'</p></div>'+(me?'<div><strong>#'+pos+' '+(prev>=0?delta(prev+1-pos):'')+'</strong> · '+num(me.v)+' pts<p class="nxSub">'+(tier?'Provisional '+esc(tier[2])+' USDnr':d.tiers.length?'Outside prize tiers':'Prizes pending')+(gap!=null?' · '+num(gap,2)+' pts to match '+tierName(next)+' cutoff':'')+'</p></div>':myW()&&f?'<span>No entry in this snapshot</span>':'')+'<div class="nxBtns">'+(myW()?link('draft/mine','My tournaments'):'')+btn('pulseOpen','Tournament ↗',t.tournamentId)+'</div></div>'
 }
 function racePanel(d,full,tools=''){
@@ -9206,7 +9207,7 @@ function prizeBar(d){
  return '<div class="prizeBar'+(d.me?' hasEntry':'')+(outside?' belowCut':'')+'" aria-label="Prize cutoffs by rank"><div class="prizeTrack">'+pin+stops.map((q,i)=>'<div class="prizeTick" style="left:'+place(i)+'%"><b>#'+q[1]+'</b><span>'+num(d.f.rows[q[1]-1].v,0)+' pts</span><strong>'+esc(q[2])+'<em class="currency" style="font-style:normal"> USDnr</em></strong></div>').join('')+'</div></div>'
 }
 function pulseTabs(events,t){
- return events.length<2?'':'<div class="pulseTabs">'+events.map(e=>btn('pulseEvent',esc(eventTitle(e)),e.tournamentId,'nxBtn'+(e===t?' active':'')).replace('<button ','<button aria-pressed="'+(e===t)+'" ')).join('')+'</div>'
+ return events.length<2?'':'<div class="pulseTabs">'+events.map(e=>btn('pulseEvent',esc(innerWidth<700?eventTitle(e).replace('Tournament ','T'):eventTitle(e)),e.tournamentId,'nxBtn'+(e===t?' active':'')).replace('<button ','<button aria-pressed="'+(e===t)+'" ')).join('')+'</div>'
 }
 async function loadHub(){
  const ticket=++pulseRequest
@@ -9436,7 +9437,7 @@ function tournamentLabel(t){
 }
 function parallelEvents(C){
  if(!C.t)return ''
- const rows=eventList().filter(t=>eventStatus(t)[0]!=='Finished'&&(t.tournamentId===C.t.tournamentId||overlaps(t,C.t)))
+ const rows=eventList().filter(t=>eventStatus(t)[0]!=='Finished').sort(tAsc)
  if(rows.length<2)return ''
  return '<div class="mtSwitch">'+rows.map(t=>{
  const id=t.tournamentId
@@ -9575,7 +9576,7 @@ function ruleBox(C,team){
  const status=missing?'Choose an available tournament':!C.t?'Rules pending':ruleStatus(C.t)
  const selector=Object.keys(options).length===1&&!missing?'<b>'+esc(Object.values(options)[0])+'</b>':select('target',Object.keys(options).length?options:{'':'Loading events'},targetId||C.t?.tournamentId||'','Target event')
  const quick=missing?'':parallelEvents(C)
- return quick+'<div class="ruleBox">'+(quick&&eventList().every(t=>t===C.t||eventStatus(t)[0]!=='Finished'&&overlaps(t,C.t))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+''+'</div>'
+ return quick+'<div class="ruleBox">'+(quick&&eventList().every(t=>eventStatus(t)[0]!=='Finished')?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+''+'</div>'
 }
 function lockBox(team){
  return team.length?'<div class="nxBtns nxGap"><span class="nxSub">Keep in optimizer</span>'+team.map(x=>btn('hold',(locks.has(x.id)?'✓ ':'+ ')+esc(x.name),x.id,locks.has(x.id)?'nxBtn active':'nxBtn')).join('')+'</div>':''
