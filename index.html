@@ -6231,9 +6231,9 @@ const IG_KINDS = {vs: [igVs, 'My lineup vs the best at lock'], fc: [igFc, 'My fi
    scored at each saved leaderboard update since the start. */
 const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts', pick: {L: null, C: null}, qp: {L: [], C: []}, qpAuto: {L: false, C: false}, qpSig: {L: null, C: null}, cv: null};
 const tourAll = () => [...new Map([...ALLT, ...(TOUR.list || []).map(t => [t.tournamentId, t])]).values()];
-const tourNo = id => { const L = tourAll(), t = L.find(x => x.tournamentId === id); return t ? 1 + new Set(L.map(x => Date.parse(x.startsAt)).filter(s => s < Date.parse(t.startsAt))).size : 0; };
-/* "Tournament 4", and "Tournament 4 Commons" for the one with Common cards only; a third one of the same kind gets a number */
-const tourName = t => { const k = tourAll().filter(x => x.startsAt === t.startsAt && isCom(x) === isCom(t)).sort(tAsc).findIndex(x => x.tournamentId === t.tournamentId); return 'Tournament ' + (tourNo(t.tournamentId) || '') + (isCom(t) ? ' Commons' : '') + (k > 0 ? ' (' + (k + 1) + ')' : ''); };
+const tourNo = id => { const L = tourAll(), t = L.find(x => x.tournamentId === id); return t ? 1 + new Set(L.filter(x => isCom(x) === isCom(t)).map(x => Date.parse(x.startsAt)).filter(s => s < Date.parse(t.startsAt))).size : 0; };
+/* "Tournament 4", and "Commons 1" for one with Common cards only: each kind is counted on its own. Two of a kind in one week: (2) */
+const tourName = t => { const k = tourAll().filter(x => x.startsAt === t.startsAt && isCom(x) === isCom(t)).sort(tAsc).findIndex(x => x.tournamentId === t.tournamentId); return (isCom(t) ? 'Commons ' : 'Tournament ') + (tourNo(t.tournamentId) || '') + (k > 0 ? ' (' + (k + 1) + ')' : ''); };
 async function tourLoad(fresh){
   if (TOUR.list && !fresh) return false;
   let ix = null; try { ix = addPrizes(await getJSON('data/tournaments/index.json')); } catch(e) {}
