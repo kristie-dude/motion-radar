@@ -58,7 +58,7 @@ const LAYOUT = () => {
       const t = [...r.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top)); if (t.length > 1 && Math.max(...t) - Math.min(...t) > 6){ out.add(`"${m[0]}" is broken over ${t.length} lines`); break; }
     }
   }
-  for (const b of main.querySelectorAll('button,select,input')){
+  for (const b of main.querySelectorAll('button,select,input,[class*="Row"]')){
     const p = b.closest('section.nxBox,article.panel'); if (!p || !seen(b)) continue;
     let s = b.parentElement, scroll = false; while (s && s !== p){ if (/auto|scroll|hidden|clip/.test(getComputedStyle(s).overflowX)) scroll = true; s = s.parentElement; }
     const q = b.getBoundingClientRect(), r = p.getBoundingClientRect(); if (!scroll && (q.right > r.right + 1 || q.left < r.left - 1)) out.add(`"${(b.textContent || b.id).trim().slice(0, 30)}" sticks out of its panel`);

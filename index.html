@@ -2194,6 +2194,15 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 @media(min-width:901px){.slimOv{position:relative}.slimOv>.head{position:absolute;right:21px;top:21px;margin:0;z-index:1}.slimOv>.head h2{display:none}.slimOv .tv-hero.slim{min-height:38px;align-content:center;padding-right:300px}.slimOv .tv-hero.slim .tv-more:not([open]){right:168px;top:10px}.slimOv .tv-hero.slim:has(.tv-more[open]){padding-right:0}.slimOv .tv-hero.slim:has(.tv-more[open]) .tv-st{padding-right:170px;min-height:38px}}
 .mtList .mtRow:first-of-type{margin-top:12px}.mtEntry .nxBtns{gap:8px 18px!important}
 .mvRow .nxTabs{margin:0}#raceMount .mtGrid .mtHd:first-child h3:first-child{color:var(--text)}.hubRaceChart.in text{font:600 11px Archivo,system-ui,sans-serif}
+/* my lineup vs the best at lock */
+.vsBox{margin-top:22px;border-top:1px solid #2b3041;padding-top:18px}.vsGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);gap:26px;align-items:start}.vsChart{touch-action:pan-y;cursor:crosshair}#vsR{display:block;width:calc(100% - var(--l) - var(--r) + 16px);margin:4px 0 0 calc(var(--l) - 8px);accent-color:#9381f9}
+.vsAt{display:flex;align-items:baseline;gap:9px;font-size:13px;margin:12px 0 4px;min-height:22px}.vsAt span{color:var(--fog);font-size:12px}.vsAt em{margin-left:auto;font-style:normal;font-weight:700}
+.vsHd,.vsRow{display:grid;grid-template-columns:44px minmax(172px,1fr) 58px 76px 48px;gap:10px;align-items:center}.vsHd{font-size:12px;color:var(--fog);padding:4px 10px}.vsHd span:nth-child(n+3){text-align:right}
+.vsRow{padding:9px 10px;border-radius:10px;border:1px solid transparent}.vsRow+.vsRow{margin-top:3px}.vsRow.vsMe{background:#ff387714;border-color:#ff387740}.vsRow.vsTop .vsN:nth-child(4) b{color:#54dfaa}.vsL{font-weight:750;font-size:13px;color:var(--c)}
+.vsP{display:flex;gap:5px}.vsA{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid var(--tier)}.vsA.vsSh{opacity:.42}.vsA:hover{opacity:1}.vsA:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.vsN{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:#c3cae0}.vsN b{display:block;font-size:14.5px;color:var(--text)}#raceMount .vsN small{display:block;font-size:11.5px;margin:1px 0 0}
+@media(max-width:1240px){.vsGrid{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:560px){.vsHd,.vsRow{grid-template-columns:38px minmax(0,1fr) 62px 40px;gap:8px;padding-left:6px;padding-right:6px}.vsHd span:nth-child(3),.vsRow .vsN:nth-child(3){display:none}.vsP{gap:0}.vsA{width:32px;height:32px;margin-right:-4px;background:var(--panel)}}
 /* Points / star columns on Overview */
 .mvRow{align-items:stretch}.vcBox{display:flex;flex-direction:column}.vcPlot{flex:1;display:flex;flex-direction:column;min-height:270px;margin-top:14px}.vcCols{flex:1;margin-top:66px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;border-bottom:1px solid #343c54}
 .vcCol{all:unset;cursor:pointer;position:relative;display:block;min-width:0;grid-row:1}.vcCol i{position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#9b87ff,#5a48b8)}.vcCol:hover i{background:#a996ff}.vcCol:focus-visible i{outline:2px solid #fff;outline-offset:2px}.vcCol>b,.vcCol>:not(b):not(i){position:absolute;left:50%;transform:translateX(-50%)}.vcCol>:not(b):not(i){bottom:calc(100% + 6px)}.vcCol>b{bottom:calc(100% + 44px);font-size:15px;font-variant-numeric:tabular-nums}
@@ -5822,7 +5831,7 @@ const igW = (t, a, d) => igE((t - a) / d);
 let IG = null, IGWALLET = false;
 function igHead(g, title, sub){
   cardHead(g, title, sub, null);
-  const at=IG?.at||AN?.at||DATA.tNow; sticker(g, uDay(at), uHM(at) + (['tiers','tchart','fc'].includes(IG?.kind)?' UTC · standings':' UTC · Fluent'));
+  const at=IG?.at||AN?.at||DATA.tNow; sticker(g, uDay(at), uHM(at) + (['tiers','tchart','fc','vs'].includes(IG?.kind)?' UTC · standings':' UTC · Fluent'));
 }
 function igFoot(g, note){
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; fnt(g, 700, 19, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(SITE, PAD, CH - 40);
@@ -6150,7 +6159,34 @@ function igFc(g, t){
     for (let k = 0; k < R.n; k++){ g.beginPath(); g.arc(bx + bw - 28 - (4 - k % 5) * 17, y - 8 + Math.floor(k / 5) * 17, 5.5, 0, 7); g.fillStyle = k < p.k ? '#a78bfa' : '#26305e'; g.fill(); } g.restore(); });
   igFoot(g, 'Unofficial. A range from earlier tournaments, not a promise. Places and points from Motion.');
 }
-const IG_KINDS = {fc: [igFc, 'My finish forecast'], tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
+/* my lineup vs the best at lock */
+function igVs(g, t){
+  const F = NX.versusCard(); if (!F) return; const {q, i, place: pl} = F, nar = NARROW(), at = q.fr[i], fz = nar ? 1.3 : 1, ft = (w, px, fam, st) => fnt(g, w, Math.round(px * fz), fam, st);
+  igHead(g, 'My lineup vs the best at lock', F.title + ', ' + (q.pool === 'mine' ? 'the best I could build from my cards' : 'the best from all cards'));
+  const top = 246, bot = CH - 76, px0 = PAD, px1 = nar ? CW - PAD : 800, pb = nar ? Math.round(top + (bot - top) * .46) : bot; cardPanel(g, px0, top, px1 - px0, pb - top);
+  const get = x => pl ? x.p : x.v, A = q.fr.flatMap(f => f.v.map(get)), lo = Math.min(...A), hi = Math.max(...A), pad = pl ? Math.max(2, (hi - lo) * .1) : Math.max(20, (hi - lo) * .1), v0 = pl ? Math.max(1, lo - pad) : Math.max(0, lo - pad), v1 = hi + pad;
+  const l = px0 + (nar ? 98 : 86), r = px1 - (nar ? 96 : 84), y0 = top + 64 * fz, y1 = pb - 54, t0 = q.fr[0].t, t1 = q.fr[q.fr.length - 1].t, X = x => t1 === t0 ? (l + r) / 2 : l + (r - l) * (x - t0) / (t1 - t0), Y = v => pl ? y0 + (y1 - y0) * (v - v0) / (v1 - v0) : y1 - (y1 - y0) * (v - v0) / (v1 - v0);
+  g.textBaseline = 'middle'; g.textAlign = 'left'; ft(750, 19); g.fillStyle = TXT; g.fillText(pl ? 'Place' : 'Points', px0 + 24, top + 30 * fz);
+  g.textAlign = 'right'; ft(600, 16); for (let k = 0; k < 4; k++){ const v = v0 + (v1 - v0) * k / 3; g.strokeStyle = 'rgba(80,100,170,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(l, Y(v)); g.lineTo(r, Y(v)); g.stroke(); g.fillStyle = '#8e9bb8'; g.fillText(pl ? '#' + Math.round(v) : nf(v), l - 12, Y(v)); }
+  g.textAlign = 'center'; { let px = -999; q.fr.forEach((f, k) => { if (k && new Date(f.t).getUTCDate() === new Date(q.fr[k - 1].t).getUTCDate() || X(f.t) - px < 60 * fz) return; px = X(f.t); g.fillStyle = '#8e9bb8'; g.fillText(new Date(f.t).toLocaleDateString('en-GB', {weekday: 'short', timeZone: 'UTC'}), px, y1 + 26); }); }
+  const p = igW(t, .2, 1.4), order = [3, 2, 1, 0].filter(k => q.rows[k] && !q.rows[k].same);
+  g.save(); g.beginPath(); g.rect(l - 12, top, (r - l) * p + 24, pb - top); g.clip();
+  order.forEach(k => { g.strokeStyle = q.rows[k].col; g.lineWidth = k ? 4 : 6; g.lineJoin = g.lineCap = 'round'; g.beginPath(); q.fr.forEach((f, n) => n ? g.lineTo(X(f.t), Y(get(f.v[k]))) : g.moveTo(X(f.t), Y(get(f.v[k])))); g.stroke(); });
+  if (i < q.fr.length - 1){ g.strokeStyle = 'rgba(210,220,245,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(X(at.t), y0); g.lineTo(X(at.t), y1); g.stroke(); g.setLineDash([]); }
+  order.forEach(k => { g.beginPath(); g.arc(X(at.t), Y(get(at.v[k])), k ? 7 : 10, 0, 7); g.fillStyle = q.rows[k].col; g.fill(); g.strokeStyle = '#0b1029'; g.lineWidth = 3; g.stroke(); }); g.restore();
+  const E = order.map(k => ({k, y: Y(get(q.fr[q.fr.length - 1].v[k]))})).sort((a, b) => a.y - b.y); for (let k = 1; k < E.length; k++) E[k].y = Math.max(E[k].y, E[k - 1].y + 24 * fz); { let m = y1; for (let k = E.length - 1; k >= 0; k--, m -= 24 * fz) E[k].y = Math.min(E[k].y, m); }
+  g.globalAlpha = igW(t, 1.4, .4); g.textAlign = 'left'; ft(800, 18); E.forEach(e => { g.fillStyle = q.rows[e.k].col; g.fillText(q.rows[e.k].lab, r + 18, e.y); }); g.globalAlpha = 1;
+  const bx = nar ? px0 : px1 + 20, bw = CW - PAD - bx, by = nar ? pb + 16 : top, bh = bot - by, rh = (bh - 64) / q.rows.length; cardPanel(g, bx, by, bw, bh);
+  const xP = bx + bw - 26, xV = xP - (nar ? 130 : 92), best = Math.max(...at.v.map(x => x.v)); g.textBaseline = 'middle'; g.textAlign = 'left'; ft(700, 17); g.fillStyle = TXT; g.fillText(uDay(at.t) + ', ' + uHM(at.t) + ' UTC', bx + 26, by + 34); g.textAlign = 'right'; ft(600, 15); g.fillStyle = FOG; g.fillText('points', xV, by + 34); g.fillText('place', xP, by + 34);
+  q.rows.forEach((w, k) => { const y = by + 58 + rh * (k + .5), a = igW(t, .3 + k * .15, .45), x = at.v[k], ar = Math.min(nar ? 34 : 25, rh / 2 - 12); g.save(); g.globalAlpha = a;
+    if (!k){ rr(g, bx + 12, y - rh / 2 + 4, bw - 24, rh - 8, 16); g.fillStyle = 'rgba(255,56,119,.12)'; g.fill(); }
+    g.textAlign = 'left'; g.textBaseline = 'middle'; ft(850, 21, null, 'semi-expanded'); g.fillStyle = w.col; g.fillText(w.lab, bx + 26, y);
+    w.picks.forEach((p2, n) => cardAvatar(g, DATA.names[p2.id] || 'Creator', bx + (nar ? 170 : 122) + ar + n * (ar * 2 + (nar ? 24 : 13)), y, ar, RCOL[p2.j])); g.textBaseline = 'middle';
+    g.textAlign = 'right'; ft(850, 23, null, 'semi-expanded'); g.fillStyle = x.v >= best - 1e-6 ? '#54dfaa' : TXT; g.fillText(nf(x.v * a), xV, k ? y - 11 * fz : y); g.fillStyle = TXT; g.fillText('#' + x.p, xP, y);
+    if (k){ const df = x.v - at.v[0].v; ft(650, 15); g.fillStyle = w.same ? FOG : df > 0 ? '#ff8f8f' : '#54dfaa'; g.fillText(w.same ? 'same as mine' : (df > 0 ? '+' : '−') + nf(Math.abs(df)), xV, y + 14 * fz); } g.restore(); });
+  igFoot(g, 'Unofficial. Best by leaderboard points × boost at lock. Points from Motion.');
+}
+const IG_KINDS = {vs: [igVs, 'My lineup vs the best at lock'], fc: [igFc, 'My finish forecast'], tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
    The site's collector saves Motion's own tournament standings and creator scores at every update (data/tournaments).
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
@@ -7142,7 +7178,7 @@ const IG_PARTS = {
   over: [[56, 242, 744, 166], [800, 242, 744, 166], [56, 428, 712, 90], [784, 428, 712, 90], [56, 590, 1488, 140]]
 };
 const igParts = () => { if (!IG || IG.m) return null; const p = IG_PARTS[IG.kind]; return typeof p === 'function' ? p() : p || null; };
-const IG_FLEX = new Set(['fc', 'tchart', 'tiers', 'stand', 'ana', 'raceL', 'raceC', 'act']);
+const IG_FLEX = new Set(['fc', 'vs', 'tchart', 'tiers', 'stand', 'ana', 'raceL', 'raceC', 'act']);
 const igFlex = () => !!IG && (IG.m ? !!IG.m.flex : IG_FLEX.has(IG.kind));
 const igCan = f => f !== 'tall' || !!(IG && (IG.m && IG.m.native || igFlex() || igParts()));
 let IGF = 'wide';
@@ -7231,8 +7267,8 @@ async function igOpen(kind, w){
     $('igWw').hidden = true; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     igShow(); return;
   }
-  if (kind === 'over' || kind === 'stand' || kind === 'fc'){
-    if (!TOUR.info || !TOUR.info.t || kind === 'fc' && !NX.forecastCard()) return;
+  if (kind === 'over' || kind === 'stand' || kind === 'fc' || kind === 'vs'){
+    if (!TOUR.info || !TOUR.info.t || kind === 'fc' && !NX.forecastCard() || kind === 'vs' && !NX.versusCard()) return;
     await cardFonts(); IG = {kind, w: null, at: TOUR.info.last ? TOUR.info.last.t : Date.now(), t0: performance.now(), raf: 0};
     $('igWw').hidden = true; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     igShow(); return;
@@ -7256,7 +7292,7 @@ function igLoop(){
   if (t < D) IG.raf = requestAnimationFrame(igLoop);
 }
 function igName(ext){ if (IG.m) return 'motion-radar-' + IG.m.name + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + (igFmt() === 'wide' ? '' : '-' + igFmt()) + '.' + ext;
-  if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'fc') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'fc' ? 'my-forecast' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
+  if (IG.kind === 'svg' || IG.kind === 'over' || IG.kind === 'stand' || IG.kind === 'fc' || IG.kind === 'vs') return 'motion-radar-' + (IG.kind === 'svg' ? 'chart-' + IG.key : IG.kind === 'over' ? 'tournament-overview' : IG.kind === 'fc' ? 'my-forecast' : IG.kind === 'vs' ? 'my-lineup-vs-best' : 'tournament-standings') + '-' + new Date(IG.at || Date.now()).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext;
   return 'motion-radar-' + (IG.race ? 'tournament-' + (IG.race.kind === 'L' ? 'lineup' : 'creator') + '-race' : IG.kind) + (IG.kind === 'lineup' ? '-' + IG.w.slice(2, 8) : IG.kind === 'tiers' && IGME && (tiersData() || {me: []}).me.length ? '-mine' : '') + '-' + new Date(IG.at || AN?.at || DATA.tNow).toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.' + ext; }
 function igDownload(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 $('igR').onclick = () => { if (!IG) return; cancelAnimationFrame(IG.raf); IG.t0 = performance.now(); igLoop(); };
@@ -9221,7 +9257,120 @@ function showRace(){
  if(!e||!t)return
  const d=eventFacts(t,TOUR.docs[t.tournamentId])
  if(!PATHS)loadPaths().then(()=>{if(VIEW==='tour')showRace()})
- e.innerHTML=(d.me&&d.f?myEvent(d):racePanel(d,true)+leaders(d))+myGrid(d)
+ e.innerHTML=(d.me&&d.f?myEvent(d)+vsPanel(d):racePanel(d,true)+leaders(d))+myGrid(d)
+ if(d.me&&d.f)vsMount(d)
+}
+/* my lineup next to the three best lineups that could have been locked at the same moment.
+   The moment is my last entry on Fluent; the cards are the ones the wallet held at that block; "best" is the highest
+   7-day score x boost on the leaderboard update just before it, within that tournament's star cap and rarity limits.
+   Their points afterwards are Motion's tournament points per creator, saved at every update. */
+let vsPool='mine',vsShow='points',vsT=null,VSC={},VSB={}
+async function blockMs(n){
+ if(VSB[n])return VSB[n]
+ const r=await fetch(FLUENT_RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBlockByNumber',params:['0x'+n.toString(16),false]}),signal:AbortSignal.timeout(16000)}).then(r=>r.json())
+ const t=parseInt(r?.result?.timestamp,16)*1000
+ if(!Number.isFinite(t)||t<Date.parse('2026-01-01'))throw Error('no block time')
+ return VSB[n]=t
+}
+function lockCards(tid,w){
+ if(!ANRAW||!tid||!w)return null
+ const T=String(tid).toLowerCase(),me=w.toLowerCase(),wt=e=>'0x'+e.topics[3].slice(26).toLowerCase(),bn=e=>parseInt(e.blockNumber,16)
+ const mine=(ANRAW.entries||[]).filter(e=>String(e.topics[2]).toLowerCase()===T&&wt(e)===me).sort((a,b)=>bn(a)-bn(b)||parseInt(a.logIndex,16)-parseInt(b.logIndex,16)).at(-1),picks=tourEnt(tid)[me]
+ if(!mine||!picks||picks.length!==5)return null
+ const block=bn(mine),W=d=>{const h=d.slice(2),o=[];for(let i=0;i<h.length;i+=64)o.push(BigInt('0x'+h.slice(i,i+64)));return o},bal={}
+ for(const x of ANRAW.cards){
+  if(bn(x)>block)continue
+  const from='0x'+x.topics[2].slice(26).toLowerCase(),to='0x'+x.topics[3].slice(26).toLowerCase()
+  if(from!==me&&to!==me)continue
+  const v=W(x.data);let P
+  if(x.topics[0]===AN_SINGLE)P=[[v[0],v[1]]];else{const a=Number(v[0])/32,b=Number(v[1])/32,n=Number(v[a]);P=[];for(let i=0;i<n;i++)P.push([v[a+1+i],v[b+1+i]])}
+  for(const [tok,q] of P){const k=tok.toString(16).padStart(64,'0');bal[k]=(bal[k]||0)+(to===me?Number(q):0)-(from===me?Number(q):0)}
+ }
+ const nameId={};for(const id in DATA.names)nameId[DATA.names[id]]=id
+ const own={},add=(id,j)=>{(own[id]||(own[id]=new Set())).add(j)}
+ for(const k in bal){const m=ANRAW.meta[k];if(bal[k]>0&&m&&nameId[m[0]])add(nameId[m[0]],Math.max(0,RARITY.findIndex(r=>r[0]===m[1])))}
+ picks.forEach(p=>add(p.id,p.j))
+ return {block,picks,own}
+}
+/* best three different fives: the best, then the best that leaves out at least one of its creators, then the best that
+   leaves out one creator of each of the first two */
+function bestThree(items,C){
+ const run=x=>{const b=bestPick(items.filter(i=>!x.has(i.id)),5,C);return b.ids.length===5?{ids:b.ids,js:b.js,v:b.v}:null},top=(a,b)=>!a||b&&b.v>a.v+1e-9?b:a
+ const A=run(new Set());if(!A)return []
+ let B=null;for(const p of A.ids)B=top(B,run(new Set([p])))
+ if(!B)return [A]
+ let D=null;for(const p of A.ids)for(const q of B.ids)D=top(D,run(new Set([p,q])))
+ return [A,B,D].filter(Boolean)
+}
+function versus(d){
+ const t=d.t,C=caps(t),w=d.me.w,L=lockCards(t.tournamentId,w),lock=Date.parse(t.lineupLocksAt||t.startsAt)
+ const at=L?Math.min(VSB[L.block]||0,lock)||null:lock
+ if(L&&!at){if(VSB['x'+L.block])return {state:'none',why:'Block time unavailable. Try again later.'};blockMs(L.block).catch(()=>{VSB['x'+L.block]=1}).then(()=>{if(VIEW==='tour')showRace()});return {state:'wait'}}
+ const pool=L?vsPool:'all',mineP=L?L.picks:tourPicks(d.me,new Map(d.f.creators.map(c=>[c.id,c.v])),t.tournamentId)
+ if(!mineP||mineP.length!==5)return {state:'none',why:'Your five picks could not be read.'}
+ const key=[t.tournamentId,w,pool,at,DATA.times.length,DATA.tNow].join()
+ let S=VSC[key]
+ if(!S){
+  const obs={};let when=0
+  for(const id in DATA.pts){const p=DATA.pts[id].filter(q=>!q.d&&q.t<=at&&q.t>=at-6*H&&q.s!=null&&q.st>0).at(-1);if(p){obs[id]=p;when=Math.max(when,p.t)}}
+  if(Object.keys(obs).length<20){if(!ALL_LOADED){loadAll().then(()=>{if(VIEW==='tour')showRace()});return {state:'wait'}}return {state:'none',why:'No leaderboard was saved at that moment.'}}
+  const items=[];for(const id in obs)if(obs[id].t===when)for(const j of pool==='mine'?[...(L.own[id]||[])]:[0,1,2,3])items.push({id,st:obs[id].st,j,v:obs[id].s*RARITY[j][1]})
+  const three=bestThree(items,C).map(b=>({picks:b.ids.map(id=>({id,j:b.js[id],s:obs[id].s*RARITY[b.js[id]][1]})).sort((a,b)=>b.s-a.s),lock:b.v}))
+  const ms=mineP.map(p=>({id:p.id,j:p.j,s:obs[p.id]?.s!=null?obs[p.id].s*RARITY[p.j][1]:null})).sort((a,b)=>(b.s||0)-(a.s||0))
+  S=VSC[key]={when,at,chain:!!L,pool,items:new Set(items.map(i=>i.id)).size,mine:{picks:ms,lock:ms.every(p=>p.s!=null)?sum(ms,p=>p.s):null},three}
+ }
+ if(!S.three.length)return {state:'none',why:'No legal five in these cards.'}
+ const id=l=>l.picks.map(p=>p.id+p.j).sort().join(),rows=[{k:'me',lab:'Mine',col:'#ff3877',...S.mine},...S.three.map((x,i)=>({k:'b'+i,lab:['Best','2nd','3rd'][i],col:['#ffc04e','#23d7ec','#9f8cff'][i],...x}))]
+ rows.forEach((r,i)=>{r.same=i>0&&id(r)===id(rows[0])})
+ const fr=d.frames.map(f=>{const c=new Map(f.creators.map(x=>[x.id,x.v])),me=f.rows.find(x=>x.w===w),o=f.rows.filter(x=>x.w!==w);if(!me)return null
+  return {t:f.t,n:f.rows.length,v:rows.map((r,i)=>{const v=i&&!r.same?sum(r.picks,p=>(c.get(p.id)||0)*RARITY[p.j][1]):me.v;return {v,p:1+o.filter(x=>x.v>v+1e-6).length}})}}).filter(Boolean)
+ return fr.length?{state:'ok',...S,rows,fr,done:Date.now()>Date.parse(t.endsAt),mineIds:new Set(S.mine.picks.map(p=>p.id))}:{state:'none',why:'Waiting for the first points.'}
+}
+const vsIndex=q=>{if(vsT==null)return q.fr.length-1;let b=0;q.fr.forEach((f,i)=>{if(Math.abs(f.t-vsT)<Math.abs(q.fr[b].t-vsT))b=i});return b}
+const vsGeo=q=>{const nar=innerWidth<700,W=nar?400:700,HT=nar?250:300,l=nar?48:46,r=nar?54:70,top=14,b=28,pl=vsShow==='place',A=q.fr.flatMap(f=>f.v.map(x=>pl?x.p:x.v)),lo=Math.min(...A),hi=Math.max(...A),pad=pl?Math.max(2,(hi-lo)*.08):Math.max(20,(hi-lo)*.08),y0=pl?Math.max(1,lo-pad):Math.max(0,lo-pad),y1=hi+pad,t0=q.fr[0].t,t1=q.fr.at(-1).t
+ return {W,HT,l,r,top,b,pl,y0,y1,X:t=>t1===t0?l+(W-l-r)/2:l+(W-l-r)*(t-t0)/(t1-t0),Y:v=>pl?top+(HT-top-b)*(v-y0)/(y1-y0):top+(HT-top-b)*(1-(v-y0)/(y1-y0))}}
+const vsVal=(x,pl)=>pl?'#'+x.p:num(x.v,0)
+function vsChart(q){
+ const G=vsGeo(q),{W,HT,l,r,top,b,pl,X,Y}=G,get=x=>pl?x.p:x.v
+ const step=(()=>{const s=(G.y1-G.y0)/6,m=10**Math.floor(Math.log10(Math.max(s,1)));return [1,2,5,10].map(k=>k*m).find(k=>k>=s)||s})(),ticks=[];for(let v=Math.ceil(G.y0/step)*step;v<=G.y1;v+=step)ticks.push(pl&&v===0?1:v)
+ const grid=ticks.map(v=>'<path d="M'+l+' '+Y(v).toFixed(1)+'H'+(W-r)+'" stroke="#2a3044"/><text x="'+(l-7)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+(pl?'#'+v:num(v,0))+'</text>').join('')
+ let lx=-99;const ax=q.fr.map((f,i)=>{const x=X(f.t),d0=i?new Date(q.fr[i-1].t).getUTCDate():-1;if(i&&new Date(f.t).getUTCDate()===d0||x-lx<34||x>W-r+4)return '';lx=x;return '<text x="'+x.toFixed(1)+'" y="'+(HT-8)+'" text-anchor="'+(i?'middle':'start')+'">'+new Date(f.t).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+'</text>'}).join('')
+ const order=[3,2,1,0].filter(i=>q.rows[i]&&!q.rows[i].same)
+ const lines=order.map(i=>'<path d="'+q.fr.map((f,k)=>(k?'L':'M')+X(f.t).toFixed(1)+' '+Y(get(f.v[i])).toFixed(1)).join('')+'" fill="none" stroke="'+q.rows[i].col+'" stroke-width="'+(i?2.2:3.4)+'" stroke-linejoin="round" stroke-linecap="round"/>').join('')
+ const ends=order.map(i=>({i,y:Y(get(q.fr.at(-1).v[i]))})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)ends[k].y=Math.max(ends[k].y,ends[k-1].y+14);const over=ends.length?ends.at(-1).y-(HT-b):0;if(over>0)for(let k=ends.length-1,m=HT-b;k>=0;k--,m-=14)ends[k].y=Math.min(ends[k].y,m)
+ return '<svg class="fcChart vsChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="'+(pl?'Place':'Points')+' of my lineup and of the three best lineups at lock, at every update">'+grid+ax+lines+'<g id="vsMark"></g>'+ends.map(e=>'<text x="'+(W-r+10)+'" y="'+(e.y+4).toFixed(1)+'" style="fill:'+q.rows[e.i].col+';font-weight:750">'+q.rows[e.i].lab+'</text>').join('')+'</svg>'
+}
+function vsMark(q,i){
+ const G=vsGeo(q),f=q.fr[i],x=G.X(f.t).toFixed(1)
+ return '<path d="M'+x+' '+G.top+'V'+(G.HT-G.b)+'" stroke="#c3cae0" stroke-opacity=".6" stroke-dasharray="3 4"/>'+[3,2,1,0].filter(k=>q.rows[k]&&!q.rows[k].same).map(k=>'<circle cx="'+x+'" cy="'+G.Y(G.pl?f.v[k].p:f.v[k].v).toFixed(1)+'" r="'+(k?4.5:6)+'" fill="'+q.rows[k].col+'" stroke="#12151f" stroke-width="2"/>').join('')
+}
+function vsRows(q,i){
+ const f=q.fr[i],me=f.v[0],best=Math.max(...f.v.map(x=>x.v))
+ const lead=1+f.v.slice(1).filter((x,k)=>!q.rows[k+1].same&&x.v>me.v+1e-6).length,of=1+q.rows.slice(1).filter(r=>!r.same).length
+ return '<div class="vsAt"><b>'+date(f.t)+'</b><span>'+(i===q.fr.length-1?q.done?'final':'latest update':'')+'</span><em style="color:'+(lead===1?'#54dfaa':'#c3cae0')+'">'+(of===1?'Mine was the best':lead===1?'Mine leads':'Mine is '+['','2nd','3rd','4th'][lead-1]+' of '+of)+'</em></div>'+
+ '<div class="vsHd"><span></span><span>Lineup</span><span>At lock</span><span>Points</span><span>Place</span></div>'+
+ q.rows.map((r,k)=>{const x=f.v[k],df=x.v-me.v;return '<div class="vsRow'+(k?'':' vsMe')+(x.v>=best-1e-6?' vsTop':'')+'" style="--c:'+r.col+'"><span class="vsL">'+r.lab+'</span><span class="vsP">'+r.picks.map(p=>'<button type="button" class="vsA'+(k&&q.mineIds.has(p.id)?' vsSh':'')+'" data-nx="creator" data-arg="'+esc(p.id)+'" style="--tier:'+RCOL[p.j]+'" aria-label="'+esc(DATA.names[p.id]||'Creator')+', '+RARITY[p.j][0]+'" data-help="'+esc(DATA.names[p.id]||'Creator')+' · '+RARITY[p.j][0]+(k&&q.mineIds.has(p.id)?' · also in mine':'')+'">'+avatar(DATA.names[p.id]||'Creator',30)+'</button>').join('')+'</span><span class="vsN">'+(r.lock==null?'–':num(r.lock,0))+'</span><span class="vsN"><b>'+num(x.v,0)+'</b>'+(k?'<small class="'+(r.same?'':df>0.5?'nxDown':df<-0.5?'nxUp':'')+'">'+(r.same?'same':(df>0?'+':'−')+num(Math.abs(df),0))+'</small>':'')+'</span><span class="vsN"><b>#'+x.p+'</b></span></div>'}).join('')
+}
+function vsPanel(d){
+ const q=versus(d),title='My lineup vs the best'+ibtn('My lineup vs the best','The three best lineups you could have locked at the same moment as yours: highest leaderboard points × card boost, within this tournament’s star cap and rarity limits. “My cards” uses only the cards your wallet held then, “All cards” any card. “At lock” is that leaderboard total. After the start every lineup is followed with Motion’s tournament points, and Place is where it would stand among the real entries. Green or red numbers: points behind or ahead of yours. Faded pictures are also in your lineup.')
+ if(q.state==='wait')return '<section class="vsBox">'+header(title,'Reading your entry…')+'</section>'
+ if(q.state!=='ok')return '<section class="vsBox">'+header(title,esc(q.why||'Not available for this tournament.'))+'</section>'
+ const i=vsIndex(q),tools='<div class="nxBtns">'+(q.chain?tabs('vsPool',{mine:'My cards',all:'All cards'},q.pool):'')+tabs('vsShow',{points:'Points',place:'Place'},vsShow)+btn('vsCard',icon('down')+'<span class="fcBt">Image / video</span>','','nxBtn','Image / video')+'</div>'
+ return '<section class="vsBox">'+header(title,q.chain?'Locked '+date(q.at)+' · '+(q.pool==='mine'?'from the '+q.items+' creators you held':'from any card'):'At the deadline, '+date(q.at)+' · from any card',tools)+
+ '<div class="vsGrid"><div>'+vsChart(q)+(q.fr.length>1?'<input type="range" id="vsR" style="--l:'+(vsGeo(q).l/vsGeo(q).W*100).toFixed(2)+'%;--r:'+(vsGeo(q).r/vsGeo(q).W*100).toFixed(2)+'%" min="0" max="'+(q.fr.length-1)+'" value="'+i+'" aria-label="Pick an update">':'')+'</div><div id="vsRows">'+vsRows(q,i)+'</div></div></section>'
+}
+function vsMount(d){
+ const e=$('raceMount'),r=$('vsRows');if(!r)return
+ const q=versus(d);if(q.state!=='ok')return
+ const set=i=>{i=Math.max(0,Math.min(q.fr.length-1,i));vsT=i===q.fr.length-1?null:q.fr[i].t;r.innerHTML=vsRows(q,i);$('vsMark').innerHTML=vsMark(q,i);if($('vsR')){$('vsR').value=i;$('vsR').setAttribute('aria-valuetext',date(q.fr[i].t))}}
+ set(vsIndex(q));if($('vsR'))$('vsR').oninput=x=>set(+x.target.value)
+ const s=e.querySelector('.vsChart'),go=x=>{const b=s.getBoundingClientRect(),G=vsGeo(q),px=(x.clientX-b.left)*G.W/b.width;let k=0;q.fr.forEach((f,i)=>{if(Math.abs(G.X(f.t)-px)<Math.abs(G.X(q.fr[k].t)-px))k=i});set(k)}
+ s.onpointerdown=x=>{go(x)};s.onpointermove=x=>{if(x.pointerType==='mouse'||x.buttons)go(x)}
+}
+function versusCard(){
+ const t=TOUR.info?.t;if(!t)return null
+ const d=eventFacts(t,TOUR.docs[t.tournamentId]);if(!d.me||!d.f)return null
+ const q=versus(d);return q.state==='ok'?{d,q,i:vsIndex(q),title:eventTitle(t),place:vsShow==='place'}:null
 }
 /* the forecast as a picture: my line, the range and my five */
 function forecastCard(){
@@ -9801,6 +9950,9 @@ document.addEventListener('click',async e=>{
  case 'toCollection':pool='owned';save('pool',pool);go('draft');scrollTo(0,0);return
  case 'pulseEvent':pulseId=v;loadHub();return
  case 'raceV':raceV=v;showRace();return
+ case 'vsPool':vsPool=v;showRace();return
+ case 'vsShow':vsShow=v;showRace();return
+ case 'vsCard':igOpen('vs');return
  case 'fcCard':igOpen('fc');return
  case 'pulseOpen':{
  if(!(TOUR.list||[]).some(t=>t.tournamentId===v))return
@@ -10013,7 +10165,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {mintHistory,showRace,forecastCard,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();
