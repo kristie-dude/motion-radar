@@ -1855,7 +1855,7 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .mtRow>.nxBtn{min-width:120px}
 @media(max-width:980px){.mtRow{grid-template-columns:1fr 1fr}.mtRow>.nxBtn{justify-self:end}}
 @media(max-width:560px){.mtRow{grid-template-columns:minmax(0,1fr) auto;gap:12px 6px}.mtRow>div:first-child,.mtRow>div:nth-child(2){grid-column:1/-1}.mtRow>.nxBtn{min-width:0}.mtList{padding:14px}.mtEntry .nxBtns{gap:6px}}
-.mtSwitch{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.mtSwitch{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}@media(max-width:680px){.lineupPanel .mtSwitch{flex-wrap:wrap}.lineupPanel .mtSwitch .nxBtn{flex:1 1 40%;min-width:0;padding:10px 11px}.mtSwitch b{white-space:normal}}
 .mtSwitch .nxBtn{height:auto;flex:none;display:grid;gap:4px;text-align:left;padding:9px 14px}
 .mtSwitch span{font-size:12px;font-weight:500;color:#d4d7ed}
 .mtEntry .nxBtns{column-gap:18px;row-gap:10px}
@@ -3343,7 +3343,7 @@ let CVIEW = 'now', CPICKED = false, CBOARD = '', CEVERY = false;
 /* the board picker: Motion's 7-day leaderboard, or any tournament's own leaderboard */
 async function cboardFill(){
   try { await tourLoad(); } catch(e) { return; }
-  const el = $('cBoard'), L = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)), now = Date.now();
+  const el = $('cBoard'), L = mainT(TOUR.list).sort(tDesc), now = Date.now();
   const h = '<option value="">Motion leaderboard, 7 days</option>' + L.map(t => '<option value="' + esc(t.tournamentId) + '">' + esc(tourName(t)) + (now < Date.parse(t.startsAt) ? ', upcoming' : now <= Date.parse(t.endsAt) ? ', live' : ', final') + '</option>').join('');
   if (el.innerHTML !== h){ el.innerHTML = h; }
   if (CBOARD && !L.some(t => t.tournamentId === CBOARD)) CBOARD = '';
@@ -4204,7 +4204,7 @@ $('vchart').onmouseleave = hideTip;
 const SIM_PICKS = 5, SIM_KEEP = 8, SIM_RUNS = 5000, SCORE_COL = '#00d8f4';
 let STAR_CAP = 30;   // the running tournament's own cap: from the saved tournament list, then live from Motion
 /* the star cap of the tournament that ends at this time (each tournament has its own); the current cap when it is not on record */
-const capAt = end => { const t = (TOUR.list || []).find(t => Date.parse(t.endsAt) === +end); return t && numOr((t.constraints || {}).starCap) || STAR_CAP; };
+const capAt = end => { const t = mainT(TOUR.list).find(t => Date.parse(t.endsAt) === +end); return t && numOr((t.constraints || {}).starCap) || STAR_CAP; };
 const RARITY = [['Common', 1], ['Rare', 1.5], ['Epic', 2], ['Legendary', 2.5]];
 let SIMRK = null, SIMRK_KEY = '', SIMF = {}, SEEN0 = null, LINEUPS = [];
 const DRAFT = {picks: [], boost: {}, start: 'now', q: '', f: 'rank', fresh: null};
@@ -5027,17 +5027,34 @@ const TIERS = {[Date.UTC(2026, 11, 11, 22)]: [[1, 1, '2,499.53', '41,400'], [2, 
 /* every tournament: the prize schedule Motion publishes with the tournament (index.json, tournaments[].prizes); the typed tables above are only a fallback */
 /* the whole pool per tournament end: [USDnr, BLEND], from the exact amounts; BLEND comes to a whole number of thousands */
 const POOL = {}, RAWP = {};
-const poolOf = end => { const T = TIERS[end], n = s => Number(String(s).replace(/,/g, '')); const p = POOL[end] || (T ? T.reduce((a, q) => [a[0] + (q[1] - q[0] + 1) * n(q[2]), a[1] + (q[1] - q[0] + 1) * n(q[3])], [0, 0]) : null); return p; };
+/* Two tournaments can run in the same week: the main one and one for Common cards only (no Rare, Epic or Legendary allowed).
+   They start and end together, so nothing may be looked up by time alone. The main one always comes first. */
+const ALLT = new Map();
+const isCom = t => { const c = t && t.constraints || {}; return ['rareCardCap', 'epicCardCap', 'legendaryCardCap'].every(k => c[k] === 0); };
+const tSame = (a, b) => isCom(a) - isCom(b) || (String(a.tournamentId) < String(b.tournamentId) ? -1 : 1);
+const tAsc = (a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || tSame(a, b), tDesc = (a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt) || tSame(a, b);
+const mainT = L => (L || []).filter(t => !isCom(t));
+const tiersOf = t => t ? TIERS[t.tournamentId] || (isCom(t) ? null : TIERS[Date.parse(t.endsAt)]) || null : null;
+/* the tournament the wallets' entered lineups are read for: the one with the newest lineup, or the main one of the same week */
+function curTour(entries){
+  let tour = null, tb = -1; for (const e of entries || []){ const b = parseInt(e.blockNumber, 16); if (b > tb){ tb = b; tour = e.topics[2]; } }
+  const t = tour && ALLT.get(tour.toLowerCase());
+  if (t && isCom(t)){ const has = new Set(entries.map(e => e.topics[2].toLowerCase())), m = [...ALLT.values()].find(x => !isCom(x) && x.startsAt === t.startsAt && has.has(x.tournamentId)); if (m) return m.tournamentId; }
+  return tour;
+}
+const poolOf = t => { const T = tiersOf(t), n = s => Number(String(s).replace(/,/g, '')); const p = POOL[t.tournamentId] || (T ? T.reduce((a, q) => [a[0] + (q[1] - q[0] + 1) * n(q[2]), a[1] + (q[1] - q[0] + 1) * n(q[3])], [0, 0]) : null); return p; };
 function addPrizes(ix){
   const f2 = v => Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}), f0 = v => Math.round(Number(v)).toLocaleString('en-US');
   (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).forEach(t => {
+    if (t && /^0x[0-9a-f]{64}$/.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt))) ALLT.set(t.tournamentId, t);
     const end = Date.parse(t && t.endsAt), P = t && t.prizes;
     if (!Number.isFinite(end) || !Array.isArray(P) || !P.length || !P.every(r => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite))) return;
     const rows = [];
     P.slice().sort((a, b) => a[0] - b[0]).forEach(r => { const L = rows[rows.length - 1];
       if (L && L[2] === f2(r[2]) && L[3] === f0(r[3]) && L[1] + 1 === r[0]) L[1] = r[1]; else rows.push([r[0], r[1], f2(r[2]), f0(r[3])]); });
-    TIERS[end] = rows; RAWP[end] = P; POOL[end] = P.reduce((a, r) => [a[0] + (r[1] - r[0] + 1) * r[2], a[1] + (r[1] - r[0] + 1) * r[3]], [0, 0]); PRIZES[end] = rows.filter(r => r[0] <= 3).map(r => [r[2], r[3]]);
+    for (const k of isCom(t) ? [t.tournamentId] : [t.tournamentId, end]){ TIERS[k] = rows; RAWP[k] = P; POOL[k] = P.reduce((a, r) => [a[0] + (r[1] - r[0] + 1) * r[2], a[1] + (r[1] - r[0] + 1) * r[3]], [0, 0]); PRIZES[k] = rows.filter(r => r[0] <= 3).map(r => [r[2], r[3]]); }
   });
+  try { if (AN && ANRAW && curTour(ANRAW.entries) !== AN.tour) AN = anCompute(ANRAW); } catch(e) {}
   return ix;
 }
 try { ANW = localStorage.getItem('mr-anw') || ''; if (!isAddr(ANW)) ANW = ''; } catch(e) {}
@@ -5122,8 +5139,8 @@ function anCompute(raw){
       (moves[to] || (moves[to] = [])).push([blk, k, n]); (moves[from] || (moves[from] = [])).push([blk, k, -n]);
     }
   }
-  // the current tournament is the one with the newest lineup; each wallet has one lineup in it
-  let tour = null, tb = -1; for (const e of raw.entries){ const b = parseInt(e.blockNumber, 16); if (b > tb){ tb = b; tour = e.topics[2]; } }
+  // the current tournament (curTour); each wallet has one lineup in it
+  const tour = curTour(raw.entries);
   const tourEntries = raw.entries.filter(e => e.topics[2] === tour), entrants = new Set(tourEntries.map(e => '0x' + e.topics[3].slice(26)));
   const byId = {}, nameId = {}; for (const r of DATA.rows) byId[r.id] = r; for (const id in DATA.names) nameId[DATA.names[id]] = id;
   // each wallet's entered lineup: its newest entry in this tournament, and the picks logged under that lineup.
@@ -5268,17 +5285,17 @@ function anMe(play){
 /* reward tiers: for each paid tier, the points of the lineup you have to beat right now, and what that takes per star */
 /* the current tournament: the end time most entered lineups carry, and its prize tiers */
 function curEnd(){ const ends = {}; for (const x of AN.wallets.concat(AN.noCards)) if (x.ent) ends[x.ent.end] = (ends[x.ent.end] || 0) + 1; return +Object.keys(ends).sort((a, b) => ends[b] - ends[a])[0]; }
-function curTiers(){ return AN ? TIERS[curEnd()] || null : null; }
+function curTiers(){ return AN ? TIERS[AN.tour] || TIERS[curEnd()] || null : null; }
 /* the prize ladder, worked out once for the page and the share image: what each paid tier takes right now, and where your lineup lands */
 const TIER_COL = ['#ffc23d', '#c9d1e6', '#d0884e', '#00d8f4', '#a78bfa', '#7d8bb0'];
 const tierName = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1];
 function tiersData(){
   // Motion's own standings when the site has them (the same rows as the Standings table), else every lineup read from Fluent
-  const I = TOUR.info, off = I && I.src === 'official' && I.rows && I.rows.length && TIERS[I.end] ? I : null, mx = myX(), w = myW();
-  if(!off&&!AN) return null;
-  const all = off ? off.rows.map(x => ({w: x.w, ent: {v: x.v, stars: x.w === w && mx && mx.ent ? mx.ent.stars : null}})) : AN.wallets.concat(AN.noCards).filter(x => x.ent);
+  const I = TOUR.info, off = I && I.src === 'official' && I.rows && I.rows.length && I.T ? I : null, mx = myX(), w = myW();
+  if(!off&&(!AN||I&&I.t&&AN.tour!==I.t.tournamentId)) return null;   // another tournament's lineups say nothing about this one
+  const all = off ? off.rows.map(x => ({w: x.w, ent: {v: x.v, stars: x.w === w && tourEnt(I.t.tournamentId)[w] ? tourEnt(I.t.tournamentId)[w].reduce((a, p) => a + p.st, 0) : null}})) : AN.wallets.concat(AN.noCards).filter(x => x.ent);
   const mine = w ? all.find(x => x.w === w) || null : null;
-  const end = off ? off.end : curEnd(), T = TIERS[end] || null;
+  const end = off ? off.end : curEnd(), T = off ? off.T : curTiers();
   const vals = all.map(x => x.ent.v).sort((a, b) => b - a), others = all.filter(x => x !== mine).map(x => x.ent.v).sort((a, b) => b - a);
   const cut = t => vals.length >= t[1] ? vals[t[1] - 1] : null;
   const posOf = (v, own) => 1 + (own ? vals : others).filter(o => o > v).length, tierOf = pos => T ? T.find(t => pos >= t[0] && pos <= t[1]) || null : null;
@@ -5287,11 +5304,11 @@ function tiersData(){
   const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5;
   const me = [];
   if (mine) me.push(lineOf(mine.ent.v, mine.ent.stars, lk ? 'My locked lineup' : 'My entered lineup', true));
-  return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end, cap: capAt(end)};
+  return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end, cap: off ? off.cap : capAt(end)};
 }
 function tiersRender(){
-  const D = tiersData(); if (!D){$('tiP').hidden=true;return;}
-  $('tiSub').textContent = nf(D.n) + ' entered lineups · ' + scoreWord() + (LIVE ? ' · live ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '');
+  const D = tiersData(); if (!D){$('tiP').hidden=true;$('tiMe').innerHTML='';return;}
+  $('tiSub').textContent = nf(D.n) + ' entered lineups · ' + (TOUR.info && TOUR.info.src === 'official' && TOUR.info.last ? tourName(TOUR.info.t) + ' scores at ' + hhmm(TOUR.info.last.t) : scoreWord()) + (LIVE ? ' · live ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) : '');
   $('tiWarn').innerHTML = '<b>Not a guarantee.</b> ' + (D.started ? 'Lines move every 4 hours until Friday.' : 'Scores restart from 0 at the start and move every 4 hours.') + (D.lk ? '' : ' Lineups can change until the lock.');
   $('tiP').hidden = false; $('tiSave').disabled = !D.T;
   if (!D.T){ $('tiLad').innerHTML = ''; $('tiMe').innerHTML = '<p class="sub" style="margin:0">The Prize Table for this tournament isn\'t on the site yet.</p>'; return; }
@@ -5299,7 +5316,7 @@ function tiersRender(){
   $('tiLad').innerHTML = D.T.map((t, i) => { const c = D.cut(t), places = t[1] - t[0] + 1, you = myT === t;
     return '<div class="pl-c' + (i < 3 ? ' pod' : '') + (you ? ' you' : '') + '" style="--tc:' + TIER_COL[i] + ';--i:' + i + '">' +
       '<div class="pl-h"><span class="pl-n">' + tierName(t) + '</span><span class="pl-p">' + (places > 1 ? places + ' places' : i === 0 ? 'winner' : 'podium') + '</span>' + (you ? '<span class="pl-you">you #' + D.me[0].pos + '</span>' : '') + '</div>' +
-      '<div class="pl-z"><b>' + t[2] + '</b><small>USDnr' + (places > 1 ? ' each' : '') + '</small></div><div class="pl-bl">+ ' + t[3] + ' BLEND</div>' +
+      '<div class="pl-z"><b>' + t[2] + '</b><small>USDnr' + (places > 1 ? ' each' : '') + '</small></div><div class="pl-bl">' + (hNum(t[3]) ? '+ ' + t[3] + ' BLEND' : '') + '</div>' +
       '<div class="pl-f"><div><small>Points to beat</small><b>' + (c == null ? 'any' : nf(c)) + '</b></div><div><small>Points / star, ★' + D.cap + '</small><b>' + (c == null ? '–' : Math.round(c / D.cap)) + '</b></div></div></div>'; }).join('');
   let h = '';
   if (!myW()) h = '<p class="sub" style="margin:0">Add your wallet in <a href="#tournaments/lineup">My lineup</a> to see where your lineup lands.</p>';
@@ -5335,7 +5352,7 @@ function anTable(){
   const on = {cards: 2, entered: 4, lineup: 6}[ANSORT];
   // prize cut lines between entered lineups: after #3, #10, #25 and #50, with what the places below pay
   const T = curTiers(), cutAt = {};
-  if (ANSORT === 'entered' && T) T.forEach((t, i) => { if (t[1] >= 3){ const nt = T[i + 1]; cutAt[t[1]] = nt ? (nt[0] === nt[1] ? '#' + nt[0] : '#' + nt[0] + '–' + nt[1]) + ' below: ' + nt[2] + ' USDnr + ' + nt[3] + ' BLEND each' : 'No prize below #' + t[1]; } });
+  if (ANSORT === 'entered' && T) T.forEach((t, i) => { if (t[1] >= 3){ const nt = T[i + 1]; cutAt[t[1]] = nt ? (nt[0] === nt[1] ? '#' + nt[0] : '#' + nt[0] + '–' + nt[1]) + ' below: ' + nt[2] + ' USDnr' + (hNum(nt[3]) ? ' + ' + nt[3] + ' BLEND' : '') + ' each' : 'No prize below #' + t[1]; } });
   let body = L.slice(0, top).map((x, i) => row(x) + (x.ent && cutAt[i + 1] && i + 1 < L.filter(y => y.ent).length ? '<tr class="an-cut"><td colspan="8"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('');
   const mi = L.findIndex(x => x.w === me);
   if (mi >= top) body += '<tr class="gap"><td colspan="8">⋯</td></tr>' + row(L[mi]);
@@ -6029,7 +6046,7 @@ function igLineup(g, t){
 /* the three best entered lineups, card by card, with the prize each place pays */
 function igTop3(g, t){
   const A = AN, top = A.wallets.concat(A.noCards).filter(y => y.ent).sort((a, b) => b.ent.v - a.ent.v).slice(0, 3);
-  const E0 = top[0].ent, locked = isLocked(E0), PZ = PRIZES[E0.end];
+  const E0 = top[0].ent, locked = isLocked(E0), PZ = PRIZES[AN && AN.tour] || PRIZES[E0.end];
   igHead(g, 'Top 3 ' + (locked ? 'locked' : 'entered') + ' Motion lineups', (locked ? 'locked in' : 'can still change until Mon 7 AM ET') + ', ' + (TSC ? 'tournament points at the last update' : 'points at the current Motion Scores'));
   const MED = ['#ffc23d', '#c9d1e6', '#d0884e'], rh = 172, gap = 14;
   top.forEach((x, i) => {
@@ -6109,7 +6126,7 @@ function igTiers(g, t){
   const money = s => Number(String(s).replace(/,/g, '')).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   g.textBaseline = 'alphabetic'; fnt(g, 650, 15); g.fillStyle = FOG;
   g.textAlign = 'left'; g.fillText('Place', col.place, top);
-  g.textAlign = 'right'; g.fillText(nar ? 'USDnr each' : 'Prize per place, USDnr', col.prize, top); g.fillText('+ BLEND', col.blend, top); g.fillText('Points to beat', col.beat, top); g.fillText('Points / star, ★' + D.cap, col.star, top);
+  g.textAlign = 'right'; g.fillText(nar ? 'USDnr each' : 'Prize per place, USDnr', col.prize, top); if (D.T.some(t => hNum(t[3]))) g.fillText('+ BLEND', col.blend, top); g.fillText('Points to beat', col.beat, top); g.fillText('Points / star, ★' + D.cap, col.star, top);
   const list = D.T.map((tr, i) => ({tr, i}));
   if (L){ const k = L.t ? D.T.indexOf(L.t) + 1 : list.length; list.splice(k, 0, {me: true}); }
   list.forEach((it, k) => {
@@ -6122,7 +6139,7 @@ function igTiers(g, t){
       fnt(g, 700, 17); g.fillStyle = TXT; if (nar) g.fillText('me', col.place + 74, mid - 2); else g.fillText(L.lab + (L.st ? ', ★' + L.st : ''), col.note, mid - 2);
       g.textAlign = 'right';
       fnt(g, 800, 28, null, 'semi-expanded'); g.fillStyle = L.t ? TXT : FOG; g.fillText(L.t ? money(L.t[2]) : '–', col.prize, mid);
-      fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = L.t ? PINK : FOG; g.fillText(L.t ? L.t[3] : '–', col.blend, mid);
+      fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = L.t ? PINK : FOG; g.fillText(L.t ? (hNum(L.t[3]) ? L.t[3] : '') : '–', col.blend, mid);
       fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = '#00d8f4'; g.fillText(nf(L.v * cnt), col.beat, mid);
       fnt(g, 750, 26, null, 'semi-expanded'); g.fillStyle = '#00d8f4'; g.fillText(String(Math.round(L.v / D.cap * cnt)), col.star, mid);
       g.restore(); return;
@@ -6136,7 +6153,7 @@ function igTiers(g, t){
     fnt(g, 600, 16); g.fillStyle = FOG; if (!nar) g.fillText(places > 1 ? places + ' places, each' : i === 0 ? 'winner' : 'podium', col.note, mid - 2);
     g.textAlign = 'right';
     fnt(g, 800, 30, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(money(tr[2]), col.prize, mid);
-    fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText(tr[3], col.blend, mid);
+    fnt(g, 750, 24, null, 'semi-expanded'); g.fillStyle = PINK; g.fillText(hNum(tr[3]) ? tr[3] : '', col.blend, mid);
     fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(cut == null ? 'any' : nf(cut * cnt), col.beat, mid);
     fnt(g, 700, 26, null, 'semi-expanded'); g.fillStyle = '#c5cde3'; g.fillText(cut == null ? '–' : String(Math.round(cut / D.cap * cnt)), col.star, mid);
     g.restore();
@@ -6213,8 +6230,10 @@ const IG_KINDS = {vs: [igVs, 'My lineup vs the best at lock'], fc: [igFc, 'My fi
    Until Motion publishes the first scores, the standings are an estimate: every entered lineup, read from Fluent,
    scored at each saved leaderboard update since the start. */
 const TOUR = {list: null, docs: {}, sel: null, busy: null, names: {}, all: false, open: new Set(), ck: 'L', cm: 'pts', pick: {L: null, C: null}, qp: {L: [], C: []}, qpAuto: {L: false, C: false}, qpSig: {L: null, C: null}, cv: null};
-const tourNo = id => { const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)); return L.findIndex(t => t.tournamentId === id) + 1; };
-const tourName = t => 'Tournament ' + (tourNo(t.tournamentId) || '');
+const tourAll = () => [...new Map([...ALLT, ...(TOUR.list || []).map(t => [t.tournamentId, t])]).values()];
+const tourNo = id => { const L = tourAll(), t = L.find(x => x.tournamentId === id); return t ? 1 + new Set(L.map(x => Date.parse(x.startsAt)).filter(s => s < Date.parse(t.startsAt))).size : 0; };
+/* "Tournament 4", and "Tournament 4 Commons" for the one with Common cards only; a third one of the same kind gets a number */
+const tourName = t => { const k = tourAll().filter(x => x.startsAt === t.startsAt && isCom(x) === isCom(t)).sort(tAsc).findIndex(x => x.tournamentId === t.tournamentId); return 'Tournament ' + (tourNo(t.tournamentId) || '') + (isCom(t) ? ' Commons' : '') + (k > 0 ? ' (' + (k + 1) + ')' : ''); };
 async function tourLoad(fresh){
   if (TOUR.list && !fresh) return false;
   let ix = null; try { ix = addPrizes(await getJSON('data/tournaments/index.json')); } catch(e) {}
@@ -6223,10 +6242,11 @@ async function tourLoad(fresh){
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
     .filter(t => Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= Date.now())
     .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}}));
+  TOUR.list.sort(tDesc);
   if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
-  const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
+  const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort(tDesc);
   TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
-  if (!LIVE){ const c0 = numOr((TOUR.list.filter(t => Date.parse(t.endsAt) > now).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0] || {constraints: {}}).constraints.starCap); if (c0 >= 5 && c0 !== STAR_CAP){ STAR_CAP = c0; if (DATA) try { render(); } catch(e) {} } }
+  if (!LIVE){ const c0 = numOr((TOUR.list.filter(t => Date.parse(t.endsAt) > now).sort(tAsc)[0] || {constraints: {}}).constraints.starCap); if (c0 >= 5 && c0 !== STAR_CAP){ STAR_CAP = c0; if (DATA) try { render(); } catch(e) {} } }
   return false;
 }
 /* while the page stays open: add tournaments whose lineups have opened since, and keep times, status and rules current.
@@ -6235,13 +6255,14 @@ function tourMerge(ix){
   const ok = /^0x[0-9a-f]{64}$/, now = Date.now();
   const L = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)) && Date.parse(t.lineupOpensAt || t.lineupLocksAt || t.startsAt) <= now);
   if (!L.length) return false;
-  const pickDef = () => { const lv = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)); return (lv[0] || TOUR.list[0] || {}).tournamentId || null; };
+  const pickDef = () => { const lv = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort(tDesc); return (lv[0] || TOUR.list[0] || {}).tournamentId || null; };
   const def0 = pickDef(), have = new Map(TOUR.list.map(t => [t.tournamentId, t])); let added = false;
   for (const t of L){
     const o = have.get(t.tournamentId), c = t.constraints && typeof t.constraints === 'object' ? t.constraints : null;
     if (o){ for (const k of ['lineupOpensAt', 'lineupLocksAt', 'startsAt', 'endsAt']) if (t[k]) o[k] = t[k]; if (t.status) o.status = nameOf(t.status); if (c) o.constraints = c; }
     else { TOUR.list.push({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: c}); added = true; }
   }
+  TOUR.list.sort(tDesc);
   const def1 = pickDef();
   if (def1 !== def0 && TOUR.sel === def0){ TOUR.sel = def1; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; added = true; }
   return added;
@@ -6332,7 +6353,7 @@ function tourPicks(x, C, tid){
 }
 /* every update as {t, L: lineups [{w, v}], C: creators [{id, v}]}, from Motion's standings when there are any, else the estimate */
 function tourFrames(t, doc){
-  const start = Date.parse(t.startsAt), end = Date.parse(t.endsAt), ent = AN ? AN.wallets.concat(AN.noCards).filter(x => x.ent && (!AN.tour || AN.tour === t.tournamentId)) : [];
+  const start = Date.parse(t.startsAt), end = Date.parse(t.endsAt), ent = !AN ? [] : !AN.tour || AN.tour === t.tournamentId ? AN.wallets.concat(AN.noCards).filter(x => x.ent) : Object.entries(tourEnt(t.tournamentId)).map(([w, picks]) => ({w, ent: {picks}}));
   const score = C => ent.map(x => ({w: x.w, v: x.ent.picks.reduce((a, p) => a + (C.get(p.id) || 0) * RARITY[p.j][1], 0)}));
   const off = [];
   for (const s of (doc && Array.isArray(doc.snaps) ? doc.snaps : [])){
@@ -6378,8 +6399,8 @@ function tourRender(){
   }
 }
 function tourRender0(){
-  const list = (TOUR.list || []).slice().sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt)), t = list.find(x => x.tournamentId === TOUR.sel);
-  $('tvPick').innerHTML = list.map(x => '<option value="' + x.tournamentId + '"' + (x.tournamentId === TOUR.sel ? ' selected' : '') + '>' + esc(tourName(x)) + ' · ' + esc(uDay(Date.parse(x.startsAt))) + '</option>').join('');
+  const list = (TOUR.list || []).slice().sort(tDesc), t = list.find(x => x.tournamentId === TOUR.sel);
+  $('tvPick').innerHTML = list.map(x => '<option value="' + x.tournamentId + '"' + (x.tournamentId === TOUR.sel ? ' selected' : '') + '>' + (innerWidth < 700 ? esc(tourName(x).replace('Tournament ', 'T')) : esc(tourName(x)) + ' · ' + esc(uDay(Date.parse(x.startsAt)))) + '</option>').join('');
   $('tvPick').hidden = list.length < 2;
   if (!t){ $('tvHero').innerHTML = '<p class="sub">No tournament on record yet.</p>'; return; }
   const doc = TOUR.docs[t.tournamentId] || {}, c = t.constraints || {}, now = Date.now();
@@ -6387,27 +6408,27 @@ function tourRender0(){
   const phase = now < lock ? ['Lineups open', 'locks', lock] : now < start ? ['Locked', 'starts', start] : now < end ? ['Live', 'ends', end] : ['Finished', 'ended', end];
   const left = phase[2] - now, cd = left > 0 ? (left > 864e5 ? Math.floor(left / 864e5) + 'd ' : '') + Math.floor(left % 864e5 / 36e5) + 'h ' + String(Math.floor(left % 36e5 / 6e4)).padStart(2, '0') + 'm' : '';
   const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
-  const T = TIERS[end] || null, ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null), cap = numOr(c.starCap) || STAR_CAP;
+  const T = tiersOf(t), ents = numOr(doc.entrants) || (AN ? AN.tour === t.tournamentId ? AN.entrants.size : Object.keys(tourEnt(t.tournamentId)).length : null), cap = numOr(c.starCap) || STAR_CAP;
   TOUR.info = {t, phase, cd, ents, cap, fr, last, prev, T, end, start, lock, src: F.src};
   $('tvTitle').innerHTML = esc(tourName(t)) + ibtn(tourName(t), SRC.tour);
   $('tvSub').textContent = dayf(start) + ', ' + hhmm(start) + ' to ' + dayf(end) + ', ' + hhmm(end) + ' · UTC';
   let ki = 0; const K = (v, lab, hot) => '<div class="an-k tv-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><b>' + v + '</b><span>' + lab + '</span></div>';
   // the whole prize pool: every paid place's prize added up
-  const pool = poolOf(end);
+  const pool = poolOf(t);
   const lim = [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => (numOr(v) ?? d) + ' ' + RARITY[j][0]).join(', ');
   const inPlay = now >= start && !!last && last.L.some(x => x.v > 0) && last.L.some(x => x.w === myW()), moreOpen = !!$('tvHero').querySelector('details[open]');
   $('tvHero').classList.toggle('slim', inPlay); $('tvHero').parentElement.classList.toggle('slimOv', inPlay);
-  const facts = inPlay ? '<span class="tv-fx">' + [[ents == null ? '–' : nf(ents), 'lineups'], pool && [usd2(pool[0]), 'USDnr'], pool && [nf(pool[1]), 'BLEND'], ['★' + cap, 'cap']].filter(Boolean).map(([a, b]) => '<span><b>' + a + '</b> ' + b + '</span>').join('') + '</span>' : '';
+  const facts = inPlay ? '<span class="tv-fx">' + [[ents == null ? '–' : nf(ents), 'lineups'], pool && [usd2(pool[0]), 'USDnr'], pool && pool[1] > 0 && [nf(pool[1]), 'BLEND'], ['★' + cap, 'cap']].filter(Boolean).map(([a, b]) => '<span><b>' + a + '</b> ' + b + '</span>').join('') + '</span>' : '';
   $('tvHero').innerHTML =
     '<div class="tv-st"><span class="tv-ph ' + phase[0].toLowerCase().replace(/\s/g, '') + '"><i></i>' + phase[0] + '</span><span class="tv-cd">' + (cd ? phase[1] + ' in <b>' + cd + '</b>' : phase[1] + ' ' + dayf(end) + ', ' + hhmm(end)) + '</span>' + facts + '</div>' + (inPlay ? '<details class="tv-more"' + (moreOpen ? ' open' : '') + '><summary>Rules and times</summary>' : '') +
     (inPlay ? '' : '<div class="an-kpi">' +
       K(ents == null ? '–' : nf(ents), now >= lock ? 'Locked lineups' : 'Lineups entered so far') +
       K(pool ? usd2(pool[0]) : '–', pool ? 'USDnr prize pool for the top ' + T[T.length - 1][1] : 'Prize table not published') +
-      K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '') +
+      (pool && !pool[1] ? '' : K(pool ? nf(pool[1]) : '–', pool ? 'BLEND, also shared by the top ' + T[T.length - 1][1] : '')) +
       K('★' + cap, 'Star cap for 5 creators') +
     '</div>') +
-    '<div class="tv-rules"><div><span class="lbl">Score boost</span><div class="tv-pills">' + [0, 1, 2, 3].map(j => '<span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>').join('') + '</div></div>' +
-      '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4" title="5 different creators">5 creators</span>' + [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
+    '<div class="tv-rules"><div><span class="lbl">Score boost</span><div class="tv-pills">' + (isCom(t) ? [0] : [0, 1, 2, 3]).map(j => '<span class="tv-pill" style="--c:' + RCOL[j] + '">' + RARITY[j][0] + ' ' + RARITY[j][1] + '×</span>').join('') + '</div></div>' +
+      '<div><span class="lbl">Card limits</span><div class="tv-pills"><span class="tv-pill" style="--c:#9aa6c4" title="5 different creators">5 creators</span>' + (isCom(t) ? '<span class="tv-pill" style="--c:' + RCOL[0] + '">Common cards only</span>' : '') + (isCom(t) ? [] : [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]]).map(([j, v, d]) => '<span class="tv-pill" style="--c:' + RCOL[j] + '">max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0] + '</span>').join('') + '</div></div></div>' +
     '<ol class="tv-tl">' + [['Lineups open', t.lineupOpensAt], ['Lineups lock', t.lineupLocksAt], ['Start', t.startsAt], ['Finish', t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1]))).map(([l, v]) => { const d = Date.parse(v); return '<li class="' + (d <= now ? 'done' : '') + '"><i></i><small>' + l + '</small><b>' + dayf(d) + '</b><span>' + hhmm(d) + '</span></li>'; }).join('') + '</ol>' + (inPlay ? '</details>' : '');
   // standings
   $('tvRaceL').disabled = $('tvRaceC').disabled = fr.length < 2;
@@ -6431,7 +6452,7 @@ function tourRender0(){
       '<td class="c0 hide-s"><span class="an-av">' + (E ? E.map(p => ring(p.name, p.j)).join('') : '') + '</span></td><td class="tc-st">' + (st ? '★' + st : '–') + '</td><td><b>' + nf(x.v) + '</b></td><td class="hide-s">' + (st ? nf(x.v / st) : '–') + '</td>' +
       '<td class="tv-pz">' + (tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '<span class="na">–</span>') + '</td><td class="an-chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</td></tr>' + (open ? tourDetail(x, pos, E, st, rows, T, mvOf(x.w)) : ''); };
   const cutAt = {};
-  if (T) T.forEach((q, i) => { if (q[1] >= 3){ const nt = T[i + 1]; cutAt[q[1]] = nt ? tierName(nt) + ' below: ' + nt[2] + ' USDnr + ' + nt[3] + ' BLEND each' : 'No prize below #' + q[1]; } });
+  if (T) T.forEach((q, i) => { if (q[1] >= 3){ const nt = T[i + 1]; cutAt[q[1]] = nt ? tierName(nt) + ' below: ' + nt[2] + ' USDnr' + (hNum(nt[3]) ? ' + ' + nt[3] + ' BLEND' : '') + ' each' : 'No prize below #' + q[1]; } });
   const top = TOUR.all ? rows.length : 25, mi = rows.findIndex(x => x.w === me);
   $('tvTable').innerHTML = '<colgroup><col class="c-rk"><col class="c-mv"><col class="c-w"><col class="c-lu"><col class="c-st"><col class="c-pt"><col class="c-ps"><col class="c-pz"><col class="c-ch"></colgroup><thead><tr><th>Place</th><th>Move</th><th class="c0">Wallet</th><th class="c0 hide-s">Lineup</th><th>Stars</th><th>Points</th><th class="hide-s">Points / star</th><th>Prize now</th><th><span class="sr">Details</span></th></tr></thead><tbody>' +
     rows.slice(0, top).map((x, i) => row(x) + (cutAt[i + 1] && i + 1 < rows.length ? '<tr class="an-cut"><td colspan="9"><span>' + cutAt[i + 1] + '</span></td></tr>' : '')).join('') +
@@ -6551,7 +6572,7 @@ function anaOne(){
 }
 /* every tournament on record: the last saved standings of each */
 async function anaAllData(){
-  const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const L = (TOUR.list || []).slice().sort(tAsc);
   for (const t of L) await tourDoc(t.tournamentId);
   return L.map(t => { const doc = TOUR.docs[t.tournamentId] || {}, F = tourFrames(t, doc), fr = F.frames; const last = fr[fr.length - 1], first = fr[0];
     return last ? {t, name: tourName(t), last, first, fin: (doc.status && doc.status.users === 'final') || Date.now() > Date.parse(t.endsAt) + 864e5, live: Date.now() < Date.parse(t.endsAt)} : null; }).filter(Boolean);
@@ -6564,7 +6585,7 @@ function anaAll(A){
     const R = tourRank(T.last.L), R0 = tourRank(T.first.L);
     for (const x of T.last.L){ const p = P.get(x.w) || {w: x.w, by: []}; p.by[i] = {pl: R.get(x.w), v: x.v, climb: R0.has(x.w) ? R0.get(x.w) - R.get(x.w) : null}; P.set(x.w, p); }
     const CR = tourRank(T.last.C.map(q => ({id: q.id, v: q.v}))), pk = new Map(); for (const x of T.last.L) for (const [id] of (x.p || [])) pk.set(id, (pk.get(id) || 0) + 1);
-    for (const q of T.last.C){ const c = Cr.get(q.id) || {id: q.id, by: []}; c.by[i] = {v: q.v, pl: CR.get(q.id), pk: pk.get(q.id) || 0}; Cr.set(q.id, c); }
+    for (const q of isCom(T.t) ? [] : T.last.C){ const c = Cr.get(q.id) || {id: q.id, by: []}; c.by[i] = {v: q.v, pl: CR.get(q.id), pk: pk.get(q.id) || 0}; Cr.set(q.id, c); }
   });
   const players = [...P.values()].map(p => { const g = p.by.filter(Boolean); return Object.assign(p, {n: g.length, tot: g.reduce((a, q) => a + q.v, 0), best: Math.min(...g.map(q => q.pl)), avg: g.reduce((a, q) => a + q.pl, 0) / g.length, top10: g.filter(q => q.pl <= 10).length}); }).sort((a, b) => b.tot - a.tot);
   const creators = [...Cr.values()].map(c => { const g = c.by.filter(Boolean), st = stars.get(c.id); return Object.assign(c, {name: nm(c.id), st, avg: g.reduce((a, q) => a + q.v, 0) / g.length, best: Math.max(...g.map(q => q.v)), worst: Math.min(...g.map(q => q.v)), pk: g.reduce((a, q) => a + q.pk, 0)}); }).sort((a, b) => b.avg - a.avg);
@@ -6624,16 +6645,16 @@ $('tvTop').onclick = () => igOpen('stand');
 function igOver(g, t){
   const I = TOUR.info, T = I.T, c = I.t.constraints || {}, now = Date.now();
   cardHead(g, 'Motion ' + tourName(I.t), I.phase[0] === 'Live' ? 'live now: ' + I.phase[1] + ' in ' + I.cd : I.cd ? I.phase[0].toLowerCase() + ': ' + I.phase[1] + ' in ' + I.cd : I.phase[0].toLowerCase(), I.last ? I.last.t : null);
-  const pool = poolOf(I.end);
-  const K = [[I.ents == null ? '–' : nf(I.ents), now >= I.lock ? 'locked lineups' : 'lineups entered so far'], [pool ? usd2(pool[0]) : '–', pool ? 'USDnr for the top ' + T[T.length - 1][1] : 'prize table not published'], [pool ? nf(pool[1]) : '–', pool ? 'BLEND, also for the top ' + T[T.length - 1][1] : ''], ['★' + I.cap, 'star cap for 5 creators']];
+  const pool = poolOf(I.t);
+  const K = [[I.ents == null ? '–' : nf(I.ents), now >= I.lock ? 'locked lineups' : 'lineups entered so far'], [pool ? usd2(pool[0]) : '–', pool ? 'USDnr for the top ' + T[T.length - 1][1] : 'prize table not published'], isCom(I.t) && !(pool && pool[1]) ? ['1×', 'Common cards only'] : [pool ? nf(pool[1]) : '–', pool ? 'BLEND, also for the top ' + T[T.length - 1][1] : ''], ['★' + I.cap, 'star cap for 5 creators']];
   const kw = (CW - PAD * 2 - 3 * 20) / 4;
   K.forEach(([v, lab], i) => { const a = igW(t, .1 + i * .1, .5), x = PAD + i * (kw + 20); g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 16); cardPanel(g, x, 250, kw, 150);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 850, 50, null, 'semi-expanded'); g.fillStyle = i === 3 ? '#ffc23d' : TXT; g.fillText(fit(g, v, kw - 48), x + 26, 330); fnt(g, 600, 19); g.fillStyle = FOG; g.fillText(fit(g, lab, kw - 48), x + 26, 370); g.restore(); });
   const pill = (x, y, txt, col) => { fnt(g, 750, 18); const w = 162; rr(g, x, y, w, 40, 20); g.fillStyle = col + '22'; g.fill(); g.strokeStyle = col; g.lineWidth = 1.5; g.stroke(); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x + w / 2, y + 21); return w; };
   const a2 = igW(t, .5, .5); g.save(); g.globalAlpha = a2;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; fnt(g, 700, 20); g.fillStyle = FOG; g.fillText('Score boost', PAD, 452); g.fillText('Card limits', PAD + 4 * 172 + 40, 452);
-  [0, 1, 2, 3].forEach(j => pill(PAD + j * 172, 468, RARITY[j][0] + ' ' + RARITY[j][1] + '×', RCOL[j]));
-  ['5 creators'].concat([[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => 'max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0])).forEach((txt, i) => pill(PAD + 4 * 172 + 40 + i * 172, 468, txt, i ? RCOL[i] : '#9aa6c4'));
+  (isCom(I.t) ? [0] : [0, 1, 2, 3]).forEach(j => pill(PAD + j * 172, 468, RARITY[j][0] + ' ' + RARITY[j][1] + '×', RCOL[j]));
+  ['5 creators'].concat(isCom(I.t) ? ['Common only'] : [[1, c.rareCardCap, 3], [2, c.epicCardCap, 2], [3, c.legendaryCardCap, 1]].map(([j, v, d]) => 'max ' + (numOr(v) ?? d) + ' ' + RARITY[j][0])).forEach((txt, i) => pill(PAD + 4 * 172 + 40 + i * 172, 468, txt, i && !isCom(I.t) ? RCOL[i] : '#9aa6c4'));
   g.restore();
   // the schedule: four points on a line, done ones filled
   const S = [['Lineups open', I.t.lineupOpensAt], ['Lineups lock', I.t.lineupLocksAt], ['Start', I.t.startsAt], ['Finish', I.t.endsAt]].filter(x => x[1] && !isNaN(Date.parse(x[1])));
@@ -6792,7 +6813,7 @@ function tourDetail(x, pos, E, st, rows, T, d){
   const S = (lab, v, sub) => '<div class="an-k"><small>' + lab + '</small><b>' + v + '</b><span>' + sub + '</span></div>';
   const side = '<div class="an-kpi tv-xk">' +
     S('Place', '#' + pos, 'of ' + nf(N) + (d ? ', ' + (d > 0 ? '▲' + d : '▼' + (-d)) + ' since the update before' : '')) +
-    S('Prize now', tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '–', tr ? '+ ' + tr[3] + ' BLEND, ' + tierName(tr) : 'outside the paid places') +
+    S('Prize now', tr ? usd2(tr[2]) + ' <small>USDnr</small>' : '–', tr ? (hNum(tr[3]) ? '+ ' + tr[3] + ' BLEND, ' : '') + tierName(tr) : 'outside the paid places') +
     S('Points / star', st ? nf(x.v / st) : '–', st ? 'points for each of its ★' + st : '') +
     S(nt ? 'To ' + tierName(nt) : 'Next place', gap ? '+' + nf(gap) : pos === 1 ? 'Top' : '–', gap ? 'points, about +' + nf(Math.ceil(gap / ((TOUR.info || {}).cap || STAR_CAP))) + ' / star' : pos === 1 ? 'leading right now' : '') +
     '</div>';
@@ -6814,7 +6835,7 @@ function tvState(){
   const last = fr[fr.length - 1] || null, prev = fr[fr.length - 2] || null, me = myW();
   const mine = []; if (me){ if (lin){ if (last && last.by.has(me)) mine.push(me); } else { const xr = last && F.frames[F.frames.length - 1].L.find(x => x.w === me); const P = xr ? tourPicks(xr, new Map(last.list.map(q => [q.k, q.v]))) : AN && AN.byW[me] && AN.byW[me].ent ? AN.byW[me].ent.picks : null; if (P) P.forEach(p => mine.push(p.id)); } }
   const lf = F.frames[F.frames.length - 1], cm = new Map(lf ? lf.C.map(q => [q.id, q.v]) : []);
-  return {t, F, fr, lin, start, last, prev, me, mine, cm, T: TIERS[Date.parse(t.endsAt)] || null};
+  return {t, F, fr, lin, start, last, prev, me, mine, cm, T: tiersOf(t)};
 }
 const tvName = (S, k) => S.lin ? anShort(k) : DATA.names[k] || TOUR.names[k] || 'Unknown creator';
 const tvMove = (S, k) => S.prev && S.prev.rk.has(k) && S.last.rk.has(k) ? S.prev.rk.get(k) - S.last.rk.get(k) : null;
@@ -6915,7 +6936,7 @@ function tourChart(){
   if (sec) sec.querySelectorAll('.tv-qp, #tvChips, .head .tools').forEach(x => { x.style.display = waiting ? 'none' : ''; });
   if (waiting){
     const now = Date.now(), T0 = (TOUR.list || []).find(x => x.tournamentId === TOUR.sel), st = T0 ? Date.parse(T0.startsAt) : NaN;
-    const prev = (TOUR.list || []).filter(x => T0 && Date.parse(x.startsAt) < st).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))[0];
+    const prev = (TOUR.list || []).filter(x => T0 && Date.parse(x.startsAt) < st).sort(tDesc)[0];
     $('tvChSub').textContent = 'No tournament updates yet';
     $('tvRng').hidden = true; if ($('tvSide')) $('tvSide').hidden = true; $('tvQpm').hidden = true;
     el.innerHTML = '<div class="blank"><div><p style="margin:0;color:var(--text);font-size:16px;font-weight:650">' + esc(T0 ? tourName(T0) : 'This tournament') + (T0 && now < st ? ' starts ' + dayf(st) + ', ' + hhmm(st) + ' UTC' : ' has no updates yet') + '</p>' +
@@ -8344,6 +8365,7 @@ function lineupSummary(team,C,total,cost){
  const stat=(l,v)=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>'
  return '<div class="room" role="status"><div class="lineNumbers">'+stat('Est. points',num(total))+stat('Points / star',num(cost&&total!=null?total/cost:null))+stat('Stars used',cost+' / '+C.star)+stat('Stars left',left<0?-left+' over':left)+stat('Picks',team.length+' / 5')+'</div><div class="lineCaps"><span>Rarity used / limit</span>'+RARITY.map(([name],j)=>{
  const n=team.filter(p=>p.j===j).length,limit=j?C.cap[j]:5
+ if(!limit&&!n)return ''
  return '<span style="--tier:'+RCOL[j]+'"><i></i>'+name+' <b>'+n+' / '+limit+'</b>'+(limit===0?' · unavailable':n===limit&&j?' · full':'')+'</span>'
  }).join('')+'</div></div>'
 }
@@ -8438,7 +8460,7 @@ function fiveCards(team){
  if(!r&&i>team.length)return '<div class="blankPick laterPick">Pick '+(i+1)+'</div>'
  if(!r)return btn('addSlot',icon('plus')+'<span class="slotAct">Next pick</span><span class="slotHint">'+help+'</span>',i,'blankPick')
  const choices=pool==='owned'?[...new Set([r.j,...allowed(r.id)])]:RARITY.map((_,j)=>j)
- const selector='<label class="nxLabel"><select aria-label="Rarity for '+esc(r.name)+'" data-change="rarity-'+esc(r.id)+'">'+choices.map(j=>{
+ const selector='<label class="nxLabel"><select aria-label="Rarity for '+esc(r.name)+'" data-change="rarity-'+esc(r.id)+'">'+choices.filter(j=>!j||rules().cap[j]>0||team.some(p=>p.id===r.id&&p.j===j)).map(j=>{
  const why=j===r.j?'':limits().reason(r.id,j)
  return '<option value="'+j+'" '+(r.j===j?'selected':'')+(why?' disabled':'')+'>'+RARITY[j][0]+' ×'+RARITY[j][1]+(why?' · '+why:'')+'</option>'
  }).join('')+'</select></label>'
@@ -8923,7 +8945,7 @@ async function tournamentHistory(r){
  const el=$('prTournaments');if(!el)return
  try{
  await tourLoad()
- const parts=await Promise.all((TOUR.list||[]).map(async t=>{
+ const parts=await Promise.all(mainT(TOUR.list).map(async t=>{
  const doc=await tourDoc(t.tournamentId)
  const entries=(doc?.snaps||[]).map(s=>({t:Date.parse(s.asOf||s.at),q:s.talents?.find(x=>x.talentId===r.id)})).filter(s=>s.q&&Number.isFinite(s.t)).sort((a,b)=>a.t-b.t)
  const end=entries.at(-1)
@@ -8997,7 +9019,7 @@ function profilePlot(){
  s+=txt(x(t),h-6,times[n]-times[0]<=24*H?clock(t):day(t),j===0?'start':j===markers?'end':'middle')
  }
  let bands=0
- for(const t of TOUR.list||[]){
+ for(const t of mainT(TOUR.list)){
  const a=Math.max(times[0],Date.parse(t.startsAt)),b=Math.min(times[n],Date.parse(t.endsAt))
  if(!(b>a))continue
  bands++
@@ -9135,7 +9157,8 @@ function eventStrip(d){
 }
 function racePanel(d,full,tools=''){
  const {f,frames,tiers,me,pos}=d
- if(!f||!tiers.length)return empty('Prize thresholds are unavailable for this event.')
+ if(!f)return empty('Places and points show after Motion’s first scored update, about 4 hours after the start.')
+ if(!tiers.length)return empty('Prize thresholds are unavailable for this event.')
  const cuts=tiers.filter(q=>f.rows.length>=q[1]),chosen=prizeStops(d)
  const lines=chosen.map((q,i)=>({name:'#'+q[1],get:a=>a.rows[q[1]-1]?.v,color:['#ffc04e','#23d7ec','#899bff','#96a1c2'][i]}))
  if(me)lines.push({name:'You',color:'#ff3877',player:true,get:a=>a.rows.find(v=>v.w===me.w)?.v})
@@ -9192,7 +9215,7 @@ async function loadHub(){
  try{
  await tourLoad()
  if(ticket!==pulseRequest)return
- const now=Date.now(),a=TOUR.list||[],active=a.filter(t=>Date.parse(t.endsAt)>now).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))
+ const now=Date.now(),a=TOUR.list||[],active=a.filter(t=>Date.parse(t.endsAt)>now).sort(tAsc)
  const events=active.length?active:a.slice().sort((a,b)=>Date.parse(b.endsAt)-Date.parse(a.endsAt)).slice(0,1)
  const t=events.find(t=>t.tournamentId===pulseId)||events[0]
  if(!t)throw Error()
@@ -9210,7 +9233,7 @@ const loadPaths=()=>pathsBusy||(pathsBusy=getJSON('data/tournaments/paths.json')
 /* places are matched like for like at the top and scaled to this tournament's field towards the bottom. Forecasting each
    of the first two tournaments from the other this way, 82% of lineups finished inside the light area (1,974 checks) */
 function forecast(pos,hour,skip,N){
- const T=(PATHS||[]).filter(t=>t.id!==skip).map(t=>({t,k:t.h.reduce((b,h,i)=>Math.abs(h-hour)<Math.abs(t.h[b]-hour)?i:b,0)})).filter(x=>Math.abs(x.t.h[x.k]-hour)<=3&&x.k<x.t.h.length-1)
+ const kind=isCom(ALLT.get(skip)),T=(PATHS||[]).filter(t=>t.id!==skip&&isCom(ALLT.get(t.id))===kind).map(t=>({t,k:t.h.reduce((b,h,i)=>Math.abs(h-hour)<Math.abs(t.h[b]-hour)?i:b,0)})).filter(x=>Math.abs(x.t.h[x.k]-hour)<=3&&x.k<x.t.h.length-1)
  const fit=(v,n)=>v?Math.min(N,Math.max(1,Math.round(v*(1+(N/n-1)*v/n)))):0
  let w=Math.max(3,Math.round(pos*.15)),S=[]
  for(;w<=30;w++){S=T.flatMap(({t,k})=>t.r.filter(r=>r[k]>0&&Math.abs(fit(r[k],t.n)-pos)<=w).map(r=>({t,r})));if(S.length>=12)break}
@@ -9408,10 +9431,8 @@ function forecastCard(){
 let targetId=read('target',''),futureEvents=[],fetchPlans=null,locks=new Set(),showPairs=false
 function tournamentLabel(t){
  if(!t)return 'General'
- const all=eventList().reverse()
- const named=futureEvents.find(e=>e.tournamentId===t.tournamentId)?.name
- const n=all.findIndex(e=>e.tournamentId===t.tournamentId)+1
- return named|| (tourNo(t.tournamentId)?tourName(t):'Upcoming event · '+day(Date.parse(t.startsAt))+(all.some(e=>e!==t&&day(Date.parse(e.startsAt))===day(Date.parse(t.startsAt)))?' · #'+n:''))
+  const named=futureEvents.find(e=>e.tournamentId===t.tournamentId)?.name
+ return named||(tourNo(t.tournamentId)?tourName(t):'Upcoming event · '+day(Date.parse(t.startsAt)))
 }
 function parallelEvents(C){
  if(!C.t)return ''
@@ -9505,15 +9526,15 @@ function eventRow(t){
  const done=team.length===5&&stars<=C.star&&C.cap.every((n,j)=>team.filter(p=>p.j===j).length<=n)
  const current=id===targetId
  return '<article class="mtRow"><div><h3>'+esc(eventTitle(t))+(current?' <small>Selected</small>':'')+'</h3><span class="nxSub">'+eventTime(t)+'</span></div>'+
- '<div><b>'+C.star+'-star cap</b><div class="nxSub">'+C.cap.slice(1).map((v,i)=>v+' '+RARITY[i+1][0]).join(' · ')+'</div></div>'+
+ '<div><b>'+C.star+'-star cap</b><div class="nxSub">'+(isCom(t)?'Common cards only':C.cap.slice(1).map((v,i)=>v+' '+RARITY[i+1][0]).join(' · '))+'</div></div>'+
  '<div><b>'+(team.length?(done?'Full draft':'Draft · '+team.length+'/5'):'No draft')+'</b><div class="nxSub">'+stars+' / '+C.star+' stars used</div></div>'+
  btn('editEvent',team.length?'View draft':['Live','Finished','Locked'].includes(eventStatus(t)[0])?'Simulate':'Build lineup',id,current?'nxBtn primary':'nxBtn')+'<div class="mtResult" id="entry-'+id+'">'+myResult(t)+'</div>'+'</article>'
 }
 function tournamentDesk(){
- const events=eventList(),open=events.filter(t=>eventStatus(t)[0]!=='Finished'),up=open.filter(t=>['Upcoming','Open'].includes(eventStatus(t)[0])),now=open.filter(t=>!['Upcoming','Open'].includes(eventStatus(t)[0])).reverse(),past=events.filter(t=>eventStatus(t)[0]==='Finished')
+ const events=eventList(),open=events.filter(t=>eventStatus(t)[0]!=='Finished'),up=open.filter(t=>['Upcoming','Open'].includes(eventStatus(t)[0])),now=open.filter(t=>!['Upcoming','Open'].includes(eventStatus(t)[0])).sort(tAsc),past=events.filter(t=>eventStatus(t)[0]==='Finished')
  const group=(title,rows)=>rows.length?'<section class="nxBox mtList">'+header(title,'')+rows.map(eventRow).join('')+'</section>':''
  return intro('My tournaments'+ibtn('My tournaments',SRC.mine),'Drafts are saved on this browser. Only confirmed entries count.',myW()?link('tournaments/lineup','Wallet details'):btn('wcLoad','Add wallet'))+studioTabs(false)+
- (events.length?group('Current',now)+group('Upcoming',up.reverse())+group('Finished',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
+ (events.length?group('Current',now)+group('Upcoming',up.sort(tAsc))+group('Finished',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
 }
 async function loadResults(){
  if(!myW())return
@@ -9531,17 +9552,20 @@ async function upcoming(){
  if(fetchPlans)return
  fetchPlans=getJSON('data/tournaments/index.json').then(addPrizes).then(doc=>{
  futureEvents=doc.tournaments.filter(t=>/^0x[0-9a-f]{64}$/.test(t.tournamentId)&&Number.isFinite(Date.parse(t.startsAt))&&t.constraints&&Number.isInteger(t.constraints.starCap)&&t.constraints.starCap>=5&&t.constraints.starCap<=40)
+ // a target kept from last week moves on to the next open tournament once its own has finished
+ const old=eventList().find(t=>t.tournamentId===targetId),next=eventList().filter(t=>eventStatus(t)[0]!=='Finished').sort(tAsc)[0]
+ if(old&&next&&eventStatus(old)[0]==='Finished')chooseEvent(next.tournamentId)
  if(GRP(VIEW)==='nx'){REPLAN=REPLAN||plans.length>0;plans=[];refresh();if(dlg.open&&dlg.classList.contains('prDialog')&&getRow(focusId))detail(getRow(focusId))}
  }).catch(()=>{fetchPlans=null})
 }
-const eventList=()=>[...new Map([...futureEvents,...(TOUR.list||[])].map(t=>[t.tournamentId,t])).values()].sort((a,b)=>Date.parse(b.startsAt)-Date.parse(a.startsAt))
+const eventList=()=>[...new Map([...futureEvents,...(TOUR.list||[])].map(t=>[t.tournamentId,t])).values()].sort(tDesc)
 function caps(t){
  const c=t.constraints||{}
  return {t,star:numOr(c.starCap)||STAR_CAP,cap:[99,...['rareCardCap','epicCardCap','legendaryCardCap'].map((k,i)=>numOr(c[k])??3-i)]}
 }
 function rules(){
  const t=eventList().find(t=>t.tournamentId===targetId)
- const def=mcCaps();return t?caps(t):def.t?def:futureEvents.length?caps(futureEvents[0]):def
+ const def=mcCaps();return t?caps(t):def.t?def:futureEvents.length?caps(mainT(futureEvents).sort(tDesc)[0]||futureEvents[0]):def
 }
 const eventTitle=tournamentLabel
 function ruleBox(C,team){
@@ -10268,7 +10292,7 @@ function mcStats(){
 }
 /* every tournament saved here: place, points, stars at the lock, Motion rank at the lock and place at the first update, per creator */
 async function mcTours(){
-  const L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const L = mainT(TOUR.list).sort(tAsc);
   const key = L.map(t => t.tournamentId + (TOUR.docs[t.tournamentId] && TOUR.docs[t.tournamentId].snaps ? TOUR.docs[t.tournamentId].snaps.length : '')).join(',') + '|' + SNAPS.length;
   if (MC.tours && MC.tKey === key) return MC.tours;
   if (L.some(t => Date.parse(t.lineupLocksAt || t.startsAt) < (SNAPS[0] ? Date.parse(SNAPS[0].asOf) : Infinity))) await loadAll();
@@ -10282,14 +10306,14 @@ async function mcTours(){
     const rankOf = f => { const o = f.C.slice().sort((a, b) => b.v - a.v), m = new Map(); let pl = 0; o.forEach((q, k) => { if (!k || q.v < o[k - 1].v) pl = k + 1; const r = q.r && numOr(q.r.rank); m.set(q.id, {p: r != null && r > 0 ? r : pl, v: q.v}); }); return m; };
     const first = F.length ? rankOf(F[0]) : new Map(), lastF = F.length ? rankOf(F[F.length - 1]) : new Map();
     const pps = []; for (const [id, c] of lastF){ const l = lock.get(id); if (l && l.st) pps.push(c.v / l.st); }
-    out.push({t, no: i + 1, name: tourName(t), live: now >= Date.parse(t.startsAt) && now <= Date.parse(t.endsAt), upcoming: now < Date.parse(t.startsAt), n: F.length, N: lastF.size, first, last: lastF, lock, pps});
+    out.push({t, no: tourNo(t.tournamentId), name: tourName(t), live: now >= Date.parse(t.startsAt) && now <= Date.parse(t.endsAt), upcoming: now < Date.parse(t.startsAt), n: F.length, N: lastF.size, first, last: lastF, lock, pps});
   });
   MC.tKey = key; MC.tours = out; return out;
 }
 /* the tournament the lineup is for: lineups open now, else the next, else the latest */
 function mcTarget(){
-  const now = Date.now(), L = (TOUR.list || []).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  return L.find(t => now >= Date.parse(t.lineupOpensAt || 0) && now < Date.parse(t.lineupLocksAt || t.startsAt)) || L.find(t => now < Date.parse(t.startsAt)) || L[L.length - 1] || null;
+  const now = Date.now(), L = (TOUR.list || []).slice().sort(tAsc);
+  return L.find(t => now >= Date.parse(t.lineupOpensAt || 0) && now < Date.parse(t.lineupLocksAt || t.startsAt)) || L.find(t => now < Date.parse(t.startsAt)) || mainT(L).at(-1) || L[L.length - 1] || null;
 }
 function mcCaps(){ const t = mcTarget(), c = t && t.constraints || {}; return {t, star: numOr(c.starCap) || STAR_CAP, cap: [99, numOr(c.rareCardCap) ?? 3, numOr(c.epicCardCap) ?? 2, numOr(c.legendaryCardCap) ?? 1]}; }
 /* the cards to show: every creator and rarity in the wallet, or the cards picked by hand on the leaderboard */
@@ -10490,7 +10514,7 @@ try { if (localStorage.getItem('mr-mcopen') === '1') $('mcD').open = true; } cat
 /* rank if everyone plays their best: every wallet's best legal lineup for the lineup's tournament, from the cards it holds plus
    its entered lineup, scored like the cards here (Motion Score now times the card's boost) */
 let MCF = null;
-const mcTiers = () => { const t = mcTarget(); return t ? TIERS[Date.parse(t.endsAt)] || null : null; };
+const mcTiers = () => { const t = mcTarget(); return tiersOf(t); };
 function mcField(){
   if (!AN || !DATA) return null;
   const key = AN.head + '|' + SNAPS.length + '|' + DATA.rows.length + '|' + (TOUR.sel || '');
@@ -10624,7 +10648,8 @@ document.querySelectorAll('#mcDlgM button').forEach(b => b.onclick = () => { MC.
    Players: place, points, prize and lineup in each finished tournament (Motion's final standings).
    Creators: general leaderboard rank at lineup lock (the saved update just before it) against the creator's final rank in the tournament. */
 var HS = {v: 'P', q: '', sort: {P: ['avg', 1], C: ['chg', -1]}, open: new Set(), pick: {P: new Set(), C: new Set()}, more: false, D: null, key: '', busy: false};
-const H_TIER = p => p <= 3 ? '#ffc23d' : p <= 10 ? '#00d8f4' : p <= 25 ? '#4da3ff' : p <= 50 ? '#c084ff' : '#3a4466';
+const hPaid = t => { const T = tiersOf(t); return T && T.length ? T[T.length - 1][1] : 50; };
+const H_TIER = (p, t) => t && p > hPaid(t) ? '#3a4466' : p <= 3 ? '#ffc23d' : p <= 10 ? '#00d8f4' : p <= 25 ? '#4da3ff' : p <= 50 ? '#c084ff' : '#3a4466';
 const H_TIERT = p => p <= 3 ? 'podium' : p <= 10 ? '#4–10' : p <= 25 ? '#11–25' : p <= 50 ? '#26–50' : 'no prize';
 const hMoney = v => v ? v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–';
 const hNum = s => Number(String(s).replace(/,/g, '')) || 0;
@@ -10632,7 +10657,7 @@ const hShort = w => w.slice(0, 6) + '…' + w.slice(-4);
 const hBoost = r => { const k = [1, 1.5, 2, 2.5]; let j = 0; k.forEach((m, i) => { if (Math.abs(m - r) < Math.abs(k[j] - r)) j = i; }); return j; };
 function hRankAt(t){ let s = null; for (const x of SNAPS) { if (Date.parse(x.asOf) <= t) s = x; else break; } return s ? new Map(s.rows.map(r => [r[0], r[2]])) : null; }
 async function histData(){
-  const now = Date.now(), L = (TOUR.list || []).filter(t => Date.parse(t.endsAt) < now).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const now = Date.now(), L = (TOUR.list || []).filter(t => Date.parse(t.endsAt) < now).sort(tAsc);
   const key = L.map(t => t.tournamentId).join() + '|' + SNAPS.length + '|' + myW();
   if (HS.D && HS.key === key) return HS.D;
   const T = [];
@@ -10643,7 +10668,7 @@ async function histData(){
     if (!d || !d.snaps || !d.snaps.length) continue;
     const s = d.snaps.slice().reverse().find(x => Array.isArray(x.users) && x.users.length && Array.isArray(x.talents) && x.talents.length); if (!s) continue;
     const base = new Map(s.talents.map(c => [c.talentId, numOr(c.talentBaseScore, 0)]));
-    const end = Date.parse(t.endsAt), tiers = RAWP[end] || (TIERS[end] || []).map(r => [r[0], r[1], hNum(r[2]), hNum(r[3])]);
+    const end = Date.parse(t.endsAt), tiers = RAWP[t.tournamentId] || (tiersOf(t) || []).map(r => [r[0], r[1], hNum(r[2]), hNum(r[3])]);
     const prize = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[2] : 0; }, blendOf = p => { const r = tiers.find(x => p >= x[0] && p <= x[1]); return r ? r[3] : 0; };
     const users = s.users.map(u => {
       const w = String(u.walletAddress || '').toLowerCase(), place = numOr(u.lineupTournamentRank), v = numOr(u.lineupFinalScore, 0);
@@ -10668,7 +10693,7 @@ const hInfo = {
   avg: ['Avg place', 'The average final place over the finished tournaments this wallet entered. Lower is better.'],
   best: ['Best', 'The best final place this wallet reached.'],
   pts: ['Points', 'All tournament points added up, from Motion\'s final standings.'],
-  usd: ['Prizes', 'USDnr won, from the prize schedule Motion publishes with each tournament. BLEND is paid on top.'],
+  usd: ['Prizes', 'USDnr won, from the prize schedule Motion publishes with each tournament. BLEND, where a tournament has it, is paid on top.'],
   dots: ['Tournaments', 'One square per finished tournament, coloured by the prize tier reached: gold podium, cyan #4–10, blue #11–25, violet #26–50, grey no prize. An empty square: not entered.'],
   lock: ['At lock → Final', 'The creator\'s rank on Motion\'s general leaderboard at lineup lock, then their final rank in the tournament.'],
   chg: ['Avg change', 'Places gained from the general rank at lock to the final tournament rank, averaged over tournaments. Plus means they did better in the tournament.'],
@@ -10684,7 +10709,7 @@ function hRowsP(D){
   const mine = L.find(p => p.w === me); if (mine && !q) L = [mine].concat(L.filter(p => p !== mine));
   return {L, rank};
 }
-function hDots(res, T){ return '<span class="hDots">' + res.map((r, i) => r ? '<i style="--c:' + H_TIER(r.place) + '" title="' + esc(tourName(T[i].t) + ' · #' + r.place + ' of ' + T[i].N) + '">' + (r.place <= 99 ? r.place : '') + '</i>' : '<i class="no" title="' + esc(tourName(T[i].t) + ' · not entered') + '"></i>').join('') + '</span>'; }
+function hDots(res, T){ return '<span class="hDots">' + res.map((r, i) => r ? '<i style="--c:' + H_TIER(r.place, T[i].t) + '" title="' + esc(tourName(T[i].t) + ' · #' + r.place + ' of ' + T[i].N) + '">' + (r.place <= 99 ? r.place : '') + '</i>' : '<i class="no" title="' + esc(tourName(T[i].t) + ' · not entered') + '"></i>').join('') + '</span>'; }
 function hPlaceChart(p, T){
   const W = 520, H = 250, l = 46, r = 30, t = 26, b = 30, n = T.length, maxP = Math.max(10, ...T.map(x => x.N));
   const X = i => n < 2 ? (l + W - r) / 2 : l + 30 + i * (W - l - r - 60) / (n - 1), Y = v => t + (Math.log(v) / Math.log(maxP)) * (H - t - b);
@@ -10696,7 +10721,7 @@ function hPlaceChart(p, T){
     pts.map(q => q ? '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="6" fill="' + H_TIER(q[2]) + '" stroke="#0b1029" stroke-width="2"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] - 11).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#eef1fa">#' + q[2] + '</text>' : '').join('') + '</svg>';
 }
 function hLineups(p, T){
-  return p.res.map((x, i) => x ? '<div class="hLu"><div class="hLuH"><b>' + esc(tourName(T[i].t)) + '</b><span class="hTag" style="--c:' + H_TIER(x.place) + '">#' + x.place + '</span><span>' + nf(x.v) + ' pts</span>' + (x.usd ? '<span class="up">' + hMoney(x.usd) + ' USDnr</span>' : '') + '</div><div class="hPicks">' +
+  return p.res.map((x, i) => x ? '<div class="hLu"><div class="hLuH"><b>' + esc(tourName(T[i].t)) + '</b><span class="hTag" style="--c:' + H_TIER(x.place, T[i].t) + '">#' + x.place + '</span><span>' + nf(x.v) + ' pts</span>' + (x.usd ? '<span class="up">' + hMoney(x.usd) + ' USDnr</span>' : '') + '</div><div class="hPicks">' +
     x.picks.map(q => { const nm = (T[i].cr.find(c => c.id === q.id) || HS.D.creators.find(c => c.id === q.id) || {}).name || '?'; return '<span class="hPk" style="--c:' + RCOL[q.j] + '" title="' + esc(nm + ' · ' + RARITY[q.j][0] + ' ×' + RARITY[q.j][1]) + '">' + avatar(nm, 34) + '<b>' + esc(nm) + '</b><small>' + nf(q.pts) + '</small></span>'; }).join('') + '</div></div>' : '').join('');
 }
 function hRankChart(c, T){
