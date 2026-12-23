@@ -8962,7 +8962,7 @@ function detail(r){
  '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
  '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
  readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms',activity:'Activity'},profileTab)+'</div><div id="prPane"></div>'+
- '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+' places')+'. General scores can change when tournament scoring begins.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
+ '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+(Math.abs(last)===1?' place':' places'))+'. General scores can change when tournament scoring begins.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=same?old:0
  $('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
