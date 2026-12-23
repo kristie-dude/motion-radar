@@ -526,7 +526,7 @@ def activity(day, at, rows):
 def summaries(ids, as_of):
     """Per-creator details for the hover cards, written to data/creators.json."""
     old = read(CREATORS, {"c": {}}).get("c", {})
-    out, failed, at, by_day = {}, 0, None, {}
+    out, failed, at, stats, by_day = {}, 0, None, None, {}
     for cid in ids:
         try:
             d = first_of([u % cid for u in SUMMARIES], tries=2)
@@ -541,12 +541,15 @@ def summaries(ids, as_of):
         cov = d.get("coverage") or {}
         mrs = d.get("metricRollingStats") or {}
         plat = mrs.get("platform") or {}
+        stats = max(stats or "", mrs.get("asOf") or "") or None   # when Motion's 3-day numbers end (renewed daily at 00:00 UTC)
+        if mrs.get("windowSize") not in (None, "3d"):
+            problem("Motion changed the window of its platform numbers to %s: the site says 3 days" % mrs.get("windowSize"), False)
         out[cid] = {"t20": (d.get("placements") or {}).get("top20"),
                     "cv": [cov.get("coveredPlatformCount"), cov.get("eligiblePlatformCount")],
                     "m": {p: {k: metric(v) for k, v in (ms or {}).items()} for p, ms in plat.items()}}
         by_day.setdefault((mrs.get("asOf") or "")[:10], {})[cid] = out[cid]   # the day Motion's numbers are for
         time.sleep(0.25)
-    write(CREATORS, {"asOf": as_of, "at": at, "c": out})
+    write(CREATORS, {"asOf": as_of, "at": at, "stats": stats, "c": out})
     for day, rows in by_day.items():
         try:
             activity(day, at, rows)
