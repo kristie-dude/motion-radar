@@ -91,6 +91,22 @@ for (const width of [1344, 390]){
       ax.filter(a => !/^nested-interactive.*\.mc-sum/.test(a)).forEach(a => fail(`accessibility, ${v}: ${a}`));
     }
   }
+  /* every dotted title inside a creator window opens its explanation on top of the window */
+  await page.evaluate(() => { location.hash = '#creators'; }); await page.waitForTimeout(1500);
+  for (const m of await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), out = [];
+    [...document.querySelectorAll('[data-nx=creator]')].find(e => e.getClientRects().length).click(); await wait(1200);
+    const D = document.querySelector('dialog[open]'); if (!D) return ['did not open'];
+    for (const t of ['form', 'events', 'social', 'activity']){
+      D.querySelector('[data-nx=prTab][data-arg=' + t + ']').click(); await wait(900);
+      const b = D.querySelector('#prPane .info'); if (!b){ out.push(t + ': no explanation'); continue; }
+      b.scrollIntoView({block: 'center'}); await wait(300); b.click(); await wait(200);
+      const p = document.getElementById('itip'), r = p.getBoundingClientRect();
+      if (!r.width || !p.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) out.push(t + ': the explanation is hidden');
+      b.click();
+    }
+    D.close(); return out;
+  })) fail(`creator window at ${width}px, ${m}`);
   errors.forEach(e => fail(`script error at ${width}px: ${e}`));
 
   /* 3. pictures */

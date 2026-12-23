@@ -753,7 +753,7 @@ dialog#ig:focus{outline:none}.igHd{display:flex;align-items:center;gap:12px;flex
 h3 .h-i{width:18px;height:18px;vertical-align:1px}
 .lb7{display:inline-flex;align-items:center;gap:8px;margin-left:12px;vertical-align:4px;font-size:12.5px;font-weight:600;color:var(--fog);border:1px solid var(--line);border-radius:999px;padding:3px 11px;letter-spacing:0}
 .lb7 a{color:var(--cyan);text-decoration:none}.lb7 a:hover{text-decoration:underline}
-#itip{position:fixed;z-index:55;width:290px;max-width:calc(100vw - 24px);background:#0d1433;border:1px solid #26305e;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--fog);box-shadow:0 18px 40px rgba(0,0,0,.55);display:none}
+#itip{position:fixed;inset:auto;margin:0;z-index:55;width:290px;max-width:calc(100vw - 24px);background:#0d1433;border:1px solid #26305e;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--fog);box-shadow:0 18px 40px rgba(0,0,0,.55);display:none}
 #itip.on{display:block;animation:fadein .14s ease-out}
 #itip b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 #itip p{margin:0}
@@ -2473,7 +2473,7 @@ function layout(v){
 </div>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status"></div>
-<div id="itip" role="tooltip"></div>
+<div id="itip" role="tooltip" popover="manual"></div>
 <dialog id="ig" aria-label="Image or video" tabindex="-1"><div class="igHd"><div class="seg sm" id="igF" role="group" aria-label="Picture shape"><button type="button" data-f="wide" class="on">Landscape</button><button type="button" data-f="square">Square</button><button type="button" data-f="tall">Portrait</button></div><label class="an-chk" id="igWw" hidden><input type="checkbox" id="igWallet"> Show my wallet</label><button class="btn sm" id="igX" type="button" aria-label="Close">Close</button></div><div class="igView"><canvas id="igC" width="1600" height="900" role="img" aria-label="Preview"></canvas></div><div class="shot-bar"><span class="shot-act"><button class="btn" id="igR" type="button">Play again</button><span class="sub" id="igM" aria-live="polite"></span></span><span class="shot-act"><button class="btn" id="igSh" type="button" hidden>Share</button><button class="btn" id="igCp" type="button">Copy</button><button class="btn" id="igP" type="button">PNG</button><button class="btn pri" id="igG" type="button">Video</button></span></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-qGyrXqhWsMe1Lr86L5fJi0yolgjPNWh66KdDZpqJs28GQzwhNfqrIi26VP6NJ0EP" crossorigin="anonymous"></script>
@@ -4903,7 +4903,7 @@ const INFO = {
   jumps: ['Big jumps', 'A dot wherever a creator moved at least this many places between two updates, or ten times as many points on the Score chart. Green for a climb, orange for a fall.', 'The number is the smallest move to mark. After a big climb, creators usually give a little of it back within a day.'],
   lower: ['Lower panel', '<b style="display:inline;font-size:inherit">24h change</b> is how far each creator moved over the previous 24 hours at every update: places on the Rank chart, points on the Score chart.']
 };
-let ITIP = null;
+let ITIP = null; const ITE = $('itip');
 const ibtn = (title, html) => ' <button class="info h-i" type="button" aria-label="What is this?" data-it="' + esc(title) + '" data-ix="' + esc(html) + '"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
 /* where each tab's numbers come from; shown in the tab's (i) */
 const SRC = (() => {
@@ -4925,14 +4925,18 @@ function infoContent(b){
   if(b.querySelector('#ctH')?.textContent.trim()==='Cards')return ['Cards','<b>Cards now</b> = all cards minted minus all cards burned. Players and Motion hold the remaining cards.','<b>For sale</b> counts active listings, including Motion’s. <b>Cheapest</b> is the lowest asking price in USDnr.','<b>In lineups</b> counts picks in the current tournament. These cards still belong to their owners.',SRC.cards]
   if (b.dataset.info && INFO[b.dataset.info]) return INFO[b.dataset.info];
   const h = b.closest('h1, h2, h3'), t = b.dataset.it || b.querySelector('#ctH')?.textContent || (h ? [...h.childNodes].filter(n => n.nodeType === 3 || n.id === 'ctH').map(n => n.textContent).join('').trim() : ''), ps = b.dataset.ix ? b.dataset.ix.split('\n') : [];
-  if (b.hasAttribute('data-auto')){ const a = b.closest('article, .panel'); if (a) a.querySelectorAll('details.how').forEach(d => { if (!d.parentElement.closest('[hidden]')){ const n = d.querySelector('.note'); if (n && n.innerHTML.trim()) ps.push(n.innerHTML); } }); const k = b.closest('#v-charts,#v-radar,#ppsP') ? 'lead' : b.closest('[data-sec=standings],[data-sec=chart],[data-sec=analytics]') ? 'rule' : b.closest('#v-value') ? 'cards' : ''; if (k && ps.length) ps.push(...SRC[k].split('\n')); }
+  if (b.hasAttribute('data-auto')){ const a = b.closest('article, .panel'); if (a) a.querySelectorAll('details.how').forEach(d => { if (!d.parentElement.closest('[hidden]')){ const n = d.querySelector('.note'); if (n && n.innerHTML.trim()) ps.push(n.innerHTML); } }); const k = b.closest('#v-charts,#v-radar,#ppsP') ? 'lead' : b.closest('[data-sec=standings],[data-sec=chart],[data-sec=analytics]') ? 'rule' : b.closest('#v-value') ? 'cards' : ''; if (k) ps.push(...SRC[k].split('\n')); }
   return ps.length ? [t].concat(ps) : null;
 }
 function infoShow(b, pin){
   const C = infoContent(b); if (!C) return;
-  const [t, ...ps] = C, el = $('itip');
+  const [t, ...ps] = C, el = ITE;
   el.innerHTML = '<b>' + t + '</b>' + ps.map(x => '<p>' + x + '</p>').join('');
   el.classList.add('on');
+  const home = b.closest('dialog') || document.body;
+  if (el.showPopover && el.isConnected && el.matches(':popover-open')) el.hidePopover();
+  if (el.parentNode !== home) home.append(el);   // inside an open window, or the window would cover it
+  if (el.showPopover) el.showPopover();
   const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
   let x = Math.min(Math.max(12, b.classList.contains('textHelp') ? r.left : r.left + r.width / 2 - w / 2), innerWidth - w - 12), y = r.bottom + 10;
   if (y + h > innerHeight - 12) y = r.top - h - 10;
@@ -4940,10 +4944,10 @@ function infoShow(b, pin){
   if (ITIP && ITIP !== b) ITIP.setAttribute('aria-expanded', 'false');
   ITIP = pin ? b : null; b.setAttribute('aria-expanded', pin ? 'true' : 'false');
 }
-function infoHide(){ $('itip').classList.remove('on'); if (ITIP) ITIP.setAttribute('aria-expanded', 'false'); ITIP = null; }
+function infoHide(){ ITE.classList.remove('on'); if (ITE.hidePopover && ITE.isConnected && ITE.matches(':popover-open')) ITE.hidePopover(); if (ITIP) ITIP.setAttribute('aria-expanded', 'false'); ITIP = null; }
 /* one set of listeners for every (i), including the ones drawn later */
 const infoOf = e => e.target && e.target.closest ? e.target.closest('.info') : null;
-document.addEventListener('mouseover', e => { const b = infoOf(e); if (b && !ITIP) infoShow(b); });
+document.addEventListener('mouseover', e => { if (ITIP && !ITIP.isConnected) infoHide(); const b = infoOf(e); if (b && !ITIP) infoShow(b); });
 document.addEventListener('mouseout', e => { const b = infoOf(e); if (b && !ITIP && !b.contains(e.relatedTarget)) infoHide(); });
 document.addEventListener('focusin', e => { const b = infoOf(e); if (b && !ITIP) infoShow(b); });
 document.addEventListener('focusout', e => { const b = infoOf(e); if (b && !ITIP) infoHide(); });
@@ -4973,7 +4977,7 @@ function howInfo(){
 howInfo();
 let HOWQ = 0; new MutationObserver(() => { if (!HOWQ) HOWQ = requestAnimationFrame(() => { HOWQ = 0; howInfo(); }); }).observe(document.body, {childList: true, subtree: true});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') infoHide(); });
-addEventListener('scroll', () => { if ($('itip').classList.contains('on')) infoHide(); }, {passive: true});
+addEventListener('scroll', e => { if (ITE.classList.contains('on') && e.target !== ITE) infoHide(); }, {passive: true, capture: true});
 $('clr').onclick = () => { SEL = []; CHOFF = true; syncHash(); refreshCharts(); };
 document.querySelectorAll('.tog[data-ind]').forEach(w => {
   const k = w.dataset.ind, b = w.querySelector('button'), inp = w.querySelector('input');
@@ -8691,7 +8695,7 @@ const pctLabel=v=>v==null?'—':v===50?'Middle':(v>50?'Top ':'Bottom ')+(v===0||
 function readout(r){
  const mom=percentile(r,'gain'),eff=percentile(r,'value'),mid=median(list.map(x=>x.value)),pickMid=median(list.map(x=>x.rate)),low=r.rate!=null&&r.rate<pickMid
  const tag=mom==null?'Latest snapshot':mom>=80&&r.gain>0?'Strong momentum':mom<=20&&r.gain<0?'Losing ground':r.move>0?'Climbing the ranks':r.move<0?'Down in rank':'Steady rank'
- const text=[r.move!=null?(r.move===0?'Rank held at #'+r.rank:'Rank '+(r.move>0?'rose':'fell')+' '+num(Math.abs(r.move))+' places')+' over '+(period==='all'?'the full history':periodLabels[period])+'.':'',mom!=null?'Score change is in the '+pctLabel(mom).toLowerCase()+' of creators.':'',eff==null?'':'At '+r.stars+' ★, '+num(r.value)+' points per star is '+(r.value<mid?'below':r.value>mid?'above':'equal to')+' the field median of '+num(mid)+'.']
+ const text=[r.move!=null?(r.move===0?'Rank held at #'+r.rank:'Rank '+(r.move>0?'rose':'fell')+' '+num(Math.abs(r.move))+(Math.abs(r.move)===1?' place':' places'))+' over '+(period==='all'?'the full history':periodLabels[period])+'.':'',mom!=null?'Score change is in the '+pctLabel(mom).toLowerCase()+' of creators.':'',eff==null?'':'At '+r.stars+' ★, '+num(r.value)+' points per star is '+(r.value<mid?'below':r.value>mid?'above':'equal to')+' the field median of '+num(mid)+'.']
  return '<div class="prRead"><div><b>'+tag+(low?' · Low pick rate':'')+'</b><p>'+text.join(' ')+'</p></div>'+btn('prTab','See alternatives →','peers','nxBtn flat')+'</div>'
 }
 function radarFigure(r){
@@ -8722,7 +8726,7 @@ function platforms(r){
  const data=PLAT.map(([k,name,a,b])=>({name,k,v:r.profile?.m?.[k]?.[a],e:r.profile?.m?.[k]?.[b]}))
  const high=Math.max(1,...data.map(x=>x.v?.[1]||0))
  const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
- return '<section>'+header('Platform activity'+ibtn('Platform activity',SRC.social),'Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. Bars compare reach across platforms.')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
+ return '<section>'+header('Platform activity'+ibtn('Platform activity',SRC.social),'From Motion’s creator cards, '+date(CR?.asOf)+' · Average per day over 3 days, vs. the 3 days before')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
 }
 
 
