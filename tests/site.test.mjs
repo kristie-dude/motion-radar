@@ -47,6 +47,24 @@ async function open(width){
   await page.waitForFunction('typeof DATA !== "undefined" && DATA', null, {timeout: 120000}); await page.waitForTimeout(3000);
   return {ctx, page, errors};
 }
+/* layout: a word broken over two lines, or a button that sticks out of its panel */
+const LAYOUT = () => {
+  const out = new Set(), seen = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; };
+  const main = document.querySelector('main') || document.body, w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());){
+    const e = n.parentElement; if (!e || !n.data.trim() || e.closest('svg,script,style,dialog:not([open]),textarea') || !seen(e)) continue;
+    for (const m of n.data.matchAll(/[A-Za-z]{4,14}(?![\w.…-])/g)){
+      const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      const t = [...r.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top)); if (t.length > 1 && Math.max(...t) - Math.min(...t) > 6){ out.add(`"${m[0]}" is broken over ${t.length} lines`); break; }
+    }
+  }
+  for (const b of main.querySelectorAll('button,select,input')){
+    const p = b.closest('section.nxBox,article.panel'); if (!p || !seen(b)) continue;
+    let s = b.parentElement, scroll = false; while (s && s !== p){ if (/auto|scroll|hidden|clip/.test(getComputedStyle(s).overflowX)) scroll = true; s = s.parentElement; }
+    const q = b.getBoundingClientRect(), r = p.getBoundingClientRect(); if (!scroll && (q.right > r.right + 1 || q.left < r.left - 1)) out.add(`"${(b.textContent || b.id).trim().slice(0, 30)}" sticks out of its panel`);
+  }
+  return [...out].slice(0, 6);
+};
 const VIEWS = ['home', 'creators', 'cards', 'lab', 'media', 'draft', 'draft/mine', 'charts', 'radar', 'packs', 'wallets', 'tournaments', 'tournaments/lineup', 'tournaments/standings', 'tournaments/chart', 'tournaments/analytics', 'tournaments/field', 'tournaments/history'];
 
 /* 2. pages */
@@ -58,6 +76,14 @@ for (const width of [1344, 390]){
     if (q.over > 1) fail(`${v} at ${width}px scrolls sideways by ${q.over}px`);
     if (q.bad) fail(`${v} at ${width}px shows ${[...new Set(q.bad)].join(', ')}`);
     if (q.len < 200) fail(`${v} at ${width}px is nearly empty`);
+    for (const m of await page.evaluate(LAYOUT)) fail(`${v} at ${width}px: ${m}`);
+    for (const [sub, sel] of Object.entries(v === 'lab' ? Object.fromEntries(['scatter', 'heatmap', 'rank', 'star', 'consistency', 'activity'].map(k => [k, k])) : v === 'draft' ? {backtest: 'backtest'} : {})){
+      const ok = await page.evaluate(k => { const b = [...document.querySelectorAll('#nx button')].find(b => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(k)); b?.click(); return !!b; }, sel);
+      if (!ok){ fail(`${v}: no ${sub} tab`); continue; }
+      await page.waitForTimeout(1500);
+      for (const m of await page.evaluate(LAYOUT)) fail(`${v} › ${sub} at ${width}px: ${m}`);
+      if (sub === 'backtest') await page.evaluate(() => document.querySelector('[data-nx="mode"][data-arg="build"]').click());
+    }
     if (width > 500){
       await page.evaluate(AXE);
       const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}))
