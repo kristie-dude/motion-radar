@@ -2196,13 +2196,13 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .mvRow .nxTabs{margin:0}#raceMount .mtGrid .mtHd:first-child h3:first-child{color:var(--text)}.hubRaceChart.in text{font:600 11px Archivo,system-ui,sans-serif}
 /* my lineup vs the best at lock */
 .vsBox{margin-top:22px;border-top:1px solid #2b3041;padding-top:18px}.vsGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);gap:26px;align-items:start}.vsChart{touch-action:pan-y;cursor:crosshair}#vsR{display:block;width:calc(100% - var(--l) - var(--r) + 16px);margin:4px 0 0 calc(var(--l) - 8px);accent-color:#9381f9}
-.vsAt{display:flex;align-items:baseline;gap:9px;font-size:13px;margin:12px 0 4px;min-height:22px}.vsAt span{color:var(--fog);font-size:12px}.vsAt em{margin-left:auto;font-style:normal;font-weight:700}
-.vsHd,.vsRow{display:grid;grid-template-columns:44px minmax(172px,1fr) 58px 76px 48px;gap:10px;align-items:center}.vsHd{font-size:12px;color:var(--fog);padding:4px 10px}.vsHd span:nth-child(n+3){text-align:right}
-.vsRow{padding:9px 10px;border-radius:10px;border:1px solid transparent}.vsRow+.vsRow{margin-top:3px}.vsRow.vsMe{background:#ff387714;border-color:#ff387740}.vsRow.vsTop .vsN:nth-child(4) b{color:#54dfaa}.vsL{font-weight:750;font-size:13px;color:var(--c)}
+.vsAt{padding:0 10px;display:flex;align-items:baseline;gap:9px;font-size:13px;margin:12px 0 4px;min-height:22px}.vsAt span{color:var(--fog);font-size:12px}.vsAt em{margin-left:auto;font-style:normal;font-weight:700}
+.vsHd,.vsRow{display:grid;grid-template-columns:50px minmax(172px,1fr) 56px 74px 46px;gap:9px;align-items:center}.vsHd{font-size:12px;color:var(--fog);padding:4px 10px}.vsHd span:nth-child(n+3){text-align:right}
+.vsRow{padding:7px 10px;border-radius:10px;border:1px solid transparent}.vsRow+.vsRow{margin-top:3px}.vsRow.vsPf{margin-top:8px;border:1px dashed #7be0a855}.vsRow.vsMe{background:#ff387714;border-color:#ff387740}.vsRow.vsTop .vsN:nth-child(4) b{color:#54dfaa}.vsL{font-weight:750;font-size:13px;color:var(--c)}
 .vsP{display:flex;gap:5px}.vsA{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid var(--tier)}.vsA.vsSh{opacity:.42}.vsA:hover{opacity:1}.vsA:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .vsN{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:#c3cae0}.vsN b{display:block;font-size:14.5px;color:var(--text)}#raceMount .vsN small{display:block;font-size:11.5px;margin:1px 0 0}
 @media(max-width:1240px){.vsGrid{grid-template-columns:minmax(0,1fr);gap:8px}}
-@media(max-width:560px){.vsHd,.vsRow{grid-template-columns:38px minmax(0,1fr) 62px 40px;gap:8px;padding-left:6px;padding-right:6px}.vsHd span:nth-child(3),.vsRow .vsN:nth-child(3){display:none}.vsP{gap:0}.vsA{width:32px;height:32px;margin-right:-4px;background:var(--panel)}}
+@media(max-width:560px){.vsHd,.vsRow{grid-template-columns:47px minmax(0,1fr) 60px 40px;gap:6px;padding-left:6px;padding-right:6px}.vsHd span:nth-child(3),.vsRow .vsN:nth-child(3){display:none}.vsP{gap:0}.vsA{width:32px;height:32px;margin-right:-4px;background:var(--panel)}}
 /* Points / star columns on Overview */
 .mvRow{align-items:stretch}.vcBox{display:flex;flex-direction:column}.vcPlot{flex:1;display:flex;flex-direction:column;min-height:270px;margin-top:14px}.vcCols{flex:1;margin-top:66px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;border-bottom:1px solid #343c54}
 .vcCol{all:unset;cursor:pointer;position:relative;display:block;min-width:0;grid-row:1}.vcCol i{position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#9b87ff,#5a48b8)}.vcCol:hover i{background:#a996ff}.vcCol:focus-visible i{outline:2px solid #fff;outline-offset:2px}.vcCol>b,.vcCol>:not(b):not(i){position:absolute;left:50%;transform:translateX(-50%)}.vcCol>:not(b):not(i){bottom:calc(100% + 6px)}.vcCol>b{bottom:calc(100% + 44px);font-size:15px;font-variant-numeric:tabular-nums}
@@ -4905,12 +4905,27 @@ const INFO = {
 };
 let ITIP = null;
 const ibtn = (title, html) => ' <button class="info h-i" type="button" aria-label="What is this?" data-it="' + esc(title) + '" data-ix="' + esc(html) + '"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3" r="1.1" fill="currentColor"/><path d="M6 5.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+/* where each tab's numbers come from; shown in the tab's (i) */
+const SRC = (() => {
+  const s = '<b>Source:</b> ', rule = '<b>Tournament points</b> count only posts published during the tournament. A creator stays at 0 until the first one (Motion’s rules).';
+  const lead = s + 'Motion’s public leaderboard, saved every 4 hours. Motion Score covers the last 7 days, stars the last 14.';
+  return {rule, lead, form: lead, risk: lead + '\nSteadiness is worked out from the saved updates.',
+    supply: s + 'cards and lineups from Fluent, tournament points from Motion.',
+    social: s + 'views and engagements from Motion’s creator cards, as daily averages over 3 days.\nPosts are counted separately, in Analytics › Activity.\n' + rule,
+    act: s + 'new posts, read by Motion Radar from public profiles. The Platforms tab shows Motion’s own views instead, so the two can differ.\n' + rule,
+    tour: s + 'standings, points and prizes from Motion, at every 4-hour update. Lineups from Fluent.\n' + rule,
+    home: s + 'scores and tournaments from Motion, every 4 hours. Cards and lineups from Fluent.',
+    draft: s + 'points and stars from Motion’s public leaderboard, your cards from Fluent, rules from Motion.\n' + rule,
+    mine: s + 'entries from Fluent, standings from Motion. Drafts stay in this browser.',
+    cards: s + 'Motion’s cards on Fluent. Prices from Motion’s marketplace.',
+    packs: s + 'pack openings on Fluent.'};
+})();
 /* what an (i) explains: a fixed entry, its own text, and for a panel heading the "How this works" notes of what is showing */
 function infoContent(b){
-  if(b.querySelector('#ctH')?.textContent.trim()==='Cards')return ['Cards','<b>Cards now</b> = all cards minted minus all cards burned. Players and Motion hold the remaining cards.','<b>For sale</b> counts active listings, including Motion’s. <b>Cheapest</b> is the lowest asking price in USDnr.','<b>In lineups</b> counts picks in the current tournament. These cards still belong to their owners.']
+  if(b.querySelector('#ctH')?.textContent.trim()==='Cards')return ['Cards','<b>Cards now</b> = all cards minted minus all cards burned. Players and Motion hold the remaining cards.','<b>For sale</b> counts active listings, including Motion’s. <b>Cheapest</b> is the lowest asking price in USDnr.','<b>In lineups</b> counts picks in the current tournament. These cards still belong to their owners.',SRC.cards]
   if (b.dataset.info && INFO[b.dataset.info]) return INFO[b.dataset.info];
   const h = b.closest('h1, h2, h3'), t = b.dataset.it || b.querySelector('#ctH')?.textContent || (h ? [...h.childNodes].filter(n => n.nodeType === 3 || n.id === 'ctH').map(n => n.textContent).join('').trim() : ''), ps = b.dataset.ix ? b.dataset.ix.split('\n') : [];
-  if (b.hasAttribute('data-auto')){ const a = b.closest('article, .panel'); if (a) a.querySelectorAll('details.how').forEach(d => { if (!d.parentElement.closest('[hidden]')){ const n = d.querySelector('.note'); if (n && n.innerHTML.trim()) ps.push(n.innerHTML); } }); }
+  if (b.hasAttribute('data-auto')){ const a = b.closest('article, .panel'); if (a) a.querySelectorAll('details.how').forEach(d => { if (!d.parentElement.closest('[hidden]')){ const n = d.querySelector('.note'); if (n && n.innerHTML.trim()) ps.push(n.innerHTML); } }); const k = b.closest('#v-charts,#v-radar,#ppsP') ? 'lead' : b.closest('[data-sec=standings],[data-sec=chart],[data-sec=analytics]') ? 'rule' : b.closest('#v-value') ? 'cards' : ''; if (k && ps.length) ps.push(...SRC[k].split('\n')); }
   return ps.length ? [t].concat(ps) : null;
 }
 function infoShow(b, pin){
@@ -4919,7 +4934,7 @@ function infoShow(b, pin){
   el.innerHTML = '<b>' + t + '</b>' + ps.map(x => '<p>' + x + '</p>').join('');
   el.classList.add('on');
   const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
-  let x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12), y = r.bottom + 10;
+  let x = Math.min(Math.max(12, b.classList.contains('textHelp') ? r.left : r.left + r.width / 2 - w / 2), innerWidth - w - 12), y = r.bottom + 10;
   if (y + h > innerHeight - 12) y = r.top - h - 10;
   el.style.left = x + 'px'; el.style.top = Math.max(10,y) + 'px';
   if (ITIP && ITIP !== b) ITIP.setAttribute('aria-expanded', 'false');
@@ -4954,6 +4969,7 @@ function howInfo(){
     host.prepend(b)
   });
 }
+[['[data-sec=history] h2', 'tour'], ['#tiP h2', 'tour'], ['#myAct h2', 'tour'], ['#v-players .head h2', 'cards']].forEach(([q, k]) => { const h = document.querySelector(q); if (h && !h.querySelector('.info')) h.insertAdjacentHTML('beforeend', ibtn(h.textContent.trim(), SRC[k])); });
 howInfo();
 let HOWQ = 0; new MutationObserver(() => { if (!HOWQ) HOWQ = requestAnimationFrame(() => { HOWQ = 0; howInfo(); }); }).observe(document.body, {childList: true, subtree: true});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') infoHide(); });
@@ -6165,26 +6181,26 @@ function igVs(g, t){
   igHead(g, 'My lineup vs the best at lock', F.title + ', ' + (q.pool === 'mine' ? 'the best I could build from my cards' : 'the best from all cards'));
   const top = 246, bot = CH - 76, px0 = PAD, px1 = nar ? CW - PAD : 800, pb = nar ? Math.round(top + (bot - top) * .46) : bot; cardPanel(g, px0, top, px1 - px0, pb - top);
   const get = x => pl ? x.p : x.v, A = q.fr.flatMap(f => f.v.map(get)), lo = Math.min(...A), hi = Math.max(...A), pad = pl ? Math.max(2, (hi - lo) * .1) : Math.max(20, (hi - lo) * .1), v0 = pl ? Math.max(1, lo - pad) : Math.max(0, lo - pad), v1 = hi + pad;
-  const l = px0 + (nar ? 98 : 86), r = px1 - (nar ? 96 : 84), y0 = top + 64 * fz, y1 = pb - 54, t0 = q.fr[0].t, t1 = q.fr[q.fr.length - 1].t, X = x => t1 === t0 ? (l + r) / 2 : l + (r - l) * (x - t0) / (t1 - t0), Y = v => pl ? y0 + (y1 - y0) * (v - v0) / (v1 - v0) : y1 - (y1 - y0) * (v - v0) / (v1 - v0);
+  const l = px0 + (nar ? 98 : 86), r = px1 - (nar ? 124 : 100), y0 = top + 64 * fz, y1 = pb - 54, t0 = q.fr[0].t, t1 = q.fr[q.fr.length - 1].t, X = x => t1 === t0 ? (l + r) / 2 : l + (r - l) * (x - t0) / (t1 - t0), Y = v => pl ? y0 + (y1 - y0) * (v - v0) / (v1 - v0) : y1 - (y1 - y0) * (v - v0) / (v1 - v0);
   g.textBaseline = 'middle'; g.textAlign = 'left'; ft(750, 19); g.fillStyle = TXT; g.fillText(pl ? 'Place' : 'Points', px0 + 24, top + 30 * fz);
   g.textAlign = 'right'; ft(600, 16); for (let k = 0; k < 4; k++){ const v = v0 + (v1 - v0) * k / 3; g.strokeStyle = 'rgba(80,100,170,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(l, Y(v)); g.lineTo(r, Y(v)); g.stroke(); g.fillStyle = '#8e9bb8'; g.fillText(pl ? '#' + Math.round(v) : nf(v), l - 12, Y(v)); }
   g.textAlign = 'center'; { let px = -999; q.fr.forEach((f, k) => { if (k && new Date(f.t).getUTCDate() === new Date(q.fr[k - 1].t).getUTCDate() || X(f.t) - px < 60 * fz) return; px = X(f.t); g.fillStyle = '#8e9bb8'; g.fillText(new Date(f.t).toLocaleDateString('en-GB', {weekday: 'short', timeZone: 'UTC'}), px, y1 + 26); }); }
-  const p = igW(t, .2, 1.4), order = [3, 2, 1, 0].filter(k => q.rows[k] && !q.rows[k].same);
+  const p = igW(t, .2, 1.4), order = [4, 3, 2, 1, 0].filter(k => q.rows[k] && !q.rows[k].same);
   g.save(); g.beginPath(); g.rect(l - 12, top, (r - l) * p + 24, pb - top); g.clip();
-  order.forEach(k => { g.strokeStyle = q.rows[k].col; g.lineWidth = k ? 4 : 6; g.lineJoin = g.lineCap = 'round'; g.beginPath(); q.fr.forEach((f, n) => n ? g.lineTo(X(f.t), Y(get(f.v[k]))) : g.moveTo(X(f.t), Y(get(f.v[k])))); g.stroke(); });
+  order.forEach(k => { g.strokeStyle = q.rows[k].col; g.lineWidth = k ? 4 : 6; g.lineJoin = g.lineCap = 'round'; g.setLineDash(q.rows[k].k === 'p' ? [1, 10] : []); g.beginPath(); q.fr.forEach((f, n) => n ? g.lineTo(X(f.t), Y(get(f.v[k]))) : g.moveTo(X(f.t), Y(get(f.v[k])))); g.stroke(); g.setLineDash([]); });
   if (i < q.fr.length - 1){ g.strokeStyle = 'rgba(210,220,245,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(X(at.t), y0); g.lineTo(X(at.t), y1); g.stroke(); g.setLineDash([]); }
   order.forEach(k => { g.beginPath(); g.arc(X(at.t), Y(get(at.v[k])), k ? 7 : 10, 0, 7); g.fillStyle = q.rows[k].col; g.fill(); g.strokeStyle = '#0b1029'; g.lineWidth = 3; g.stroke(); }); g.restore();
   const E = order.map(k => ({k, y: Y(get(q.fr[q.fr.length - 1].v[k]))})).sort((a, b) => a.y - b.y); for (let k = 1; k < E.length; k++) E[k].y = Math.max(E[k].y, E[k - 1].y + 24 * fz); { let m = y1; for (let k = E.length - 1; k >= 0; k--, m -= 24 * fz) E[k].y = Math.min(E[k].y, m); }
   g.globalAlpha = igW(t, 1.4, .4); g.textAlign = 'left'; ft(800, 18); E.forEach(e => { g.fillStyle = q.rows[e.k].col; g.fillText(q.rows[e.k].lab, r + 18, e.y); }); g.globalAlpha = 1;
   const bx = nar ? px0 : px1 + 20, bw = CW - PAD - bx, by = nar ? pb + 16 : top, bh = bot - by, rh = (bh - 64) / q.rows.length; cardPanel(g, bx, by, bw, bh);
-  const xP = bx + bw - 26, xV = xP - (nar ? 130 : 92), best = Math.max(...at.v.map(x => x.v)); g.textBaseline = 'middle'; g.textAlign = 'left'; ft(700, 17); g.fillStyle = TXT; g.fillText(uDay(at.t) + ', ' + uHM(at.t) + ' UTC', bx + 26, by + 34); g.textAlign = 'right'; ft(600, 15); g.fillStyle = FOG; g.fillText('points', xV, by + 34); g.fillText('place', xP, by + 34);
+  const xP = bx + bw - 26, xV = xP - (nar ? 130 : 92), best = Math.max(...at.v.filter((x, k) => q.rows[k].k !== 'p').map(x => x.v)); g.textBaseline = 'middle'; g.textAlign = 'left'; ft(700, 17); g.fillStyle = TXT; g.fillText(uDay(at.t) + ', ' + uHM(at.t) + ' UTC', bx + 26, by + 34); g.textAlign = 'right'; ft(600, 15); g.fillStyle = FOG; g.fillText('points', xV, by + 34); g.fillText('place', xP, by + 34);
   q.rows.forEach((w, k) => { const y = by + 58 + rh * (k + .5), a = igW(t, .3 + k * .15, .45), x = at.v[k], ar = Math.min(nar ? 34 : 25, rh / 2 - 12); g.save(); g.globalAlpha = a;
     if (!k){ rr(g, bx + 12, y - rh / 2 + 4, bw - 24, rh - 8, 16); g.fillStyle = 'rgba(255,56,119,.12)'; g.fill(); }
     g.textAlign = 'left'; g.textBaseline = 'middle'; ft(850, 21, null, 'semi-expanded'); g.fillStyle = w.col; g.fillText(w.lab, bx + 26, y);
     w.picks.forEach((p2, n) => cardAvatar(g, DATA.names[p2.id] || 'Creator', bx + (nar ? 170 : 122) + ar + n * (ar * 2 + (nar ? 24 : 13)), y, ar, RCOL[p2.j])); g.textBaseline = 'middle';
-    g.textAlign = 'right'; ft(850, 23, null, 'semi-expanded'); g.fillStyle = x.v >= best - 1e-6 ? '#54dfaa' : TXT; g.fillText(nf(x.v * a), xV, k ? y - 11 * fz : y); g.fillStyle = TXT; g.fillText('#' + x.p, xP, y);
+    g.textAlign = 'right'; ft(850, 23, null, 'semi-expanded'); g.fillStyle = w.k !== 'p' && x.v >= best - 1e-6 ? '#54dfaa' : TXT; g.fillText(nf(x.v * a), xV, k ? y - 11 * fz : y); g.fillStyle = TXT; g.fillText('#' + x.p, xP, y);
     if (k){ const df = x.v - at.v[0].v; ft(650, 15); g.fillStyle = w.same ? FOG : df > 0 ? '#ff8f8f' : '#54dfaa'; g.fillText(w.same ? 'same as mine' : (df > 0 ? '+' : '−') + nf(Math.abs(df)), xV, y + 14 * fz); } g.restore(); });
-  igFoot(g, 'Unofficial. Best by leaderboard points × boost at lock. Points from Motion.');
+  igFoot(g, 'Unofficial. Best by leaderboard points × boost at lock' + (q.rows.some(x => x.k === 'p') ? '; perfect is hindsight' : '') + '. Points from Motion.');
 }
 const IG_KINDS = {vs: [igVs, 'My lineup vs the best at lock'], fc: [igFc, 'My finish forecast'], tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
@@ -6368,7 +6384,7 @@ function tourRender0(){
   const F = tourFrames(t, doc), fr = F.frames, last = fr[fr.length - 1], prev = fr[fr.length - 2];
   const T = TIERS[end] || null, ents = numOr(doc.entrants) || (AN ? AN.entrants.size : null), cap = numOr(c.starCap) || STAR_CAP;
   TOUR.info = {t, phase, cd, ents, cap, fr, last, prev, T, end, start, lock, src: F.src};
-  $('tvTitle').textContent = tourName(t);
+  $('tvTitle').innerHTML = esc(tourName(t)) + ibtn(tourName(t), SRC.tour);
   $('tvSub').textContent = dayf(start) + ', ' + hhmm(start) + ' to ' + dayf(end) + ', ' + hhmm(end) + ' · UTC';
   let ki = 0; const K = (v, lab, hot) => '<div class="an-k tv-k' + (hot ? ' hot' : '') + '" style="--i:' + (ki++) + '"><b>' + v + '</b><span>' + lab + '</span></div>';
   // the whole prize pool: every paid place's prize added up
@@ -7498,11 +7514,11 @@ let filtersOpen=false,wdeck=read('wdeck','cards')
 function board(drafting=false){
  if(!drafting&&matchMedia('(max-width:760px)').matches){
  const active=Number(watch)+Number(maxStars<8)
- return '<section class="nxBox nxTable compactRoster"><div class="nxPad"><div class="nxBetween">'+tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list')+btn('filters',(filtersOpen?'Close':'Filters')+(active?' · '+active:''))+'</div>'+rosterFilters()+'<div class="compactTools '+(filtersOpen?'expanded':'')+'">'+controls()+'</div><div class="nxBetween">'+select('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment,'View')+btn('heatlink','History ↗','','nxBtn flat')+'</div>'+(filtersOpen&&!deck?btn('cols','Columns')+columns():'')+'</div><div id="nxResults">'+table()+'</div></section>'
+ return '<section class="nxBox nxTable compactRoster"><div class="nxPad"><div class="nxBetween">'+tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list')+btn('filters',(filtersOpen?'Close':'Filters')+(active?' · '+active:''))+'</div>'+rosterFilters()+'<div class="compactTools '+(filtersOpen?'expanded':'')+'">'+controls()+'</div><div class="nxBetween">'+select('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment,'View')+ibtn({form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'}[segment],SRC[segment])+btn('heatlink','History ↗','','nxBtn flat')+'</div>'+(filtersOpen&&!deck?btn('cols','Columns')+columns():'')+'</div><div id="nxResults">'+table()+'</div></section>'
  }
 
  const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
- return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'My creators':'Choose creators'):'Leaderboard','','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):tabs('wdeck',{cards:'Cards',list:'List'},wdeck))+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
+ return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'My creators':'Choose creators'):'Leaderboard'+ibtn({form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'}[segment],SRC[segment]),'','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):tabs('wdeck',{cards:'Cards',list:'List'},wdeck))+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
 function scatterplot(){
@@ -7567,7 +7583,7 @@ function research(){
  else if(lab==='cohort')v=cohorts(a)
  else if(lab==='activity')v=actLab(a)
  else v='<div class="nxGrid even">'+bars('Strong floors','Highest minimum score in the period.',ranked('floor'),'floor')+bars('Largest swings','Standard deviation of archived scores.',ranked('vol'),'vol')+bars('Most rank movement','Total places travelled in either direction.',ranked('swing'),'swing')+bars('Top 10 staying power','Percentage of observed updates in the top 10.',ranked('steady'),'steady')+'</div>'
- return intro('Analytics','Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{ideas:'Signals',scatter:'Scatter',heat:'Heatmap',flow:'Rank paths',cohort:'Star tiers',risk:'Consistency',activity:'Activity'},lab)+controls()+'</div>'+v
+ return intro('Analytics'+ibtn('Analytics',lab==='activity'?SRC.act:SRC.lead),'Observation window · '+day(times[0])+' – '+day(times.at(-1)),timebar())+'<div class="nxBetween">'+tabs('lab',{ideas:'Signals',scatter:'Scatter',heat:'Heatmap',flow:'Rank paths',cohort:'Star tiers',risk:'Consistency',activity:'Activity'},lab)+controls()+'</div>'+v
 }
 let tierAxis='score'
 function cohorts(a){
@@ -7663,7 +7679,7 @@ function field(){
  const title=TOUR.info.src==='official'?'Saved standings':'Estimated standings'
  const y=sorted(d.picked,'count').slice(0,6)
  const opts=Object.fromEntries([['','All creators'],...d.picked.map(p=>[p.id,DATA.names[p.id]||TOUR.names[p.id]||'Unknown']).sort((a,b)=>a[1].localeCompare(b[1]))])
- host.innerHTML='<div class="nxStack"><div class="nxBox">'+header('Field analysis',title+' · '+date(frame.t)+' · Update '+(i+1)+' of '+fr.length,'<div class="nxBtns">'+btn('fieldAt','‹',i-1,'nxBtn','Previous update',!i)+btn('fieldAt','›',i+1,'nxBtn','Next update',i===fr.length-1)+btn('fieldAt','Latest',-1)+btn('raceField','Replay standings')+btn('csv',icon('down')+' Results CSV','tournament')+'</div>')+'<input id="nxTimeline" type="range" min="0" max="'+(fr.length-1)+'" value="'+i+'" aria-label="Standings update"></div>'+
+ host.innerHTML='<div class="nxStack"><div class="nxBox">'+header('Field analysis'+ibtn('Field analysis',SRC.tour),title+' · '+date(frame.t)+' · Update '+(i+1)+' of '+fr.length,'<div class="nxBtns">'+btn('fieldAt','‹',i-1,'nxBtn','Previous update',!i)+btn('fieldAt','›',i+1,'nxBtn','Next update',i===fr.length-1)+btn('fieldAt','Latest',-1)+btn('raceField','Replay standings')+btn('csv',icon('down')+' Results CSV','tournament')+'</div>')+'<input id="nxTimeline" type="range" min="0" max="'+(fr.length-1)+'" value="'+i+'" aria-label="Standings update"></div>'+
  stats([['Median points',num(d.median),n+' entries'],['Top 10% cutoff',num(d.threshold),'Score at place '+topCount],['New in top '+topCount,num(d.movers),'Since previous update'],['Unique rosters',complete?d.unique:'—',complete+' complete lineups · ignores rarity']])+
  '<div class="nxGrid even"><section class="nxBox">'+header('Lineup scores','Entries per interval'+(mine?' · Mint = you at '+num(mine.v):'')+(cut!=null?' · Gold = next cutoff '+num(cut):''))+'<div class="nxHistogram">'+d.bins.map((v,j)=>'<div class="'+(j===mineBin?'isMine ':'')+(cut!=null&&j===bin(cut)?'isCut':'')+'" title="'+num(min+(max-min)*j/10)+' – '+num(min+(max-min)*(j+1)/10)+' points"><b>'+v+'</b><i style="height:'+Math.max(1,v/peak*86)+'%"></i></div>').join('')+'</div><div class="nxBetween nxSmall"><span>'+num(min)+'</span><span>'+num((max+min)/2)+'</span><span>'+num(max)+'</span></div></section><section class="nxBox">'+header('Most selected','Share of complete lineups · top '+topCount+' appearances')+y.map(p=>'<div class="nxRow"><div class="nxGrow"><button class="nxPlain" data-tvc="'+p.id+'" data-tid="'+TOUR.sel+'">'+avatar(opts[p.id],24)+' '+esc(opts[p.id])+'</button><div class="nxBar"><i style="width:'+p.share+'%;background:#61d9c1"></i></div></div><b>'+num(p.share)+'%</b><small class="nxSmall">'+p.top+' / '+topCount+'</small></div>').join('')+'</section></div>'+
  '<section class="nxBox nxTable"><div class="nxPad">'+header('Who gets picked together?','Lift compares how often two creators appear together with the rate expected from their individual popularity. A lift of 2× means twice as often. Results include all five cards and do not isolate the pair’s effect.')+
@@ -7678,7 +7694,7 @@ function archivedCards(){
  collect()
  const inventory=sorted(list.filter(r=>r.cards!=null),'holders')
  if(!inventory.length){host.innerHTML=empty('No card snapshot available.');return}
- host.innerHTML='<div class="nxStack nxGap">'+header('Saved card balances','Fluent · '+date(CHN.asOf)+' · Live listings and rarity detail require a fresh connection.','<div class="nxBtns">'+btn('reloadCards','Refresh')+btn('csv','Balances CSV','inventory')+'</div>')+
+ host.innerHTML='<div class="nxStack nxGap">'+header('Saved card balances'+ibtn('Saved card balances',SRC.cards),'Fluent · '+date(CHN.asOf)+' · Live listings and rarity detail require a fresh connection.','<div class="nxBtns">'+btn('reloadCards','Refresh')+btn('csv','Balances CSV','inventory')+'</div>')+
  '<div class="nxGrid even">'+bars('Most holders','Distinct wallets per creator.',inventory.slice(0,5),'holders')+bars('Most cards per holder','Copies held by players divided by holders.',sorted(inventory.filter(r=>r.density!=null),'density').slice(0,5),'density')+'</div><div class="nxScroll"><table><thead><tr><th>Creator</th><th>Supply</th><th>With players</th><th>Holders</th><th>Cards / holder</th><th>Lineups</th></tr></thead><tbody>'+inventory.map(r=>'<tr><td>'+person(r)+'</td>'+['cards','held','holders','density','picks'].map(k=>'<td>'+num(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
 }
 async function archivePlayers(){
@@ -8085,7 +8101,7 @@ async function fetchP(){
 function render(){
  const el=$('packRoot');if(!el||VIEW!=='packs')return
  const page=location.hash.split('/')[1]||'overview'
- el.innerHTML=header('Packs',D?'Fluent · Block '+num(D.head)+' · Checked '+date(D.at)+(D.unmatched?' · '+D.unmatched+' unmatched reveals excluded':''):'Fluent · Pack openings',busy?'Checking Fluent…':action('refresh','Refresh'))+
+ el.innerHTML=header('Packs'+ibtn('Packs',SRC.packs),D?'Fluent · Block '+num(D.head)+' · Checked '+date(D.at)+(D.unmatched?' · '+D.unmatched+' unmatched reveals excluded':''):'Fluent · Pack openings',busy?'Checking Fluent…':action('refresh','Refresh'))+
  '<div class="pkTools">'+Object.entries(views).map(([k,t])=>link('packs/'+k,t,k===page)).join('')+'</div>'+
  (error?empty('Couldn’t refresh pack data. '+(D?'Showing the last successful check. ':'')+'Try Refresh again.'):'')+
  (!D?busy?empty('Reading pack history from Fluent…'):'':!D.opened.length?empty('No confirmed openings yet.'):(pages[page]||overview)())
@@ -8459,14 +8475,14 @@ function optimizerView(team){
 
 function studio(){
  if(mode==='mine')return tournamentDesk()
- if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio','')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
+ if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio'+ibtn('Lineup Studio',SRC.draft),'')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
  autoFill()
  const team=draftRows(),C=rules(),cost=sum(team,r=>r.stars),total=team.length&&team.every(r=>r.score!=null)?sum(team,r=>r.score):null
  const risk=team.map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
  const high=cost+sum(risk,x=>x.extra)
  const over=C.cap.map((n,j)=>j&&team.filter(x=>x.j===j).length>n?RARITY[j][0]:'').filter(Boolean)
  const issue=[cost>C.star?'Over cap by '+(cost-C.star)+' stars':'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
- const title=intro(({build:'Build your five',opt:'Build your five',test:'Test past results'})[mode],'',mode==='test'?timebar():'')+studioTabs(false)
+ const tName=({build:'Build your five',opt:'Build your five',test:'Test past results'})[mode],title=intro(tName+ibtn(tName,mode==='test'?SRC.lead+'\n'+SRC.tour:SRC.draft),'',mode==='test'?timebar():'')+studioTabs(false)
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=''
  const head='<section class="nxBox lineupPanel">'+ruleBox(C,team)+header('Draft lineup',isAuto()?(pool==='owned'?'Best lineup from my cards':'Best possible lineup')+' · latest points. Change any pick or clear it.':'','<div class="nxBtns">'+tabs('pool',{all:'All creators',owned:'My creators'},pool)+btn('clearDraft','Clear')+(team.length?exportBtn('draft'):'')+'</div>')+
@@ -8564,7 +8580,7 @@ function columns(){
  return '<div class="nxBtns nxGap">'+groups[segment].map(k=>'<label class="colOpt"><input type="checkbox" data-col="'+k+'" '+(hiddenCols.includes(k)?'':'checked')+'>'+socialLabel(k,fields[k])+'</label>').join('')+'</div>'
 }
 function rosterView(){
- return intro('Creators','General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators','<div class="nxBtns">'+timebar()+exportBtn('race','Image / video')+'</div>')+board()+
+ return intro('Creators'+ibtn('Creators',SRC[segment]),'General leaderboard · '+date(DATA.tNow)+' · '+list.length+' creators','<div class="nxBtns">'+timebar()+exportBtn('race','Image / video')+'</div>')+board()+
  '<div class="nxBetween">'+btn('guide','Metric guide')+link('packs/odds','Creator odds ↗')+link('tournaments/standings','Tournament standings ↗')+'</div><section class="nxBox" id="ppsMount"></section>'
 }
 function valueChart(){
@@ -8688,7 +8704,7 @@ function radarFigure(r){
  return '<button class="fpLine" data-help="'+esc(detail(k))+'"><span>'+label+'</span><b>'+raw(k)+'</b><strong>'+pctLabel(percentile(r,k))+'</strong>'+(extra&&r[k]!=null?'<small>'+extra+'</small>':'')+'</button>'}).join('')
  const pts=axes.map(([k])=>percentile(r,k)),xy=(i,v)=>[172+v*Math.sin(i*Math.PI/3),123-v*Math.cos(i*Math.PI/3)]
  const polygon=(vals,attr)=>'<polygon points="'+vals.map((v,i)=>xy(i,v).join(',')).join(' ')+'" '+attr+'/>'
- return '<section>'+header('Creator fingerprint',periodLabels[period]+' · '+list.length+' creators · Dashed ring = middle of the field. Higher values sit farther out.')+'<svg class="prRadar" role="img" aria-label="Creator standings compared with the field" viewBox="-14 0 372 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g data-help="'+esc(detail(k))+'">'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg><div class="fpLine fpHead"><span>Metric</span><span>Actual</span><span>Standing</span></div>'+rows+'<details class="fpNote"><summary>What does Top 2% mean?</summary>Top 2% means a value near the highest in the field. Bottom 2% means a value near the lowest. We count creators above the value plus half of those tied, including this creator, and divide by everyone with data. We round to the nearest percent and show the closer end of the field. Pick rate measures popularity. Select a metric for its breakdown.</details></section>'
+ return '<section>'+header('Creator fingerprint'+ibtn('Creator fingerprint',SRC.lead),periodLabels[period]+' · '+list.length+' creators · Dashed ring = middle of the field. Higher values sit farther out.')+'<svg class="prRadar" role="img" aria-label="Creator standings compared with the field" viewBox="-14 0 372 247">'+[21,42,63,84].map(v=>polygon(axes.map(()=>v),v===42?'fill="none" stroke="#8289a8" stroke-dasharray="4 4"':'fill="none" stroke="#363c50"')).join('')+axes.map((a,i)=>'<path d="M172 123L'+xy(i,84).join(' ')+'" stroke="#333b51"/>').join('')+(pts.every(Number.isFinite)?polygon(pts.map(v=>.84*v),'fill="#9a7aff40" stroke="#b09bff" stroke-width="2.2"'):'')+axes.map(([k,l],i)=>{const [x,y]=xy(i,102),v=pts[i];return '<g data-help="'+esc(detail(k))+'">'+(v==null?'':'<circle cx="'+xy(i,v*.84)[0]+'" cy="'+xy(i,v*.84)[1]+'" r="3" fill="#d2c8ff"/>')+'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+l+'<tspan x="'+x+'" dy="15" font-weight="700" fill="white">'+pctLabel(v)+'</tspan></text></g>'}).join('')+'</svg><div class="fpLine fpHead"><span>Metric</span><span>Actual</span><span>Standing</span></div>'+rows+'<details class="fpNote"><summary>What does Top 2% mean?</summary>Top 2% means a value near the highest in the field. Bottom 2% means a value near the lowest. We count creators above the value plus half of those tied, including this creator, and divide by everyone with data. We round to the nearest percent and show the closer end of the field. Pick rate measures popularity. Select a metric for its breakdown.</details></section>'
 }
 function rankStrip(r){
  const idx=r.path.map((v,i)=>i).slice(-48)
@@ -8706,7 +8722,7 @@ function platforms(r){
  const data=PLAT.map(([k,name,a,b])=>({name,k,v:r.profile?.m?.[k]?.[a],e:r.profile?.m?.[k]?.[b]}))
  const high=Math.max(1,...data.map(x=>x.v?.[1]||0))
  const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
- return '<section>'+header('Platform activity','Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. Bars compare reach across platforms.')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
+ return '<section>'+header('Platform activity'+ibtn('Platform activity',SRC.social),'Daily averages over three days vs. the previous three · '+date(CR?.asOf)+'. Bars compare reach across platforms.')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
 }
 
 
@@ -8816,7 +8832,7 @@ function actLab(a){
  const rows=a.map(r=>({r,s:actStats(SOC.c[r.id],actP)})).filter(x=>x.s)
  const have=rows.length,posting=rows.filter(x=>x.s.n>0)
  const aNote=(actP==='x'?'X is read in a browser from each profile page, with the likes and views of every post seen.':actP==='yt'?'YouTube: each channel\'s public feed, read every 2 hours.':actP==='ig'?'Instagram is read in a browser from each profile page. Post times come from each post\'s id. Likes and views are not read.':'TikTok: public profile totals, read every 2 hours. A rise in the video count is a new post.')+' History grows with every read.'
- const head=header('Activity'+ibtn('Activity',aNote),P.n+' · '+have+' creators with data · '+readTxt(actP),'<div class="nxBtns">'+tabs('actp',{x:'X',yt:'YouTube',tt:'TikTok',ig:'Instagram'},actP)+'</div>')
+ const head=header('Activity'+ibtn('Activity',SRC.act+'\n'+aNote),P.n+' · '+have+' creators with data · '+readTxt(actP),'<div class="nxBtns">'+tabs('actp',{x:'X',yt:'YouTube',tt:'TikTok',ig:'Instagram'},actP)+'</div>')
  if(!have)return '<section class="nxBox">'+head+'<p class="nxSub">No '+P.n+' data for these creators yet.</p></section>'
  const fmtW=w=>w>=7?(Math.round(w/7*10)/10)+'/day':(Math.round(w*10)/10)+'/wk'
  // 1. volume ranking
@@ -8826,7 +8842,7 @@ function actLab(a){
  const shown=actAll?ord:ord.slice(0,15),mw=Math.max(...vol.map(x=>x.s.week),0.1)
  const hasReach=actP!=='ig'
  const ctl='<div class="acCtl">'+tabs('actSort',Object.assign({vol:'Most posts',low:'Fewest'},hasReach?{reach:actP==='yt'?'Most views':'Most likes'}:{},{name:'A–Z'}),actSort)+'<label class="acChk"><input type="checkbox" data-change="actOnly"'+(actOnly?' checked':'')+'> Posting only</label><label class="acChk"><input type="checkbox" data-change="actMine"'+(actMine?' checked':'')+'> My creators</label><label class="acChk"><input type="checkbox" data-change="actPicked"'+(actPicked?' checked':'')+(actPick.size?'':' disabled')+'> Picked only</label>'+'<button type="button" class="btn sm acFix'+(actCmp?' on':'')+'" data-nx="actCmp"'+(actPick.size>=2&&actPick.size<=3?'':' disabled title="Tick 2 or 3 creators to compare"')+'>'+(actCmp?'Hide compare':'Compare'+(actPick.size>=2&&actPick.size<=3?' '+actPick.size:''))+'</button>'+'<span class="acCard"><span class="acCardL">Image'+ibtn('Image','These three controls only set what the image or video shows: one platform or all platforms, and which creators. They do not change the list.')+'</span>'+tabs('actScope',{one:P.n,all:'All'},actScope)+select('actCard',{pick:actPick.size?'Picked · '+actPick.size:'Picked (none yet)',top5:'Top 5 · '+P.n,top1all:actScope==='one'?'Top 1 · '+P.n:'Top 1 on each platform',top5all:actScope==='one'?'Top 5 · '+P.n+' (list)':'Top 5 on each platform'},actCard,'')+'<button type="button" class="btn sm" data-nx="actImg">Image / video</button>'+'<button type="button" class="btn sm flat" data-nx="actClear"'+(actPick.size?'':' disabled')+'>Clear picks</button>'+'</span></div>'
- const volH='<section class="nxBox">'+header('Activity'+ibtn('Activity',aNote+' Posts per week on '+P.n+(actP==='x'?', counted over the period picked in the time bar (All = 30 days). + means at least: the profile page did not reach back over the whole period, so older posts in it were not seen. Likes and views are averages per post; ≈ means the average over all posts read (up to 30 days).':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),P.n+' · '+have+' creators · '+readTxt(actP)+' · last '+actWl()+' · '+(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'most posts first')+' · tick creators to compare or make an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''),'<div class="nxBtns">'+tabs('actp',{x:'X',yt:'YouTube',tt:'TikTok',ig:'Instagram'},actP)+'</div>')+
+ const volH='<section class="nxBox">'+header('Activity'+ibtn('Activity',SRC.act+'\n'+aNote+' Posts per week on '+P.n+(actP==='x'?', counted over the period picked in the time bar (All = 30 days). + means at least: the profile page did not reach back over the whole period, so older posts in it were not seen. Likes and views are averages per post; ≈ means the average over all posts read (up to 30 days).':actP==='yt'?', uploads in the last 30 days. 15+ means the feed (last 15 uploads) does not reach back 30 days yet.':actP==='ig'?', from the posts shown on each profile page. Very busy accounts show about two weeks of posts, so the rate is worked out from those days.':', new videos seen since tracking started (read every 2 hours).')),P.n+' · '+have+' creators · '+readTxt(actP)+' · last '+actWl()+' · '+(actSort==='reach'?'Sorted by '+(actP==='yt'?'views':'likes')+' per post':actSort==='name'?'A–Z':actSort==='low'?'Posts per week, lowest first':'most posts first')+' · tick creators to compare or make an image'+(actP==='tt'?' · TikTok tracking started '+day(Date.parse(Object.values(SOC.c).find(c=>c.tt)?.tt.since||SOC.at)):''),'<div class="nxBtns">'+tabs('actp',{x:'X',yt:'YouTube',tt:'TikTok',ig:'Instagram'},actP)+'</div>')+
   ctl+'<div class="acVol">'+shown.map(({r,s})=>'<div class="acRow">'+rawBtn('actPick',actPick.has(r.id)?'✓':'',r.id,'acPk'+(actPick.has(r.id)?' on':''),(actPick.has(r.id)?'Unpick ':'Pick ')+r.name+' for the image')+'<button type="button" class="acVr" data-nx="creator" data-arg="'+esc(r.id)+'">'+avatar(r.name,26)+'<b>'+esc(r.name)+'</b><span class="acBar"><i style="width:'+(s.week/mw*100).toFixed(1)+'%;background:'+P.col+'"></i></span><em>'+actFmt(s)+'</em><small>'+(actP!=='tt'&&!s.n?'no posts in '+actWl():(s.eng!=null?(s.likesAvg?'≈':'')+num(Math.round(s.eng))+' '+s.engL+' / post':s.likes!=null?(actP==='tt'?num(Math.round(s.likes))+' likes, 7d':(s.likesAvg?'≈':'')+kshort(s.likes)+' likes'+(s.views!=null?' · '+kshort(s.views)+' views':' / post')):''))+'</small></button></div>').join('')+'</div>'+(shown.length?'':'<p class="nxSub">No creator matches.</p>')+
   (ord.length>15?'<button type="button" class="btn sm acMore" data-nx="actAll">'+(actAll?'Show top 15':'Show all '+ord.length)+'</button>':'')+'</section>'
  // 2. weekday heat map (share of each creator's posts) + hours of all creators
@@ -8896,7 +8912,7 @@ async function activityPane(r){
   '<div class="acTiles">'+tile(rt,'Posts · '+actWl())+tile(g.posts!=null?num(g.posts):'–','Posts, all time')+tile(g.followers!=null?num(g.followers):'–','Followers')+tile(g.lastAt?esc(ago(g.lastAt)):'–','Last post')+'</div>'+
   (g.n30?'<div class="acGrid"><div>'+actDays(g.days,'#e1306c')+'</div><div>'+actHours(g.hours,'#e1306c')+'</div></div>':'<p class="note acNote">No posts in the last 30 days.</p>')+
   (g.more?'<p class="note acNote">Busy account: the profile page showed '+g.n30+' posts, covering '+g.span+' days.</p>':'')+'</section>'}
- el.innerHTML='<section>'+header('Activity',['x','ig'].filter(p=>c&&c[p]).map(p=>ACT_P[p].n+' '+readTxt(p)).concat(c&&(c.yt||c.tt)?['YouTube and TikTok '+readTxt('yt')]:[]).join(' · '),(xx||ig||yt||tt)?'<button type="button" class="btn sm" data-nx="actImg1" data-arg="'+esc(r.id)+'">Image / video</button>':'')+links+'</section>'+xx+ig+yt+tt+(xx||ig||yt||tt?'':empty('No posting activity saved yet.'))
+ el.innerHTML='<section>'+header('Activity'+ibtn('Activity',SRC.act),['x','ig'].filter(p=>c&&c[p]).map(p=>ACT_P[p].n+' '+readTxt(p)).concat(c&&(c.yt||c.tt)?['YouTube and TikTok '+readTxt('yt')]:[]).join(' · '),(xx||ig||yt||tt)?'<button type="button" class="btn sm" data-nx="actImg1" data-arg="'+esc(r.id)+'">Image / video</button>':'')+links+'</section>'+xx+ig+yt+tt+(xx||ig||yt||tt?'':empty('No posting activity saved yet.'))
 }
 async function tournamentHistory(r){
  const el=$('prTournaments');if(!el)return
@@ -8918,7 +8934,7 @@ function lowerProfile(r){
  if(profileTab==='peers')content=alternatives(r)
  else if(profileTab==='social')content=platforms(r)
  else if(profileTab==='activity')content='<div id="prAct"><p class="sub">Loading activity…</p></div>'
- else if(profileTab==='events')content='<section>'+header('Tournament history','Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
+ else if(profileTab==='events')content='<section>'+header('Tournament history'+ibtn('Tournament history',SRC.tour),'Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
  else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+fieldHelp(k,fields[k])+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
  pane.innerHTML=content
  if(profileTab==='events')tournamentHistory(r)
@@ -9084,7 +9100,7 @@ function movement(){
 function dashboard(){
  const active=shared?.length?shared:panels,renderers={event:()=>'<section id="hubEvent" class="nxBox">Checking tournament…</section>',map:movement,moves:signals,value:highlights,compare:()=>'<div class="nxGrid">'+graph()+movers()+'</div>',supply:()=>'<section class="nxBox" id="hubSupply">'+inventoryInfo()+btn('toCollection','Open collection ↗')+'</section>',race:()=>'<section class="nxBox" id="hubRace">Checking prize thresholds…</section>'}
  const up=list.filter(r=>r.move>0).length,down=list.filter(r=>r.move<0).length
- return intro('Creator pulse',date(DATA.tNow)+' · '+list.length+' creators · '+up+' up, '+down+' down','<div class="nxBtns">'+timebar()+btn('prefs',editHub?'Done':'Customize')+'</div>')+(shared?.length?'<div class="nxBtns">Layout preview'+btn('useLayout','Save layout')+btn('leaveLayout','Discard')+'</div>':editHub?preferences():'')+active.map((k,i)=>{
+ return intro('Creator pulse'+ibtn('Creator pulse',SRC.home),date(DATA.tNow)+' · '+list.length+' creators · '+up+' up, '+down+' down','<div class="nxBtns">'+timebar()+btn('prefs',editHub?'Done':'Customize')+'</div>')+(shared?.length?'<div class="nxBtns">Layout preview'+btn('useLayout','Save layout')+btn('leaveLayout','Discard')+'</div>':editHub?preferences():'')+active.map((k,i)=>{
  // Latest moves and Points / star share one row when they stand next to each other
  const small=shared?.length?previewSizes:compactPanels,pair=a=>a==='moves'&&!small.includes('moves')&&!small.includes('value'),at=active.indexOf('moves'),next=pair('moves')&&at>=0&&Math.abs(at-active.indexOf('value'))===1&&active.includes('value')
  if(next&&k==='moves')return '<div class="hubMain mvRow">'+signals()+valueChart()+'</div>'
@@ -9317,17 +9333,22 @@ function versus(d){
   const items=[];for(const id in obs)if(obs[id].t===when)for(const j of pool==='mine'?[...(L.own[id]||[])]:[0,1,2,3])items.push({id,st:obs[id].st,j,v:obs[id].s*RARITY[j][1]})
   const three=bestThree(items,C).map(b=>({picks:b.ids.map(id=>({id,j:b.js[id],s:obs[id].s*RARITY[b.js[id]][1]})).sort((a,b)=>b.s-a.s),lock:b.v}))
   const ms=mineP.map(p=>({id:p.id,j:p.j,s:obs[p.id]?.s!=null?obs[p.id].s*RARITY[p.j][1]:null})).sort((a,b)=>(b.s||0)-(a.s||0))
-  S=VSC[key]={when,at,chain:!!L,pool,items:new Set(items.map(i=>i.id)).size,mine:{picks:ms,lock:ms.every(p=>p.s!=null)?sum(ms,p=>p.s):null},three}
+  S=VSC[key]={when,at,chain:!!L,pool,items:new Set(items.map(i=>i.id)).size,mine:{picks:ms,lock:ms.every(p=>p.s!=null)?sum(ms,p=>p.s):null},three,pit:items}
  }
  if(!S.three.length)return {state:'none',why:'No legal five in these cards.'}
  const id=l=>l.picks.map(p=>p.id+p.j).sort().join(),rows=[{k:'me',lab:'Mine',col:'#ff3877',...S.mine},...S.three.map((x,i)=>({k:'b'+i,lab:['Best','2nd','3rd'][i],col:['#ffc04e','#23d7ec','#9f8cff'][i],...x}))]
+ // hindsight: the five with the most tournament points at the newest update, from the same cards, star costs and limits
+ const lf=d.frames.at(-1),lc=new Map((lf?.creators||[]).map(x=>[x.id,x.v])),pk=t.tournamentId+w+pool+at+lf?.t+S.pit.length,lm=lf?.rows.find(x=>x.w===w)
+ if(lf&&S.pk!==pk){S.pk=pk;const b=bestPick(S.pit.map(x=>({...x,v:(lc.get(x.id)||0)*RARITY[x.j][1]})),5,C);S.perfect=null
+  if(b.ids.length===5&&b.v>0){const at0=new Map(S.pit.map(x=>[x.id+x.j,x.v])),p=b.ids.map(k=>({id:k,j:b.js[k],s:at0.get(k+b.js[k]),e:(lc.get(k)||0)*RARITY[b.js[k]][1]})).sort((x,y)=>y.e-x.e);S.perfect=lm&&b.v<=lm.v+.5?S.mine:{picks:p,lock:sum(p,x=>x.s)}}}
+ if(S.perfect)rows.push({k:'p',lab:'Perfect',col:'#7be0a8',...S.perfect})
  rows.forEach((r,i)=>{r.same=i>0&&id(r)===id(rows[0])})
  const fr=d.frames.map(f=>{const c=new Map(f.creators.map(x=>[x.id,x.v])),me=f.rows.find(x=>x.w===w),o=f.rows.filter(x=>x.w!==w);if(!me)return null
   return {t:f.t,n:f.rows.length,v:rows.map((r,i)=>{const v=i&&!r.same?sum(r.picks,p=>(c.get(p.id)||0)*RARITY[p.j][1]):me.v;return {v,p:1+o.filter(x=>x.v>v+1e-6).length}})}}).filter(Boolean)
  return fr.length?{state:'ok',...S,rows,fr,done:Date.now()>Date.parse(t.endsAt),mineIds:new Set(S.mine.picks.map(p=>p.id))}:{state:'none',why:'Waiting for the first points.'}
 }
 const vsIndex=q=>{if(vsT==null)return q.fr.length-1;let b=0;q.fr.forEach((f,i)=>{if(Math.abs(f.t-vsT)<Math.abs(q.fr[b].t-vsT))b=i});return b}
-const vsGeo=q=>{const nar=innerWidth<700,W=nar?400:700,HT=nar?250:300,l=nar?48:46,r=nar?54:70,top=14,b=28,pl=vsShow==='place',A=q.fr.flatMap(f=>f.v.map(x=>pl?x.p:x.v)),lo=Math.min(...A),hi=Math.max(...A),pad=pl?Math.max(2,(hi-lo)*.08):Math.max(20,(hi-lo)*.08),y0=pl?Math.max(1,lo-pad):Math.max(0,lo-pad),y1=hi+pad,t0=q.fr[0].t,t1=q.fr.at(-1).t
+const vsGeo=q=>{const nar=innerWidth<700,W=nar?400:700,HT=nar?250:380,l=nar?48:46,r=nar?62:72,top=14,b=28,pl=vsShow==='place',A=q.fr.flatMap(f=>f.v.map(x=>pl?x.p:x.v)),lo=Math.min(...A),hi=Math.max(...A),pad=pl?Math.max(2,(hi-lo)*.08):Math.max(20,(hi-lo)*.08),y0=pl?Math.max(1,lo-pad):Math.max(0,lo-pad),y1=hi+pad,t0=q.fr[0].t,t1=q.fr.at(-1).t
  return {W,HT,l,r,top,b,pl,y0,y1,X:t=>t1===t0?l+(W-l-r)/2:l+(W-l-r)*(t-t0)/(t1-t0),Y:v=>pl?top+(HT-top-b)*(v-y0)/(y1-y0):top+(HT-top-b)*(1-(v-y0)/(y1-y0))}}
 const vsVal=(x,pl)=>pl?'#'+x.p:num(x.v,0)
 function vsChart(q){
@@ -9335,24 +9356,24 @@ function vsChart(q){
  const step=(()=>{const s=(G.y1-G.y0)/6,m=10**Math.floor(Math.log10(Math.max(s,1)));return [1,2,5,10].map(k=>k*m).find(k=>k>=s)||s})(),ticks=[];for(let v=Math.ceil(G.y0/step)*step;v<=G.y1;v+=step)ticks.push(pl&&v===0?1:v)
  const grid=ticks.map(v=>'<path d="M'+l+' '+Y(v).toFixed(1)+'H'+(W-r)+'" stroke="#2a3044"/><text x="'+(l-7)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+(pl?'#'+v:num(v,0))+'</text>').join('')
  let lx=-99;const ax=q.fr.map((f,i)=>{const x=X(f.t),d0=i?new Date(q.fr[i-1].t).getUTCDate():-1;if(i&&new Date(f.t).getUTCDate()===d0||x-lx<34||x>W-r+4)return '';lx=x;return '<text x="'+x.toFixed(1)+'" y="'+(HT-8)+'" text-anchor="'+(i?'middle':'start')+'">'+new Date(f.t).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+'</text>'}).join('')
- const order=[3,2,1,0].filter(i=>q.rows[i]&&!q.rows[i].same)
- const lines=order.map(i=>'<path d="'+q.fr.map((f,k)=>(k?'L':'M')+X(f.t).toFixed(1)+' '+Y(get(f.v[i])).toFixed(1)).join('')+'" fill="none" stroke="'+q.rows[i].col+'" stroke-width="'+(i?2.2:3.4)+'" stroke-linejoin="round" stroke-linecap="round"/>').join('')
+ const order=[4,3,2,1,0].filter(i=>q.rows[i]&&!q.rows[i].same)
+ const lines=order.map(i=>'<path d="'+q.fr.map((f,k)=>(k?'L':'M')+X(f.t).toFixed(1)+' '+Y(get(f.v[i])).toFixed(1)).join('')+'" fill="none" stroke="'+q.rows[i].col+'" stroke-width="'+(i?2.2:3.4)+'"'+(q.rows[i].k==='p'?' stroke-dasharray="1 5"':'')+' stroke-linejoin="round" stroke-linecap="round"/>').join('')
  const ends=order.map(i=>({i,y:Y(get(q.fr.at(-1).v[i]))})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)ends[k].y=Math.max(ends[k].y,ends[k-1].y+14);const over=ends.length?ends.at(-1).y-(HT-b):0;if(over>0)for(let k=ends.length-1,m=HT-b;k>=0;k--,m-=14)ends[k].y=Math.min(ends[k].y,m)
- return '<svg class="fcChart vsChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="'+(pl?'Place':'Points')+' of my lineup and of the three best lineups at lock, at every update">'+grid+ax+lines+'<g id="vsMark"></g>'+ends.map(e=>'<text x="'+(W-r+10)+'" y="'+(e.y+4).toFixed(1)+'" style="fill:'+q.rows[e.i].col+';font-weight:750">'+q.rows[e.i].lab+'</text>').join('')+'</svg>'
+ return '<svg class="fcChart vsChart" viewBox="0 0 '+W+' '+HT+'" role="img" aria-label="'+(pl?'Place':'Points')+' of my lineup, of the three best lineups at lock and of the perfect one in hindsight, at every update">'+grid+ax+lines+'<g id="vsMark"></g>'+ends.map(e=>'<text x="'+(W-r+10)+'" y="'+(e.y+4).toFixed(1)+'" style="fill:'+q.rows[e.i].col+';font-weight:750">'+q.rows[e.i].lab+'</text>').join('')+'</svg>'
 }
 function vsMark(q,i){
  const G=vsGeo(q),f=q.fr[i],x=G.X(f.t).toFixed(1)
- return '<path d="M'+x+' '+G.top+'V'+(G.HT-G.b)+'" stroke="#c3cae0" stroke-opacity=".6" stroke-dasharray="3 4"/>'+[3,2,1,0].filter(k=>q.rows[k]&&!q.rows[k].same).map(k=>'<circle cx="'+x+'" cy="'+G.Y(G.pl?f.v[k].p:f.v[k].v).toFixed(1)+'" r="'+(k?4.5:6)+'" fill="'+q.rows[k].col+'" stroke="#12151f" stroke-width="2"/>').join('')
+ return '<path d="M'+x+' '+G.top+'V'+(G.HT-G.b)+'" stroke="#c3cae0" stroke-opacity=".6" stroke-dasharray="3 4"/>'+[4,3,2,1,0].filter(k=>q.rows[k]&&!q.rows[k].same).map(k=>'<circle cx="'+x+'" cy="'+G.Y(G.pl?f.v[k].p:f.v[k].v).toFixed(1)+'" r="'+(k?4.5:6)+'" fill="'+q.rows[k].col+'" stroke="#12151f" stroke-width="2"/>').join('')
 }
 function vsRows(q,i){
- const f=q.fr[i],me=f.v[0],best=Math.max(...f.v.map(x=>x.v))
- const lead=1+f.v.slice(1).filter((x,k)=>!q.rows[k+1].same&&x.v>me.v+1e-6).length,of=1+q.rows.slice(1).filter(r=>!r.same).length
+ const f=q.fr[i],me=f.v[0],at=f.v.filter((x,k)=>q.rows[k].k!=='p'),best=Math.max(...at.map(x=>x.v))
+ const lead=1+at.slice(1).filter((x,k)=>!q.rows[k+1].same&&x.v>me.v+1e-6).length,of=1+q.rows.slice(1).filter(r=>!r.same&&r.k!=='p').length
  return '<div class="vsAt"><b>'+date(f.t)+'</b><span>'+(i===q.fr.length-1?q.done?'final':'latest update':'')+'</span><em style="color:'+(lead===1?'#54dfaa':'#c3cae0')+'">'+(of===1?'Mine was the best':lead===1?'Mine leads':'Mine is '+['','2nd','3rd','4th'][lead-1]+' of '+of)+'</em></div>'+
  '<div class="vsHd"><span></span><span>Lineup</span><span>At lock</span><span>Points</span><span>Place</span></div>'+
- q.rows.map((r,k)=>{const x=f.v[k],df=x.v-me.v;return '<div class="vsRow'+(k?'':' vsMe')+(x.v>=best-1e-6?' vsTop':'')+'" style="--c:'+r.col+'"><span class="vsL">'+r.lab+'</span><span class="vsP">'+r.picks.map(p=>'<button type="button" class="vsA'+(k&&q.mineIds.has(p.id)?' vsSh':'')+'" data-nx="creator" data-arg="'+esc(p.id)+'" style="--tier:'+RCOL[p.j]+'" aria-label="'+esc(DATA.names[p.id]||'Creator')+', '+RARITY[p.j][0]+'" data-help="'+esc(DATA.names[p.id]||'Creator')+' · '+RARITY[p.j][0]+(k&&q.mineIds.has(p.id)?' · also in mine':'')+'">'+avatar(DATA.names[p.id]||'Creator',30)+'</button>').join('')+'</span><span class="vsN">'+(r.lock==null?'–':num(r.lock,0))+'</span><span class="vsN"><b>'+num(x.v,0)+'</b>'+(k?'<small class="'+(r.same?'':df>0.5?'nxDown':df<-0.5?'nxUp':'')+'">'+(r.same?'same':(df>0?'+':'−')+num(Math.abs(df),0))+'</small>':'')+'</span><span class="vsN"><b>#'+x.p+'</b></span></div>'}).join('')
+ q.rows.map((r,k)=>{const x=f.v[k],df=x.v-me.v;return '<div class="vsRow'+(k?'':' vsMe')+(r.k==='p'?' vsPf':x.v>=best-1e-6?' vsTop':'')+'" style="--c:'+r.col+'"><span class="vsL">'+r.lab+'</span><span class="vsP">'+r.picks.map(p=>'<button type="button" class="vsA'+(k&&q.mineIds.has(p.id)?' vsSh':'')+'" data-nx="creator" data-arg="'+esc(p.id)+'" style="--tier:'+RCOL[p.j]+'" aria-label="'+esc(DATA.names[p.id]||'Creator')+', '+RARITY[p.j][0]+'" data-help="'+esc(DATA.names[p.id]||'Creator')+' · '+RARITY[p.j][0]+(k&&q.mineIds.has(p.id)?' · also in mine':'')+'">'+avatar(DATA.names[p.id]||'Creator',30)+'</button>').join('')+'</span><span class="vsN">'+(r.lock==null?'–':num(r.lock,0))+'</span><span class="vsN"><b>'+num(x.v,0)+'</b>'+(k?'<small class="'+(r.same?'':df>0.5?'nxDown':df<-0.5?'nxUp':'')+'">'+(r.same?'same':(df>0?'+':'−')+num(Math.abs(df),0))+'</small>':'')+'</span><span class="vsN"><b>#'+x.p+'</b></span></div>'}).join('')
 }
 function vsPanel(d){
- const q=versus(d),title='My lineup vs the best'+ibtn('My lineup vs the best','The three best lineups you could have locked at the same moment as yours: highest leaderboard points × card boost, within this tournament’s star cap and rarity limits. “My cards” uses only the cards your wallet held then, “All cards” any card. “At lock” is that leaderboard total. After the start every lineup is followed with Motion’s tournament points, and Place is where it would stand among the real entries. Green or red numbers: points behind or ahead of yours. Faded pictures are also in your lineup.')
+ const q=versus(d),title='My lineup vs the best'+ibtn('My lineup vs the best','The three best lineups you could have locked at the same moment as yours: highest leaderboard points × card boost, within this tournament’s star cap and rarity limits. “My cards” uses only the cards your wallet held then, “All cards” any card. “At lock” is that leaderboard total. After the start every lineup is followed with Motion’s tournament points, and Place is where it would stand among the real entries. Green or red numbers: points behind or ahead of yours. Faded pictures are also in your lineup.\n<b>Perfect</b> is hindsight: the five with the most tournament points at the '+(q.done?'finish':'newest update')+', from the same cards, star costs and limits. Nobody could know it at the lock.\n'+SRC.rule)
  if(q.state==='wait')return '<section class="vsBox">'+header(title,'Reading your entry…')+'</section>'
  if(q.state!=='ok')return '<section class="vsBox">'+header(title,esc(q.why||'Not available for this tournament.'))+'</section>'
  const i=vsIndex(q),tools='<div class="nxBtns">'+(q.chain?tabs('vsPool',{mine:'My cards',all:'All cards'},q.pool):'')+tabs('vsShow',{points:'Points',place:'Place'},vsShow)+btn('vsCard',icon('down')+'<span class="fcBt">Image / video</span>','','nxBtn','Image / video')+'</div>'
@@ -9486,7 +9507,7 @@ function eventRow(t){
 function tournamentDesk(){
  const events=eventList(),open=events.filter(t=>eventStatus(t)[0]!=='Finished'),up=open.filter(t=>['Upcoming','Open'].includes(eventStatus(t)[0])),now=open.filter(t=>!['Upcoming','Open'].includes(eventStatus(t)[0])).reverse(),past=events.filter(t=>eventStatus(t)[0]==='Finished')
  const group=(title,rows)=>rows.length?'<section class="nxBox mtList">'+header(title,'')+rows.map(eventRow).join('')+'</section>':''
- return intro('My tournaments','Drafts are saved on this browser. Only confirmed entries count.',myW()?link('tournaments/lineup','Wallet details'):btn('wcLoad','Add wallet'))+studioTabs(false)+
+ return intro('My tournaments'+ibtn('My tournaments',SRC.mine),'Drafts are saved on this browser. Only confirmed entries count.',myW()?link('tournaments/lineup','Wallet details'):btn('wcLoad','Add wallet'))+studioTabs(false)+
  (events.length?group('Current',now)+group('Upcoming',up.reverse())+group('Finished',past):empty(fetchPlans?'Loading tournaments…':'Tournament schedule unavailable.'))
 }
 async function loadResults(){
