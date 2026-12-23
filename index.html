@@ -2304,7 +2304,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
   <article class="panel" id="mcP">
     <details id="mcD"><summary class="mc-sum"><h2>My creators</h2><p class="sub" id="mcSub"></p><span class="mc-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
     <div id="mcBody"></div>
-    <details class="how"><summary>How this works</summary><p class="note">One card for each of your cards, in its rarity's colour. <b>Double-click</b> a card, press Enter, or use ↻ to turn it over. The front shows <b>Form</b>, <b>Value</b>, <b>X right now</b> and <b>Platforms</b>, the latest tournament and <b>Points now</b>; the back shows the last 14 days of Motion rank (select it for a bigger chart), <b>Swing</b>, <b>Spikes</b>, <b>Trend</b>, every tournament and the 3-day reach per platform. Every number has an (i) that explains it (on a computer it shows when you point at the card), and its colour shows how it compares with other creators: green better, red worse. The menus above the cards filter them by label, rarity, indicators and stars, and sort them. Form, value, swing, spikes and trend come from Motion's 4-hour updates saved on this site; X and platforms from Motion's own creator stats; tournaments from every tournament saved here. The labels describe how a creator has behaved, not what they will do next. Build a lineup by dragging cards onto it or with <b>Add to lineup</b> (drag a slot back to the cards to take it out, or onto another slot to swap), or let <b>Fill best lineup</b> pick the highest Points now within the tournament's rules; it's a plan only, so enter it on Motion.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">One card for each of your cards, in its rarity's colour. <b>Double-click</b> a card, press Enter, or use ↻ to turn it over. The front shows <b>Form</b>, <b>Value</b>, <b>X impressions</b> and <b>Platforms</b>, the latest tournament and <b>Points now</b>; the back shows the last 14 days of Motion rank (select it for a bigger chart), <b>Swing</b>, <b>Spikes</b>, <b>Trend</b>, every tournament and the 3-day reach per platform. Every number has an (i) that explains it (on a computer it shows when you point at the card), and its colour shows how it compares with other creators: green better, red worse. The menus above the cards filter them by label, rarity, indicators and stars, and sort them. Form, value, swing, spikes and trend come from Motion's 4-hour updates saved on this site; X and platforms from Motion's own creator stats; tournaments from every tournament saved here. The labels describe how a creator has behaved, not what they will do next. Build a lineup by dragging cards onto it or with <b>Add to lineup</b> (drag a slot back to the cards to take it out, or onto another slot to swap), or let <b>Fill best lineup</b> pick the highest Points now within the tournament's rules; it's a plan only, so enter it on Motion.</p></details>
     </details>
     <dialog class="mc-dlg" id="mcDlg" aria-labelledby="mcDlgH"><div class="in"><div class="hd"><div><h3 id="mcDlgH"></h3><p class="sub" id="mcDlgS" style="margin:2px 0 0"></p></div><div class="seg sm" id="mcDlgM" aria-label="Rank or score"><button data-m="rank" class="on">Rank</button><button data-m="score">Score</button></div><div class="seg sm" id="mcDlgW" aria-label="Time window" style="margin-left:0"><button data-w="14" class="on">14 days</button><button data-w="30">30 days</button><button data-w="all">All</button></div><button class="btn sm" id="mcDlgX" type="button">Close</button></div>
     <div class="mc-big" id="mcBig"></div><div class="scroll"><table class="mc-tt" id="mcDlgT"></table></div></div></dialog>
@@ -2365,7 +2365,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
   <article class="panel" id="crowdP" hidden>
     <div class="head"><div><h2>Who players hold, and who they miss</h2></div><button class="btn sm" id="anSaveC" type="button" disabled ><svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Image / video</button></div>
     <div class="an-two an-cr2"><div><h3>Held by the most wallets</h3><div id="anHeld" class="an-cr"></div></div><div><h3 id="anGapH">Top scores, fewest holders</h3><div id="anGapL" class="an-cr"></div></div></div>
-    <details class="how"><summary>How this works</summary><p class="note">Most-held creators, and top scorers few wallets hold. The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold. A high score with few holders can mean cards that are still easy to get, or a creator who only just started scoring.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note">Most-held creators, and top scorers few wallets hold. The left list counts wallets holding at least one card of the creator, any rarity. The right list takes the creators with the highest Motion Score right now and shows the ones the fewest wallets hold.</p></details>
   </article>
 </section>
 <section id="v-charts" role="tabpanel" hidden>
@@ -2403,7 +2403,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
       <div class="zrg zr1" id="radT" hidden><span class="lbl">Time</span><input type="range" id="radTs" min="0" max="1" value="1" step="1" aria-label="See the radar at an earlier update"><span class="zrv" id="radTv"></span><button class="btn sm" id="radTn" type="button" hidden>Back to now</button></div>
       <div class="plot" id="scatter"></div>
       <div class="legend" id="slegend"></div>
-      <details class="how"><summary>How this works</summary><p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day, so pick by Motion Score on the Lineup tab.</p></details>
+      <details class="how"><summary>How this works</summary><p class="note">Each dot is a creator. Hover a dot to see who it is, or select it to open their chart. <b>Higher</b> means they climbed more places in the selected window. <b>Left to right</b> is Motion's stars, from ★8 (most expensive) to ★1 (cheapest). Motion sets stars from the last 14 days, so a creator can rank high today and still be cheap. Creators with less than a day on the board are marked New and kept out of the pink corner. The <b>tail</b> to the left of a dot shows how its move built up over the selected window: it starts on the 0 line when the window starts and ends at the dot now, so a tail that rises and then dips means the creator climbed and then gave some places back. Hover a dot to highlight its tail and see when its window started. The <b>Trails</b> button shows tails for the biggest movers. The Radar shows what moved, not what will move next: in the saved history, a climb over one day says almost nothing about the next day.</p></details>
     </article>
 </section>
 <section id="v-players" role="tabpanel" hidden>
@@ -2422,7 +2422,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <div class="scroll"><table class="vt an-t" id="anTable" role="treegrid" aria-label="Top wallets"></table></div>
     <div class="an-more"><button class="btn sm" id="anAll" type="button" hidden>Show all wallets</button></div>
     <p class="sub an-go">Entered lineups, with their places and points, are in <a href="#tournaments/standings" data-go="tournaments/standings">Tournament, Standings</a>.</p>
-    <details class="how"><summary>How this works</summary><p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, at most 32 stars, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note"><b>Entered lineup</b> is the lineup the wallet actually entered in the current tournament on Motion's lineup contract (its newest one, since a wallet can change it until the lock), with the rarity of the card it used for each creator. Its points are Motion Score times that card's boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×), added up at the current Motion Scores, so they move with every update; this is not Motion's official tournament result. <b>Best possible</b> is the most points the wallet's cards could make right now under Motion's lineup rules: 5 different creators, the tournament's star cap, and at most 3 Rare, 2 Epic and 1 Legendary card. <b>Rarest cards</b> adds up every card's boost. Cards listed by Motion itself are left out. Everything is read from Fluent in your browser when you open this tab, and the site doesn't save it.</p></details>
   </article>
 </section>
 </div>
@@ -2541,7 +2541,8 @@ const cleanRows = rows => (rows || []).filter(r => Array.isArray(r) && isId(r[0]
 /* per-creator details from Motion (Top 20s, platforms, 3-day views and engagement), saved with each update */
 let CR = null;
 async function loadCreators(){
-  try { const c = await getJSON('data/creators.json'); CR = Object.assign({}, c, {c: keepIds(c && c.c)}); } catch(e) {}
+  try { const c = await getJSON('data/creators.json'); CR = Object.assign({}, c, {c: keepIds(c && c.c)}); if (CR.at) CR.stats = CR.stats || CR.at.slice(0, 10) + 'T00:00:00Z';   // Motion renews the 3-day numbers once a day, at 00:00 UTC
+  } catch(e) {}
   try {
     const c = await getJSON('data/chain.json'), cards = keepIds(c && c.cards), L = c && c.lineups || {}, lc = keepIds(L.c);
     for (const k in cards) cards[k] = Array.isArray(cards[k]) ? cards[k].map(v => numOr(v, 0)) : [0, 0, 0, 0];
@@ -2786,15 +2787,15 @@ const EXPLAIN = {
   tpts: () => '<b>Tournament points</b> are what the creator has scored since the tournament started, from 0. Lineups earn these, times each card\'s boost.',
   move: () => '<b>Move</b> is how many places the creator climbed (▲) or fell (▼) over the window picked above the Radar, now ' + winLabel() + '.',
   last4: () => '<b>Last 4h</b> is the change since the previous leaderboard update. Motion updates every 4 hours.',
-  score: () => '<b>Motion Score</b> is Motion\'s own score for the last 7 days of posting on X, YouTube, Instagram and TikTok. #1 gets 1,000 and everyone else is scored against them. Lineup points come from it, times the card\'s boost.',
-  pps: () => '<b>Points per star</b> is Motion Score divided by stars: how much score each star of your 32-star budget buys.',
-  stars: () => '<b>Stars</b> are what a creator costs in a lineup, from ★1 to ★8. Motion sets them from the last 14 days. Your five must add up to 32 or less.',
-  plat: () => '<b>Platforms counted</b> is how many of X, YouTube, Instagram and TikTok Motion is counting for this creator right now. A platform that drops out usually pulls the score down.',
+  score: () => '<b>Motion Score</b> is Motion\'s own score, averaged over the last 7 days, for X, YouTube, Instagram and TikTok. #1 gets 1,000 and everyone else is scored against them. Tournament points are counted separately, from 0.',
+  pps: () => '<b>Points per star</b> is Motion Score divided by stars: how much score each star buys.',
+  stars: () => '<b>Stars</b> are what a creator costs in a lineup, from ★1 to ★8. Motion sets them from the last 14 days. Your five must fit the tournament\'s star cap, now ' + STAR_CAP + '.',
+  plat: () => '<b>Platforms counted</b> is how many of X, YouTube, Instagram and TikTok Motion is counting for this creator right now. In the saved history, when this number fell, the score fell too in about 3 of 4 cases.',
   t20: () => '<b>Top 20 finishes</b> is how many official Motion tournaments this creator has finished in the top 20.',
   avg: () => '<b>Avg rank, 14 days</b> is the creator\'s average place across the updates of the last 14 days.',
   picks: () => '<b>In lineups</b> is how many of the lineups entered so far for the current tournament include this creator, read from Motion\'s lineup contract. Low numbers are picks few others have.',
-  cards: () => '<b>Cards with players</b> is how many of this creator\'s cards players hold, out of all that exist. The rest sit in Motion\'s own marketplace listings.',
-  plats: () => '<b>Views and engagement</b> per day over the last 3 days, with the change against the 3 days before. For X, Motion counts impressions and likes. "Not counted" means Motion has no data for that platform right now.',
+  cards: () => '<b>Cards with players</b> is how many of this creator\'s cards players hold, out of all that exist. Motion holds the rest.',
+  plats: () => '<b>Views and engagement</b>: average per day over 3 days, with the change against the 3 days before. Motion renews them once a day, at 00:00 UTC. For X it gives impressions and likes. "Not counted" means Motion gives no number.',
   spark: () => '<b>Rank, last 3 days</b>: the line shows the creator\'s place at each update. Higher on the line is a better place.',
   at: () => '<b>Rank at this moment</b> on the chart, at the update under the pointer.',
   atscore: () => '<b>Motion Score and stars</b> at the update under the pointer.',
@@ -3212,9 +3213,9 @@ function creatorsTable(){
   $('cMore').textContent = CMORE ? 'Fewer columns' : 'More columns'; $('cMore').setAttribute('aria-pressed', CMORE);
   $('ctable').querySelectorAll('[data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cs; CSORT = CSORT.k === k ? {k, d: -CSORT.d} : {k, d: k === 'name' || k === 'rank' || k === 'swing' ? 1 : -1}; creatorsTable(); });
   $('ctSub').textContent = 'Motion\'s 7-day leaderboard · ' + DATA.rows.length + ' creators · ' + dayf(DATA.tNow) + ', ' + hhmm(DATA.tNow) + ' update';
-  $('ctNote').innerHTML = 'Select a creator to open their profile: two weeks of Motion Score, their tournament points and their cards. <b>Motion Score</b> is Motion\'s score over the last 7 days, and the best guide we found to the week ahead: in the saved history, a creator\'s score and their score a week later line up closely, while recent rank moves predict almost nothing. ' +
-    '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; swingy creators tend to stay swingy, so they are the riskier picks. ' +
-    '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing, which can cut the score sharply. ' +
+  $('ctNote').innerHTML = 'Select a creator to open their profile: two weeks of Motion Score, their tournament points and their cards. <b>Motion Score</b> is Motion\'s score over the last 7 days, and in the saved history a creator\'s score and their score a week later line up closely, while a rank move over one day says almost nothing about the next day. ' +
+    '<b>Steadiness</b> sorts creators into thirds by how much their rank swings between updates over the last 7 days; in the saved history, swingy creators tended to stay swingy the week after. ' +
+    '<b>Platforms</b> is how many of the creator\'s platforms Motion counts; orange means one or more is missing. ' +
     '<b>In lineups</b> and <b>Holders</b> come from Motion\'s contracts on Fluent: lineups entered for the current tournament, and wallets holding the creator\'s cards. Only totals are shown. ' +
     '<b>Your card</b> is your rarest card of each creator, from your wallet in My lineup or set by hand here. <b>Your points</b> is what that creator would score in your lineup: Motion Score times the card\'s boost. The Motion Score itself is the creator\'s and doesn\'t change with your cards.';
 }
@@ -3412,7 +3413,7 @@ function tourTable(el, tid, q, noteEl){
   const fin = Date.now() > Date.parse(t.endsAt);
   if (noteEl) noteEl.innerHTML = '<b>Points</b> is Motion\'s tournament score: every creator started from 0 when ' + esc(tourName(t)) + ' began, and only posts from the tournament count. It is the score a lineup earns, times each card\'s boost. ' +
     '<b>Move</b> is the change in place since Motion\'s previous update. ' +
-    (live ? '<b>Your points</b> uses the best card you own of each creator. <b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison: the two lists rank creators very differently. ' : '<b>Your lineup</b> shows the points of the creators in the lineup your wallet entered. ') +
+    (live ? '<b>Your points</b> uses the best card you own of each creator. <b>7-day rank</b> is the same creator on Motion\'s regular 7-day leaderboard, for comparison. ' : '<b>Your lineup</b> shows the points of the creators in the lineup your wallet entered. ') +
     '<b>In lineups</b> counts the entered lineups that picked the creator. The site saves these scores about 15 minutes after each Motion update.';
   return {sub: 'Creators · Motion\'s ' + tourName(t) + ' points · ' + all.length + ' creators · ' + (fin ? 'final ' : '') + dayf(at) + ', ' + hhmm(at) + ' update' + (s.talentStatus === 'provisional' ? ' · provisional' : '')};
 }
@@ -4900,7 +4901,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qpm').
 /* the (i) buttons: hover or focus shows the explanation, a tap pins it open on phones */
 const INFO = {
   trend: ['Trend', 'The line smoothed over the last few updates, so the direction shows through the noise.', 'The number is how many updates to smooth over. 6 is one day.'],
-  jumps: ['Big jumps', 'A dot wherever a creator moved at least this many places between two updates, or ten times as many points on the Score chart. Green for a climb, orange for a fall.', 'The number is the smallest move to mark. After a big climb, creators usually give a little of it back within a day.'],
+  jumps: ['Big jumps', 'A dot wherever a creator moved at least this many places between two updates, or ten times as many points on the Score chart. Green for a climb, orange for a fall.', 'The number is the smallest move to mark. In the saved history, about half of the creators who climbed 10 places or more in one update were lower a day later.'],
   lower: ['Lower panel', '<b style="display:inline;font-size:inherit">24h change</b> is how far each creator moved over the previous 24 hours at every update: places on the Rank chart, points on the Score chart.']
 };
 let ITIP = null; const ITE = $('itip');
@@ -4911,14 +4912,14 @@ const SRC = (() => {
   const lead = s + 'Motion’s public leaderboard, saved every 4 hours. Motion Score covers the last 7 days, stars the last 14.';
   return {rule, lead, form: lead, risk: lead + '\nSteadiness is worked out from the saved updates.',
     supply: s + 'cards and lineups from Fluent, tournament points from Motion.',
-    social: s + 'views and engagements from Motion’s creator cards, as daily averages over 3 days.\nPosts are counted separately, in Analytics › Activity.\n' + rule,
+    social: s + 'views and engagements from Motion’s creator cards. Motion gives them as an average per day over 3 days and renews them once a day, at 00:00 UTC.\nPosts are counted separately, in Analytics › Activity.\n' + rule,
     act: s + 'new posts, read by Motion Radar from public profiles. The Platforms tab shows Motion’s own views instead, so the two can differ.\n' + rule,
     tour: s + 'standings, points and prizes from Motion, at every 4-hour update. Lineups from Fluent.\n' + rule,
     home: s + 'scores and tournaments from Motion, every 4 hours. Cards and lineups from Fluent.',
     draft: s + 'points and stars from Motion’s public leaderboard, your cards from Fluent, rules from Motion.\n' + rule,
     mine: s + 'entries from Fluent, standings from Motion. Drafts stay in this browser.',
     cards: s + 'Motion’s cards on Fluent. Prices from Motion’s marketplace.',
-    packs: s + 'pack openings on Fluent.'};
+    packs: s + 'pack openings and pack odds, both from Motion’s contracts on Fluent.'};
 })();
 /* what an (i) explains: a fixed entry, its own text, and for a panel heading the "How this works" notes of what is showing */
 function infoContent(b){
@@ -4984,7 +4985,7 @@ document.querySelectorAll('.tog[data-ind]').forEach(w => {
   b.onclick = () => { IND[k] = !IND[k]; b.setAttribute('aria-pressed', IND[k]); w.classList.toggle('on', IND[k]); drawChart(); };
   if (inp) inp.onchange = () => { if (!IND[k]){ IND[k] = true; b.setAttribute('aria-pressed', true); w.classList.add('on'); } drawChart(); };
 });
-const syncMetric = () => { document.querySelectorAll('#metric button').forEach(x => x.classList.toggle('on', x.dataset.m === CHM)); $('cmet').textContent = isRank() ? 'Rank #1 is at the top, so a rising line means climbing.' : 'Motion Score over the last 7 days at each update. Higher is better, and it is what lineups are scored on.'; };
+const syncMetric = () => { document.querySelectorAll('#metric button').forEach(x => x.classList.toggle('on', x.dataset.m === CHM)); $('cmet').textContent = isRank() ? 'Rank #1 is at the top, so a rising line means climbing.' : 'Motion Score over the last 7 days at each update. Higher is better. Tournament points are counted separately, from 0.'; };
 document.querySelectorAll('#metric button').forEach(b => b.onclick = () => { CHM = b.dataset.m; try { localStorage.setItem('mr-chm', CHM); } catch(e) {} syncMetric(); drawChart(); });
 syncMetric();
 document.querySelectorAll('#lower button').forEach(b => b.onclick = () => { document.querySelectorAll('#lower button').forEach(x => x.classList.toggle('on', x === b)); LOWER = b.dataset.l; drawChart(); });
@@ -7521,7 +7522,7 @@ function board(drafting=false){
  return '<section class="nxBox nxTable compactRoster"><div class="nxPad"><div class="nxBetween">'+tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list')+btn('filters',(filtersOpen?'Close':'Filters')+(active?' · '+active:''))+'</div>'+rosterFilters()+'<div class="compactTools '+(filtersOpen?'expanded':'')+'">'+controls()+'</div><div class="nxBetween">'+select('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment,'View')+ibtn({form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'}[segment],SRC[segment])+btn('heatlink','History ↗','','nxBtn flat')+'</div>'+(filtersOpen&&!deck?btn('cols','Columns')+columns():'')+'</div><div id="nxResults">'+table()+'</div></section>'
  }
 
- const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Daily averages over three days as of '+date(CR?.asOf)+'.'}
+ const desc={form:'Motion scores and changes over the selected period.',risk:'Score deviation measures variability. Rank travel sums absolute changes between consecutive observations.',supply:'Cards and picks as of '+date(CHN?.asOf)+'. Tournament points use the current scoring event.',social:'Average per day over the 3 days to '+date(CR?.stats)+'.'}
  return '<section class="nxBox nxTable"><div class="nxPad">'+header(drafting?(pool==='owned'?'My creators':'Choose creators'):'Leaderboard'+ibtn({form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'}[segment],SRC[segment]),'','<div class=nxBtns>'+(!drafting?tabs('deck',{cards:'Cards',list:'Table'},deck?'cards':'list'):tabs('wdeck',{cards:'Cards',list:'List'},wdeck))+controls()+'</div>')+(!drafting?'<div class="nxBetween nxGap">'+tabs('segment',{form:'Performance',risk:'Consistency',supply:'Ownership',social:'Platforms'},segment)+'<div class=nxBtns>'+(!deck?btn('cols','Columns'):'')+btn('heatlink','History ↗','','nxBtn flat')+'</div></div>'+columns()+'<p class="nxSub">'+desc[segment]+'</p>':'')+'</div><div id="nxResults">'+table(drafting)+'</div></section>'
 }
 const available=()=>Object.fromEntries(Object.entries(fields).filter(([k])=>list.some(r=>Number.isFinite(r[k]))))
@@ -8726,7 +8727,7 @@ function platforms(r){
  const data=PLAT.map(([k,name,a,b])=>({name,k,v:r.profile?.m?.[k]?.[a],e:r.profile?.m?.[k]?.[b]}))
  const high=Math.max(1,...data.map(x=>x.v?.[1]||0))
  const val=arr=>arr?.[1]==null?'—':num(arr[1])+(arr[2]!=null?' <small class="'+(arr[2]<0?'nxDown':'nxUp')+'">'+(arr[2]>0?'+':'')+num(arr[2]*100)+'%</small>':'')
- return '<section>'+header('Platform activity'+ibtn('Platform activity',SRC.social),'From Motion’s creator cards, '+date(CR?.asOf)+' · Average per day over 3 days, vs. the 3 days before')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
+ return '<section>'+header('Platform activity'+ibtn('Platform activity',SRC.social),'From Motion’s creator cards · Average per day over the 3 days to '+date(CR?.stats)+', vs. the 3 days before')+data.map(d=>'<div class="prSocial">'+platformIcon(d.k)+'<div><div class="nxBetween"><span>'+val(d.v)+' '+(d.k==='x'?'impressions':'views')+'</span><span>'+val(d.e)+' '+(d.k==='x'?'likes':'engagements')+'</span></div><div class="nxBar"><i style="width:'+100*(d.v?.[1]||0)/high+'%;background:#a796ff"></i></div></div></div>').join('')+'</section>'
 }
 
 
@@ -8962,7 +8963,7 @@ function detail(r){
  '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
  '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
  readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms',activity:'Activity'},profileTab)+'</div><div id="prPane"></div>'+
- '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+(Math.abs(last)===1?' place':' places'))+'. General scores can change when tournament scoring begins.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
+ '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+(Math.abs(last)===1?' place':' places'))+'. Tournament points are counted separately, from 0.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=same?old:0
  $('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
@@ -10201,23 +10202,23 @@ const MC = {pick: [], sort: (() => { try { return localStorage.getItem('mr-mcsor
 try { const s = JSON.parse(localStorage.getItem('mr-mcpick') || 'null'); if (Array.isArray(s)) MC.pick = s.filter(k => typeof k === 'string' && /^.{6,64}:[0-3]$/.test(k)).slice(0, 5); } catch(e) {}
 const mcSave = () => { try { localStorage.setItem('mr-mcpick', JSON.stringify(MC.pick)); } catch(e) {} };
 const MC_INFO = {
-  form: ['Form', 'The average Motion rank over the last 7 days, from every 4-hour update. Lower is better. In Tournament 1 it was the best single sign of how a creator would score.'],
+  form: ['Form', 'The average Motion rank over the last 7 days, from every 4-hour update. Lower is better. Of the signs we tested on Tournament 1, it matched the final points best.'],
   value: ['Value', 'The average Motion Score over the last 7 days, divided by the stars the creator costs now, and where that places among every creator on the board. High value means a lot of score for each star.'],
-  x: ['X right now', 'X impressions per day over the last 3 days, from Motion\'s own creator stats. In Tournament 1, X paid about twice as much as any other platform, and every creator whose first X post counted mid-tournament moved up at that update.'],
+  x: ['X impressions', 'X impressions: average per day over 3 days, from Motion\'s own creator stats, renewed at 00:00 UTC. In Tournament 1, X paid about twice as much as any other platform, and all 32 creators who got their first X points mid-tournament moved up at that update.'],
   plat: ['Platforms', 'How many of X, Instagram, TikTok and YouTube had views or impressions for this creator over the last 3 days, in Motion\'s own stats. In Tournament 1, creators with points on all four platforms averaged 819 points, on three 586.'],
-  swing: ['Swing', 'How many places lie between the best and worst Motion rank over the last 14 days. A small swing means steady; a big one means the creator comes and goes. Green means steadier than most creators.'],
+  swing: ['Swing', 'How many places lie between the best and worst Motion rank over the last 14 days. A small swing means a steady rank. Green means steadier than most creators.'],
   colors: ['Colours', 'Each number is compared with every creator on Motion\'s board (or, for tournaments, every creator in that tournament; for Points now, your other cards). The best fifth is green, the next fifth light green, the middle white, then orange, and the worst fifth red. Trend and lock to first update go green for a climb and red for a fall.'],
-  spikes: ['Spikes', 'How many times the Motion Score jumped by 50 points or more from one 4-hour update to the next, over the last 14 days. A spike usually follows a post that took off. Green means more spikes than most creators: more upside.'],
+  spikes: ['Spikes', 'How many times the Motion Score jumped by 50 points or more from one 4-hour update to the next, over the last 14 days. Green means more spikes than most creators.'],
   trend: ['Trend', 'Places gained (▲) or lost (▼) on Motion\'s board over the last 7 days.'],
   tour: ['Tournament', 'The creator\'s place among the tournament\'s creators and their tournament points at the latest update. During a live tournament it moves with every update.'],
   first: ['Lock to first update', 'The Motion rank when lineups locked, then the creator\'s place at the tournament\'s first update. A big move up means a strong start.'],
   hist: ['Every tournament', 'Each tournament saved here: the creator\'s place among its creators, points, stars when lineups locked, and points per star.'],
   pts: ['Points now', 'Motion Score now times the card\'s boost (Common 1×, Rare 1.5×, Epic 2×, Legendary 2.5×): what the card would add to a lineup at today\'s scores. An estimate, not Motion\'s tournament result.'],
   lineup: ['Lineup builder', 'Add up to 5 of your cards by hand, or let Fill best lineup pick the highest Points now within the tournament\'s rules: 5 different creators, the star cap, and at most 3 Rare, 2 Epic and 1 Legendary card. It\'s a plan: enter the lineup on Motion.'],
-  flt: ['Filters', 'Show only the cards that match. Within Label or Rarity, a card can match any one you choose; across groups it must match all of them. Form top 10: averaged a top 10 Motion rank over the last 7 days. Value top 20: one of the 20 creators with the most Motion Score per star. X active now: had X impressions in the last 3 days. All 4 platforms: views or impressions on X, Instagram, TikTok and YouTube in the last 3 days. 3+ spikes: the Motion Score jumped 50 points or more at least 3 times in 14 days. Swing 12 or less: stayed within 12 places over 14 days. Stars: creators that cost this many stars or fewer. The number on each chip is how many of your cards match it on its own. Filters only change which cards you see: Fill best lineup still uses all your cards.'],
+  flt: ['Filters', 'Show only the cards that match. Within Label or Rarity, a card can match any one you choose; across groups it must match all of them. Form top 10: averaged a top 10 Motion rank over the last 7 days. Value top 20: one of the 20 creators with the most Motion Score per star. X impressions, 3 days: had X impressions in the last 3 days. All 4 platforms: views or impressions on X, Instagram, TikTok and YouTube in the last 3 days. 3+ spikes: the Motion Score jumped 50 points or more at least 3 times in 14 days. Swing 12 or less: stayed within 12 places over 14 days. Stars: creators that cost this many stars or fewer. The number on each chip is how many of your cards match it on its own. Filters only change which cards you see: Fill best lineup still uses all your cards.'],
   steady: ['Steady', 'Averaged a top 10 Motion rank over 7 days and stayed within 12 places over 14 days.'],
-  cooker: ['Cooker', 'Has reached the top 15, swings 20 places or more, had 3 or more spikes in 14 days, and has X reach right now. When they post, they fly.'],
-  sleeper: ['Sleeper', 'The same spiky history as a Cooker, but no X reach in the last 3 days. Could cook as soon as they post.'],
+  cooker: ['Cooker', 'Has reached the top 15, swings 20 places or more, had 3 or more spikes in 14 days, and X impressions in Motion\'s last 3-day stats.'],
+  sleeper: ['Sleeper', 'The same spiky history as a Cooker, but no X impressions in Motion\'s last 3-day stats.'],
   rising: ['Rising', 'Gained 10 places or more on Motion\'s board in 7 days.'],
   fading: ['Fading', 'Lost 10 places or more on Motion\'s board in 7 days.'],
   mixed: ['No clear pattern', 'None of the other labels fits: not steady enough to be Steady, not spiky enough to be a Cooker, and no big move in 7 days.'],
@@ -10350,7 +10351,7 @@ function mcCard(it, T, on){
     '<div class="mc-m">' +
       k('Form', 'form', off ? '–' : '#' + s.form.toFixed(1), off ? 'off the board' : 'avg rank, 7 days', off ? '' : mcP('form', s.form, false)) +
       k('Value', 'value', off || s.value == null ? '–' : nf(s.value), off || !s.vRank ? '' : 'pts / star · ' + ordn(s.vRank) + '<br>' + nf(s.sc7) + ' avg pts ÷ ' + s.stars + ' ★', off ? '' : mcP('value', s.value, true)) +
-      k('X right now', 'x', xs, xsub, off ? '' : mcP('x', s.x, true)) +
+      k('X impressions', 'x', xs, xsub, off ? '' : mcP('x', s.x, true)) +
       k('Platforms', 'plat', off ? '–' : s.reach.length + '<span class="u">of 4</span>', off ? '' : s.reach.map(mcShort).join(' ') || 'no reach', off ? '' : mcTone(s.reach.length / 4)) +
     '</div>' +
     '<div class="mc-t"><div class="h">' + (live ? esc(live.name) + (live.live ? '<span class="lv">live</span>' : '') : 'Tournament') + mcI('tour') + '</div>' +
@@ -10374,7 +10375,7 @@ function mcCard(it, T, on){
 const MC_Q = {
   form: ['Form top 10', s => !s.off && s.form <= 10],
   value: ['Value top 20', s => !s.off && s.vRank != null && s.vRank <= 20],
-  x: ['X active now', s => !s.off && s.x > 0],
+  x: ['X impressions, 3 days', s => !s.off && s.x > 0],
   plat: ['All 4 platforms', s => !s.off && s.reach.length === 4],
   spikes: ['3+ spikes', s => !s.off && s.spikes >= 3],
   swing: ['Swing 12 or less', s => !s.off && s.swing <= 12]
@@ -10405,7 +10406,7 @@ async function mcRender(){
   const pts = pk.reduce((a, it) => a + it.pts, 0); MC.ptsAll = items.map(it => it.pts).filter(v => v > 0);
   const slot = i => { const it = pk[i]; return it ? '<div class="mc-slot full" draggable="true" data-slot="' + i + '" data-k="' + esc(it.k) + '" style="--rc:' + RCOL[it.j] + '"><button class="x" type="button" data-rm="' + esc(it.k) + '" aria-label="Remove ' + esc(it.name) + '">×</button><span class="nm">' + esc(it.name) + '</span><small>★' + (it.stars || '–') + ' · ' + RARITY[it.j][0] + ' ' + RARITY[it.j][1] + '×</small><small>' + (it.pts ? nf(it.pts) + ' pts' : '') + '</small></div>' : '<div class="mc-slot" data-slot="' + i + '"><span class="mc-emp">' + (i === pk.length ? 'Drag a card here' : 'Slot ' + (i + 1)) + '</span></div>'; };
   const lim = (lab, v, mx) => '<span class="' + (v > mx ? 'bad' : '') + '">' + lab + ' <b>' + v + '</b>/' + mx + '</span>';
-  const sorts = [['pts', 'Points now'], ['form', 'Form'], ['value', 'Value'], ['rank', 'Motion rank'], ['x', 'X right now'], ['spikes', 'Spikes'], ['swing', 'Swing'], ['tag', 'Label'], ['name', 'Name']];
+  const sorts = [['pts', 'Points now'], ['form', 'Form'], ['value', 'Value'], ['rank', 'Motion rank'], ['x', 'X impressions'], ['spikes', 'Spikes'], ['swing', 'Swing'], ['tag', 'Label'], ['name', 'Name']];
   const ord = {steady: 0, cooker: 1, rising: 2, sleeper: 3, mixed: 4, fading: 5, off: 6}, nv = (v, d) => v == null || isNaN(v) ? d : v;
   const sorted = items.filter(mcPass).sort((a, b) => {
     const f = MC.sort, A = a.st, Bs = b.st;
@@ -10420,7 +10421,7 @@ async function mcRender(){
     return nv(A.form, 999) - nv(Bs.form, 999) || b.j - a.j;
   });
   const F = MC.flt, TAGC = {steady: '#3fd68f', cooker: '#ffc23d', sleeper: '#c084ff', rising: '#00d8f4', fading: '#ff7849', mixed: '#9ba8c5', off: '#6c7a9e'};
-  const TAGS = {steady: 'Top 10 form, within 12 places', cooker: 'Spiky, has peaked top 15, on X now', sleeper: 'Spiky, but no X posts in 3 days', rising: 'Up 10 or more places in 7 days', fading: 'Down 10 or more places in 7 days', mixed: 'None of the other labels fits', off: 'Not on Motion\'s board now'};
+  const TAGS = {steady: 'Top 10 form, within 12 places', cooker: 'Spiky, has peaked top 15, X impressions in 3 days', sleeper: 'Spiky, but no X impressions in 3 days', rising: 'Up 10 or more places in 7 days', fading: 'Down 10 or more places in 7 days', mixed: 'None of the other labels fits', off: 'Not on Motion\'s board now'};
   const QS = {form: 'Average Motion rank 10 or better, 7 days', value: 'Among the 20 with most score per star', x: 'X impressions in the last 3 days', plat: 'Reach on X, IG, TikTok and YouTube', spikes: '3 or more 50-point jumps in 14 days', swing: 'Stayed within 12 places in 14 days'};
   const tick = '<span class="bx"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const mi = (attr, val, on, lab, n, sub, dot, radio) => '<button class="mc-mi' + (radio ? ' rd' : '') + '" type="button" role="' + (radio ? 'menuitemradio' : 'menuitemcheckbox') + '" ' + attr + '="' + val + '" aria-checked="' + on + '"' + (n === 0 && !on ? ' disabled' : '') + '>' + tick +
@@ -10440,7 +10441,7 @@ async function mcRender(){
     '<span class="mc-cnt">Showing <b>' + sorted.length + '</b> of ' + items.length + (mcFltOn() ? '<button class="mc-link" type="button" id="mcFx">Clear filters</button>' : '') + '</span>' +
     '<span class="mc-key">better<i style="background:#3fd68f"></i><i style="background:#a8eac0"></i><i style="background:#eef1fa"></i><i style="background:#ffb26b"></i><i style="background:#ff6b6b"></i>worse' + mcI('colors') + '</span>' +
   '</div>';
-  B.innerHTML = '<div class="studioNote">General leaderboard · 7-day Motion Scores. Points and ranks can change when the tournament leaderboard goes live. <a href="#draft">View lineup →</a></div>' +
+  B.innerHTML = '<div class="studioNote">General leaderboard · 7-day Motion Scores. Tournament points are counted separately, from 0. <a href="#draft">View lineup →</a></div>' +
     flt +
     '<div class="mc-win" id="mcWin"><div class="mc-grid">' + (sorted.length ? sorted.map(it => mcCard(it, T, MC.pick.includes(it.k))).join('') : '<p class="mc-nomatch">No cards match these filters. <button class="mc-link" type="button" data-fx="1">Clear filters</button></p>') + '</div></div>';
   mcDdFix();
