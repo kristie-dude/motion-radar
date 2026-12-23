@@ -191,10 +191,32 @@ def results(t):
         write(path, out)
 
 
+def lock_scores(lock):
+    """Each creator's newest Motion Score (7-day) on the general leaderboard at the lock, from the saved months."""
+    out = {}
+    for month in (lock.strftime("%Y-%m"), (lock.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")):
+        doc = read(os.path.join(os.path.dirname(DATA), month + ".json"), {})
+        ids = doc.get("ids") or []
+        for s in reversed(doc.get("snapshots") or []):
+            if when(s.get("asOf")) and when(s["asOf"]) <= lock:
+                for r in s.get("rows") or []:
+                    if r[4] is not None:
+                        out.setdefault(ids[r[0]], r[4])
+    return out
+
+
+def creators_of(S, lock):
+    now_ = [{c["talentId"]: c.get("talentBaseScore") or 0 for c in s.get("talents") or []} for s in S]
+    score = lock_scores(lock)
+    ids = sorted(now_[-1], key=lambda i: -now_[-1][i])
+    return {"l": [round(score.get(i, 0), 1) for i in ids], "b": [[round(n.get(i, 0), 1) for n in now_] for i in ids]}
+
+
 def paths(index, t0):
     """data/tournaments/paths.json: the place of every lineup at every update of the finished tournaments, without wallets.
     The site's finish forecast reads it. One entry per tournament: h = hours since the start, r = one row of places per
-    lineup in the same order (0 = not placed yet). The last column is the final place."""
+    lineup in the same order (0 = not placed yet). The last column is the final place.
+    c holds the creators, without names: l = Motion Score (7-day) at the lock, b = points at every update, one row each."""
     path = os.path.join(DATA, "paths.json")
     have = {x["id"]: x for x in read(path, {}).get("t", [])}
     out = []
@@ -202,7 +224,7 @@ def paths(index, t0):
         tid, start, end = t["tournamentId"].lower(), when(t.get("startsAt")), when(t.get("endsAt"))
         if not start or not end or t0 < end:
             continue
-        if tid in have and t0 > end + dt.timedelta(days=3):
+        if tid in have and "c" in have[tid] and t0 > end + dt.timedelta(days=3):
             out.append(have[tid])
             continue
         doc = read(os.path.join(DATA, tid + ".json"), {})
@@ -211,7 +233,7 @@ def paths(index, t0):
             continue
         H = [round((when(s.get("asOf") or s["at"]) - start).total_seconds() / 3600, 1) for s in S]
         P = [{u["walletAddress"]: u.get("lineupTournamentRank") or 0 for u in s["users"]} for s in S]
-        out.append({"id": tid, "n": len(P[-1]), "h": H, "r": sorted(([p.get(w, 0) for p in P] for w in P[-1]), key=lambda r: r[-1])})
+        out.append({"id": tid, "n": len(P[-1]), "h": H, "r": sorted(([p.get(w, 0) for p in P] for w in P[-1]), key=lambda r: r[-1]), "c": creators_of(S, when(t.get("lineupLocksAt")) or start)})
     if out and read(path, {}).get("t") != out:
         write(path, {"v": 1, "t": out})
 
