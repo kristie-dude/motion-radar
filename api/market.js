@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
       cont = typeof j.continuation === 'string' && j.continuation ? j.continuation : null;
       pages++;
     } while (cont && pages < 80);
-    res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=120');
+    res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=1800');
     res.status(200).json({at: new Date().toISOString(), orders, tokens});
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');

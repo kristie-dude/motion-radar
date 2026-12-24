@@ -38,6 +38,134 @@
           "value": "public, max-age=604800"
         }
       ]
+    },
+    {
+      "source": "/m/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/m2/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/mc/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/ms/sell",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60"
+        }
+      ]
+    },
+    {
+      "source": "/ms/market",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=120"
+        }
+      ]
+    },
+    {
+      "source": "/api/market",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=120"
+        }
+      ]
+    },
+    {
+      "source": "/api/motion",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/m/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "destination": "https://motion.game/api/$1"
+    },
+    {
+      "source": "/m2/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "destination": "https://api.motion.game/$1"
+    },
+    {
+      "source": "/mc/([0-9a-f]{64}).json",
+      "destination": "https://cdn.motion.game/metadata/cards/$1.json"
+    },
+    {
+      "source": "/ms/sell",
+      "destination": "https://motion.game/api/marketplace/union/orders/sell"
+    },
+    {
+      "source": "/ms/market",
+      "destination": "https://raw.githubusercontent.com/kristie-dude/motion-radar/live/market.json"
+    },
+    {
+      "source": "/api/market",
+      "destination": "https://raw.githubusercontent.com/kristie-dude/motion-radar/live/market.json"
+    },
+    {
+      "source": "/api/motion",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "/(?<p>(?:tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)(?:\\?[A-Za-z0-9=&:._-]*)?)"
+        }
+      ],
+      "destination": "https://motion.game/api/:p"
     }
   ]
 }
