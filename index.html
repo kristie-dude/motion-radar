@@ -2575,7 +2575,7 @@ async function getJSON(u){
       const latest=await archiveReads.get(url)
       if(latest){
         const j=latest
-        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'||u==='data/social.json'?j?.c:u.endsWith('/paths.json')?j?.t?.length:(j?.snapshots||j?.snaps)?.length){archiveFallback.delete(u);return j}
+        if(u==='data/index.json'?j?.months&&Object.keys(j.months).length:u.endsWith('/index.json')?j?.tournaments?.length:u==='data/chain.json'?j?.cards&&j?.lineups:u==='data/cards.json'?Object.keys(j||{}).some(k=>/^[0-9a-f]{64}$/i.test(k)&&Array.isArray(j[k])):u==='data/creators.json'||u==='data/social.json'?j?.c:u.endsWith('/paths.json')?j?.t?.length:(j?.snapshots||j?.snaps||j?.s)?.length){archiveFallback.delete(u);return j}
       }
     }catch{}
     archiveFallback.add(u)
