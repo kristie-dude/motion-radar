@@ -191,6 +191,54 @@ def results(t):
         write(path, out)
 
 
+def small(tid):
+    """data/tournaments/small/<id>.json: every update of one tournament in about a twentieth of the size. Names, wallets and
+    lineups are listed once; a lineup's points are its creators' points times the boosts. Read back and compared with the
+    full file before it is kept; when anything differs there is no small file and the site reads the full one."""
+    doc = read(os.path.join(DATA, tid + ".json"), {})
+    path = os.path.join(DATA, "small", tid + ".json")
+    S = doc.get("snaps") or []
+    if not S:
+        return
+    C, W, L, boost = {}, {}, {}, {}
+    names, B = {}, []
+    for s in S:
+        b = {}
+        for c in s.get("talents") or []:
+            C.setdefault(c["talentId"], len(C))
+            names[c["talentId"]] = c.get("talentName") or names.get(c["talentId"]) or ""
+            b[c["talentId"]] = round(c.get("talentBaseScore") or 0, 8)
+        B.append(b)
+        for u in s.get("users") or []:
+            for q in u.get("lineup") or []:
+                k = u["walletAddress"], q["talentId"]
+                if b.get(k[1], 0) > boost.get(k, (0,))[0]:   # read where the points are highest, so rounding cannot blur it
+                    boost[k] = b[k[1]], round((q.get("talentFinalScore") or 0) / b[k[1]], 2)
+    out = []
+    for s, b in zip(S, B):
+        rows = []
+        for u in s.get("users") or []:
+            pick = tuple((C.get(q["talentId"], -1), boost.get((u["walletAddress"], q["talentId"]), (0, 1))[1]) for q in u.get("lineup") or [])
+            v = sum(b.get(q["talentId"], 0) * m for q, (_, m) in zip(u.get("lineup") or [], pick))
+            row = [W.setdefault(u["walletAddress"], len(W)), u.get("lineupTournamentRank"), L.setdefault(pick, len(L))]
+            if abs(v - (u.get("lineupFinalScore") or 0)) > .000001:
+                row.append(round(u.get("lineupFinalScore") or 0, 8))
+            for q, (i, m) in zip(u.get("lineup") or [], pick):
+                if i < 0 or abs(b.get(q["talentId"], 0) * m - (q.get("talentFinalScore") or 0)) > .0001:
+                    print("no small file for", tid[:10], "- a pick does not add up at", s.get("asOf"))
+                    if os.path.exists(path):
+                        os.remove(path)
+                    return
+            rows.append(row)
+        out.append(dict({k: s.get(k) for k in ("asOf", "at", "mode", "userStatus", "talentStatus")}, u=rows,
+                        t=[[C[c["talentId"]], b[c["talentId"]], c.get("rank"), c.get("previousRank")] for c in s.get("talents") or []]))
+    new = {"v": 2, "id": tid, "meta": doc.get("meta"), "multipliers": doc.get("multipliers"), "entrants": doc.get("entrants"), "status": doc.get("status"),
+           "c": [[i, names[i]] for i in C], "w": list(W), "l": [[x for q in p for x in q] for p in L], "s": out}
+    if read(path, None) != new:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write(path, new)
+
+
 def lock_scores(lock):
     """Each creator's newest Motion Score (7-day) on the general leaderboard at the lock, from the saved months."""
     out = {}
@@ -381,6 +429,13 @@ def main():
         end = when(t.get("endsAt"))
         if end and end < t0 and (t0 < end + dt.timedelta(days=3) or not os.path.exists(os.path.join(DATA, "results", t["tournamentId"].lower() + ".json"))):
             results(t)
+    for t in index:   # small copies of the running tournament and of any that has none yet
+        tid, end = t["tournamentId"].lower(), when(t.get("endsAt"))
+        if os.path.exists(os.path.join(DATA, tid + ".json")) and (end and t0 < end + dt.timedelta(days=3) or not os.path.exists(os.path.join(DATA, "small", tid + ".json"))):
+            try:
+                small(tid)
+            except (KeyError, TypeError, ValueError, IndexError) as e:
+                print("small file not written:", e)   # the site reads the full file then
     try:
         paths(index, t0)
     except (KeyError, TypeError, ValueError) as e:
