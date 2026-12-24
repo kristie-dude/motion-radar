@@ -74,12 +74,12 @@
         },
         {
           "key": "CDN-Cache-Control",
-          "value": "max-age=86400"
+          "value": "max-age=300"
         }
       ]
     },
     {
-      "source": "/ms/(.*)",
+      "source": "/ms/sell",
       "headers": [
         {
           "key": "x-vercel-enable-rewrite-caching",
@@ -87,7 +87,46 @@
         },
         {
           "key": "CDN-Cache-Control",
-          "value": "max-age=300, stale-while-revalidate=300"
+          "value": "max-age=60"
+        }
+      ]
+    },
+    {
+      "source": "/ms/market",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=120"
+        }
+      ]
+    },
+    {
+      "source": "/api/market",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=120"
+        }
+      ]
+    },
+    {
+      "source": "/api/motion",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
         }
       ]
     }
@@ -110,12 +149,20 @@
       "destination": "https://motion.game/api/marketplace/union/orders/sell"
     },
     {
-      "source": "/old/motion",
+      "source": "/ms/market",
+      "destination": "https://raw.githubusercontent.com/kristie-dude/motion-radar/live/market.json"
+    },
+    {
+      "source": "/api/market",
+      "destination": "https://raw.githubusercontent.com/kristie-dude/motion-radar/live/market.json"
+    },
+    {
+      "source": "/api/motion",
       "has": [
         {
           "type": "query",
           "key": "path",
-          "value": "/(?<p>.*)"
+          "value": "/(?<p>(?:tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)(?:\\?[A-Za-z0-9=&:._-]*)?)"
         }
       ],
       "destination": "https://motion.game/api/:p"

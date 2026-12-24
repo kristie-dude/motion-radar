@@ -2386,7 +2386,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
     <div class="cs-th"><h3 class="cs-h">All creators</h3><input class="search" id="csQ" type="search" placeholder="Find a creator" aria-label="Find a creator"></div>
     <div class="scroll"><table class="vt an-t cs-t" id="csTable" role="treegrid" aria-label="Cards by creator"></table></div>
     <div class="an-more"><button class="btn sm" id="csAll" type="button" hidden>Show all creators</button></div>
-    <details class="how"><summary>How this works</summary><p class="note"><b>Minted</b> and <b>burned</b> count every card Motion's card contract on Fluent has created or destroyed. <b>Cards now</b> is minted minus burned, split into what <b>players hold</b> and what Motion's own wallet still <b>holds</b>. <b>For sale</b> counts the cards in active listings on Motion's marketplace right now, including Motion's own, and <b>Cheapest</b> is the lowest asking price in USDnr. <b>In lineups</b> counts the picks in lineups entered for the current tournament; those cards stay in their owners' wallets. The numbers refresh every 3 minutes while the page is open, and every time it loads. Select a creator to see it rarity by rarity.</p></details>
+    <details class="how"><summary>How this works</summary><p class="note"><b>Minted</b> and <b>burned</b> count every card Motion's card contract on Fluent has created or destroyed. <b>Cards now</b> is minted minus burned, split into what <b>players hold</b> and what Motion's own wallet still <b>holds</b>. <b>For sale</b> counts the cards in active listings on Motion's marketplace right now, including Motion's own, and <b>Cheapest</b> is the lowest asking price in USDnr. <b>In lineups</b> counts the picks in lineups entered for the current tournament; those cards stay in their owners' wallets. Card numbers refresh every 3 minutes while the page is open; the marketplace is read about every 15 minutes. Select a creator to see it rarity by rarity.</p></details>
     </div>
     <div id="ctEvery" hidden>
     <div class="bar">
@@ -2608,7 +2608,7 @@ function addSnaps(list){
   }
   SNAPS.sort((a, b) => a.asOf < b.asOf ? -1 : 1);
   // an update saved from the older feed has ranks only: carry each creator's stars and coverage over from the update before,
-  // so stars stay Motion's own (live stars replace them as soon as /api/live answers)
+  // so stars stay Motion's own (live stars replace them as soon as Motion answers)
   for (let i = 1; i < SNAPS.length; i++){
     const s = SNAPS[i]; if (!s.rows.length || s.rows.some(r => r[6] != null)) continue;
     const prev = new Map(SNAPS[i - 1].rows.map(r => [r[0], r])); s.carried = true;
@@ -5146,7 +5146,7 @@ async function anFetch(){
   await anNewCards(cards);
   return {head, cards, entries, picks, meta: CARDMETA, at: Date.now()};
 }
-/* cards minted since the saved list (data/cards.json, every 4 hours) are looked up at once through the site's /api/cards */
+/* cards minted since the saved list (data/cards.json, every 4 hours) are looked up at once on Motion's card CDN (/mc/ in vercel.json) */
 const AN_MISS = {};
 function anTokKeys(cards){
   const keys = new Set();
@@ -5163,8 +5163,9 @@ async function anNewCards(cards){
   for (let i = 0; i < todo.length && i < 400; i += 40){
     const part = todo.slice(i, i + 40);
     try {
-      const r = await fetch('/api/cards?ids=' + part.join(','));
-      const j = r.ok ? await r.json() : {}, got = j && j.cards || {};
+      const got = {};
+      await Promise.all(part.map(async k => { try { const r = await fetch('/mc/' + k + '.json'); if (!r.ok) return; const a = {}; for (const x of (await r.json()).attributes || []) if (x && typeof x.trait_type === 'string') a[x.trait_type] = x.value;
+        if (typeof a.Creator === 'string' && a.Creator.trim()) got[k] = [a.Creator.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80), a.Rarity]; } catch(e) {} }));
       for (const k of part){ const v = got[k]; if (Array.isArray(v) && RARITY.some(q => q[0] === v[1])) CARDMETA[k] = [nameOf(v[0]), v[1]]; else AN_MISS[k] = Date.now(); }
     } catch(e) { part.forEach(k => AN_MISS[k] = Date.now()); }
   }
@@ -5460,10 +5461,10 @@ $('anSaveW').onclick = () => igOpen('wallet');
 
 /* ---------- every card, creator by creator: minted, burned, who holds them, for sale, in lineups ----------
    On-chain numbers come from every transfer of Motion's card contract on Fluent (the same read as the rest of this tab);
-   marketplace listings come from the site's /api/market, which reads Motion's marketplace. Both refresh every 3 minutes. */
+   marketplace listings are saved by the collector about every 15 minutes (branch "live", /ms/market in vercel.json). */
 let MKT = null, CD = null, CSRT = {k: 'sup', d: -1}, CSALL = false, CSOPEN = new Set();
 async function mktLoad(){
-  try { const r = await fetch('/api/market', {cache: 'no-store'}); if (!r.ok) throw new Error('market ' + r.status); const j = await r.json();
+  try { let r = await fetch('/ms/market', {cache: 'no-store'}); if (!r.ok) r = await fetch('/api/market', {cache: 'no-store'}); if (!r.ok) throw new Error('market ' + r.status); const j = await r.json();
     if (j && j.tokens && typeof j.tokens === 'object' && !isNaN(Date.parse(j.at))) MKT = {at: Date.parse(j.at), tokens: j.tokens}; } catch(e) {}
 }
 function cardsData(){
@@ -5507,7 +5508,7 @@ function cardsData(){
 function cardsRender(){ if(AN) $("nxSupply").hidden=true;
   const D = cardsData(); if (!D || !$('csKpi')) return;
   const T = D.tot, pc = (a, b) => b ? (a / b * 100).toFixed(a / b < .1 ? 1 : 0) + '%' : '–';
-  $('csSub').textContent = 'Fluent ' + hhmm(D.at) + (D.mkt ? ' · marketplace ' + hhmm(D.mkt) : ' · marketplace not reachable just now') + ' · updates every 3 minutes';
+  $('csSub').textContent = 'Fluent ' + hhmm(D.at) + (D.mkt ? ' · marketplace ' + hhmm(D.mkt) : ' · marketplace not reachable just now') + '';
   let ki = 0; const K = (v, lab) => '<div class="an-k tv-k" style="--i:' + (ki++) + '"><b>' + v + '</b><span>' + lab + '</span></div>';
   $('csKpi').innerHTML = K(nf(T.m), 'Cards minted') + K(nf(T.b), 'Burned, ' + pc(T.b, T.m) + ' of minted') + K(nf(T.pl), 'Held by ' + nf(D.holders) + ' players') +
     K(nf(T.mo), 'Still held by Motion') + K(D.mkt ? nf(T.ls) : '–', D.mkt ? 'For sale, ' + nf(T.lsM) + ' of them by Motion' : 'For sale (marketplace not reachable)') + K(nf(T.lu), 'In ' + nf(D.entrants) + ' entered lineups');
@@ -5671,7 +5672,7 @@ function igSupply(g, t){
   let lx = bx; [['Burned', '#3a4570'], ['Held by Motion', '#ff3877'], ['Held by players', '#00d8f4']].forEach(([lab, c]) => { g.fillStyle = c; rr(g, lx, 772, 14, 14, 4); g.fill(); g.fillStyle = FOG; g.fillText(lab, lx + 22, 784); lx += g.measureText(lab).width + 60; });
   igFoot(g, 'Unofficial. Cards read from Motion\'s contracts on Fluent' + (D.mkt ? ', listings from Motion\'s marketplace.' : '.'));
 }
-/* ---------- live: current stars and scores from Motion, through the site's own /api/live ----------
+/* ---------- live: current stars and scores from Motion, through the site's CDN ----------
    Motion recalculates stars about every 30 minutes, so the saved updates can be behind. This reads the current values
    (and this tournament's lineup rules) when the page opens, every 10 minutes while it is open, and on Refresh. */
 let LIVE = null, LIVEBUSY = null;
@@ -5727,6 +5728,31 @@ function liveLabel(busy){
   b.querySelector('span').textContent = busy ? 'Refreshing…' : 'Refresh'; b.setAttribute('aria-label', busy ? 'Refreshing' : 'Refresh stars, scores and cards');
   $('liveAt').textContent = !busy && LIVE ? hhmm(LIVE.checked || Date.parse(LIVE.at)) : '';
 }
+/* Motion's public data through the site's CDN (rewrites in vercel.json): no server function runs, and one answer is shared
+   by every visitor for a minute. motion.game first, api.motion.game when it does not answer. */
+async function motionGet(path){
+  let err;
+  for (const base of ['/m/', '/m2/']){
+    try {
+      const r = await fetch(base + path, {cache: 'no-store'});
+      if (r.ok && /json/.test(r.headers.get('content-type') || '')) return {j: await r.json(), at: Date.now() - (Number(r.headers.get('age')) || 0) * 1000};
+      err = new Error('motion ' + r.status); if (r.status === 404) break;
+    } catch(e) { err = e; }
+  }
+  throw err;
+}
+async function motionLive(t){
+  const board = async () => { const rows = []; let asOf = null, at = 0;
+    for (let off = 0; off < 2000; off += 200){
+      const q = await motionGet('analytics/leaderboards/global?limit=200&offset=' + off), j = q.j; asOf = asOf || j.asOf; at = at || q.at;
+      for (const r of j.results || []) rows.push({id: r.talentId, score: r.score, stars: r.starScore});
+      if (!j.pagination || j.pagination.nextOffset == null || !(j.results || []).length) break;
+    }
+    return {rows, asOf, at}; };
+  const rules = async () => { try { const c = (await motionGet('tournaments/' + t)).j.constraints || {}; return {starCap: c.starCap, rare: c.rareCardCap, epic: c.epicCardCap, legendary: c.legendaryCardCap}; } catch(e) { return null; } };
+  const [b, r] = await Promise.all([board(), t ? rules() : null]);
+  return {at: new Date(b.at).toISOString(), asOf: b.asOf, rows: b.rows, rules: r};
+}
 async function liveRefresh(manual){
   if (LIVEBUSY) return LIVEBUSY;
   LIVEBUSY = (async () => {
@@ -5736,14 +5762,7 @@ async function liveRefresh(manual){
     // Motion first: a slow or failing wallet read must never hold back the stars
     try {
       if (!AN && !manual) await anOpen().catch(() => {});
-      const t = AN && /^0x[0-9a-f]{64}$/i.test(AN.tour || '') ? 't=' + AN.tour : '';
-      // a click asks for a fresh read (the shared copy is at most 15 seconds old); background checks share the 1-minute copy
-      const n = manual ? 'n=' + Math.floor(Date.now() / 15e3) : '';
-      const q = [t, n].filter(Boolean).join('&');
-      let r = await fetch('/api/live' + (q ? '?' + q : ''), {cache: 'no-store'});
-      if (r.status === 400 && n) r = await fetch('/api/live' + (t ? '?' + t : ''), {cache: 'no-store'});   // device clock far off: use the shared copy
-      if (!r.ok) throw new Error('live ' + r.status);
-      const j = await r.json(), by = {};
+      const j = await motionLive(AN && /^0x[0-9a-f]{64}$/i.test(AN.tour || '') ? AN.tour.toLowerCase() : null), by = {};
       for (const q of Array.isArray(j.rows) ? j.rows : []) if (isId(q.id)) by[q.id] = {stars: numOr(q.stars), score: numOr(q.score)};
       if (!Object.keys(by).length || isNaN(Date.parse(j.at))) throw new Error('live empty');
       const R = j.rules || {};
@@ -5777,7 +5796,7 @@ async function liveRefresh(manual){
     liveLabel(false); mwLabel(); tick(); LIVEBUSY = null;
     if (manual) toast((!ok ? 'Could not reach Motion just now; stars may be up to a few hours old.'
       : moved.length ? 'Stars changed: ' + moved.slice(0, 3).join(', ') + (moved.length > 3 ? ' and ' + (moved.length - 3) + ' more' : '') + '.'
-        : 'Checked Motion at ' + hhmm(Date.now()) + ': no star changes.') +
+        : 'Motion at ' + hhmm(LIVE ? Date.parse(LIVE.at) : Date.now()) + ': no star changes.') +
       (!cards ? ' Wallet cards could not be read.' : wd == null ? '' : wd.length ? ' Your cards: ' + wd.slice(0, 4).join(', ') + (wd.length > 4 ? ' and ' + (wd.length - 4) + ' more' : '') + '.' : ' Your cards: no changes.') +
       (cards && myX() && myX().unknown ? ' ' + myX().unknown + (myX().unknown === 1 ? ' new card is' : ' new cards are') + ' not identified yet; try again in a minute.' : ''));
   })();
@@ -6321,7 +6340,7 @@ function tourMerge(ix){
   if (def1 !== def0 && TOUR.sel === def0){ TOUR.sel = def1; TOUR.pick = {L: null, C: null}; TOUR.qp = {L: [], C: []}; added = true; }
   return added;
 }
-/* Motion's latest standings, read through the site's own server (api/motion.js) while a tournament runs, so a new update
+/* Motion's latest standings, read through the site's CDN while a tournament runs, so a new update
    shows within minutes even when the recorder that saves the history is behind. Added as one more update when it is newer
    than the last saved one; never saved, and dropped again once the recorder has saved that update. */
 async function tourLive(id, doc){
@@ -6329,8 +6348,7 @@ async function tourLive(id, doc){
   if (!(now >= start && now <= end + 2 * 864e5)) return;
   const all = async p => { let head = null, off = 0; const rows = [];
     for (let i = 0; i < 20; i++){
-      const r = await fetch('api/motion?path=' + encodeURIComponent(p + '?limit=200&offset=' + off)); if (!r.ok) throw new Error(r.status);
-      const j = await r.json(); head = head || j; const got = Array.isArray(j.results) ? j.results : []; rows.push(...got);
+      const {j} = await motionGet(p.slice(1) + '?limit=200&offset=' + off); head = head || j; const got = Array.isArray(j.results) ? j.results : []; rows.push(...got);
       const nx = j.nextOffset ?? (j.pagination || {}).nextOffset; if (nx == null || !got.length || nx <= off) break; off = nx;
     }
     return [head, rows]; };
