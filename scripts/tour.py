@@ -435,7 +435,9 @@ def main():
             try:
                 small(tid)
             except (KeyError, TypeError, ValueError, IndexError) as e:
-                print("small file not written:", e)   # the site reads the full file then
+                print("small file not written:", e)
+                if os.path.exists(os.path.join(DATA, "small", tid + ".json")):
+                    os.remove(os.path.join(DATA, "small", tid + ".json"))   # never an old one: the site reads the full file then
     try:
         paths(index, t0)
     except (KeyError, TypeError, ValueError) as e:
