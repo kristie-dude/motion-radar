@@ -35,9 +35,9 @@ GAMES = os.environ.get("SRC", "https://api.motion.game/analytics/leaderboards/gl
 SUMMARIES = os.environ.get("SUMMARY_SRC", "https://api.motion.game/analytics/talents/%s/summary https://motion.game/api/analytics/talents/%s/summary").split()
 URL = os.environ.get("OLD_SRC", "https://leaderboard.motion.game/api/leaderboard")
 # since 10 Dec 2026 Motion refuses requests from GitHub's servers, so every api.motion.game address is first asked
-# through the site's own relay (api/motion.js on Vercel), then directly; RELAY="" turns the relay off
+# through the site's CDN (rewrites in the site's vercel.json, no server function), then directly; RELAY="" turns the relay off
 # more than one relay can be given (space-separated); the next one is used when one does not answer
-RELAY = os.environ.get("RELAY", "https://motionradar.top/api/motion?path= https://motion-radar-tau.vercel.app/api/motion?path=").split()
+RELAY = os.environ.get("RELAY", "https://motionradar.top/m https://motionradar.top/m2 https://motionradar.top/api/motion?path=").split()
 API = "https://api.motion.game"
 CREATORS = os.path.join(os.environ.get("DATA_DIR", "data"), "creators.json")
 # the daily activity log goes to a private repo (kristie-dude/motion-radar-data), checked out at ./private by the
@@ -133,7 +133,7 @@ def first_of(urls, tries=3):
     seq = []
     for u in urls:
         if u.startswith(API + "/"):
-            seq += [r + urllib.parse.quote(u[len(API):], safe="") for r in RELAY]
+            seq += [r + (urllib.parse.quote(u[len(API):], safe="") if r.endswith("=") else u[len(API):]) for r in RELAY]
         seq.append(u)
     for u in seq:
         try:

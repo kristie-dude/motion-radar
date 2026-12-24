@@ -24,7 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-HOSTS = os.environ.get("TOUR_SRC", "https://motionradar.top/api/motion?path= https://motion-radar-tau.vercel.app/api/motion?path= https://api.motion.game https://motion.game/api").split()
+HOSTS = os.environ.get("TOUR_SRC", "https://motionradar.top/m https://motionradar.top/m2 https://motionradar.top/api/motion?path= https://api.motion.game https://motion.game/api").split()
 DATA = os.path.join(os.environ.get("DATA_DIR", "data"), "tournaments")
 INDEX = os.path.join(DATA, "index.json")
 PUSH = os.environ.get("PUSH", "1") == "1"
@@ -395,6 +395,53 @@ def prizes(tid, known):
     return rows or None
 
 
+SELL = os.environ.get("SELL_SRC", "https://motionradar.top/ms/sell https://motion.game/api/marketplace/union/orders/sell").split()
+CARDS = "fluent:0xba02b13aea8930af9f49d1dad8c3ac2615ff6778"
+MOTION = "0x6fd2705066f76c834814ce23018fd403cc95d0c9"
+
+
+def market():
+    """Motion cards for sale on Motion's marketplace: per card [[how many, price in USDnr, 1 when Motion sells it], ...].
+    Saved about every 15 minutes as market.json on the branch "live", which holds only the newest file (no history) and never
+    starts a deployment. The site reads it through its CDN, so no server function has to read the marketplace."""
+    whole = lambda v: int(v) if float(v).is_integer() else float(v)
+    err = None
+    for base in SELL:
+        tokens, cont, orders, n = {}, None, 0, 0
+        try:
+            while n < 80:
+                url = base + "?blockchains=FLUENT&size=100" + ("&continuation=" + urllib.parse.quote(cont, safe="") if cont else "")
+                req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
+                resp = urllib.request.urlopen(req, timeout=30)
+                body = resp.read()
+                d = json.loads(gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body)
+                for o in d.get("orders") or []:
+                    k = (o.get("make") or {}).get("type") or {}
+                    if o.get("status") != "ACTIVE" or str(k.get("contract", "")).lower() != CARDS or not re.match(r"^\d{1,80}$", str(k.get("tokenId", ""))):
+                        continue
+                    stock, price = float(o.get("makeStock") or 0), float(o.get("makePrice") if o.get("makePrice") is not None else -1)
+                    if stock > 0 and price >= 0:
+                        tokens.setdefault("%064x" % int(k["tokenId"]), []).append([whole(stock), whole(round(price, 2)), int(str(o.get("maker", "")).split(":")[-1].lower() == MOTION)])
+                        orders += 1
+                cont, n = d.get("continuation"), n + 1
+                if not cont:
+                    break
+            break
+        except Exception as e:
+            err = "%s: %s" % (base, e)
+            print("marketplace not read from", err)
+    else:
+        return print("marketplace not saved")
+    out = json.dumps({"at": iso(now()), "orders": orders, "tokens": tokens}, separators=(",", ":"))
+    print("marketplace: %d listings of %d cards on %d pages" % (orders, len(tokens), n))
+    if PUSH:
+        g = lambda *a, **k: subprocess.run(["git", *a], check=True, capture_output=True, text=True, **k).stdout.strip()
+        a = g("hash-object", "-w", "--stdin", input=out)
+        b = g("hash-object", "-w", "--stdin", input='{"git": {"deploymentEnabled": false}}\n')
+        tree = g("mktree", input="100644 blob %s\tmarket.json\n100644 blob %s\tvercel.json\n" % (a, b))
+        g("push", "-q", "-f", "origin", g("commit-tree", tree, "-m", "marketplace " + iso(now())) + ":refs/heads/live")
+
+
 def main():
     sync()
     os.makedirs(DATA, exist_ok=True)
@@ -444,6 +491,10 @@ def main():
         print("paths.json not written:", e)   # never stops the standings from being saved
     write(INDEX, {"v": 1, "tournaments": index})
     alerts(lates)
+    try:
+        market()
+    except Exception as e:
+        print("marketplace not saved:", e)   # never stops the standings from being saved
     push("tournament " + "; ".join(saved) if saved else "tournament details")   # commits only when a file changed
 
 

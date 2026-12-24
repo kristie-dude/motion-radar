@@ -1,6 +1,6 @@
 """Creators' public posting activity, every 2 hours.
 
-Read through the site's Vercel functions on motionradar.top (GitHub's servers are often refused by these sites):
+Motion's card details come through the site's CDN; YouTube and TikTok are read directly (no server function, they use up the site's free CPU):
   handles   Motion's card details (back of the card): each creator's X, Instagram, TikTok and YouTube handle, once a day
   YouTube   the channel's public video feed: the last 15 uploads with publish time, views and likes
   TikTok    the public profile: total videos, likes and followers. A rise in videos between two reads is a new post.
@@ -14,7 +14,7 @@ Saved, in the private repo (checked out at ./private):
 And in this public repo, a summary for the site (no raw history):
   data/social.json              per creator: handles, posting days and hours, posts per week, recent YouTube posts
 """
-import datetime as dt, html, json, os, time, urllib.parse, urllib.request
+import datetime as dt, html, json, os, re, time, urllib.parse, urllib.request
 
 SITE = os.environ.get("SOCIAL_SITE", "https://motionradar.top")
 PRIVATE = os.environ.get("PRIVATE_DIR", "private")
@@ -60,6 +60,46 @@ def get(url, tries=2):
     return None
 
 
+BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
+ERR = {}
+
+
+def page(url):
+    """A public page as text, "" when it is refused."""
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, headers=BROWSER), timeout=20).read().decode("utf-8", "replace")
+    except Exception as e:
+        k = urllib.parse.urlsplit(url).netloc + " " + str(e)[:60]
+        ERR[k] = ERR.get(k, 0) + 1
+        return ""
+
+
+def read_youtube(h):
+    """The channel's public video feed: last 15 uploads. The channel id is looked up once and kept with the handles."""
+    if not h.get("yid"):
+        m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', page("https://www.youtube.com/@" + urllib.parse.quote(h["yt"].lstrip("@"))))
+        if not m:
+            return None
+        h["yid"] = m.group(1)
+    feed = page("https://www.youtube.com/feeds/videos.xml?channel_id=" + h["yid"])
+    if not feed:
+        return None
+    one = lambda e, r: (re.search(r, e) or [None, None])[1]
+    num = lambda v: int(v) if v is not None else None
+    return {"ok": True, "posts": [{"id": one(e, r"<yt:videoId>([\w-]+)<"), "t": one(e, r"<published>([^<]+)<"), "views": num(one(e, r'<media:statistics views="(\d+)"')),
+                                   "likes": num(one(e, r'<media:starRating count="(\d+)"')), "title": html.unescape(one(e, r"<title>([^<]*)<") or "")[:140]} for e in feed.split("<entry>")[1:]]}
+
+
+def read_tiktok(handle):
+    m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', page("https://www.tiktok.com/@" + urllib.parse.quote(handle.lstrip("@"))), re.S)
+    try:
+        u = json.loads(m.group(1))["__DEFAULT_SCOPE__"]["webapp.user-detail"]["userInfo"]
+        s = u.get("statsV2") or u["stats"]
+        return {"ok": True, "videos": int(s["videoCount"]), "likes": int(s.get("heartCount") or s.get("heart") or 0), "followers": int(s["followerCount"])}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+
 def ts(s):
     try:
         return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
@@ -74,11 +114,11 @@ def handles(ids, names, state, force=False):
         return H
     got = 0
     for cid in ids:
-        d = get(SITE + "/api/motion?path=" + urllib.parse.quote("/talents/%s/card-details?cardVersion=1" % cid, safe=""))
+        d = get(SITE + "/m/talents/%s/card-details?cardVersion=1" % cid)
         if not d or d.get("talentId") != cid:
             continue
         clean = lambda v: (str(v).strip() or None) if v else None
-        H[cid] = {"name": d.get("talentName") or names.get(cid), "x": clean(d.get("xId")), "ig": clean(d.get("instagramId")),
+        H[cid] = {"yid": (H.get(cid) or {}).get("yid"), "name": d.get("talentName") or names.get(cid), "x": clean(d.get("xId")), "ig": clean(d.get("instagramId")),
                   "tt": clean(d.get("tiktokId")), "yt": clean(d.get("youtubeId")), "at": iso(now())}
         got += 1
         time.sleep(0.2)
@@ -95,7 +135,7 @@ def youtube(H, t0):
     for cid, h in H.items():
         if not h.get("yt"):
             continue
-        d = get(SITE + "/api/social?p=yt&h=" + urllib.parse.quote(h["yt"]))
+        d = read_youtube(h)
         if not d or not d.get("ok"):
             continue
         for p in d.get("posts") or []:
@@ -124,7 +164,7 @@ def tiktok(H, t0):
     for cid, h in H.items():
         if not h.get("tt"):
             continue
-        d = get(SITE + "/api/social?p=tt&h=" + urllib.parse.quote(h["tt"]))
+        d = read_tiktok(h["tt"])
         if d and d.get("ok") and d.get("videos") is not None:
             row[cid] = [d["videos"], d.get("likes"), d.get("followers")]
         time.sleep(0.3)
@@ -236,6 +276,10 @@ def run(ids, names=None, force=False):
     H = {k: v for k, v in H.items() if k in set(ids)}
     Y = youtube(H, t0)
     tiktok(H, t0)
+    write(os.path.join(DIR, "handles.json"), {**read(os.path.join(DIR, "handles.json"), {}), **H})   # with the channel ids found just now
+    for k, n in ERR.items():
+        print("social: refused %d times: %s" % (n, k))
+    ERR.clear()
     summary(H, Y, t0)
     state["run"] = time.time()
     write(os.path.join(DIR, "state.json"), state)
