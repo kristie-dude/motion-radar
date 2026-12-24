@@ -2241,12 +2241,13 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .whGrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:26px;align-items:start}.whGrid.one{grid-template-columns:minmax(0,1fr)}
 .whTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 12px;font-size:21px;font-weight:740;line-height:1.2}.whTop>span{display:inline-flex;align-items:center;gap:8px;font-size:15px}.whTop em{font-style:normal;padding:4px 10px;border-radius:9px;background:#222940;border:1px solid #3b4568;font-variant-numeric:tabular-nums}.whTop.up em:last-child{background:#12382f;border-color:#2f8f73;color:#7bf0c4}.whTop.dn em:last-child{background:#3b1b27;border-color:#97404f;color:#ffabb3}
 .whTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.whTwo h4{display:flex;justify-content:space-between;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid #2f8f73;font-size:14px;font-weight:700;color:#7bf0c4}.whTwo .dn h4{border-color:#97404f;color:#ffabb3}.whTwo h4 b{font-variant-numeric:tabular-nums}.whTwo .whyNone{padding:10px 0;margin:0}
-.whR{display:grid;grid-template-columns:36px minmax(0,1fr) 44px 34px;gap:10px;align-items:center;width:100%;padding:5px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;border-radius:8px}button.whR{cursor:pointer}button.whR:hover{background:#ffffff0a}.whR>span:nth-child(2){min-width:0}.whR strong,.whR small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whR strong{font-size:14px;font-weight:650}#raceMount .whR small{margin:1px 0 0;font-size:12px;color:#aab4d0}.whR>i{height:8px;border-radius:4px;background:#1a2032;overflow:hidden}.whR>i>i{display:block;height:100%;border-radius:4px;background:#54dfaa}.dn .whR>i>i{background:#ff7b86}.whR>b{text-align:right;font-size:17px;font-weight:760;font-variant-numeric:tabular-nums;color:#54dfaa}.dn .whR>b{color:#ff8f99}
+.whR{display:grid;grid-template-columns:36px minmax(0,1fr) 60px 48px;gap:10px;align-items:center;width:100%;padding:5px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;border-radius:8px}button.whR{cursor:pointer}button.whR:hover{background:#ffffff0a}.whR>span:nth-child(2){min-width:0}.whR strong,.whR small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whR strong{font-size:14px;font-weight:650}#raceMount .whR small{margin:1px 0 0;font-size:12px;color:#aab4d0}.whR>i{height:8px;border-radius:4px;background:#1a2032;overflow:hidden}.whR>i>i{display:block;height:100%;border-radius:4px;background:#54dfaa}.whR>i.neg>i{background:#ff7b86}.whR>b{text-align:right;font-size:17px;font-weight:760;font-variant-numeric:tabular-nums;}
+.whP{display:grid;grid-template-columns:104px minmax(0,1fr) 54px;gap:10px;align-items:center;min-height:46px;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}.whP small{font-weight:500}#raceMount .whP small{display:block;margin:1px 0 0;font-size:12px;color:#aab4d0}.whP>span:nth-child(2){display:flex}#raceMount .whP .av{width:28px;height:28px;border-radius:50%;border:2px solid #151a2a;box-shadow:none;outline:0;margin:0 -6px 0 0}.whP>b{text-align:right;font-size:16px;font-weight:760}.whTwo h4.pl{color:#dbe1f3;border-color:#4a567d}.whSay{margin:-4px 0 14px;font-size:15px;color:#dbe1f3}.pos{color:#54dfaa}.neg{color:#ff8f99}
 .whA{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px dashed #66708f}.whR.own>.whA{border:2px solid var(--tier)}#raceMount .whA>*{width:28px;height:28px;border-radius:50%;border:0;outline:0;box-shadow:none;margin:0}.whA img{width:100%;height:100%;border-radius:50%}#raceMount .whA>em{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:#c3cae0}
 .whNext{border-left:1px solid #2b3041;padding-left:24px;min-width:0}#raceMount .whNext h3{margin:0;font-size:15px;font-weight:670}.whNext .nxSub{margin:3px 0 5px}.whNext .wiR+.nxSub{margin-top:11px}.whyNone{padding:20px 0}
 .wiR{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;padding:3px 0;border:0;background:none;color:var(--text);font:inherit;font-size:13px;text-align:left;cursor:pointer;border-radius:8px}.wiR:hover{background:#ffffff0a}#raceMount .wiR>:first-child{border-radius:50%;box-shadow:none;border:0;outline:1.5px dashed #66708f;outline-offset:1px;margin-left:3px}#raceMount .wiR.own>:first-child{outline:1.5px solid var(--tier)}.wiR>span:nth-of-type(1),.wiR>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wiR>.av{overflow:visible}.wiR>b{font-variant-numeric:tabular-nums;color:#54dfaa}.wiR>b>small{color:#8f9abb;font-weight:500;font-size:12px}.wiR.dn>b{color:#ff8f99}
-@media(max-width:1180px){.whGrid{grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr);gap:18px}.whNext{padding-left:18px}.whTwo{gap:18px}.whR{grid-template-columns:36px minmax(0,1fr) 34px}.whR>i{display:none}}
+@media(max-width:1180px){.whGrid{grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr);gap:18px}.whNext{padding-left:18px}.whTwo{gap:18px}.whR{grid-template-columns:36px minmax(0,1fr) 48px}.whR>i{display:none}.whP{grid-template-columns:92px minmax(0,1fr) 48px}}
 @media(max-width:699px){.whGrid{grid-template-columns:minmax(0,1fr);gap:14px}.whNext{border-left:0;padding-left:0;border-top:1px solid #2b3041;padding-top:14px}.whTwo{grid-template-columns:minmax(0,1fr);gap:14px}.whTop{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){.whR>i>i{animation:whIn .45s both}@keyframes whIn{from{width:0}}}
 .vsBox{margin-top:22px;border-top:1px solid #2b3041;padding-top:18px}.vsGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);gap:26px;align-items:start}.vsChart{touch-action:pan-y;cursor:crosshair}#vsR{display:block;width:calc(100% - var(--l) - var(--r) + 16px);margin:4px 0 0 calc(var(--l) - 8px);accent-color:#9381f9}
@@ -6311,9 +6312,9 @@ function igVs(g, t){
 }
 /* why my place moved, as a picture: my old and new place, who helped, who hurt */
 function igWhy(g, t){
-  const D = NX.whyCard(); if (!D) return; const {q} = D, nar = NARROW(), ft = (w, px, fam, st) => fnt(g, w, px, fam, st), S = D.sides(nar ? 5 : 4);
+  const D = NX.whyCard(); if (!D) return; const {q} = D, nar = NARROW(), ft = (w, px, fam, st) => fnt(g, w, px, fam, st);
   igHead(g, D.head, D.title + ', ' + D.sub);
-  const top = 246, bot = CH - 76, pw = CW - 2 * PAD, gap = 24, stack = CH > CW * 1.1, sw = stack ? pw : (pw - gap) / 2, mx = Math.max(1, ...S.up.map(x => x.v), ...S.dn.map(x => -x.v));
+  const top = 246, bot = CH - 76, pw = CW - 2 * PAD, gap = 24, stack = CH > CW * 1.1, sw = stack ? pw : (pw - gap) / 2, mx = Math.max(1, ...q.five.map(x => Math.abs(x.v))), [P, ph2] = D.rivals;
   const fit = (s, z, w, wt, fam, st) => { ft(wt, z, fam, st); while (z > 13 && g.measureText(s).width > w) ft(wt, --z, fam, st); };
   /* places */
   const ph = 62, py = top + ph / 2; g.textBaseline = 'middle'; g.textAlign = 'center'; let x = PAD;
@@ -6321,20 +6322,17 @@ function igWhy(g, t){
   const flat = ['#222940', '#4a567d', '#ffffff'];
   if (q.move){ pill('#' + q.from, flat); ft(800, 34); g.fillStyle = '#aab4d0'; g.fillText('→', x + 32, py); x += 64; }
   pill('#' + q.to, q.move > 0 ? ['#12382f', '#2f8f73', '#7bf0c4'] : q.move < 0 ? ['#3b1b27', '#97404f', '#ffabb3'] : flat);
-  const y0 = top + ph + 20, sh = stack ? (bot - y0 - gap) / 2 : bot - y0, rows = Math.max(3, S.up.length, S.dn.length), rh = Math.min(stack ? 124 : 118, (sh - 76) / rows), ar = Math.min(46, rh * .38), k = Math.max(1, Math.min(1.35, rh / 84));
-  [['Helped me', S.up, '#54dfaa', 'Nobody lifted me a whole place'], ['Hurt me', S.dn, '#ff7b86', 'Nobody cost me a whole place']].forEach(([h, L, col, none], c) => {
-    const X = stack ? PAD : PAD + c * (sw + gap), Y = stack ? y0 + c * (sh + gap) : y0, tot = L.reduce((a, s) => a + s.v, 0), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
-    cardPanel(g, X, Y, sw, sh); g.textBaseline = 'middle'; g.textAlign = 'left'; ft(800, 28, null, 'semi-expanded'); g.fillStyle = col; g.fillText(h, X + 26, Y + 38); g.textAlign = 'right'; g.fillText(sg(tot), X + sw - 26, Y + 38);
-    if (!L.length){ g.textAlign = 'left'; ft(600, 22); g.fillStyle = '#aab4d0'; g.fillText(none, X + 26, Y + 100); }
-    L.forEach((s, i) => { const a = igW(t, .25 + (c * 2 + i) * .15, .45); if (a <= 0) return; const cy = Y + 66 + rh * (i + .5), tx = X + 26 + ar * 2 + 18, tw = X + sw - 116 - tx;
-      g.save(); g.globalAlpha = a; g.textAlign = 'left'; g.textBaseline = 'middle';
-      if (s.others){ g.beginPath(); g.arc(X + 26 + ar, cy, ar * .9, 0, 7); g.strokeStyle = '#7b86a8'; g.lineWidth = 3; g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]); g.textAlign = 'center'; ft(750, 22); g.fillStyle = '#dbe1f3'; g.fillText(s.others, X + 26 + ar, cy + 1); g.textAlign = 'left'; }
-      else cardAvatar(g, s.name, X + 26 + ar, cy, ar, s.b ? RCOL[RARITY.findIndex(r => r[1] === s.b)] : '#4b5575');
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; fit(s.name, Math.round(25 * k), tw, 750); g.fillText(s.name, tx, cy - 21 * k); g.fillStyle = '#aab4d0'; const why = D.reason(s); fit(why, Math.round(19 * k), tw, 550); g.fillText(why, tx, cy + 6 * k);
-      rr(g, tx, cy + 22 * k, tw, 8, 4); g.fillStyle = 'rgba(120,132,165,.18)'; g.fill(); rr(g, tx, cy + 22 * k, Math.max(8, tw * Math.abs(s.v) / mx * a), 8, 4); g.fillStyle = col; g.fill();
-      g.textAlign = 'right'; ft(850, 38, null, 'semi-expanded'); g.fillStyle = col; g.fillText(sg(s.v), X + sw - 26, cy); g.restore(); });
-  });
-  igFoot(g, 'Unofficial. Numbers are places. Coloured ring: my card.');
+  const y0 = top + ph + 20 + (nar ? 48 : 0), sx = nar ? PAD : x + 28; g.textAlign = 'left'; g.fillStyle = '#dbe1f3'; fit(D.say, 26, CW - PAD - sx, 600); g.fillText(D.say, sx, nar ? top + ph + 34 : py);
+  const sh = stack ? (bot - y0 - gap) / 2 : bot - y0, rh = Math.min(118, (sh - 76) / 5), ar = Math.min(44, rh * .38), k = Math.max(1, Math.min(1.35, rh / 84)), sg = v => { v = Math.round(v); return (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v)); }, co = v => Math.round(v) > 0 ? '#54dfaa' : Math.round(v) < 0 ? '#ff7b86' : '#dbe1f3';
+  [0, 1].forEach(c => { const X = stack ? PAD : PAD + c * (sw + gap), Y = stack ? y0 + c * (sh + gap) : y0; cardPanel(g, X, Y, sw, sh); g.textBaseline = 'middle'; g.textAlign = 'left'; ft(800, 28, null, 'semi-expanded'); g.fillStyle = '#fff'; g.fillText(c ? ph2 : 'My five', X + 26, Y + 38); g.textAlign = 'right'; g.fillStyle = c ? '#aab4d0' : co(q.gain); ft(800, c ? 22 : 28); g.fillText(c ? 'points' : sg(q.gain) + ' points', X + sw - 26, Y + 38);
+    if (c && !P.length){ g.textAlign = 'left'; ft(600, 22); g.fillStyle = '#aab4d0'; g.fillText('Nobody changed places with me', X + 26, Y + 100); }
+    (c ? P.slice(0, 5) : q.five).forEach((s, i) => { const a = igW(t, .25 + (c * 2 + i) * .15, .45); if (a <= 0) return; const cy = Y + 66 + rh * (i + .5), v = c ? s.gain : s.v; g.save(); g.globalAlpha = a;
+      if (c){ const r = Math.min(ar * .8, (sw - 330) / 9), fx = X + sw - 150 - r - 4 * r * 1.65; s.ids.forEach((id, n) => cardAvatar(g, DATA.names[id] || TOUR.names[id] || 'Creator', fx + n * r * 1.65, cy, r, '#2b3558'));
+        g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; fit('#' + s.from + ' → #' + s.to, Math.round(25 * k), fx - r - X - 36, 750); g.fillText('#' + s.from + ' → #' + s.to, X + 26, cy - 11 * k); g.fillStyle = '#aab4d0'; fit(anShort(s.w), Math.round(18 * k), fx - r - X - 36, 550); g.fillText(anShort(s.w), X + 26, cy + 15 * k);
+      } else { const j = RARITY.findIndex(r => r[1] === s.b), tx = X + 26 + ar * 2 + 18, tw = X + sw - 140 - tx; cardAvatar(g, s.name, X + 26 + ar, cy, ar, RCOL[j] || '#4b5575'); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; fit(s.name, Math.round(25 * k), tw, 750); g.fillText(s.name, tx, cy - 21 * k); g.fillStyle = '#aab4d0'; ft(550, Math.round(19 * k)); g.fillText(j < 0 ? '' : RARITY[j][0] + ' ×' + s.b, tx, cy + 6 * k);
+        rr(g, tx, cy + 22 * k, tw, 8, 4); g.fillStyle = 'rgba(120,132,165,.18)'; g.fill(); rr(g, tx, cy + 22 * k, Math.max(8, tw * Math.abs(v) / mx * a), 8, 4); g.fillStyle = co(v); g.fill(); }
+      g.textAlign = 'right'; g.textBaseline = 'middle'; ft(850, 34, null, 'semi-expanded'); g.fillStyle = co(v); g.fillText(v == null ? '–' : sg(v), X + sw - 26, cy); g.restore(); }); });
+  igFoot(g, 'Unofficial. Points with card boost.');
 }
 const IG_KINDS = {why: [igWhy, 'Why my place moved'], vs: [igVs, 'My lineup vs the best at lock'], fc: [igFc, 'My finish forecast'], tchart: [igTChart, 'Motion tournament chart'], supply: [igSupply, 'Every Motion card right now'], tiers: [igTiers, 'Motion prize tiers right now'], market: [igMarket, 'Motion cards right now'], wallet: [igWallet, 'Where my Motion cards stand'], crowd: [igCrowd, 'Who players hold, and who they miss'], lineup: [igLineup, 'A wallet\'s Motion lineup'], top3: [igTop3, 'Top 3 Motion lineups'], ana: [igAna, 'Motion tournament analytics'], svg: [igSvg, 'A Motion Radar chart'], over: [igOver, 'Motion tournament overview'], hist: [igHist, 'Motion tournament history'], stand: [igStand, 'Motion tournament standings']};
 /* ---------- tournaments: Motion's weekly tournaments, update by update ----------
@@ -9517,10 +9515,7 @@ function showRace(){
  e.innerHTML=(d.me&&d.f?myEvent(d)+whyPanel(d)+vsPanel(d):racePanel(d,true)+leaders(d))+myGrid(d);gridEnd(e)
  if(d.me&&d.f)vsMount(d)
 }
-/* why my place moved between two updates, split by creator.
-   My place is 1 + the lineups above me. Whether one lineup is above me depends only on the creators the two of us hold with
-   a different boost, ten at most, so each creator's share is worked out exactly: every combination of "this creator's change
-   has happened" and "has not" is tried, and the share is the average difference it makes (Shapley value). Shares add up to the move. */
+/* why my place moved between two updates: what each of my five did (points with the card boost), and the players who passed me or whom I passed */
 let whyV='day',WHYC={}
 function boosts(d){
  const key='b'+d.t.tournamentId+d.f.t+d.f.rows.length+(ANRAW?.head||'')
@@ -9539,67 +9534,47 @@ function whyFacts(d,v=whyV){
  const A=whyFrom(d,v),Z=d.f;if(!A||!d.me.p)return null
  const w=d.me.w,key=[d.t.tournamentId,w,A.t,Z.t,ANRAW?.head||''].join()
  if(WHYC.k===key)return WHYC.q
- const B=boosts(d),mine=B.get(w)||{},x0=new Map(A.creators.map(c=>[c.id,c.v])),x1=new Map(Z.creators.map(c=>[c.id,c.v])),dx=id=>(x1.get(id)||0)-(x0.get(id)||0)
- const pos=(f,k)=>f.rows.findIndex(r=>r.w===k),i0=pos(A,w),i1=pos(Z,w),share={};let passedMe=0,iPassed=0
- const at0=new Map(A.rows.map((r,i)=>[r.w,i])),me0=A.rows[i0].v
- Z.rows.forEach((r,k)=>{
-  if(r.w===w||!at0.has(r.w))return
-  const b=B.get(r.w)||{},was=at0.get(r.w)<i0?1:0,is=k<i1?1:0,g0=A.rows[at0.get(r.w)].v-me0
-  if(is>was)passedMe++;if(is<was)iPassed++
-  const P=[...new Set([...Object.keys(b),...Object.keys(mine)])].map(id=>[id,((b[id]||0)-(mine[id]||0))*dx(id)]).filter(p=>Math.abs(p[1])>1e-9),n=P.length
-  if(!n)return
-  const up=sum(P,p=>Math.max(0,p[1])),dn=sum(P,p=>Math.min(0,p[1]))
-  if(is===was&&(was?g0+dn>1e-6:g0+up<-1e-6))return          // nothing these creators did could have swapped the two
-  const N=1<<n,val=new Uint8Array(N),s=new Float64Array(N),bits=new Uint8Array(N);s[0]=g0
-  for(let m=1;m<N;m++){const j=31-Math.clz32(m),q=m^(1<<j);s[m]=s[q]+P[j][1];bits[m]=bits[q]+1}
-  for(let m=0;m<N;m++)val[m]=s[m]>1e-6?1:s[m]<-1e-6?0:was
-  val[0]=was;val[N-1]=is
-  const wt=[1/n];for(let q=1;q<n;q++)wt[q]=wt[q-1]*q/(n-q)
-  for(let j=0;j<n;j++){let v=0;for(let m=0;m<N;m++)if(!(m>>j&1)&&val[m]!==val[m|1<<j])v+=wt[bits[m]]*(val[m|1<<j]-val[m]);if(v)share[P[j][0]]=(share[P[j][0]]||0)-v}
- })
- const list=Object.entries(share).map(([id,v])=>({id,name:DATA.names[id]||TOUR.names[id]||'Creator',v,dx:dx(id),b:mine[id]||0})).sort((a,b)=>b.v-a.v)
- return (WHYC.k=key,WHYC.q={A,Z,from:i0+1,to:i1+1,move:i0-i1,list,passedMe,iPassed,gain:Z.rows[i1].v-me0})
+ const mine=boosts(d).get(w)||{},x0=new Map(A.creators.map(c=>[c.id,c.v])),x1=new Map(Z.creators.map(c=>[c.id,c.v]))
+ const pos=(F,k)=>F.rows.findIndex(r=>r.w===k),i0=pos(A,w),i1=pos(Z,w),at0=new Map(A.rows.map((r,i)=>[r.w,i])),passedMe=[],iPassed=[]
+ Z.rows.forEach((r,k)=>{const j=at0.get(r.w);if(r.w===w||j===undefined)return
+  if(j>i0&&k<i1)passedMe.push({w:r.w,from:j+1,to:k+1,gain:r.v-A.rows[j].v,ids:(r.p||[]).map(p=>p[0])})
+  if(j<i0&&k>i1)iPassed.push({w:r.w,from:j+1,to:k+1,gain:r.v-A.rows[j].v,ids:(r.p||[]).map(p=>p[0])})})
+ passedMe.sort((a,b)=>b.gain-a.gain);iPassed.sort((a,b)=>a.gain-b.gain)
+ const five=d.me.p.map(([id])=>({id,name:DATA.names[id]||TOUR.names[id]||'Creator',b:mine[id],v:mine[id]==null?null:((x1.get(id)||0)-(x0.get(id)||0))*mine[id]})).sort((a,b)=>Z.rows[i1].v<A.rows[i0].v?a.v-b.v:b.v-a.v)
+ return (WHYC.k=key,WHYC.q={A,Z,from:i0+1,to:i1+1,move:i0-i1,five,passedMe,iPassed,gain:Z.rows[i1].v-A.rows[i0].v})
 }
-/* who helped and who hurt, in whole places: the biggest on each side and one row for the others there.
-   The two totals do not depend on how many are shown, and together they give the real move */
-function whySides(q,n){
- const U=Math.round(sum(q.list.filter(x=>x.v>0),x=>x.v)),side=(sg,total)=>{
-  const all=q.list.filter(x=>x.v*sg>1e-9).sort((a,b)=>(b.v-a.v)*sg),L=all.slice(0,n).map(x=>({...x,raw:x.v*sg,v:Math.round(x.v*sg)})).filter(x=>x.v)
-  while(sum(L,x=>x.v)>total){const s=L.at(-1);if(--s.v<1)L.pop()}
-  const rest=total-sum(L,x=>x.v),k=all.length-L.length
-  if(rest&&k)L.push({others:k,name:k===1?'1 other creator':k+' other creators',v:rest})
-  else if(rest&&L.length)[...L].sort((a,b)=>b.raw-b.v-a.raw+a.v)[0].v+=rest
-  return L.map(x=>({...x,v:x.v*sg}))}
- return {up:side(1,U),dn:side(-1,U-q.move)}
-}
-const whyReason=s=>{if(s.others)return 'Small changes, added up';const g=s.dx>0,p=num(Math.abs(s.dx),0);return s.b?'My card · '+(g?'gained ':'lost ')+p+(g===(s.v>0)?' points':g?', others’ boost is bigger':', it hit others harder'):'Others’ card · '+(g?'gained ':'lost ')+p+' points'}
 const whyHead=q=>q.move?'I '+(q.move>0?'climbed ':'dropped ')+Math.abs(q.move)+(Math.abs(q.move)===1?' place':' places'):'I stayed in the same place'
+const plr=n=>n+(n===1?' player':' players')
+/* one plain sentence. Whoever passed me gained more than I did, or lost less */
+const whySay=q=>{const g=Math.round(q.gain),n=num(Math.abs(g),0)+(Math.abs(g)===1?' point':' points'),me='My five '+(g<0?'lost ':'gained ')+n
+ return !q.move?me+(q.passedMe.length?'. '+plr(q.passedMe.length)+' passed me and I passed '+q.iPassed.length+'.':'. Nobody passed me.'):q.move<0?me+(g<0?', so '+plr(q.passedMe.length)+' passed me.':', but '+plr(q.passedMe.length)+' gained more and passed me.'):me+(g<0?', but the '+plr(q.iPassed.length)+' I passed lost more.':', more than the '+plr(q.iPassed.length)+' I passed.')}
+const whyRivals=q=>q.move>0||!q.passedMe.length?[q.iPassed,'I passed '+plr(q.iPassed.length)]:[q.passedMe,plr(q.passedMe.length)+' passed me']
 const wday=t=>tfmt(t,{weekday:'short'})+' '+clock(t),whySpan=q=>(day(q.A.t)===day(q.Z.t)?clock(q.A.t)+' → '+clock(q.Z.t):wday(q.A.t)+' → '+wday(q.Z.t))+(small()?'':' UTC')
 const pl1=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v),1),places=v=>Math.abs(v)===1?' place':' places'
 function whyLists(q){
- const S=whySides(q,small()?3:4),top=Math.max(1,...S.up.map(x=>x.v),...S.dn.map(x=>-x.v))
- const row=s=>{const own=s.b>0,j=RARITY.findIndex(r=>r[1]===s.b),n='<span class="whA">'+(s.others?'<em>'+s.others+'</em>':avatar(s.name,32))+'</span><span><strong>'+esc(s.name)+'</strong><small>'+whyReason(s)+'</small></span><i><i style="width:'+(100*Math.abs(s.v)/top).toFixed(1)+'%"></i></i><b>'+pl1(s.v)+'<span class="sr">'+places(s.v)+'</span></b>'
-  return s.others?'<div class="whR">'+n+'</div>':'<button type="button" class="whR'+(own?' own':'')+'" data-nx="creator" data-arg="'+esc(s.id)+'"'+(own?' style="--tier:'+RCOL[j]+'"':'')+'>'+n+'</button>'}
- const side=(c,h,L,none)=>'<div class="'+c+'"><h4><span>'+h+'</span><b>'+(L.length?pl1(sum(L,x=>x.v)):'0')+'</b></h4>'+(L.map(row).join('')||'<p class="nxSub whyNone">'+none+'</p>')+'</div>'
- return '<div><div class="whTop '+(q.move>0?'up':q.move<0?'dn':'')+'">'+whyHead(q)+'<span>'+(q.move?'<em>#'+q.from+'</em>→':'')+'<em>#'+q.to+'</em></span></div><div class="whTwo">'+side('up','Helped me',S.up,'Nobody lifted me a whole place.')+side('dn','Hurt me',S.dn,'Nobody cost me a whole place.')+'</div></div>'
+ const top=Math.max(1,...q.five.map(x=>Math.abs(x.v))),c=v=>v<0?'neg':v>0?'pos':'',R=v=>Math.round(v)
+ const row=s=>{const j=RARITY.findIndex(r=>r[1]===s.b);return '<button type="button" class="whR own" data-nx="creator" data-arg="'+esc(s.id)+'"'+(j<0?'':' style="--tier:'+RCOL[j]+'"')+'><span class="whA">'+avatar(s.name,32)+'</span><span><strong>'+esc(s.name)+'</strong><small>'+(j<0?'Boost unknown':RARITY[j][0]+' ×'+s.b)+'</small></span><i class="'+c(s.v)+'"><i style="width:'+(100*Math.abs(s.v)/top).toFixed(1)+'%"></i></i><b class="'+c(R(s.v))+'">'+(s.v==null?'–':pl1(R(s.v)))+'</b></button>'}
+ const [P,h]=whyRivals(q),n=small()?4:5,faces=ids=>ids.map(id=>avatar(DATA.names[id]||TOUR.names[id]||'Creator',28)).join('')
+ const rival=p=>'<div class="whP"><span>#'+p.from+' → #'+p.to+'<small>'+esc(anShort(p.w))+'</small></span><span>'+faces(p.ids)+'</span><b class="'+c(R(p.gain))+'">'+pl1(R(p.gain))+'</b></div>'
+ return '<div><div class="whTop '+(q.move>0?'up':q.move<0?'dn':'')+'">'+whyHead(q)+'<span>'+(q.move?'<em>#'+q.from+'</em>→':'')+'<em>#'+q.to+'</em></span></div><p class="whSay">'+whySay(q)+'</p><div class="whTwo"><div><h4 class="pl"><span>My five</span><b class="'+c(R(q.gain))+'">'+pl1(R(q.gain))+' pts</b></h4>'+q.five.map(row).join('')+'</div><div><h4 class="pl"><span>'+h+'</span><b>pts</b></h4>'+(P.slice(0,n).map(rival).join('')||'<p class="nxSub whyNone">Nobody changed places with me.</p>')+(P.length>n?'<p class="nxSub">and '+(P.length-n)+' more</p>':'')+'</div></div></div>'
 }
 function whyNext(d){
- const L=whatIf(d),up=L.filter(x=>x.k>0).slice(0,small()?3:4),dn=L.filter(x=>x.k<0).sort((a,b)=>a.k-b.k||b.n-a.n).slice(0,small()?2:3)
- const row=x=>{const j=RARITY.findIndex(r=>r[1]===x.b);return '<button type="button" class="wiR '+(x.k>0?'up':'dn')+(x.b?' own':'')+'" data-nx="creator" data-arg="'+esc(x.id)+'"'+(x.b?' style="--tier:'+RCOL[j]+'"':'')+'>'+avatar(x.name,24)+'<span>'+esc(x.name)+'</span><b><small>#'+d.pos+' →</small> #'+(d.pos-x.k)+'</b></button>'}
- return '<div class="whNext"><h3>Who to cheer for'+ibtn('Who to cheer for','My place now if this one creator got '+WHAT+' more tournament points (before card boosts) and nobody else changed. Every lineup is counted again with its own boosts.\nIt is a what-if, not a forecast. Coloured ring: my card. Dashed ring: not my card.')+'</h3><p class="nxSub">If they get '+WHAT+' more points, I climb</p>'+(up.map(row).join('')||'<p class="nxSub whyNone">No single creator would lift me.</p>')+(dn.length?'<p class="nxSub">If they get '+WHAT+' more points, I drop</p>'+dn.map(row).join(''):'')+'</div>'
+ const up=whatIf(d).filter(x=>x.k>0&&x.b)
+ const row=x=>'<button type="button" class="wiR up own" data-nx="creator" data-arg="'+esc(x.id)+'" style="--tier:'+RCOL[RARITY.findIndex(r=>r[1]===x.b)]+'">'+avatar(x.name,24)+'<span>'+esc(x.name)+'</span><b><small>#'+d.pos+' →</small> #'+(d.pos-x.k)+'</b></button>'
+ return '<div class="whNext"><h3>Who to cheer for'+ibtn('Who to cheer for','My place now if this one creator got '+WHAT+' more tournament points (before the card boost) and nobody else changed.\nIt is a what-if, not a forecast.')+'</h3><p class="nxSub">'+WHAT+' more points from one of them lifts me</p>'+(up.map(row).join('')||'<p class="nxSub whyNone">Not enough to pass anyone.</p>')+'</div>'
 }
 function whyPanel(d){
  const V=[['last','Last update'],['day','24h'],['start','Since start']].filter(v=>whyFrom(d,v[0])),v=V.some(x=>x[0]===whyV)?whyV:'last',q=V.length&&whyFacts(d,v)
  if(!q)return ''
  const live=Date.now()<Date.parse(d.t.endsAt),tools='<div class="nxBtns">'+tabs('whyV',Object.fromEntries(V),v)+btn('whyCard',icon('down')+'<span class="fcBt">Image / video</span>','','nxBtn','Image / video')+'</div>'
- const title='Why my place moved'+ibtn('Why my place moved','Who pushed me up and who pushed me down, in places. Helped me minus Hurt me is my real move.\nMy card gains points: I climb. My card loses points: I drop.\nA card I don’t have gains points: players who have it can pass me. It loses points: I can pass them.\nWhen several creators together cause one pass, they share that place. Shares are rounded to whole places and the rest is in “other creators”. Points are before card boosts.\nColoured ring: my card. Dashed ring: not my card.\n'+SRC.rule)
+ const title='Why my place moved'+ibtn('Why my place moved','My five: points each of my cards gained or lost in this time, card boost included. Together they are the change of my lineup.\nPlayers: their place before and after, their five creators and the points their lineup gained or lost. Whoever passed me gained more than I did, or lost less.\n'+SRC.rule)
  return '<section class="vsBox whyBox">'+header(title,whySpan(q),tools)+'<div class="whGrid'+(live?'':' one')+'">'+whyLists(q)+(live?whyNext(d):'')+'</div></section>'
 }
 function whyCard(){
  const t=TOUR.info?.t;if(!t)return null
  const d=eventFacts(t,TOUR.docs[t.tournamentId]);if(!d.me||!d.f)return null
  const q=whyFacts(d,whyFrom(d,whyV)?whyV:'last')
- return q?{q,sides:n=>whySides(q,n),reason:whyReason,head:whyHead(q),title:eventTitle(t),sub:whySpan(q)}:null
+ return q?{q,say:whySay(q),rivals:whyRivals(q),head:whyHead(q),title:eventTitle(t),sub:whySpan(q)}:null
 }
 /* what one creator would do to my place now: the same number of points more for that creator, everyone else unchanged */
 const WHAT=100
@@ -10540,7 +10515,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,finishModel,whyCard,whyFacts,whySides,whatIf,eventFacts,boosts,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,finishModel,whyCard,whyFacts,whatIf,eventFacts,boosts,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();

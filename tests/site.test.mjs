@@ -137,12 +137,12 @@ for (const width of [1344, 390]){
     if (seen.length < 10) fail(`analytics at ${width}px list only ${seen.length} creators`);
     for (const [n, s] of seen) if (st.has(n) && st.get(n) !== s) fail(`analytics at ${width}px: ${n} shows ${s} stars, ${st.get(n)} at the lock`);
   }
-  /* "why my place moved": for every lineup of the newest tournament the bars add up to its move, and the panel is drawn */
+  /* "why my place moved": for every lineup of the newest tournament my five add up to the lineup's change, whoever passed me gained more, and the panel is drawn */
   if (newest){
     const why = await page.evaluate(async id => {
       const t = TOUR.list.find(x => x.tournamentId === id), base = NX.eventFacts(t, await tourDoc(id)); let n = 0; const wrong = [];
       base.f.rows.forEach((me, i) => { for (const v of ['last', 'day', 'start']){ const q = NX.whyFacts({...base, me, pos: i + 1}, v); if (!q) continue; n++;
-        if (Math.abs(q.list.reduce((a, x) => a + x.v, 0) - q.move) > 1e-6 || q.iPassed - q.passedMe !== q.move) wrong.push(me.w + ' ' + v); const S = NX.whySides(q, 4); if ([...S.up, ...S.dn].reduce((a, x) => a + x.v, 0) !== q.move) wrong.push(me.w + ' ' + v + ' in whole places'); } });
+        const k = q.five.every(x => x.v != null); if (k && Math.abs(q.five.reduce((a, x) => a + x.v, 0) - q.gain) > 1 || q.iPassed.length - q.passedMe.length !== q.move || q.passedMe.some(p => p.gain < q.gain - 1e-6) || q.iPassed.some(p => p.gain > q.gain + 1e-6)) wrong.push(me.w + ' ' + v); } });
       return {n, wrong: wrong.slice(0, 3)};
     }, newest[0].tournamentId);
     if (why.wrong.length) fail(`why my place moved at ${width}px does not add up: ${why.wrong}`);
