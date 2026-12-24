@@ -38,6 +38,87 @@
           "value": "public, max-age=604800"
         }
       ]
+    },
+    {
+      "source": "/m/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/m2/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=60, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/mc/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/ms/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "max-age=300, stale-while-revalidate=300"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/m/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "destination": "https://motion.game/api/$1"
+    },
+    {
+      "source": "/m2/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "destination": "https://api.motion.game/$1"
+    },
+    {
+      "source": "/mc/([0-9a-f]{64}).json",
+      "destination": "https://cdn.motion.game/metadata/cards/$1.json"
+    },
+    {
+      "source": "/ms/sell",
+      "destination": "https://motion.game/api/marketplace/union/orders/sell"
+    },
+    {
+      "source": "/old/motion",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "/(?<p>.*)"
+        }
+      ],
+      "destination": "https://motion.game/api/:p"
     }
   ]
 }
