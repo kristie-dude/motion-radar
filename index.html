@@ -2640,9 +2640,9 @@ async function load(){
     ALL_LOADED = true;
   }
   await details;
-  $('bootSk').remove();
-  if (!SNAPS.length){ $('nx').hidden = false; $('nx').innerHTML='<p class=nxEmpty>Leaderboard unavailable. Reload to try again.</p>'; $('statusText').textContent = 'No data yet. Check back after the next update.'; return; }
-  render(); route();
+  if (!SNAPS.length){ $('bootSk').remove(); $('nx').hidden = false; $('nx').innerHTML='<p class=nxEmpty>Leaderboard unavailable. Reload to try again.</p>'; $('statusText').textContent = 'No data yet. Check back after the next update.'; return; }
+  render(); await new Promise(r => setTimeout(r)); $('bootSk').remove(); route();   // in two steps, so the page answers in between
+  if (GRP(VIEW) === 'nx' && !document.querySelector('#nx .nxStack')) NX.refresh();
 }
 
 /* first index in a sorted array whose value is greater than v */
@@ -2926,7 +2926,7 @@ function render(){
   if (VIEW === 'creators') creatorsView();
   if (VIEW === 'value') renderValue();
   if (VIEW === 'sim') renderSim();
-  if(GRP(VIEW)==='nx' && DATA) NX.refresh();
+  if(GRP(VIEW)==='nx' && DATA && !FIRSTPAINT) NX.refresh();   // the first time, route() opens the page itself
   FIRSTPAINT = false;
 }
 
@@ -7612,7 +7612,10 @@ const sortHead=(k,label)=>helpBtn(k)+btn('sort',label+(order===k?(dir===1?' ↑'
 function table(drafting=false){
  if(drafting&&pool==='owned')return walletGrid()
  if(drafting&&(wdeck==='cards'||small()))return allGrid()
- if(!drafting&&deck&&visible().length)return '<div class=nxDeck>'+visible().map(profileCard).join('')+'</div>'
+ if(!drafting&&deck&&visible().length){
+ const a=visible(),cut=a.length>28&&!filter&&!watch&&maxStars===8&&(VIEW!=='roster'||rosterScope==='all')
+ return '<div class=nxDeck>'+(cut&&!deckAll?a.slice(0,small()?12:24):a).map(profileCard).join('')+'</div>'+(cut?'<div class="nxMore">'+btn('deckAll',deckAll?'Show fewer':'Show all '+a.length)+'</div>':'')
+ }
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
  if(!rows.length&&VIEW==='roster'&&rosterScope==='mine'&&!list.some(ownsCreator))return empty('Load a wallet or set My card in Table → Ownership. '+btn('reset','Show all creators','','nxBtn flat'))
  if(!rows.length)return empty(((watch&&!pins.size||VIEW==='roster'&&rosterScope==='following'&&!list.some(r=>pins.has(r.id)))?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
@@ -10125,7 +10128,7 @@ function refresh(){
 }
 function open(v){
  if(v!=='home'||!location.hash.startsWith('#layout='))shared=null
- if(prior!==v){if(v!=='media')exportTeam=raceIds=null;rosterScope='all';if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
+ if(prior!==v){if(v!=='media')exportTeam=raceIds=null;rosterScope='all';deckAll=false;if(v!=='media'){filter='';watch=false;maxStars=8}prior=v;order='rank';dir=1}
  if(v==='draft')mode=location.hash==='#draft/mine'?'mine':'build'
  refresh()
 }
