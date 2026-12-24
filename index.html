@@ -8521,7 +8521,7 @@ function guardedPick(a,t,v,cl,label,off){
  if(!prior&&draft.length===5&&VIEW==='draft'&&mode==='build'&&limits().ready)return swapBtn(id,v,cl)
  const g=limits(),why=a==='wcPick'?g.reason(id,+n):g.choice(id)!=null?'':g.reason(id,pool==='owned'?allowed(id).at(-1):0)
  if(!why)return rawBtn(a,t,v,cl,label,off)
- if(why==='Lineup full'&&!t.startsWith('<svg')&&VIEW!=='draft')return pool==='owned'&&!allowed(id).length?rawBtn(a,'Not in My creators',v,(cl||'nxBtn')+' blockedPick',(getRow(id)?.name||'creator')+' · Not in My creators',true):rawBtn('swapFind','Swap in Studio ↗',id,cl,'Find the best swap for '+(getRow(id)?.name||'creator')+' in Lineup Studio')
+ if(why==='Lineup full'&&!t.startsWith('<svg')&&VIEW!=='draft')return pool==='owned'&&!allowed(id).length?rawBtn(a,'Not in My creators',v,(cl||'nxBtn')+' blockedPick',(getRow(id)?.name||'creator')+' · Not in My creators',true):rawBtn('swapFind','Swap in Studio ↗',id,cl,'Swap in Studio ↗ · best swap for '+(getRow(id)?.name||'creator'))
  const name=getRow(id)?.name||'creator'
  const compact=t.startsWith('<svg')
  return rawBtn(a,compact&&VIEW!=='draft'?'–':why,v,(cl||'nxBtn')+' blockedPick',name+' · '+why,true)
@@ -8544,9 +8544,9 @@ function swapFor(id,j=null){
 const signedPts=d=>(Math.round(d)>0?'+':Math.round(d)<0?'−':'±')+num(Math.abs(Math.round(d)))
 function swapBtn(id,v,cl){
  const name=getRow(id)?.name||'creator',s=swapFor(id,v.includes(':')?+v.split(':')[1]:null)
- if(!s)return rawBtn('pick','Doesn’t fit',v,(cl||'nxBtn')+' blockedPick',name+' · no single swap stays within the stars and rarity limits',true)
+ if(!s)return rawBtn('pick','Doesn’t fit',v,(cl||'nxBtn')+' blockedPick','Doesn’t fit · '+name+': no single swap stays within the stars and rarity limits',true)
  const out=getRow(s.out)?.name||'a pick'
- return rawBtn('swapIn','Swap <small class="'+(Math.round(s.d)>0?'nxUp':'')+'">'+signedPts(s.d)+'</small>',v,(cl||'nxBtn').replace('nxMini','nxBtn')+' swapBtn','Swap '+name+' in for '+out+', '+signedPts(s.d)+' points').replace('<button ','<button data-help="Out: '+esc(out)+' · '+signedPts(s.d)+' pts" ')
+ return rawBtn('swapIn','Swap <small class="'+(Math.round(s.d)>0?'nxUp':'')+'">'+signedPts(s.d)+'</small>',v,(cl||'nxBtn').replace('nxMini','nxBtn')+' swapBtn','Swap '+signedPts(s.d)+' · '+name+' in for '+out).replace('<button ','<button data-help="Out: '+esc(out)+' · '+signedPts(s.d)+' pts" ')
 }
 function applyTeam(team){
  if(!team)return false
