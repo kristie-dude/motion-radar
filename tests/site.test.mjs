@@ -5,6 +5,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd(), PORT = 8765 + Math.floor(Math.random() * 1000);
@@ -29,6 +30,27 @@ for (const t of list){
 const newest = docs.filter(([, d]) => d.snaps.length).sort((a, b) => Date.parse(b[0].startsAt) - Date.parse(a[0].startsAt))[0];
 // the wallet the pages are opened with: MR_WALLET, or a player in the middle of the newest tournament
 const WALLET = process.env.MR_WALLET || newest?.[1].snaps.at(-1).users[14]?.walletAddress || '';
+
+/* the small tournament files say the same as the full ones: every wallet, place, pick and creator of every update */
+{
+  const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), a = src.indexOf('function unpackTour(d){'), b = src.indexOf('async function tourDoc(id, fresh){'), unpack = new Function(src.slice(a, b) + ';return unpackTour')();
+  for (const [t, d] of docs){
+    const f = path.join(ROOT, 'data/tournaments/small', t.tournamentId + '.json'); if (!fs.existsSync(f)){ fail(t.label + ': no small file'); continue; }
+    const s = unpack(JSON.parse(fs.readFileSync(f))), r = x => Math.round((x || 0) * 1e5);
+    const key = e => JSON.stringify(e.snaps.map(q => [q.asOf, (q.users || []).map(u => [u.walletAddress, u.lineupTournamentRank, r(u.lineupFinalScore), u.lineup.map(p => [p.talentId, r(p.talentFinalScore)])]), (q.talents || []).map(c => [c.talentId, c.talentName, c.rank, r(c.talentBaseScore)])]));
+    const A = JSON.parse(key(d)), B = JSON.parse(key(s)), near = (x, y) => typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) <= 1 : Array.isArray(x) ? Array.isArray(y) && x.length === y.length && x.every((v, i) => near(v, y[i])) : x === y;
+    if (!near(A, B)) fail(t.label + ': the small file differs from the full one');
+  }
+}
+/* the pictures are cached for a year, so their address has to change with the file */
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), pv = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'portraits.js'))).digest('hex').slice(0, 8);
+if (!html.includes(`/portraits.js?v=${pv}"`)) fail(`portraits.js changed: its address in index.html needs ?v=${pv}`);
+/* what each creator cost at the lock of a tournament, read straight from the saved updates */
+function starsAtLock(t){
+  const ix = json('index.json'), ms = Date.parse(t.lineupLocksAt); let best = null;
+  for (const m of Object.keys(ix.months)) for (const s of json(m + '.json').snapshots) if (Date.parse(s.asOf) <= ms && (!best || s.asOf > best.s.asOf)) best = {s, names: json(m + '.json').names};
+  return best;
+}
 
 /* the site */
 const server = http.createServer((req, res) => {
@@ -84,11 +106,11 @@ for (const width of [1344, 390]){
       for (const m of await page.evaluate(LAYOUT)) fail(`${v} › ${sub} at ${width}px: ${m}`);
       if (sub === 'backtest') await page.evaluate(() => document.querySelector('[data-nx="mode"][data-arg="build"]').click());
     }
-    if (width > 500){
+    {
       await page.evaluate(AXE);
       const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}))
         .violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
-      ax.filter(a => !/^nested-interactive.*\.mc-sum/.test(a)).forEach(a => fail(`accessibility, ${v}: ${a}`));
+      ax.forEach(a => fail(`accessibility, ${v} at ${width}px: ${a}`));
     }
   }
   /* every dotted title inside a creator window opens its explanation on top of the window */
@@ -107,6 +129,26 @@ for (const width of [1344, 390]){
     }
     D.close(); return out;
   })) fail(`creator window at ${width}px, ${m}`);
+  /* tournament analytics count with the stars at the lock, not with today's */
+  if (newest){
+    const L = starsAtLock(newest[0]), st = new Map(L.s.rows.map(r => [L.names[r[0]], r[5]]));
+    await page.evaluate(id => { TOUR.sel = id; location.hash = '#tournaments/analytics'; }, newest[0].tournamentId); await page.waitForTimeout(2500);
+    const seen = await page.evaluate(() => [...document.querySelectorAll('#taBody .ta-l li')].map(e => [e.querySelector('.nx1').textContent, +(e.querySelector('.tc-st')?.textContent.replace(/\D/g, '') || 0)]));
+    if (seen.length < 10) fail(`analytics at ${width}px list only ${seen.length} creators`);
+    for (const [n, s] of seen) if (st.has(n) && st.get(n) !== s) fail(`analytics at ${width}px: ${n} shows ${s} stars, ${st.get(n)} at the lock`);
+  }
+  /* a full lineup offers swaps: the five stay legal and the points move by the number on the button */
+  await page.evaluate(() => { location.hash = '#draft'; }); await page.waitForTimeout(1800);
+  await page.evaluate(() => document.querySelector('[data-nx=pool][data-arg=all]')?.click()); await page.waitForTimeout(900);
+  const sw = await page.evaluate(async () => {
+    const pts = () => +document.querySelector('.lineNumbers strong').textContent.replace(/[^\d.]/g, ''), b = [...document.querySelectorAll('[data-nx=swapIn]')][3];
+    if (!b) return 'no swap buttons';
+    const d = +b.querySelector('small').textContent.replace('−', '-').replace(/[^\d.-]/g, ''), was = pts(); b.click(); await new Promise(r => setTimeout(r, 500));
+    if (document.querySelectorAll('.studioPick').length !== 5) return 'the lineup lost a pick';
+    if (!/Within tournament limits/.test(document.querySelector('.lineupPanel').innerText)) return 'the lineup is no longer legal';
+    return Math.abs(pts() - was - d) > 1.1 ? `points moved by ${(pts() - was).toFixed(1)}, the button said ${d}` : '';
+  });
+  if (sw) fail(`swap at ${width}px: ${sw}`);
   errors.forEach(e => fail(`script error at ${width}px: ${e}`));
 
   /* 3. pictures */
