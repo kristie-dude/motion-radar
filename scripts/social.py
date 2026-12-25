@@ -14,7 +14,7 @@ Saved, in the private repo (checked out at ./private):
 And in this public repo, a summary for the site (no raw history):
   data/social.json              per creator: handles, posting days and hours, posts per week, recent YouTube posts
 """
-import datetime as dt, html, json, os, re, time, urllib.parse, urllib.request
+import datetime as dt, html, json, os, re, subprocess, time, urllib.parse, urllib.request
 
 SITE = os.environ.get("SOCIAL_SITE", "https://motionradar.top")
 PRIVATE = os.environ.get("PRIVATE_DIR", "private")
@@ -263,13 +263,42 @@ def summary(H, Y, t0):
     print("social: summary for %d creators" % len(out))
 
 
+def refresh():
+    """Gets the newest private data first, so an X or Instagram read added by hand is used at once. Never stops a round."""
+    git = lambda *a: subprocess.run(["git", "-C", PRIVATE, "-c", "user.name=motion-radar-bot",
+                                     "-c", "user.email=actions@users.noreply.github.com", *a], timeout=120).returncode
+    try:
+        if git("pull", "--rebase", "--autostash", "-X", "theirs", "-q"):
+            print("social: private data not refreshed, using the copy at hand")
+            if any(os.path.isdir(os.path.join(PRIVATE, ".git", d)) for d in ("rebase-merge", "rebase-apply")):
+                git("rebase", "--abort")
+    except (OSError, subprocess.SubprocessError) as e:
+        print("social: private data not refreshed:", e.__class__.__name__)
+
+
+def new_read():
+    """True when an X or Instagram read is newer than what the site shows."""
+    shown = ts(read(PUBLIC, {}).get("at") or "") or 0
+    for d in ("x", "instagram"):
+        p = os.path.join(DIR, d)
+        f = sorted(n for n in os.listdir(p) if n.endswith(".json"))[-1:] if os.path.isdir(p) else []
+        at = ts(read(os.path.join(p, f[0]), {}).get("at") or "") if f else None
+        site = max([ts((c.get("x" if d == "x" else "ig") or {}).get("at") or "") or 0 for c in read(PUBLIC, {}).get("c", {}).values()] or [0])
+        if at and at > site + 1 and time.time() - at < KEEP_READ * 86400 and shown:
+            return True
+    return False
+
+
 def run(ids, names=None, force=False):
     """One collection round, at most every EVERY seconds. Returns True when something was saved."""
     if not os.path.isdir(os.path.join(PRIVATE, ".git")):
         print("social: not saved, the private data repo is not checked out at", PRIVATE)
         return False
+    refresh()
     state = read(os.path.join(DIR, "state.json"), {})
-    if not force and time.time() - state.get("run", 0) < EVERY:
+    last = state.get("run", 0)
+    # a read added by hand goes out in the next look, but at least 10 minutes after the round before
+    if not force and time.time() - last < (600 if new_read() else EVERY):
         return False
     t0 = iso(now())
     H = handles(ids, names or {}, state)
