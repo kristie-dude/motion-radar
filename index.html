@@ -2263,6 +2263,30 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .vcCol{all:unset;cursor:pointer;position:relative;display:block;min-width:0;grid-row:1}.vcCol i{position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#9b87ff,#5a48b8)}.vcCol:hover i{background:#a996ff}.vcCol:focus-visible i{outline:2px solid #fff;outline-offset:2px}.vcCol>b,.vcCol>:not(b):not(i){position:absolute;left:50%;transform:translateX(-50%)}.vcCol>:not(b):not(i){bottom:calc(100% + 6px)}.vcCol>b{bottom:calc(100% + 44px);font-size:15px;font-variant-numeric:tabular-nums}
 .vcMid{position:absolute;left:0;right:0;border-top:1.5px dashed #96a1c2;z-index:2;pointer-events:none}
 .vcNames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-top:9px;text-align:center}.vcNames b{display:block;font-size:12px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;min-height:30px}.vcNames small{font-size:12px;color:var(--fog)}
+</style><style>
+/* a creator in the tournaments: panel under the five picks, and the tournament half of the creator window */
+.luBox{container-type:inline-size}.luHead,.luCtl,.luTools{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}.luCtl{justify-content:flex-end}
+.luWho{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;min-width:0;border-radius:12px}.luWho .nxPhoto{width:44px;height:44px;flex:none}.luWho>span:last-child{min-width:0}.luWho b{display:block;font-size:18px;line-height:1.2;font-weight:720}.luWho small{display:block;margin-top:3px;font-size:12.5px;color:var(--fog)}.luWho:hover b{color:#cfc8ff}.luWho:focus-visible{outline:2px solid #9381f9;outline-offset:3px}
+.luTools{margin-top:14px}.luNone{min-height:250px;display:grid;place-items:center}
+.luGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:26px;align-items:center;margin-top:6px}
+.luStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.luStats>div{display:grid;gap:3px;align-content:start;padding:11px 0;border-top:1px solid #2b3041;min-width:0}.luStats>div:nth-child(-n+2){border-top:0}
+.luStats strong{font-size:21px;line-height:1.15;letter-spacing:-.4px;font-weight:710;font-variant-numeric:tabular-nums}.luStats span{font-size:12px;color:#a7b3cd}.luStats .nxUp{color:#5ce6c2}.luStats .nxDown{color:#ff929b}
+.luStats .prDef{all:unset;box-sizing:border-box;justify-self:start;font-size:12px;font-weight:550;color:#b9c3d9;border-bottom:1px dotted #626982;cursor:help}.luStats .prDef:focus-visible{outline:2px solid #9381f9;outline-offset:2px}
+.luBox .luKey,.prDialog .evKey{margin:10px 0 4px;min-height:24px;flex-wrap:wrap;gap:4px 16px}.luKey .info,.evKey .info{margin-left:2px}
+.rc{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:8px}.rc:focus-visible{outline:2px solid #9381f9;outline-offset:4px}.rc svg{display:block;width:100%;font-size:11.5px;font-weight:520;overflow:visible;font-variant-numeric:tabular-nums}
+.rcTip{position:absolute;z-index:2;top:32px;pointer-events:none;max-width:80%;font-size:13px;line-height:1.5;background:#0c101cf5;border:1px solid #3c465e;box-shadow:0 6px 25px #0005;border-radius:10px;padding:9px 13px}.rcTip small{display:block;font-size:12px;color:#a6b0c9;margin-bottom:3px}.rcTip div{display:flex;align-items:center;gap:8px;white-space:nowrap}.rcTip b{margin-left:auto;padding-left:10px}
+.fiveGrid .studioPick.luOn{box-shadow:0 0 0 2px #9d8cff}
+.prScope{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 26px;background:#151926;border-bottom:1px solid #2c3244}.prScope .nxLabel{margin:0}.prScope+.prStats{border-top:0}
+.prGap{height:14px}.prStrip [data-prt]{padding:0}
+#nxDialog .evGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}#nxDialog #prPane .evGrid section{margin:0}
+.evBar{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center;min-height:36px;font-size:13px}.evBar>span{white-space:nowrap;color:#d6dcec}.evBar small{color:var(--fog)}.evBar>div{height:9px;border-radius:5px;background:#262d42;overflow:hidden}.evBar i{display:block;height:100%;border-radius:5px;background:var(--tier)}.evBar>b{text-align:right;font-variant-numeric:tabular-nums}
+.evPick .evBar{grid-template-columns:52px minmax(0,1fr) 52px;min-height:28px}.evPick h4{margin:12px 0 2px;font-size:13px;font-weight:650;color:#d6dcec}
+.evDumb{display:grid;grid-template-columns:26px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:42px;font-size:13px;border-top:1px solid #282f43}.nxBetween+.evDumb{border-top:0;margin-top:6px}#prPane .nxBetween+.evBar,#prPane .nxBetween+.evPick{margin-top:8px}.evDumb>span{font-weight:650;color:#c3cae0}.evDumb.on>span{color:#d2c8ff}.evDumb>b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.evDumb>div{position:relative;height:14px;margin:0 7px}.evDumb>div:before{content:'';position:absolute;left:-7px;right:-7px;top:6px;height:2px;border-radius:2px;background:#2a3147}.evDumb u{position:absolute;top:5px;height:4px;border-radius:2px;background:#7d879f}.evDumb i,.evDumb em{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-sizing:border-box}.evDumb i{border:2px solid #aab4d0;background:#161b29}.evDumb em{background:#aab4d0}
+.evDumb .up u{background:#2f8f73}.evDumb .up em{background:#5ce6c2}.evDumb .dn u{background:#97404f}.evDumb .dn em{background:#ff929b}
+@container(max-width:760px){.luGrid{grid-template-columns:minmax(0,1fr);gap:8px}.luStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;border-top:1px solid #2b3041}.luStats>div:nth-child(3){border-top:0}}
+@media(max-width:760px){.prActions:not(:has([data-nx=export]))>:nth-child(2){margin-left:auto}.prScope{padding:10px 14px;gap:8px}.prScope .nxTabs{flex:1 1 auto}.luStats strong{font-size:18px}.luStats span,.luStats .prDef{font-size:11.5px}}
+@media(max-width:560px){.luHead{gap:10px}.luCtl{width:100%;justify-content:space-between;flex-wrap:nowrap}.luTools{margin-top:10px;gap:8px}.luTools .nxTabs{width:100%;display:flex}.luTools .nxTabs button{flex:1 1 auto;padding:8px 3px;font-size:12px;white-space:nowrap}.luStats{gap:0 10px}.luNone{min-height:180px}}
 </style></head>
 <body><nav id="mobileDock" aria-label="Quick navigation"><a data-route="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-route="creators" href="#creators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V19Q5 14 12 14T19 19V21M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7"/></svg>Creators</a><a data-route="tournaments" href="#tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H17V10A5 5 0 0 1 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V21M7 21H17"/></svg>Tournament</a><a data-route="draft" href="#draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 12H21M12 4V20"/></svg>Lineup</a><button id="dockMore" aria-controls="nxNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More</button></nav><nav id="nxNav" aria-label="Main"><a class="nxBrand" href="#home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#1c2550" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#1c2550" stroke-width="2"/><path d="M17 17 L17 1.5 A15.5 15.5 0 0 1 32.5 17 Z" fill="#ff3877" opacity=".9"/><circle cx="25" cy="10" r="2.6" fill="#00d8f4"/></svg>
@@ -3318,7 +3342,7 @@ function crProfile(r){
 function crToggle(id){ CPROF = CPROF === id ? null : id; creatorsTable(); if (CPROF && !AN) anOpen().then(() => VIEW === 'creators' && creatorsTable()); }
 $('ctable').addEventListener('click', e => { if (e.target.closest('select, button, a, input, th')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
 $('ctable').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('select, button, a, input')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable,#cbTable')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable,#cbTable,#myActBody')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
 var CMORE = false; try { CMORE = localStorage.getItem('mr-cmore') === '1'; } catch(e) {}
 $('cMore').onclick = () => { CMORE = !CMORE; try { localStorage.setItem('mr-cmore', CMORE ? '1' : '0'); } catch(e) {} creatorsTable(); };
 $('cq').oninput = () => creatorsView();
@@ -6934,6 +6958,7 @@ function myActive(){
   const R = tourRank(I.last.L), P = I.prev ? tourRank(I.prev.L) : null, pos = R.get(w), d = P && P.has(w) ? P.get(w) - pos : null;
   box.innerHTML = '<div class="scroll"><table class="vt an-t tv-t my-act"><tbody>' + tourDetail(x, pos, E, st, I.rows, I.T, d) + '</tbody></table></div>';
   box.querySelector('table').style.setProperty('--xw', box.clientWidth + 'px');
+  box.querySelectorAll('[data-tvc]').forEach(e => { e.title = 'Charts and results of this creator'; });
 }
 /* one lineup opened: its five cards, each creator's tournament score times the card's boost, and where the lineup stands */
 const usd2 = v => Number(String(v).replace(/,/g, '')).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -8632,8 +8657,8 @@ function fiveCards(team){
  const why=j===r.j?'':limits().reason(r.id,j)
  return '<option value="'+j+'" '+(r.j===j?'selected':'')+(why?' disabled':'')+'>'+RARITY[j][0]+' ×'+RARITY[j][1]+(why?' · '+why:'')+'</option>'
  }).join('')+'</select></label>'
- return '<article class="studioPick" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
- btn('creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
+ return '<article class="studioPick'+(r.id===luFocus?' luOn':'')+'" data-pick="'+esc(r.id)+'" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
+ btn(mode==='build'?'luPick':'creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
  '<div class="pickFigures"><span><strong>'+num(r.score)+'</strong>pts</span><span><strong>'+num(r.stars&&r.score!=null?r.score/r.stars:null)+'</strong>pts / star</span></div></article>'
  }).join('')+'</div>'
 }
@@ -8687,7 +8712,7 @@ function studio(){
  '</section>'
  if(mode==='opt')mode='build'
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
- return title+lead+head+optimizerView(team)+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
+ return title+lead+head+creatorPanel()+optimizerView(team)+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
 }
 async function pastField(){
  const el=$('pastField'),team=draftRows()
@@ -9131,34 +9156,265 @@ function lowerProfile(r){
  else if(profileTab==='social')content=platforms(r)
  else if(profileTab==='activity')content='<div id="prAct"><p class="sub">Loading activity…</p></div>'
  else if(profileTab==='events')content='<section>'+header('Tournament history'+ibtn('Tournament history',SRC.tour),'Latest recorded result per competition. Tournament points start at zero and differ from general scores.')+'<div id="prTournaments">Loading standings…</div></section>'
+ else if(cScope==='event')content=evSummary(r,cEvent)
  else content='<div class="prSplit">'+radarFigure(r)+'<section>'+header('Performance & supply',periodLabels[period]+' history · card balances '+date(CHN?.asOf))+'<div class="prFacts">'+['best','floor','avg','vol','swing','t20','cards','held','holders','picks','event','eventRank'].map(k=>'<div><span>'+fieldHelp(k,fields[k])+'</span><b>'+num(r[k])+'</b></div>').join('')+'</div></section></div>'
  pane.innerHTML=content
  if(profileTab==='events')tournamentHistory(r)
  if(profileTab==='activity')activityPane(r)
 }
+/* ---------- one creator inside the tournaments: the same window as the general one, with Motion's tournament points ----------
+   lu… = the panel under the five picks in Build, c… = the full window. Both read the saved standings of every started tournament */
+let cScope='gen',cEvent='',cMetric='points',cOpen=null,luScope='',luEvent='',luMetric='points',luGen='rank',luFocus='',luTarget='',evBusy=null
+const evKept=new WeakMap(),evCol=t=>(isCom(t)?['#a4e589','#5ccaff','#ff8fa3']:['#ffbf70','#b79bff','#63ceff','#ff8fa3','#a4e589'])[(tourNo(t.tournamentId)-1+5)%(isCom(t)?3:5)]
+const evShort=t=>tourName(t).replace('Tournament ','T').replace('Commons ','C')
+const evStarted=()=>eventList().filter(t=>Date.parse(t.startsAt)<=Date.now())
+function evRun(t){
+ const doc=TOUR.docs[t.tournamentId];if(!doc?.snaps?.length)return null
+ let run=evKept.get(doc)
+ if(run===undefined){
+ const f=tourFrames(t,doc),frames=f.src!=='official'?[]:f.frames.filter(a=>a.C.length).map(a=>{
+ const o=a.C.slice().sort((x,y)=>y.v-x.v),by=new Map()
+ o.forEach((c,i)=>by.set(c.id,{v:c.v,place:numOr(c.r?.rank)??1+o.findIndex(x=>x.v===c.v)}))
+ return {t:a.t,by,n:o.length,mid:median(o.map(c=>c.v)),o,L:a.L}})
+ run=null
+ if(frames.length){
+ const last=frames.at(-1),L=(frames.findLast(a=>a.L.some(x=>x.p?.length))?.L||[]).filter(x=>x.p?.length).sort((x,y)=>y.v-x.v),picks=new Map()
+ L.forEach((x,i)=>new Set(x.p.map(p=>p[0])).forEach(id=>{const q=picks.get(id)||{n:0,top:0};q.n++;if(i<25)q.top++;picks.set(id,q)}))
+ run={frames,last,n:L.length,topN:Math.min(25,L.length),picks}
+ }
+ evKept.set(doc,run)
+ }
+ if(!run)return null
+ if(!run.stars?.size){run.stars=lockStars(t);run.midRate=median([...run.last.by].map(([id,c])=>run.stars.get(id)?c.v/run.stars.get(id):null))}
+ return Object.assign(run,{t,id:t.tournamentId,start:Date.parse(t.startsAt),end:Date.parse(t.endsAt),done:Date.now()>=Date.parse(t.endsAt)})
+}
+const evRuns=()=>evStarted().map(evRun).filter(Boolean)
+function evOf(run,id){
+ const path=run.frames.map(f=>f.by.get(id)||null),now=path.at(-1);if(!now)return null
+ const seen=path.map((p,i)=>p&&{...p,t:run.frames[i].t}).filter(Boolean),best=seen.reduce((a,p)=>p.place<a.place?p:a),prev=path.at(-2),st=run.stars.get(id)||null,q=run.picks.get(id)||{n:0,top:0}
+ const lock=Date.parse(run.t.lineupLocksAt||run.t.startsAt),gen=(DATA.pts[id]||[]).filter(p=>!p.d&&p.t<=lock&&p.t>lock-864e5).at(-1)
+ return {run,path,now,prev,best,st,rate:st?now.v/st:null,picks:q.n,top:q.top,share:run.n?100*q.n/run.n:null,topShare:run.topN?100*q.top/run.topN:null,gen:gen?.r??null}
+}
+const evAll=id=>evRuns().map(run=>evOf(run,id)).filter(Boolean)
+const evReady=()=>!!TOUR.list&&evStarted().every(t=>TOUR.docs[t.tournamentId])&&!!SOC
+function evLoad(){
+ return evBusy||(evBusy=(async()=>{
+ await tourLoad()
+ await Promise.all([loadSocial(),...evStarted().map(t=>tourDoc(t.tournamentId))])
+ if(!ALL_LOADED&&evRuns().some(run=>!run.stars.size)){await loadAll();collect()}
+ })().catch(()=>{}).finally(()=>{evBusy=null}))
+}
+/* which tournament a view starts with: the wanted one when it has points, else all of them side by side */
+function evStart(id,want){
+ const a=evAll(id)
+ return a.some(e=>e.run.id===want)?want:a.length>1?'all':a[0]?.run.id||'all'
+}
+const evPicker=(key,id,sel)=>{
+ const a=evAll(id);if(!a.length)return ''
+ const opts=Object.fromEntries([...(a.length>1?[['all','All']]:[]),...a.map(e=>[e.run.id,evShort(e.run.t)])])
+ return a.length>4?select(key,Object.fromEntries(Object.entries(opts).map(([k,v])=>[k,k==='all'?'All tournaments':esc(tourName(a.find(e=>e.run.id===k).run.t))])),sel,'').replace('aria-label="'+key+'"','aria-label="Tournament"'):tabs(key,opts,sel)
+}
+const evHelp={place:'Place among all creators in this tournament, by tournament points.',points:'Motion’s points for this creator in this tournament, before the card’s boost. They start at 0 and count only posts published during it.',rate:'Tournament points ÷ star cost at the lineup lock.',stars:'Star cost at the lineup lock.',share:'Share of the entered lineups that hold this creator.',best:'Best place at any update of this tournament.',
+ aPlace:'Average final place in the finished tournaments.',aPoints:'Average final points in the finished tournaments, before the card’s boost.',aRate:'Average of final points ÷ star cost at the lineup lock.',aShare:'Average share of the entered lineups that held this creator.',aBest:'Best final place.',now:'Star cost now.'}
+/* the six figures at the top: [help, title, value, note, direction]. j = the card's rarity in the draft, when there is one */
+function evFigures(r,sel,j=null){
+ const a=evAll(r.id),e=a.find(x=>x.run.id===sel),chg=(d,dec)=>d==null?'First update':Math.abs(d)<(dec?.05:.5)?'Unchanged':(d>0?'↑ ':'↓ ')+num(Math.abs(d))+' · last update'
+ if(e){
+ const dp=diff(e.prev?.place,e.now.place),dv=diff(e.now.v,e.prev?.v),gap=diff(e.rate,e.run.midRate)
+ return [[evHelp.place,'Place','#'+e.now.place,chg(dp),dp],
+ [evHelp.points,'Points',num(e.now.v),j==null?chg(dv,1):'×'+RARITY[j][1]+' · '+num(e.now.v*RARITY[j][1]),j==null?dv:0],
+ [evHelp.rate,'Points / star',num(e.rate),gap==null?'—':(gap>0?'+':'')+num(gap)+' vs median',gap],
+ [evHelp.stars,'Star cost',e.st?e.st+' ★':'—','At the lock',0],
+ [evHelp.share,'Pick rate',e.share==null?'—':num(e.share)+'%',e.picks+' of '+e.run.n+' lineups',0],
+ [evHelp.best,'Best place','#'+e.best.place,day(e.best.t)+' · '+clock(e.best.t),0]]
+ }
+ const f=a.filter(x=>x.run.done),avg=k=>{const v=f.map(k).filter(Number.isFinite);return v.length?mean(v):null},best=f.length?f.reduce((p,x)=>x.now.place<p.now.place?x:p):null,note=f.length+' finished'
+ return [[evHelp.aPlace,'Avg place',f.length?'#'+num(avg(x=>x.now.place)):'—',note,0],[evHelp.aPoints,'Avg points',num(avg(x=>x.now.v)),j==null?note:'×'+RARITY[j][1]+' · '+num(f.length?avg(x=>x.now.v)*RARITY[j][1]:null),0],[evHelp.aRate,'Avg pts / star',num(avg(x=>x.rate)),note,0],[evHelp.now,'Star cost',num(r.stars)+' ★','Now',0],[evHelp.aShare,'Avg pick rate',f.length?num(avg(x=>x.share))+'%':'—',note,0],[evHelp.aBest,'Best finish',best?'#'+best.now.place:'—',best?tourName(best.run.t):'—',0]]
+}
+const figures=list=>list.map(([help,title,v,sub,d])=>'<div><button type="button" class="prDef" data-help="'+esc(help)+'">'+title+'</button><strong>'+v+'</strong><span class="'+(d>0?'nxUp':d<0?'nxDown':'')+'">'+sub+'</span></div>').join('')
+/* the general figures, shared by the window and the lineup panel */
+function genFigures(r,j=null){
+ const change=d=>d==null?'No baseline':d===0?'Unchanged':(d>0?'↑ ':'↓ ')+num(Math.abs(d)),per=periodLabels[period],gap=diff(r.value,median(list.map(x=>x.value)))
+ return [[defs.rank,'Rank','#'+r.rank,change(r.move)+' · '+per,r.move],[defs.score,'Motion score',num(r.score),j==null?change(r.gain)+' · '+per:'×'+RARITY[j][1]+' · '+num(r.score==null?null:r.score*RARITY[j][1]),j==null?r.gain:0],[defs.value,'Points / star',num(r.value),gap==null?'—':(gap>0?'+':'')+num(gap)+' vs median',gap],[defs.stars,'Star cost',num(r.stars)+' ★','Common ×1',0],[defs.rate,'Pick rate',r.rate==null?'—':num(r.rate)+'%',num(r.picks)+' lineups',0],[defs.best,'Best rank',r.best==null?'—':'#'+r.best,period==='all'?'All saved updates':per+' window',0]]
+}
+/* posts read by the Activity reader, as dots under a tournament chart. The line shows the time that has been read */
+function evPosts(id,a,b){
+ const c=SOC?.c?.[id];if(!c)return []
+ const at=Date.parse(SOC.at),out=[],add=(p,ts,from,to)=>{from=Math.max(a,from);to=Math.min(b,to);if(to>from)out.push({p,a:from,b:to,xs:ts.filter(t=>t>=from&&t<=to)})}
+ for(const p of ['x','ig'])if(c[p]?.t){const read=Date.parse(c[p].at);add(p,c[p].t.map(t=>t*1000),read-(c[p].span||30)*864e5,read)}
+ if(c.yt?.last){const ts=c.yt.last.map(x=>Date.parse(x[0]));add('yt',ts,ts.length<c.yt.n30||c.yt.more?Math.min(...ts):at-30*864e5,at)}
+ if(c.tt?.t)add('tt',c.tt.t.map(t=>t*1000),Date.parse(c.tt.since),at)
+ return out
+}
+/* one drawing for every chart of these two views. c = {curves:[{name,face,color,p:[[x,y]]}],rank,int,x0,x1,ticks:[[x,label]],when,bands,lanes,play} */
+let runAnim=0
+function runChart(el,c){
+ cancelAnimationFrame(runAnim)
+ const all=c.curves.flatMap(q=>q.p.map(p=>p[1])).filter(Number.isFinite)
+ if(!all.length){el.innerHTML=empty('No values in this window.');return}
+ const W=el.clientWidth||640,small=W<560,lanes=c.lanes||[],plotH=c.h||(small?205:236),h=plotH+lanes.length*17+(lanes.length?6:0),l=small?37:46,right=W-(small?12:18),top=30,base=plotH-28
+ const min=Math.min(...all),max=Math.max(...all),range=Math.max(max-min,1),inc=[1,2,2.5,5,10].map(v=>v*10**Math.floor(Math.log10(range/4))).find(v=>v>=range/4),whole=c.rank||c.int
+ const step=whole?Math.max(1,Math.ceil(inc)):inc,floor=whole?1:0,lo=Math.max(floor,Math.floor(min/step)*step-(max===min?step:0)),hi=Math.max(lo+step*2,Math.ceil(max/step)*step)
+ const x=t=>l+(right-l)*(t-c.x0)/Math.max(1,c.x1-c.x0),y=v=>top+(base-top)*(c.rank?v-lo:hi-v)/(hi-lo),f1=v=>v.toFixed(1),id=el.id
+ const fmt=v=>v==null?'—':(c.rank?'#':'')+num(v,1)+(c.int?' ★':''),path=(d,s)=>'<path d="'+d+'" '+s+'/>'
+ const txt=(X,Y,msg,anchor='middle',fill='#a8b2c9')=>'<text x="'+f1(X)+'" y="'+f1(Y)+'" text-anchor="'+anchor+'" fill="'+fill+'">'+esc(String(msg))+'</text>'
+ let s='<svg viewBox="0 0 '+W+' '+h+'" width="'+W+'" height="'+h+'" aria-hidden="true"><defs><linearGradient id="'+id+'G" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+c.curves[0].color+'" stop-opacity=".27"/><stop offset="1" stop-color="'+c.curves[0].color+'" stop-opacity=".015"/></linearGradient><clipPath id="'+id+'C"><rect class="rcMask" width="'+W+'" height="'+h+'"/></clipPath></defs>'
+ for(let v=lo;v<=hi+1e-6;v+=step)s+=path('M'+l+' '+f1(y(v))+'H'+right,'stroke="#30374c" stroke-dasharray="3 4"')+txt(l-7,y(v)+4,(c.rank?'#':'')+num(v,2),'end')
+ c.ticks.forEach(([t,label],i)=>{s+=txt(x(t),plotH-7,label,i===0&&x(t)<l+20?'start':i===c.ticks.length-1&&x(t)>right-20?'end':'middle')})
+ for(const [a,b,label] of c.bands||[]){
+ const A=Math.max(a,c.x0),B=Math.min(b,c.x1);if(!(B>A))continue
+ s+='<rect x="'+f1(x(A))+'" width="'+f1(x(B)-x(A))+'" y="'+top+'" height="'+(base-top)+'" fill="#9277ff" opacity=".085"/>'+path('M'+f1(x(A))+' '+top+'V'+base,'stroke="#9277ff70" stroke-dasharray="4 5"')+(x(B)-x(A)>74?txt(x(A)+6,top+14,label,'start','#ac9be9'):'')
+ }
+ s+='<g clip-path="url(#'+id+'C)">'
+ c.curves.forEach((q,j)=>{
+ let d='',from=null,prev=null
+ const close=()=>{if(!d)return;if(c.curves.length===1)s+=path(d+'L'+f1(x(prev))+' '+base+'H'+f1(x(from))+'Z','fill="url(#'+id+'G)"');s+=path(d,'fill="none" stroke="'+q.color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(j&&!c.even?2:2.6)+'"');if(from===prev)s+='<circle cx="'+f1(x(prev))+'" cy="'+f1(y(q.p.find(p=>p[0]===prev)[1]))+'" r="3" fill="'+q.color+'"/>';d=''}
+ for(const [t,v] of q.p){if(v==null){close();prev=null;continue}if(prev!=null&&t-prev>6*H)close();if(!d)from=t;d+=(d?'L':'M')+f1(x(t))+' '+f1(y(v));prev=t}
+ close()
+ const z=q.p.findLast(p=>p[1]!=null);if(z)s+='<circle cx="'+f1(x(z[0]))+'" cy="'+f1(y(z[1]))+'" r="8" fill="'+q.color+'33"/><circle cx="'+f1(x(z[0]))+'" cy="'+f1(y(z[1]))+'" r="4" fill="'+q.color+'" stroke="#0f1320" stroke-width="1.5"/>'
+ })
+ if(c.curves.length===1){
+ const P=c.curves[0].p.filter(p=>p[1]!=null),k=P.reduce((a,p)=>(c.rank?p[1]<a[1]:p[1]>a[1])?p:a),label=(c.rank?'Best ':c.int?'High ':'Peak ')+fmt(k[1]),bw=label.length*6.7+14,px=x(k[0]),bx=Math.min(right-bw,Math.max(l,px-bw/2))
+ s+=path('M'+f1(px)+' 23V'+f1(y(k[1])),'stroke="'+c.curves[0].color+'90" stroke-dasharray="3 3"')+'<circle cx="'+f1(px)+'" cy="'+f1(y(k[1]))+'" r="4" stroke="'+c.curves[0].color+'" stroke-width="2" fill="#121725"/><rect x="'+f1(bx)+'" width="'+f1(bw)+'" height="21" y="1" rx="6" fill="#1c413e"/>'+txt(bx+bw/2,15.5,label,'middle','#80f3d9')
+ }
+ s+='</g>'
+ lanes.forEach((q,i)=>{const Y=plotH+9+i*17,P=ACT_P[q.p];s+=txt(l-7,Y+4,{x:'X',ig:'IG',yt:'YT',tt:'TT'}[q.p],'end','#c3cae0')+path('M'+f1(x(q.a))+' '+Y+'H'+f1(x(q.b)),'stroke="#4a5470" stroke-width="1.5"')+q.xs.map(t=>'<circle cx="'+f1(x(t))+'" cy="'+Y+'" r="3.6" fill="'+P.col+'" fill-opacity=".85" stroke="#10131e"/>').join('')})
+ el.innerHTML=s+'<g class="rcCur"></g></svg><div class="rcTip" role="status" hidden></div>'
+ const xs=[...new Set(c.curves.flatMap(q=>q.p.filter(p=>p[1]!=null).map(p=>p[0])))].sort((a,b)=>a-b),tip=el.querySelector('.rcTip'),cur=el.querySelector('.rcCur'),mask=el.querySelector('.rcMask'),play=c.play&&$(c.play)
+ let at=xs.length-1,playing=false
+ const val=(q,t)=>q.p.find(p=>p[0]===t)?.[1]??null
+ function inspect(i){
+ at=Math.max(0,Math.min(xs.length-1,i));const t=xs[at],px=x(t)
+ cur.innerHTML=path('M'+f1(px)+' '+top+'V'+base,'stroke="#99a9c5" stroke-dasharray="3 4"')+c.curves.map(q=>val(q,t)==null?'':'<circle cx="'+f1(px)+'" cy="'+f1(y(val(q,t)))+'" r="4.5" stroke="white" fill="'+q.color+'"/>').join('')
+ tip.innerHTML='<small>'+esc(c.when(t))+'</small>'+c.curves.map(q=>val(q,t)==null?'':'<div style="color:'+q.color+'">'+(q.face?avatar(q.face,22):'')+'<span>'+esc(q.name)+'</span><b>'+fmt(val(q,t))+'</b></div>').join('')
+ tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+(px>W/2?-tip.offsetWidth-12:12)))+'px'
+ }
+ const clear=()=>{cur.innerHTML='';tip.hidden=true},stop=()=>{cancelAnimationFrame(runAnim);playing=false;mask.setAttribute('width',W);if(play)play.textContent='▷ Replay';clear()}
+ el.onpointermove=el.onpointerdown=e=>{if(playing)return;const px=e.clientX-el.getBoundingClientRect().left;inspect(xs.reduce((a,t,i)=>Math.abs(x(t)-px)<Math.abs(x(xs[a])-px)?i:a,0))}
+ el.onpointerleave=el.onblur=()=>{if(!playing)clear()}
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();stop();inspect(e.key==='Home'?0:e.key==='End'?xs.length-1:at+(e.key==='ArrowRight'?1:-1))}}
+ el.rcShow=t=>{stop();inspect(xs.indexOf(t));el.focus({preventScroll:true})}
+ if(play){play.disabled=false;play.textContent='▷ Replay';play.onclick=()=>{
+ if(playing){stop();return}
+ playing=true;play.textContent='■ Stop';const t0=performance.now(),x1=x(xs.at(-1))
+ const tick=t=>{if(!el.isConnected)return;const f=Math.min(1,(t-t0)/4200),edge=l+(x1-l)*f;mask.setAttribute('width',edge+1);const i=xs.reduce((p,v,k)=>x(v)<=edge+.5?k:p,0);if(i!==at||tip.hidden)inspect(i);if(f<1)runAnim=requestAnimationFrame(tick);else stop()}
+ runAnim=requestAnimationFrame(tick)}}
+}
+/* the curves of one creator (and one to compare with) in one tournament, or of one creator in all of them counted from the start */
+function evChart(r,sel,metric,peer){
+ const k=metric==='place'?'place':'v',all=evAll(r.id),e=all.find(x=>x.run.id===sel)
+ if(e){
+ const {run}=e,p=evOf(run,peer?.id),line=(q,name,color)=>({name,face:name,color,p:run.frames.map((f,i)=>[f.t,q.path[i]?.[k]??null])}),days=[]
+ for(let t=Math.ceil(run.start/864e5)*864e5;t<run.end;t+=864e5)days.push([t,day(t)])
+ return {curves:[line(e,r.name,'#52e2c0'),...(p?[line(p,peer.name,'#b79bff')]:[])],rank:k==='place',x0:run.start,x1:run.end,ticks:days,when:date,lanes:evPosts(r.id,run.start,Math.min(run.end,Date.now()))}
+ }
+ const L=all.slice(0,5),end=Math.max(...L.map(x=>x.run.end-x.run.start),1)
+ return {even:true,curves:L.map(x=>({name:tourName(x.run.t),color:evCol(x.run.t),p:x.run.frames.map((f,i)=>[Math.round((f.t-x.run.start)/H)*H,x.path[i]?.[k]??null])})),rank:k==='place',x0:0,x1:end,ticks:Array.from({length:Math.floor(end/864e5)+1},(_,i)=>[i*864e5,i?i*24+'h':'Start']),when:t=>Math.round(t/H)+'h after the start'}
+}
+const evKey=(r,sel)=>evAll(r.id).slice(0,5).map(e=>'<span><i style="background:'+evCol(e.run.t)+'"></i>'+esc(tourName(e.run.t))+(e.run.done?'':' · live')+'</span>').join('')
+const evPostNote=(r,sel)=>{const e=evAll(r.id).find(x=>x.run.id===sel),q=e?evPosts(r.id,e.run.start,Math.min(e.run.end,Date.now())):[];return q.length?'<span>● Posts'+ibtn('Posts','Dots are new posts, read by Motion Radar from public profiles: '+q.map(x=>ACT_P[x.p].n).join(', ')+'.\nThe line under the dots is the time we have read. Where it stops, later posts are not read yet.')+'</span>':''}
+
+/* the tournament half of the creator window */
+function evReadout(r,sel){
+ const all=evAll(r.id),e=all.find(x=>x.run.id===sel)
+ let tag,text,go=''
+ if(e){
+ const {now,run}=e,mid=run.last.mid,d=now.v-mid
+ tag=now.v>0?'#'+now.place+' of '+run.last.n+' creators':'No points in this tournament'
+ text=[now.v>0?num(now.v)+' points, '+(Math.abs(d)<.05?'the same as':num(Math.abs(d))+(d>0?' above':' below'))+' the middle creator.':'',run.n?'In '+e.picks+' of '+run.n+' lineups, '+e.top+' of the top '+run.topN+'.':'',e.gen!=null?'General rank at the lock #'+e.gen+'.':''].filter(Boolean).join(' ')
+ go=btn('prTour','Open chart ↗',run.id,'nxBtn flat')
+ }else{
+ const f=all.filter(x=>x.run.done),live=all.filter(x=>!x.run.done),b=f.length?f.reduce((p,x)=>x.now.place<p.now.place?x:p):null
+ tag=b?'Best finish #'+b.now.place+' · '+esc(tourName(b.run.t)):'No finished tournament yet'
+ text=[...f.map(x=>esc(tourName(x.run.t))+' #'+x.now.place),...live.map(x=>esc(tourName(x.run.t))+' #'+x.now.place+' now')].join(' · ')
+ }
+ return '<div class="prRead"><div><b>'+tag+'</b><p>'+text+'</p></div>'+go+'</div>'
+}
+function evStrip(r,sel){
+ const e=evAll(r.id).find(x=>x.run.id===sel);if(!e||e.path.length<2)return '<div class="prGap"></div>'
+ return '<div class="prStrip"><div class="nxBetween"><b>Place movement</b><small>'+e.path.length+' updates · <span class=nxUp>↑ Rise</span> &nbsp; <span class=nxDown>↓ Fall</span></small></div><div>'+e.path.map((p,i)=>{
+ const d=diff(e.path[i-1]?.place,p?.place),t=e.run.frames[i].t,msg=date(t)+' · Place '+num(p?.place)+' · '+(d==null?'First update':d===0?'Unchanged':(d>0?'Up ':'Down ')+Math.abs(d))
+ return '<button type="button" data-prt="'+t+'" style="background:'+(!d?'#31384c':'rgba('+(d>0?'38,203,159':'246,96,118')+','+(.32+.68*Math.min(1,Math.abs(d)/6))+')')+'" aria-label="'+msg+'" data-help="'+msg+'"></button>'}).join('')+'</div></div>'
+}
+function evSummary(r,sel){
+ const all=evAll(r.id),e=all.find(x=>x.run.id===sel),out=[]
+ if(e){
+ const cap=caps(e.run.t).cap,js=[0,1,2,3].filter(j=>!j||cap[j]>0),top=e.now.v*RARITY[js.at(-1)][1]||1,mine=draft.find(p=>p.id===r.id)?.j
+ out.push('<section>'+header('Points by card'+ibtn('Points by card','Tournament points × the boost of each card this tournament allows.'),esc(tourName(e.run.t))+' · '+num(e.now.v)+' before the boost')+js.map(j=>'<div class="evBar" style="--tier:'+RCOL[j]+'"><span>'+RARITY[j][0]+' <small>×'+RARITY[j][1]+'</small></span><div><i style="width:'+(100*e.now.v*RARITY[j][1]/top).toFixed(1)+'%"></i></div><b>'+num(e.now.v*RARITY[j][1])+'</b></div>').join('')+'</section>')
+ }
+ const n=Math.max(...all.flatMap(x=>[x.run.last.n,x.gen||1])),X=v=>(100*(v-1)/Math.max(1,n-1)).toFixed(1)
+ out.push('<section>'+header('Rank at the lock → place'+ibtn('Rank at the lock → place','Hollow dot: rank on the general leaderboard at the lineup lock. Full dot: place in the tournament, final or at the last update. Further left is better.'),'#1 left, #'+n+' right')+all.map(x=>{
+ const d=diff(x.gen,x.now.place),A=x.gen??x.now.place,B=x.now.place
+ return '<div class="evDumb'+(x.run.id===sel?' on':'')+'"><span>'+evShort(x.run.t)+'</span><div class="'+(d>0?'up':d<0?'dn':'')+'"><u style="left:'+X(Math.min(A,B))+'%;width:'+(X(Math.max(A,B))-X(Math.min(A,B)))+'%"></u>'+(x.gen==null?'':'<i style="left:'+X(A)+'%"></i>')+'<em style="left:'+X(B)+'%"></em></div><b>'+(x.gen==null?'—':'#'+x.gen)+' → #'+B+'</b></div>'}).join('')+'</section>')
+ const P=e?[e]:all,mx=Math.max(1,...P.flatMap(x=>[x.share||0,x.topShare||0]))
+ out.push('<section>'+header('Who picked them'+ibtn('Who picked them','Share of the entered lineups that hold this creator, and the same share among the 25 best lineups at the last update.'),'% of lineups')+P.map(x=>'<div class="evPick">'+(e?'':'<h4>'+esc(tourName(x.run.t))+'</h4>')+[['All '+x.run.n,x.share,'#8f98b5'],['Top '+x.run.topN,x.topShare,'#a796ff']].map(([a,v,col])=>'<div class="evBar" style="--tier:'+col+'"><span>'+a+'</span><div><i style="width:'+(100*(v||0)/mx).toFixed(1)+'%"></i></div><b>'+num(v)+'%</b></div>').join('')+'</div>').join('')+'</section>')
+ return '<div class="evGrid">'+out.join('')+'</div>'
+}
+/* opens the window from a lineup: in the tournaments, or in the scope the panel shows */
+for(const kind of ['click','keydown'])document.addEventListener(kind,e=>{
+ if(kind==='keydown'&&e.key!=='Enter')return
+ const t=e.target.closest?.('#myActBody [data-tvc],#anMe [data-open],#vbest [data-open]');if(!t)return
+ if(openCreator(t.dataset.tvc||t.dataset.open,t.dataset.tvc?{scope:'event',event:TOUR.sel}:{})){e.stopPropagation();e.preventDefault()}
+},true)
+function openCreator(id,want={}){
+ if(!DATA)return false
+ if(!getRow(id)||archiveKey!==DATA)collect()
+ if(!getRow(id))return false
+ cOpen=want;detail(getRow(id));return true
+}
+/* the panel under the five picks */
+function creatorPanel(){
+ if(mode!=='build'||!draft.length)return ''
+ return '<section class="nxBox luBox" id="luBox"></section>'
+}
+function drawPanel(){
+ const el=$('luBox');if(!el||!draft.length)return
+ if(!draft.some(p=>p.id===luFocus))luFocus=draft[0].id
+ const p=draft.find(x=>x.id===luFocus),r=getRow(p.id);if(!r)return
+ if(luTarget!==targetId){luTarget=targetId;luEvent='';if(!luScope)luScope='gen'}
+ const ev=luScope==='event',ready=evReady(),has=ready&&evAll(r.id).length
+ if(ev&&ready&&(!luEvent||luEvent!=='all'&&!evAll(r.id).some(e=>e.run.id===luEvent)||luEvent==='all'&&evAll(r.id).length<2))luEvent=evStart(r.id,targetId)
+ root.querySelectorAll('.studioPick').forEach(b=>b.classList.toggle('luOn',b.dataset.pick===p.id))
+ const head='<div class="luHead">'+btn('luFull',faceTag(r.name)+'<span><b>'+esc(r.name)+'</b><small>'+RARITY[p.j][0]+' ×'+RARITY[p.j][1]+' · '+r.stars+' ★ · Rank #'+r.rank+'</small></span>','','luWho','Full view · '+r.name)+'<div class="luCtl">'+tabs('luScope',{gen:'General',event:'Tournaments'},luScope)+btn('luFull','Full view ↗','','nxBtn flat')+'</div></div>'
+ const tools='<div class="luTools">'+(ev?(has?tabs('luMetric',{points:'Points',place:'Place'},luMetric)+evPicker('luEvent',r.id,luEvent):''):tabs('luGen',{rank:'Rank',score:'Score',value:'Points / star',stars:'Stars'},luGen)+tabs('luTime',periodLabels,period))+'</div>'
+ const none=ev&&!ready?'Loading tournaments…':ev&&!has?'No tournament points saved for this creator.':''
+ el.innerHTML=head+tools+(none?'<div class="luNone">'+empty(none)+'</div>':'<div class="luGrid"><div><div class="prKey luKey">'+(ev?(luEvent==='all'?evKey(r):'<span><i></i>'+esc(r.name)+'</span>'+evPostNote(r,luEvent)):'<span><i></i>'+esc(r.name)+'</span>')+'</div><div class="rc" id="luChart" tabindex="0" role="group" aria-label="'+esc(r.name)+' chart. Use the arrow keys to inspect each update."></div></div><div class="luStats">'+figures(ev?evFigures(r,luEvent,p.j):genFigures(r,p.j))+'</div></div>')
+ if(ev&&!ready){evLoad().then(()=>{if($('luBox')&&luScope==='event'){if(evReady())drawPanel();else $('luBox').querySelector('.nxEmpty').textContent='Tournament data is unavailable right now.'}});return}
+ if(!none)panelChart(r)
+}
+function panelChart(r=getRow(luFocus)){
+ const el=$('luChart');if(!el||!r)return
+ if(luScope==='event'){runChart(el,{...evChart(r,luEvent,luMetric),h:el.clientWidth<560?190:214});return}
+ const v=series(r,luGen),a=times[0],b=times.at(-1),n=Math.min(times.length-1,el.clientWidth<560?3:5)
+ runChart(el,{curves:[{name:r.name,face:r.name,color:'#52e2c0',p:times.map((t,i)=>[t,v[i]])}],rank:luGen==='rank',int:luGen==='stars',x0:a,x1:b,ticks:Array.from({length:n+1},(_,i)=>{const t=times[Math.round(i*(times.length-1)/Math.max(1,n))];return [t,b-a<=24*H?clock(t):day(t)]}),when:date,bands:mainT(TOUR.list).map(t=>[Date.parse(t.startsAt),Date.parse(t.endsAt),evShort(t)]),h:el.clientWidth<560?190:214})
+}
 function detail(r){
  if(!r)return
  const same=dlg.open&&dlg.classList.contains('prDialog')&&focusId===r.id
  if(!same){peerId='';profileTab='form';detailMetric='score'}
+ if(cOpen||!same){const w=cOpen||(VIEW==='draft'&&mode==='build'?{scope:luScope}:{});cScope=w.scope||'gen';cEvent=w.event||'';cMetric=w.metric||'points';cOpen=null}
+ const ev=cScope==='event',evOk=evReady(),evHas=evOk&&evAll(r.id).length>0
+ if(ev&&evOk&&(!cEvent||cEvent!=='all'&&!evAll(r.id).some(e=>e.run.id===cEvent)||cEvent==='all'&&evAll(r.id).length<2))cEvent=evStart(r.id,cEvent||targetId)
+ const evNow=ev&&evHas?evAll(r.id).find(e=>e.run.id===cEvent):null,evNone=ev&&!evOk?'Loading tournaments…':ev&&!evHas?'No tournament points saved for this creator.':''
  focusId=r.id;cancelAnimationFrame(profilePlay);dlg.classList.add('prDialog');dlg.setAttribute('aria-label',r.name+' performance')
- const last=diff(r.path.at(-2),r.rank),periodText=periodLabels[period],peer=getRow(peerId)
+ const last=diff(r.path.at(-2),r.rank),peer=getRow(peerId)
  const chosen=draft.some(x=>x.id===r.id)
  const change=d=>d==null?'No baseline':d===0?'Unchanged':(d>0?'↑ ':'↓ ')+num(Math.abs(d))
- const kpi=(key,title,v,sub,d)=>'<div><button class="prDef" data-help="'+esc(defs[key])+'">'+title+'</button><strong>'+v+'</strong><span class="'+(d>0?'nxUp':d<0?'nxDown':'')+'">'+sub+'</span></div>'
- const gap=diff(r.value,median(list.map(x=>x.value)))
  const opts=list.filter(x=>x.id!==r.id).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+esc(x.id)+'" '+(peerId===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')
  const old=dlg.scrollTop
- dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>General leaderboard · '+date(DATA.tNow)+'</small></div></div><div class="prActions">'+pin(r)+exportBtn('profile')+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
- '<div class="prStats">'+kpi('rank','Rank','#'+r.rank,change(r.move)+' · '+periodText,r.move)+kpi('score','Motion score',num(r.score),change(r.gain)+' · '+periodText,r.gain)+kpi('value','Points / star',num(r.value),gap==null?'—':(gap>0?'+':'')+num(gap)+' vs median',gap)+kpi('stars','Star cost',num(r.stars)+' ★','Common ×1')+kpi('rate','Pick rate',r.rate==null?'—':num(r.rate)+'%',num(r.picks)+' lineups')+kpi('best','Best rank',r.best==null?'—':'#'+r.best,periodText+' window')+'</div>'+
- '<div class="prBody"><div class="prTools">'+tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period)+'</div>'+
- '<div class="prKey"><span><i></i>'+esc(r.name)+'</span>'+(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select><button id="prPlay" class="nxBtn flat">▷ Replay</button>'+btn('prAdvanced','Advanced ↗','','nxBtn flat')+'</div>'+
- '<div id="prChart" tabindex="0" role="group" aria-label="'+metricNames[detailMetric]+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
- readout(r)+rankStrip(r)+'<div class="prTabs">'+tabs('prTab',{form:'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms',activity:'Activity'},profileTab)+'</div><div id="prPane"></div>'+
- '<div class="prFooter"><span>Latest update · '+(last===0?'Rank unchanged':change(last)+(Math.abs(last)===1?' place':' places'))+'. Tournament points are counted separately, from 0.</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
+ dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>'+(evNow?esc(tourName(evNow.run.t))+' · '+date(evNow.run.last.t):ev?'Tournaments':'General leaderboard · '+date(DATA.tNow))+'</small></div></div><div class="prActions">'+pin(r)+(ev&&!evNow?'':exportBtn(ev?'evProfile':'profile'))+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
+ '<div class="prScope">'+tabs('cScope',{gen:'General',event:'Tournaments'},cScope)+(ev&&evHas?evPicker('cEvent',r.id,cEvent):'')+'</div>'+
+ (evNone?'':'<div class="prStats">'+figures(ev?evFigures(r,cEvent):genFigures(r))+'</div>')+
+ '<div class="prBody">'+(evNone?empty(evNone):'<div class="prTools">'+(ev?tabs('cMetric',{points:'Points',place:'Place'},cMetric):tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period))+'</div>'+
+ '<div class="prKey'+(ev?' evKey':'')+'">'+(ev&&!evNow?evKey(r):'<span><i></i>'+esc(r.name)+'</span>')+(ev&&!evNow?'':(peer?'<span class="peer"><i></i>'+esc(peer.name)+'</span>'+btn('prPeer','Remove','','nxBtn flat'):'')+'<select id="prCompare" aria-label="Compare creator"><option value="">＋ Compare</option>'+opts+'</select>'+(ev?evPostNote(r,cEvent):''))+'<button id="prPlay" class="nxBtn flat">▷ Replay</button>'+(ev?'':btn('prAdvanced','Advanced ↗','','nxBtn flat'))+'</div>'+
+ '<div id="prChart" tabindex="0" role="group" '+(ev?'class="rc" ':'')+'aria-label="'+(ev?(cMetric==='place'?'Tournament place':'Tournament points'):metricNames[detailMetric])+' history. Use arrow keys to inspect each update."></div><div class="prNotes" id="prNotes"></div>'+
+ (ev?evReadout(r,cEvent)+evStrip(r,cEvent):readout(r)+rankStrip(r))+'<div class="prTabs">'+tabs('prTab',{form:ev?'Summary':'Fingerprint',peers:'Alternatives',events:'Tournaments',social:'Platforms',activity:'Activity'},profileTab)+'</div><div id="prPane"></div>')+
+ '<div class="prFooter"><span>'+(ev?'Points start at 0 in every tournament.':'Latest update · '+(last===0?'Rank unchanged':change(last)+(Math.abs(last)===1?' place':' places'))+'. Tournament points are counted separately, from 0.')+'</span>'+link('packs/live/'+r.id,'Pack history ↗')+btn('prStudio','Open lineup →','','nxBtn flat')+'</div></div>'
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=same?old:0
- $('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
+ if($('prCompare'))$('prCompare').onchange=e=>{peerId=e.target.value;detail(r)}
  lowerProfile(r);profilePlot()
+ if(ev&&!evOk)evLoad().then(()=>{if(!dlg.open||focusId!==r.id||cScope!=='event')return;if(evReady())detail(getRow(r.id));else dlg.querySelector('.prBody .nxEmpty').textContent='Tournament data is unavailable right now.'})
  if(!TOUR.list)tourLoad().then(()=>{if($('prChart')&&dlg.open)profilePlot()}).catch(()=>{})
 }
 function profileLink(name){
@@ -9171,6 +9427,12 @@ function profilePlot(){
  const el=$('prChart'),r=getRow(focusId)
  if(!el||!r||!dlg.open)return
  cancelAnimationFrame(profilePlay)
+ if(cScope==='event'){
+ const run=evAll(r.id).find(e=>e.run.id===cEvent)?.run
+ runChart(el,{...evChart(r,cEvent,cMetric,getRow(peerId)),play:'prPlay'})
+ $('prNotes').innerHTML=run?'<span>UTC · '+run.frames.length+' updates'+(run.done?' · Final':'')+'</span>':'<span>Hours from the start of each tournament</span>'
+ dlg.querySelectorAll('[data-prt]').forEach(b=>{b.onclick=()=>el.rcShow(+b.dataset.prt)})
+ return}
  const other=getRow(peerId),rows=[r,other].filter(Boolean),k=detailMetric,rank=k==='rank',curves=rows.map(x=>series(x,k)),values=curves.flat().filter(Number.isFinite)
  if(!values.length){el.innerHTML=empty('No values in this window.');$('prPlay').disabled=true;return}
  const W=el.clientWidth||760,small=W<560,h=small?229:258,l=small?37:50,right=W-(small?14:22),top=32,base=h-29,n=times.length-1
@@ -9804,7 +10066,7 @@ function myResult(t){
  const ranks=(snap?.users||[]).map(tourRow).filter(Boolean),me=ranks.find(r=>r.w===w)
  const cards=picks.length?picks:me?.p?.map(([id])=>({id}))||[]
  if(!cards.length&&!me)return ''
- return '<div class="mtEntry"><strong>Entered'+(me?' · #'+(1+ranks.filter(r=>r.v>me.v).length)+' · '+num(me.v)+' pts':'')+'</strong><div class="nxBtns">'+cards.map(p=>getRow(p.id)?person(getRow(p.id)):esc(p.name||DATA.names[p.id]||'Unknown creator')).join('')+'</div></div>'
+ return '<div class="mtEntry"><strong>Entered'+(me?' · #'+(1+ranks.filter(r=>r.v>me.v).length)+' · '+num(me.v)+' pts':'')+'</strong><div class="nxBtns">'+cards.map(p=>getRow(p.id)?person(getRow(p.id)).replace('data-nx="creator" data-arg="','data-nx="creatorEv" data-arg="'+id+'|'):esc(p.name||DATA.names[p.id]||'Unknown creator')).join('')+'</div></div>'
 }
 function eventRow(t){
  const id=t.tournamentId,C=caps(t),team=id===targetId?isAuto()?[]:draft:readTeam(id),stars=sum(team,p=>getRow(p.id).stars)
@@ -9953,6 +10215,10 @@ function csv(kind){
  saveBlob(new Blob(['\ufeff'+rows.map(a=>a.map(encode).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName(kind)+'.csv')
 }
 function model(){
+ if(template==='evProfile'){
+ const r=getRow(focusId),e=r&&evAll(r.id).find(x=>x.run.id===cEvent);if(!e)return {rows:[]}
+ const F=evFigures(r,cEvent),place=cMetric==='place'
+ return {kind:'profile',k:place?'rank':'score',rows:[{...r,path:e.path.map(p=>p?.place??null),points:e.path.map(p=>p?.v??null)}],dates:e.run.frames.map(f=>f.t),title:r.name,sub:tourName(e.run.t)+' · '+(place?'Place':'Points'),tiles:[['Place',F[0][2]],['Points',F[1][2]],['Points / star'+(e.st?' · '+e.st+' ★':''),F[2][2]],['Pick rate',F[4][2]]]}}
  const kind=template,k=kind==='paths'?'rank':kind==='profile'?detailMetric:metric
  if(kind==='latest')return {kind:'movers',k,rows:latestMoves().map(({r,v})=>({...r,move:v})),dates:times.slice(-2),title:'Latest moves',sub:(shiftMetric==='rank'?'Places gained or lost':'Points gained or lost')+' since the previous update'}
  if(kind==='map')return {kind:'scatter',k,rows:list.filter(r=>r.move!=null&&r.stars>0),axis:['stars','move'],dates:times.slice(),title:'Who’s moving',sub:'Rank change by star cost · '+periodLabels[period],map:true}
@@ -10045,7 +10311,7 @@ function paint(c,m,progress){ if(m.packFrame)return m.packFrame(c,progress);
  })
  if(hero){
  const r=rows[0],ty=bottom+(wide?39:tall?130:89),th=base-ty-(wide?14:tall?49:25)
- ;[['Latest rank','#'+r.rank],['Motion score',num(r.score)],['Points / star · '+num(r.stars)+' ★',num(r.value)],['Pick rate',r.rate==null?'—':num(r.rate)+'%']].forEach(([a,b],i)=>{
+ ;(m.tiles||[['Latest rank','#'+r.rank],['Motion score',num(r.score)],['Points / star · '+num(r.stars)+' ★',num(r.value)],['Pick rate',r.rate==null?'—':num(r.rate)+'%']]).forEach(([a,b],i)=>{
  const l=48+i*249
  rect(l,ty,237,th,i===2?'#153038':'#1c2236',wide?10:17)
  txt(a,l+18,ty+th*.35,wide?15:tall?29:22,muted,500,'left',203)
@@ -10221,7 +10487,7 @@ async function openMedia(v){
  raceIds=exportPaths=exportTeam=null
  if(!m.rows.length)return toast('No matching creators')
  await cardFonts()
- igMedia({name:v,title:m.title,at:DATA.tNow,dur:v==='latest'||v==='movers'?3:6,native:(c,p)=>paint(c,m,p)})
+ igMedia({name:v==='evProfile'?'tournament-creator':v,title:m.title,at:v==='evProfile'?m.dates.at(-1):DATA.tNow,dur:v==='latest'||v==='movers'?3:6,native:(c,p)=>paint(c,m,p)})
 }
 async function handleMedia(a,v){
  if(a==='export'){exportTeam=null;if(v==='race')raceIds=subset().map(r=>r.id);if(v==='paths')exportPaths=pathRows(subset()).map(r=>r.id);await openMedia(v)}
@@ -10250,7 +10516,7 @@ function refresh(){
  plots.clear()
  root.innerHTML='<div class="nxStack">'+({packs:packView,home:dashboard,roster:rosterView,lab:research,media:mediaView,draft:studio}[VIEW])()+'</div>'
  draw()
- if(!fetchPlans&&!limits().ready)upcoming();if(VIEW==='roster')mountValue();if(VIEW==='draft'){upcoming();if(mode==='test')pastField();if(mode==='mine')loadResults()};if(VIEW==='media')showSample();if(VIEW==='home'){updateMints();loadHub()}
+ if(!fetchPlans&&!limits().ready)upcoming();if(VIEW==='roster')mountValue();if(VIEW==='draft'){upcoming();drawPanel();if(mode==='test')pastField();if(mode==='mine')loadResults()};if(VIEW==='media')showSample();if(VIEW==='home'){updateMints();loadHub()}
 }
 function open(v){
  if(v!=='home'||!location.hash.startsWith('#layout='))shared=null
@@ -10273,7 +10539,7 @@ addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
  const small=matchMedia('(max-width:760px)').matches
  if(smallScreen!==small&&VIEW==='roster')refresh()
  else draw()
- smallScreen=small;profilePlot()
+ smallScreen=small;profilePlot();panelChart()
 },110)})
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-nx]');if(!b||!DATA)return
@@ -10320,7 +10586,7 @@ document.addEventListener('click',async e=>{
  if(!s)return toast('No single swap fits now.')
  const y=b.getBoundingClientRect().top,top=q('#nxResults .nxScroll')?.scrollTop||0
  if(!applyTeam(s.team))return
- refresh()
+ luFocus=id;refresh()
  if(q('#nxResults .nxScroll'))q('#nxResults .nxScroll').scrollTop=top
  const el=Array.from(root.querySelectorAll('#nxResults [data-nx=wcPick],#nxResults [data-nx=pick]')).find(el=>el.dataset.arg===v)
  if(el){window.scrollBy(0,el.getBoundingClientRect().top-y);el.focus({preventScroll:true})}
@@ -10334,7 +10600,7 @@ document.addEventListener('click',async e=>{
  const old=draft.find(p=>p.id===id)
  if(!old&&draft.length>=5)return toast('Remove a pick first.')
  const next=draft.filter(p=>p.id!==id)
- if(old?.j!==j)next.push({id,j})
+ if(old?.j!==j){next.push({id,j});luFocus=id}
  const y=b.getBoundingClientRect().top
  if(!applyTeam(next))return;refresh()
  const el=Array.from(root.querySelectorAll('[data-nx=wcPick]')).find(el=>el.dataset.arg===v)
@@ -10376,6 +10642,17 @@ document.addEventListener('click',async e=>{
  case 'cardMedia':focusId=v;detailMetric='rank';return handleMedia('export','profile');case 'prStudio':dlg.close();go('draft');scrollTo(0,0);return
  case 'prPeer':peerId=v;detail(getRow(focusId));dlg.scrollTop=0;return
  case 'prTab':profileTab=v;dlg.querySelectorAll('[data-nx=prTab]').forEach(x=>{x.classList.toggle('on',x.dataset.arg===v);x.setAttribute('aria-pressed',String(x.dataset.arg===v))});lowerProfile(getRow(focusId));dlg.querySelector('.prTabs').scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'});return
+ case 'creatorEv':{const [id,who]=v.split('|');openCreator(who,{scope:'event',event:id});return}
+ case 'cScope':cScope=v;peerId=v==='event'&&cEvent==='all'?'':peerId;detail(getRow(focusId));return
+ case 'cEvent':cEvent=v;if(v==='all')peerId='';detail(getRow(focusId));return
+ case 'cMetric':cMetric=v;detail(getRow(focusId));return
+ case 'luPick':luFocus=v;drawPanel();{const el=$('luBox'),q=el.getBoundingClientRect();if(q.top>innerHeight-220)el.scrollIntoView({block:'end',behavior:RM.matches?'auto':'smooth'})}return
+ case 'luScope':luScope=v;drawPanel();return
+ case 'luEvent':luEvent=v;drawPanel();return
+ case 'luMetric':luMetric=v;drawPanel();return
+ case 'luGen':luGen=v;drawPanel();return
+ case 'luTime':period=v;if(v==='all')await loadAll();changePeriod();return
+ case 'luFull':openCreator(luFocus,luScope==='event'?{scope:'event',event:luEvent,metric:luMetric}:{scope:'gen'});return
  case 'prAdvanced':dlg.close();openChart([focusId,peerId].filter(Boolean));return
  case 'prTour':dlg.close();await tvShowCreator(focusId,v);return
  case 'detail':detailMetric=v;detail(getRow(focusId));return
@@ -10422,7 +10699,10 @@ document.addEventListener('click',async e=>{
  let next=exists?draft.filter(p=>p.id!==v):[...draft,{id:v,j}]
  if(!exists&&pool!=='owned'){const best=bestRarities(next);if(valid(best,rules())||best.length<5)next=best}
  if(!applyTeam(next))return
+ if(!exists)luFocus=v
+ const inPool=!!b.closest('#nxResults'),at=b.getBoundingClientRect().top
  refresh();if(q('#nxResults .nxScroll'))q('#nxResults .nxScroll').scrollTop=y
+ if(inPool){const el=Array.from(root.querySelectorAll('#nxResults [data-nx=pick]')).find(el=>el.dataset.arg===v);if(el)window.scrollBy(0,el.getBoundingClientRect().top-at)}
  if(dlg.open)detail(getRow(v));if(!exists&&VIEW!=='draft')toast('Added to Lineup Studio · general scores may change at tournament launch.');return}
  case 'addSlot':{
  if(mode!=='build'){mode='build';refresh()}
@@ -10503,6 +10783,8 @@ document.addEventListener('change',e=>{
  else if(k==='scanSort'){scanSort=v}
  else if(k==='segment'){segment=v;order='rank';dir=1}
  else if(k==='heatSort')heatSort=v
+ else if(k==='cEvent'){cEvent=v;if(v==='all')peerId='';return detail(getRow(focusId))}
+ else if(k==='luEvent'){luEvent=v;return drawPanel()}
  else if(k==='actOnly')actOnly=t.checked
  else if(k==='actMine')actMine=t.checked
  else if(k==='actPicked')actPicked=t.checked
@@ -10515,7 +10797,7 @@ document.addEventListener('change',e=>{
  else return mediaChange(k,v)
  refresh()
 })
-return {mintHistory,showRace,forecastCard,versusCard,versus,bestThree,finishModel,whyCard,whyFacts,whatIf,eventFacts,boosts,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
+return {creatorEvent:(id,t)=>{const e=evAll(id).find(x=>x.run.id===t);return e&&{v:e.now.v,place:e.now.place,best:e.best.place,picks:e.picks,top:e.top}},openCreator,mintHistory,showRace,forecastCard,versusCard,versus,bestThree,finishModel,whyCard,whyFacts,whatIf,eventFacts,boosts,entryIds:()=>entryFor(targetId||TOUR.sel).map(p=>p.id),previewLayout,walletUpdate,savedCards,forgetCards,profileLink,open,refresh,heatArchive,syncWindow,teamIds:()=>draft.map(p=>p.id),subnav,collectionPick,updateMints,field,archivePlayers,archivedCards}
 
 })();
 load();

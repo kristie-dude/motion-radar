@@ -137,6 +137,34 @@ for (const width of [1344, 390]){
     if (seen.length < 10) fail(`analytics at ${width}px list only ${seen.length} creators`);
     for (const [n, s] of seen) if (st.has(n) && st.get(n) !== s) fail(`analytics at ${width}px: ${n} shows ${s} stars, ${st.get(n)} at the lock`);
   }
+  /* a creator in the lineup builder: the panel follows the pick, and its tournament figures are the ones in Motion's saved standings */
+  await page.evaluate(() => { location.hash = '#draft'; }); await page.waitForTimeout(1500);
+  for (const m of await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), out = [], $$ = s => [...document.querySelectorAll(s)];
+    $$('[data-nx=pool][data-arg=all]')[0]?.click(); await wait(900);
+    const picks = $$('.studioPick [data-nx=luPick]'); if (picks.length !== 5) return ['no best lineup to look at'];
+    picks[2].click(); await wait(400);
+    if (document.querySelector('.studioPick.luOn')?.dataset.pick !== picks[2].dataset.arg) out.push('the picked creator is not marked');
+    for (const s of ['gen', 'event']){
+      $$('#luBox [data-nx=luScope][data-arg=' + s + ']')[0].click(); await wait(s === 'event' ? 3000 : 500);
+      if (!document.querySelector('#luChart svg path')) out.push(s + ': no chart');
+      if ($$('#luBox .luStats strong').length !== 6) out.push(s + ': not six figures');
+      if (/NaN|undefined|Infinity/.test(document.getElementById('luBox').innerText)) out.push(s + ': broken value');
+    }
+    $$('#luBox [data-nx=luFull].flat')[0].click(); await wait(900);
+    for (const b of $$('#nxDialog [data-nx=cEvent]').map(b => b.dataset.arg)){
+      $$('#nxDialog [data-nx=cEvent]').find(x => x.dataset.arg === b).click(); await wait(300); const D = document.getElementById('nxDialog');
+      if (!D.querySelector('#prChart svg path') || /NaN|undefined|Infinity/.test(D.innerText)) out.push('window, ' + b.slice(0, 8) + ': no chart or a broken value');
+      if (D.scrollWidth > D.clientWidth + 1) out.push('window, ' + b.slice(0, 8) + ': scrolls sideways');
+    }
+    document.getElementById('nxDialog').close(); return out;
+  })) fail(`creator in the lineup at ${width}px: ${m}`);
+  for (const [t, d] of docs.filter(([, d]) => d.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0)))){
+    const s = d.snaps.at(-1), U = s.users.slice().sort((a, b) => b.lineupFinalScore - a.lineupFinalScore);
+    const seen = await page.evaluate(([id, L]) => L.map(c => NX.creatorEvent(c, id)), [t.tournamentId, s.talents.map(c => c.talentId)]);
+    s.talents.forEach((c, i) => { const q = seen[i], has = u => u.lineup.some(p => p.talentId === c.talentId);
+      if (q && (Math.abs(q.v - c.talentBaseScore) > .01 || q.place !== c.rank || q.picks !== U.filter(has).length || q.top !== U.slice(0, 25).filter(has).length)) fail(`creator in the lineup at ${width}px: ${c.talentName} in ${t.label || t.tournamentId.slice(0, 8)} differs from the saved standings`); });
+  }
   /* "why my place moved": for every lineup of the newest tournament my five add up to the lineup's change, whoever passed me gained more, and the panel is drawn */
   if (newest){
     const why = await page.evaluate(async id => {
