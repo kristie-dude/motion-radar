@@ -1951,6 +1951,8 @@ body .stableStandings>.head{display:grid;grid-template-columns:minmax(0,1fr);ali
 @container(max-width:680px){
 #tvEvT .c0{min-width:0;width:148px;max-width:148px;overflow:hidden;padding:5px 6px;font-size:12px;white-space:nowrap}
 #tvEvT .c0 .rk{width:30px}
+#tvEvT [data-tvc],.vt [data-tvc]{cursor:pointer}
+#tvEvT td[data-tvc]:hover .nm,#tvEvT td[data-tvc]:focus-visible .nm{color:var(--nx-mint,#26cb9f)}
 #tvEvT .c0 .nm{max-width:78px;text-overflow:ellipsis;overflow:hidden}
 #tvEvT .c0 .w{max-width:100px}
 #tvEvT .c0 .pl-you{display:none}
@@ -3342,7 +3344,7 @@ function crProfile(r){
 function crToggle(id){ CPROF = CPROF === id ? null : id; creatorsTable(); if (CPROF && !AN) anOpen().then(() => VIEW === 'creators' && creatorsTable()); }
 $('ctable').addEventListener('click', e => { if (e.target.closest('select, button, a, input, th')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
 $('ctable').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.closest('select, button, a, input')) return; const tr = e.target.closest('tr[data-prof]'); if (tr) crToggle(tr.dataset.prof); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('#ttable,#cbTable,#myActBody')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-tvc]'); if (b && !b.closest('.stableStandings,#cbTable,#myActBody')){ e.stopPropagation(); tvShowCreator(b.dataset.tvc); } }, true);
 var CMORE = false; try { CMORE = localStorage.getItem('mr-cmore') === '1'; } catch(e) {}
 $('cMore').onclick = () => { CMORE = !CMORE; try { localStorage.setItem('mr-cmore', CMORE ? '1' : '0'); } catch(e) {} creatorsTable(); };
 $('cq').oninput = () => creatorsView();
@@ -3494,7 +3496,7 @@ function tourTable(el, tid, q, noteEl){
   const maxPick = Math.max(1, ...all.map(r => pickOf(r.talentId) || 0)), cols = live ? 9 : 8;
   el.innerHTML = '<thead><tr><th>Place</th><th>Move</th><th class="c0">Creator</th><th>Points</th><th>Stars</th><th>Points / star</th><th>' + (live ? 'Your points' : 'Your lineup') + '</th><th>In lineups</th>' + (live ? '<th>Rank, 7-day</th>' : '') + '</tr></thead><tbody>' +
     L.map(r => { const d = byId.get(r.talentId), sc = numOr(r.talentBaseScore ?? r.score), st = d ? d.stars : null, pk = pickOf(r.talentId), y = yp(r.talentId, sc);
-      return '<tr data-tvc="' + r.talentId + '" data-tid="' + esc(tid) + '" tabindex="0" title="Show on the tournament chart"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
+      return '<tr data-tvc="' + r.talentId + '" data-tid="' + esc(tid) + '" tabindex="0" title="Charts and results of this creator"><td class="rk">' + (numOr(r.rank) ?? '–') + '</td><td>' + mv(numOr(r.previousRank) == null ? null : numOr(r.rankDelta)) + '</td><td class="c0"><span class="cw">' + avatar(nm(r), 26) + '<span class="nm">' + esc(nm(r)) + '</span></span></td>' +
         '<td><b>' + pl(sc) + '</b></td><td>' + (st ? '<span class="tc-st">★' + st + '</span>' : '<span class="na">–</span>') + '</td><td>' + (sc != null && st ? nf(sc / st) : '<span class="na">–</span>') + '</td>' +
         '<td>' + (!y ? '<span class="na">–</span>' : '<b class="yp" style="color:' + RCOL[y.j] + '">' + nf(y.v) + '</b><small class="ypm">×' + RARITY[y.j][1] + '</small>') + '</td>' +
         '<td>' + (pk == null ? '<span class="na">–</span>' : '<span class="vpk"><span class="vbar"><i style="--w:' + (pk / maxPick * 100).toFixed(0) + '%"></i></span><span>' + pk + '</span><small>' + (n ? Math.round(pk / n * 100) + '%' : '') + '</small></span>') + '</td>' +
@@ -6925,7 +6927,7 @@ function tvEvery(k){
   const cols = []; R.forEach((r, i) => { const from = i ? R[i - 1].t : st; for (const u of miss) if (u > from && u < r.t) cols.push({gap: u}); cols.push({i}); });
   const name = q => lin ? anShort(q) : DATA.names[q] || TOUR.names[q] || 'Unknown creator';
   const head = '<thead><tr><th class="c0">' + (lin ? 'Lineup' : 'Creator') + '</th>' + cols.map(c => c.gap ? '<th class="ev-gap" title="This update is unavailable in the loaded history">' + dayf(c.gap) + '<small>' + hhmm(c.gap) + ' · missing</small></th>' : '<th>' + dayf(R[c.i].t) + '<small>' + hhmm(R[c.i].t) + '</small></th>').join('') + '<th>Points</th></tr></thead>';
-  const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" data-copy-wallet="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
+  const row = q => '<tr' + (mineSet.has(q) ? ' class="you"' : '') + '><td class="c0"' + (lin ? '' : ' data-tvc="' + q + '" tabindex="0" title="Charts and results of this creator"') + '><span class="rk">#' + lastR.rk.get(q) + '</span>' + (lin ? '<span class="w nm" data-copy-wallet="' + esc(q) + '">' + esc(name(q)) + '</span>' + (q === me ? ' <span class="pl-you">you</span>' : '') : avatar(name(q), 22) + ' <span class="nm">' + esc(name(q)) + '</span>') + '</td>' +
     cols.map(c => { if (c.gap) return '<td class="cell na ev-gap">·</td>'; const r = R[c.i], p = r.rk.get(q); if (p == null) return '<td class="cell na">–</td>'; const pr = c.i ? R[c.i - 1].rk.get(q) : null, d = pr == null ? 0 : pr - p;
       return '<td class="cell" style="' + tint(d) + '" data-ek="' + esc(q) + '" data-ei="' + c.i + '">' + p + '</td>'; }).join('') +
     '<td class="cell ev-pts"><b>' + nf(lastR.v.get(q)) + '</b></td></tr>';
@@ -6965,7 +6967,7 @@ const usd2 = v => Number(String(v).replace(/,/g, '')).toLocaleString('en-US', {m
 function tourDetail(x, pos, E, st, rows, T, d){
   const N = rows.length;
   const lu = E ? '<table class="an-lt"><thead><tr><th class="c0">Creator</th><th class="c0 hide-s">Card</th><th>Stars</th><th class="hide-s">Points</th><th class="hide-s">Boost</th><th>With boost</th></tr></thead><tbody>' +
-      E.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)).map(p => '<tr><td class="c0"><span class="who" data-tvc="' + p.id + '" title="Show on the tournament chart">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">' + (p.st ? '★' + p.st : '–') + '</td><td class="hide-s">' + (p.base == null ? '–' : nf(p.base)) + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + (p.pts == null ? '–' : nf(p.pts)) + '</b></td></tr>').join('') +
+      E.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)).map(p => '<tr><td class="c0"><span class="who" data-tvc="' + p.id + '" title="Charts and results of this creator">' + avatar(p.name, 26) + '<span class="nm">' + esc(p.name) + '<span class="m-only">' + rarChip(p.j) + '</span></span></span></td><td class="c0 hide-s">' + rarChip(p.j) + '</td><td class="tc-st">' + (p.st ? '★' + p.st : '–') + '</td><td class="hide-s">' + (p.base == null ? '–' : nf(p.base)) + '</td><td class="hide-s">×' + RARITY[p.j][1] + '</td><td><b>' + (p.pts == null ? '–' : nf(p.pts)) + '</b></td></tr>').join('') +
       '</tbody><tfoot><tr><td class="c0">Total</td><td class="hide-s"></td><td class="tc-st">' + (st ? '★' + st + '<small> of ' + ((TOUR.info || {}).cap || STAR_CAP) + '</small>' : '') + '</td><td class="hide-s"></td><td class="hide-s"></td><td><b>' + nf(x.v) + '</b></td></tr></tfoot></table>'
     : '<p class="an-none">This lineup\'s cards could not be read.</p>';
   const tr = T ? T.find(q => pos >= q[0] && pos <= q[1]) : null, i = tr ? T.indexOf(tr) : T ? T.length : 0, nt = T && i > 0 ? T[i - 1] : null;
@@ -9353,8 +9355,8 @@ function evSummary(r,sel){
 /* opens the window from a lineup: in the tournaments, or in the scope the panel shows */
 for(const kind of ['click','keydown'])document.addEventListener(kind,e=>{
  if(kind==='keydown'&&e.key!=='Enter')return
- const t=e.target.closest?.('#myActBody [data-tvc],#anMe [data-open],#vbest [data-open]');if(!t)return
- if(openCreator(t.dataset.tvc||t.dataset.open,t.dataset.tvc?{scope:'event',event:TOUR.sel}:{})){e.stopPropagation();e.preventDefault()}
+ const t=e.target.closest?.('#myActBody [data-tvc],.stableStandings [data-tvc],#cbTable [data-tvc],#anMe [data-open],#vbest [data-open]');if(!t)return
+ if(openCreator(t.dataset.tvc||t.dataset.open,t.dataset.tvc?{scope:'event',event:t.dataset.tid||TOUR.sel}:{})){hideTip();e.stopPropagation();e.preventDefault()}
 },true)
 function openCreator(id,want={}){
  if(!DATA)return false

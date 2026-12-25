@@ -165,6 +165,31 @@ for (const width of [1344, 390]){
     s.talents.forEach((c, i) => { const q = seen[i], has = u => u.lineup.some(p => p.talentId === c.talentId);
       if (q && (Math.abs(q.v - c.talentBaseScore) > .01 || q.place !== c.rank || q.picks !== U.filter(has).length || q.top !== U.slice(0, 25).filter(has).length)) fail(`creator in the lineup at ${width}px: ${c.talentName} in ${t.label || t.tournamentId.slice(0, 8)} differs from the saved standings`); });
   }
+  /* a creator in Standings opens its window on the tournament that is picked, and the page stays where it is */
+  for (const m of await page.evaluate(async ids => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), out = [], $$ = s => [...document.querySelectorAll(s)], D = document.getElementById('nxDialog');
+    location.hash = '#tournaments/standings'; await wait(1500);
+    const look = async (what, el, id) => {
+      if (!el || !el.getClientRects().length){ out.push(what + ': no creator to click'); return; }
+      const name = el.querySelector('.nm').firstChild.textContent.trim(); el.click(); await wait(700);
+      const on = D.querySelector('[data-nx=cEvent].on')?.dataset.arg || D.querySelector('select[data-nx=cEvent]')?.value;
+      if (!D.open) out.push(what + ': the window did not open');
+      else if (!D.innerText.includes(name) || on !== id || !D.querySelector('#prChart svg path')) out.push(what + ': shows ' + on + ', wanted ' + name + ' in ' + id);
+      if (D.open) D.close(); await wait(100);
+      if (location.hash !== '#tournaments/standings') out.push(what + ': left for ' + location.hash);
+    };
+    for (const id of ids){
+      const p = document.getElementById('tvPick'); p.value = id; p.dispatchEvent(new Event('change')); await wait(1500);
+      $$('#tvStV [data-v=last]')[0].click(); $$('#tvStK [data-k=C]')[0].click(); await wait(500);
+      await look('creators', $$('#ttable tr[data-tvc]')[3], id);
+      $$('#tvStV [data-v=all]')[0].click(); await wait(500);
+      await look('every update', $$('#tvEvT td[data-tvc]')[3], id);
+      $$('#tvStV [data-v=last]')[0].click(); $$('#tvStK [data-k=L]')[0].click(); await wait(500);
+      if (!$$('#tvTable [data-tvc]').length){ $$('#tvTable tr.an-row')[1].click(); await wait(500); }
+      await look('opened lineup', $$('#tvTable [data-tvc]')[1], id);
+    }
+    return out;
+  }, docs.filter(([, d]) => d.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0))).map(([t]) => t.tournamentId))) fail(`standings at ${width}px: ${m}`);
   /* "why my place moved": for every lineup of the newest tournament my five add up to the lineup's change, whoever passed me gained more, and the panel is drawn */
   if (newest){
     const why = await page.evaluate(async id => {
