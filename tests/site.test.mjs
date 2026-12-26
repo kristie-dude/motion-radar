@@ -106,6 +106,10 @@ for (const width of [1344, 390]){
       for (const m of await page.evaluate(LAYOUT)) fail(`${v} › ${sub} at ${width}px: ${m}`);
       if (sub === 'backtest') await page.evaluate(() => document.querySelector('[data-nx="mode"][data-arg="build"]').click());
     }
+    if (v === 'draft'){   // the panel of a picked creator is part of the page: take the best lineup of all creators when the wallet's cards did not load (no chain access)
+      const shown = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); if (!document.querySelector('.luWho')){ const hit = q => [...document.querySelectorAll(q)].find(b => b.offsetParent && !b.disabled)?.click(); hit('[data-nx="mode"][data-arg="build"]'); await w(800); hit('[data-nx="pool"][data-arg="all"]'); await w(2000); } return !!document.querySelector('.luWho'); });
+      if (!shown) fail(`draft at ${width}px: the picked creator's panel is not shown`);
+    }
     {
       await page.evaluate(AXE);
       const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}))
