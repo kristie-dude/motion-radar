@@ -7378,13 +7378,12 @@ function igPaint(c, sc, t){ if (IG.m){ if (IG.m.native) IG.m.native(c, Math.min(
 /* square and portrait: the parts of the landscape card, [x, y, width, height], stacked under a bigger title. A card without parts is one wide piece and has no portrait */
 const IG_PARTS = {
   crowd: [[56, 242, 744, 576], [800, 242, 744, 576]], wallet: [[56, 242, 656, 576], [720, 242, 824, 576]],
-  hist: () => IG.hv === 'P' ? [[56, 228, 916, 588], [980, 228, 564, 588]] : null,
   lineup: [[56, 240, 891, 420], [951, 240, 593, 420], [56, 664, 744, 170], [800, 664, 744, 170]],
   over: [[56, 242, 744, 166], [800, 242, 744, 166], [56, 428, 712, 90], [784, 428, 712, 90], [56, 590, 1488, 140]]
 };
 const igParts = () => { if (!IG || IG.m) return null; const p = IG_PARTS[IG.kind]; return typeof p === 'function' ? p() : p || null; };
 const IG_FLEX = new Set(['fc', 'vs', 'why', 'tchart', 'tiers', 'stand', 'ana', 'raceL', 'raceC', 'act']);
-const igFlex = () => !!IG && (IG.m ? !!IG.m.flex : IG_FLEX.has(IG.kind));
+const igFlex = () => !!IG && (IG.m ? !!IG.m.flex : IG_FLEX.has(IG.kind) || IG.kind === 'hist' && IG.hv === 'P');
 const igCan = f => f !== 'tall' || !!(IG && (IG.m && IG.m.native || igFlex() || igParts()));
 let IGF = 'wide';
 const igFmt = () => igCan(IGF) ? IGF : 'square';
@@ -7468,7 +7467,7 @@ async function igOpen(kind, w){
   }
   if (kind === 'hist'){
     if (!HS.D) return; const hl = hPicked(); if (!hl || !hl.length) return;
-    await cardFonts(); IG = {kind, w: null, hv: HS.v, hl, at: Date.parse(HS.D.T[HS.D.T.length - 1].asOf), t0: performance.now(), raf: 0, dur: 3.4};
+    await cardFonts(); IG = {kind, w: null, hv: HS.v, hl, at: Date.parse(HS.D.T[HS.D.T.length - 1].asOf), t0: performance.now(), raf: 0, dur: HS.v === 'P' ? earnDur(HS.D.T.length) : 3.4};
     $('igWw').hidden = true; $('igC').setAttribute('aria-label', IG_KINDS[kind][1] + ', animated');
     igShow(); return;
   }
@@ -11487,42 +11486,49 @@ function igAct(g, t){
   });
   igFoot(g, 'Unofficial. Public posts only. Bars compare the creators shown, per platform.');
 }
-const H_COL = ['#00d8f4', '#ff3877', '#ffc23d', '#3fd68f', '#c084ff'];
+/* who earned most: a bar per wallet that grows tournament by tournament, and the rows change places as the totals pass each other */
+const EARN_COL = ['#9d83ff', '#22d3ee', '#ffc23d', '#3fd68f', '#ff7aa8', '#ff9a4d'], EARN_T0 = .45, earnStep = n => Math.min(1.25, 6 / n), earnDur = n => EARN_T0 + earnStep(n) * n + .5;
+function igEarn(g, t){
+  const D = HS.D, T = D.T, L = IG.hl || [], me = myW(), nT = T.length, st = earnStep(nT), nar = NARROW(), all = p => 1 + D.players.filter(x => x.usd > p.usd).length;
+  const prog = i => { const q = Math.max(0, Math.min(1, (t - EARN_T0 - i * st) / (st * .8))); return q * q * (3 - 2 * q); }, cum = (p, i) => p.res.slice(0, i).reduce((a, u) => a + (u ? u.usd : 0), 0);
+  const order = i => L.map((p, n) => n).sort((a, b) => cum(L[b], i) - cum(L[a], i) || a - b), pos = new Map(L.map((p, n) => [n, order(0).indexOf(n)]));
+  for (let i = 0; i < nT; i++){ const q = prog(i), o = order(i + 1); if (q > 0) L.forEach((p, n) => pos.set(n, pos.get(n) + (o.indexOf(n) - pos.get(n)) * q)); }
+  const top = L.length > 1 && L.length <= 5 && L.every(p => p.usd && all(p) <= L.length);
+  cardHead(g, L.length === 1 ? (L[0].w === me ? 'My Motion earnings' : 'Motion earnings') : top ? 'Top ' + L.length + ' Motion earners' : 'Motion tournament earnings', 'Prizes from ' + nT + ' finished tournament' + (nT > 1 ? 's' : '') + ', with the place and lineup in each', Date.parse(T[nT - 1].asOf));
+  const y0 = 278, bot = CH - 74, gap = 14, H = Math.min(nar ? 420 : L.length === 1 ? 330 : 250, (bot - y0 - gap * (L.length - 1)) / L.length), free = bot - y0 - H * L.length - gap * (L.length - 1), yT = y0 + Math.max(0, free / 2), mx = Math.max(1, ...L.map(p => p.usd)), short = x => tourName(x.t).replace('Tournament ', 'T'), money = v => nf(Math.round(v));
+  /* which colour is which tournament */
+  let kx = PAD + 2; g.textBaseline = 'middle'; g.textAlign = 'left';
+  T.forEach((x, i) => { fnt(g, 700, nar ? 20 : 17); const s = tourName(x.t), w = g.measureText(s).width; if (kx + w + 24 > CW - PAD) return; g.globalAlpha = .35 + .65 * prog(i); g.fillStyle = EARN_COL[i % EARN_COL.length]; rr(g, kx, yT - 32, 14, 14, 4); g.fill(); g.fillStyle = '#dbe1f3'; g.fillText(s, kx + 22, yT - 24); g.globalAlpha = 1; kx += w + 52; });
+  L.map((p, n) => n).sort((a, b) => L[b].usd - L[a].usd ? L[a].usd - L[b].usd : 0).forEach(n => {
+    const p = L[n], y = yT + pos.get(n) * (H + gap), q = igW(t, n * .06, .4), mine = p.w === me, big = nar ? 1.25 : 1;
+    let now = 0, blend = 0; T.forEach((x, i) => { const u = p.res[i]; if (u){ now += u.usd * prog(i); blend += u.blend * prog(i); } });
+    g.save(); g.globalAlpha = q; cardPanel(g, PAD, y, CW - PAD * 2, H); if (mine){ rr(g, PAD, y, CW - PAD * 2, H, 22); g.strokeStyle = PINK; g.lineWidth = 2.5; g.stroke(); }
+    const headH = Math.min(nar ? 92 : 60, H * .38), hy = y + 10 + headH / 2, x0 = PAD + 26, xr = CW - PAD - 26, bx = x0, bw = xr - x0, by = y + headH + 13, bh = H - headH - 13 - Math.min(18, H * .12), r = Math.round(pos.get(n)) + 1, z = Math.min(1, headH / 56);
+    g.textBaseline = 'middle'; g.textAlign = 'left'; let hx = x0;
+    if (L.length > 1){ const rs = Math.min(21 * big, headH * .42); g.beginPath(); g.arc(x0 + rs, hy, rs, 0, 7); g.fillStyle = top && ['#ffd25a', '#cfd8ee', '#e59a62'][r - 1] || '#2b3558'; g.fill(); fnt(g, 850, rs * 1.1, null, 'semi-expanded'); g.fillStyle = top && r < 4 ? '#0b1029' : '#dbe1f3'; g.textAlign = 'center'; g.fillText(r, x0 + rs, hy + 1); g.textAlign = 'left'; hx += rs * 2 + 16; }
+    fnt(g, 800, 26 * big * z, null, 'semi-expanded'); g.fillStyle = TXT; const nm = mine ? 'You · ' + hShort(p.w) : hShort(p.w); g.fillText(nm, hx, nar ? hy - 15 * z : hy); const nw = g.measureText(nm).width;
+    fnt(g, 600, 18 * (nar ? 1.15 : 1) * z); g.fillStyle = '#aab4d0'; const sub = 'avg place ' + Math.round(p.avg * 10) / 10 + ' · best ' + p.best + (p.played < nT ? ' · played ' + p.played + ' of ' + nT : ''); g.fillText(sub, nar ? hx : hx + nw + 20, nar ? hy + 21 * z : hy + 1);
+    g.textAlign = 'right'; fnt(g, 700, 17 * big * z); const uw = g.measureText('USDnr').width; g.fillStyle = '#c5cde3'; const ty = nar ? hy - 14 * z : hy; g.fillText('USDnr', xr, ty + 3); fnt(g, 850, 36 * big * z, null, 'semi-expanded'); g.fillStyle = TXT; const mt = money(now), mw = g.measureText(mt).width; g.fillText(mt, xr - uw - 10, ty);
+    if (p.blend){ fnt(g, 700, 18 * (nar ? 1.15 : 1) * z); g.fillStyle = '#ff86ab'; g.fillText('+ ' + money(blend) + ' BLEND', nar ? xr : xr - uw - mw - 34, nar ? hy + 24 * z : hy + 1); }
+    rr(g, bx, by, bw, bh, 12); g.fillStyle = 'rgba(120,132,165,.1)'; g.fill();
+    let sx = bx; const none = [];
+    T.forEach((x, i) => { const u = p.res[i]; if (!u) return; if (!u.usd){ if (prog(i) > .9) none.push([i, short(x) + ' #' + u.place + ' no prize']); return; }
+      const k = prog(i), full = bw * u.usd / mx, w = full * k; if (w < 1) return;
+      g.save(); rr(g, sx, by, Math.max(2, w - 4), bh, Math.min(12, w / 2)); g.clip(); g.fillStyle = EARN_COL[i % EARN_COL.length]; g.fillRect(sx, by, w, bh);
+      g.fillStyle = '#0b1029'; g.textBaseline = 'middle'; g.textAlign = 'left'; const f = Math.min(34 * big, bh * (bh > 78 ? .34 : .46)), two = bh > 78, l1 = two ? by + bh * .27 : by + bh / 2; fnt(g, 850, f, null, 'semi-expanded'); const ps = '#' + u.place, pw = g.measureText(ps).width;
+      if (full > pw + 24){ g.fillText(ps, sx + 14, l1 + 1); fnt(g, 800, f * .82); const ms = money(u.usd * k), msw = g.measureText(money(u.usd)).width, side = full > pw + msw + 48; if (side){ g.textAlign = 'right'; g.fillText(ms, sx + full - 18, l1 + 1); } else if (two && full > msw + 22) g.fillText(ms, sx + 14, by + bh * .27 + f * 1.15);
+        const n5 = u.picks.length, ar = Math.min(two ? bh * .2 : bh < 46 ? bh * .4 : bh * .3, two ? (full - 40) / (n5 * 2.35) : (full - pw - msw - 76) / (n5 * 2.35)), fx = two ? sx + 18 : sx + pw + 34;
+        if (n5 && ar >= 9.5 && (side || !two)) u.picks.forEach((c, j) => cardAvatar(g, DATA.names[c.id] || TOUR.names[c.id] || 'Creator', fx + ar + j * ar * 2.35, two ? by + bh * .7 : by + bh / 2, ar - 3, '#0b1029')); }
+      else if (k > .9) none.push([i, short(x) + ' #' + u.place]);
+      g.restore(); sx += w; });
+    if (none.length){ fnt(g, 650, Math.min(20, bh * .4)); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#aab4d0'; const s = none.map(z => z[1]).join(' · '); if (g.measureText(s).width < bx + bw - sx - 24) g.fillText(s, sx + 14, by + bh / 2); }
+    g.restore();
+  });
+  igFoot(g, 'Unofficial. Final standings and prizes as Motion publishes them.');
+}
 function igHist(g, t){
-  const D = HS.D, L = IG.hl || [], T = D.T, me = myW();
-  if (IG.hv === 'P'){
-    cardHead(g, 'Motion tournament earnings', L.length + ' wallet' + (L.length > 1 ? 's' : '') + ' · place in each of ' + T.length + ' finished tournaments', Date.parse(T[T.length - 1].asOf));
-    const bx = PAD, by = 236, bw = 900, bh = CH - by - 96; cardPanel(g, bx, by, bw, bh);
-    const maxP = Math.max(10, ...T.map(x => x.N)), l = bx + 86, r = bx + bw - 50, tp = by + 46, bt = by + bh - 64, il = l + 70, ir = r - 70;
-    const X = i => T.length < 2 ? (l + r) / 2 : il + i * (ir - il) / (T.length - 1), Y = v => tp + Math.log(v) / Math.log(maxP) * (bt - tp);
-    g.textBaseline = 'middle'; fnt(g, 600, 15);
-    [1, 3, 10, 25, 50, 100].filter(v => v <= maxP).forEach(v => { g.strokeStyle = v === 50 ? '#2c376b' : '#1c2550'; g.setLineDash(v === 50 ? [] : [4, 6]); g.lineWidth = 1.4; g.beginPath(); g.moveTo(l, Y(v)); g.lineTo(r, Y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = '#7d89aa'; g.textAlign = 'right'; g.fillText('#' + v, l - 16, Y(v)); });
-    g.textAlign = 'center'; fnt(g, 700, 17); T.forEach((x, i) => { g.fillStyle = '#c5cde3'; g.fillText(tourName(x.t), X(i), bt + 38); });
-    const k = igW(t, .35, 1.6);
-    L.forEach((p, n) => {
-      const col = H_COL[n], pts = p.res.map((x, i) => x ? [X(i), Y(x.place), x.place] : null);
-      g.save(); g.beginPath(); g.rect(l - 20, by, (r - l + 40) * k + 20, bh); g.clip();
-      g.strokeStyle = col; g.lineWidth = p.w === me ? 5 : 3.5; g.lineJoin = 'round'; g.beginPath(); let on = false;
-      pts.forEach(q => { if (q){ on ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); on = true; } else on = false; }); g.stroke();
-      pts.forEach((q, i) => { if (!q) return; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0b1029'; g.stroke();
-        if (k > .97){ fnt(g, 800, 16); g.textBaseline = 'middle'; g.textAlign = i === 0 ? 'right' : 'left'; g.lineWidth = 5; g.strokeStyle = '#0d1230'; const tx = q[0] + (i === 0 ? -16 : 16); g.strokeText('#' + q[2], tx, q[1]); g.fillStyle = col; g.fillText('#' + q[2], tx, q[1]); } });
-      g.restore();
-    });
-    const lx = bx + bw + 28, lw = CW - PAD - lx, rh = Math.min(104, (bh - 46) / Math.max(1, L.length));
-    g.textAlign = 'left'; fnt(g, 650, 15); g.fillStyle = FOG; g.textBaseline = 'alphabetic'; g.fillText('Total earnings', lx, by + 22);
-    L.forEach((p, n) => {
-      const y = by + 40 + n * rh, q = igW(t, .25 + n * .1, .5), col = H_COL[n];
-      g.save(); g.globalAlpha = q; g.translate((1 - q) * 30, 0);
-      cardPanel(g, lx, y, lw, rh - 12); g.save(); rr(g, lx, y, lw, rh - 12, 22); g.clip(); g.fillStyle = col; g.fillRect(lx, y, 7, rh - 12); g.restore();
-      g.textBaseline = 'alphabetic'; fnt(g, 800, 22, null, 'semi-expanded'); g.fillStyle = TXT; g.fillText(p.w === me ? 'You · ' + hShort(p.w) : hShort(p.w), lx + 26, y + 38);
-      fnt(g, 600, 16); g.fillStyle = FOG; g.fillText('avg #' + (Math.round(p.avg * 10) / 10) + ' · best #' + p.best + ' · ' + p.played + '/' + T.length + ' played', lx + 26, y + 64);
-      g.textAlign = 'right'; fnt(g, 850, 30, null, 'semi-expanded'); g.fillStyle = col; const ux = lx + lw - 24, ut = p.usd ? hMoney(p.usd) : '0'; g.fillText(ut, ux - 62, y + 40); fnt(g, 700, 15); g.fillStyle = '#c5cde3'; g.fillText('USDnr', ux, y + 40);
-      fnt(g, 650, 16); g.fillStyle = PINK; g.fillText(p.blend ? '+ ' + nf(p.blend) + ' BLEND' : '', ux, y + 66); g.textAlign = 'left';
-      g.restore();
-    });
-    igFoot(g, 'Unofficial. Final standings and prizes as Motion publishes them.');
-    return;
-  }
+  const D = HS.D, L = IG.hl || [], T = D.T;
+  if (IG.hv === 'P') return igEarn(g, t);
   cardHead(g, 'Creators: general rank vs tournament finish', 'rank on Motion\'s general leaderboard at lineup lock → final tournament rank', Date.parse(T[T.length - 1].asOf));
   const N = Math.max(...T.map(x => x.cr.length)), rowH = Math.min(140, (CH - 296 - 110) / Math.max(1, L.length)), by = 296 + Math.max(0, (CH - 296 - 110 - rowH * L.length) / 2), nameW = 330, gx = PAD + nameW, gw = CW - PAD - gx - 150;
   const X = v => gx + (N - v) / (N - 1) * gw;
