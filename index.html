@@ -10264,11 +10264,68 @@ function model(){
  const kind=template,k=kind==='paths'?'rank':kind==='profile'?detailMetric:metric
  if(kind==='latest')return {kind:'movers',k,rows:latestMoves().map(({r,v})=>({...r,move:v})),dates:times.slice(-2),title:'Latest moves',sub:(shiftMetric==='rank'?'Places gained or lost':'Points gained or lost')+' since the previous update'}
  if(kind==='map')return {kind:'scatter',k,rows:list.filter(r=>r.move!=null&&r.stars>0),axis:['stars','move'],dates:times.slice(),title:'Who’s moving',sub:'Rank change by star cost · '+periodLabels[period],map:true}
+ if(kind==='draft'){const R=draftRows(exportTeam||draft).sort((a,b)=>(b.score??0)-(a.score??0)),C=rules();return {kind,k,rows:R,dates:times.slice(),stats:R.map(lineupStats),star:C.star,title:(C.t?tourName(C.t)+' lineup':'My lineup'),sub:'Estimate: Motion Score × card boost. Tournament points can differ.'}}
  const rows=kind==='race'&&raceIds?raceIds.map(getRow).filter(Boolean):kind==='paths'?(exportPaths?exportPaths.map(getRow).filter(Boolean):pathRows(subset())):kind==='profile'?[getRow(focusId)||list[0]]:kind==='trend'?picks():kind==='draft'?draftRows(exportTeam||draft):kind==='movers'?sorted(list.filter(r=>mover==='up'?r.move>0:r.move<0),'move',mover==='up'?-1:1).slice(0,8):kind==='scatter'?subset().filter(r=>r[xKey]!=null&&r[yKey]!=null):list
  return {kind,k,rows,axis:[xKey,yKey],dates:times.slice(),title:kind==='profile'?rows[0].name:kind==='trend'?fields[k]+' comparison':kind==='movers'?(mover==='up'?'Biggest climbs':'Biggest falls'):kind==='scatter'?fields[yKey]+' vs '+fields[xKey]:templates[kind],
  sub:kind==='paths'?'Rank history · '+pathModes[pathMode]+' · Rank and net places gained':kind==='race'?'Top '+Math.min(rows.length,8)+' by Motion Score'+(rows.length<list.length?' · Filtered creators':''):kind==='movers'?'Change in leaderboard position':kind==='draft'?'General leaderboard estimate · Tournament points and ranks may change at launch.':kind==='profile'?fields[k]+' history':kind==='scatter'?rows.length+' creators · saved leaderboard':rows.length+' creators · saved leaderboard'}
 }
+/* a lineup as five cards of our own design. Photos are the creators' public profile pictures, at 400 px when they can be read, else the saved small ones */
+const bigFace=new Map();let lineupIG=null
+async function bigFaces(rows){
+ await Promise.all(rows.filter(r=>!bigFace.has(r.id)).map(async r=>{try{
+ const u=String((await motionGet('talents/'+r.id+'/card-details')).j.talentCardImage||''),q=u.match(/^https:\/\/pbs\.twimg\.com\/(profile_images\/\d+\/[\w-]+\.(?:jpe?g|png|webp))$/i);if(!q)return
+ const im=new Image();im.src='/px/'+q[1];await Promise.race([im.decode(),new Promise((_,no)=>setTimeout(no,5000))]);if(im.naturalWidth>160)bigFace.set(r.id,im)}catch{}}))
+}
+function lineupStats(r){
+ const all=(DATA.pts[r.id]||[]).filter(p=>Number.isFinite(p.s)),end=all.at(-1)?.t,week=all.filter(p=>p.t>=end-7*864e5),done=evAll(r.id).filter(e=>Date.parse(e.run.t.endsAt)<Date.now()&&Number.isFinite(e.now.v))
+ return {week,avg:done.length?sum(done,e=>e.now.v)/done.length:null,n:done.length}
+}
+function lineupDraw(c,sc,p,m){
+ const g=c.getContext('2d',{willReadFrequently:true});g.setTransform(sc,0,0,sc,0,0);radarArt(g,CW,CH,p)
+ const rows=m.rows,ease=q=>1-(1-Math.max(0,Math.min(1,q)))**3,total=sum(rows,r=>r.score),stars=sum(rows,r=>r.stars),wide=CW>=1500
+ cardHead(g,m.title,m.sub,DATA.tNow)
+ /* totals */
+ const y0=wide?240:236,th=wide?84:104,q=ease((p-.35)/.45);cardPanel(g,PAD,y0,CW-PAD*2,th)
+ g.textBaseline='middle';const cell=(v,l,x,big)=>{g.textAlign='left';fnt(g,900,big?(wide?54:60):(wide?36:40),null,'semi-expanded');g.fillStyle=big?'#5df2c0':TXT;const w=g.measureText(v).width;g.fillText(v,x,y0+th/2+1);fnt(g,650,wide?20:24);g.fillStyle='#b9c2dd';g.fillText(l,x+w+12,y0+th/2+4)}
+ const W=CW-PAD*2;cell(num(Math.round(total*q)),'est. points',PAD+28,true);cell(stars+(m.star?' / '+m.star:''),'stars',PAD+W*.42);cell(num(total/stars),'points / star',PAD+W*(wide?.74:.70))
+ /* the cards: five in a row, 3 + 2, or 2 + 2 + 1 */
+ const per=wide?5:CH>CW*1.25?2:3,gap=wide?16:18,top=y0+th+gap,R=Math.ceil(rows.length/per),bot=CH-(wide?72:64),w=(W-gap*(per-1))/per,h=(bot-top-gap*(R-1))/R
+ rows.forEach((r,i)=>{
+ const row=Math.floor(i/per),inRow=Math.min(per,rows.length-row*per),x=PAD+(W-inRow*w-(inRow-1)*gap)/2+(i%per)*(w+gap),y=top+row*(h+gap),a=ease((p-i*.07)/.28);if(a<=0)return
+ const col=RCOL[r.j],s=m.stats[i],low=h<520,k=Math.min(w/285,low?1.2:1.45)
+ g.save();g.translate(x+w/2,y+h/2);g.scale(.12+.88*a,1);g.translate(-x-w/2,-y-h/2);g.globalAlpha=Math.min(1,a*1.6)
+ rr(g,x,y,w,h,22);g.fillStyle='#10152a';g.fill();g.save();g.clip()
+ /* photo, cropped to fill */
+ const ph=h*(low?h<400?.57:.55:.49),im=bigFace.get(r.id)||faces.get(r.name);if(im?.naturalWidth){const z=Math.max(w/im.naturalWidth,ph/im.naturalHeight),iw=w/z,ih=ph/z;g.drawImage(im,(im.naturalWidth-iw)/2,(im.naturalHeight-ih)*(low?.2:.3),iw,ih,x,y,w,ph)}
+ const fade=g.createLinearGradient(0,y+ph*(low?.62:.5),0,y+ph+1);fade.addColorStop(0,'rgba(16,21,42,0)');fade.addColorStop(.72,'rgba(16,21,42,.86)');fade.addColorStop(1,'#10152a');g.fillStyle=fade;g.fillRect(x,y+ph*.5,w,ph*.5+2)
+ const tint=g.createLinearGradient(0,y+ph*.6,0,y+h);tint.addColorStop(0,col+'00');tint.addColorStop(.5,col+'2e');tint.addColorStop(1,col+'14');g.fillStyle=tint;g.fillRect(x,y+ph*.6,w,h-ph*.6);g.restore()
+ rr(g,x+1.5,y+1.5,w-3,h-3,21);g.strokeStyle=col;g.lineWidth=3;g.stroke()
+ /* stars and boost */
+ g.textBaseline='middle';const pill=(t,left,bg,fg)=>{fnt(g,800,20*k);const pw=g.measureText(t).width+22*k,px=left?x+12:x+w-12-pw;rr(g,px,y+12,pw,34*k,17*k);g.fillStyle=bg;g.fill();g.fillStyle=fg;g.textAlign='center';g.fillText(t,px+pw/2,y+12+17.5*k)}
+ pill(r.stars+' ★',true,'rgba(9,13,28,.84)','#ffd66e');pill(RARITY[r.j][0]+' ×'+r.multi,false,col,'#0b1029')
+ /* name and points */
+ const cx=x+w/2,fitTo=(t,z,max,wt,st)=>{fnt(g,wt,z,null,st);while(z>12&&g.measureText(t).width>max)fnt(g,wt,--z,null,st)};g.textAlign='center'
+ g.fillStyle=TXT;fitTo(r.name,27*k,w-28,800);g.fillText(r.name,cx,y+ph-14*k)
+ const yp=y+ph+(low?34:38)*k,u=ease((p-.2-i*.07)/.4),pt=num(Math.round(r.score*u)),full=num(Math.round(r.score));fnt(g,900,46*k,null,'semi-expanded');const pw=g.measureText(full).width;fnt(g,650,18*k);const uw=g.measureText('pts').width
+ fnt(g,900,46*k,null,'semi-expanded');g.fillStyle='#5df2c0';g.textAlign='right';g.fillText(pt,cx+(pw-uw-8)/2,yp);g.textAlign='left';fnt(g,650,18*k);g.fillStyle='#b9c2dd';g.fillText('pts',cx+(pw-uw-8)/2+8,yp+7*k)
+ /* our numbers */
+ const cells=[[num(r.stars?r.score/r.stars:null),'pts / star'],['#'+r.rank,'rank'],[s.avg==null?'–':num(Math.round(s.avg)),'tourn. avg']],ys=yp+(low?44:50)*k,cw=(w-20)/3
+ g.strokeStyle='rgba(160,175,220,.22)';g.lineWidth=1.5;g.beginPath();g.moveTo(x+16,ys-20*k);g.lineTo(x+w-16,ys-20*k);g.stroke()
+ cells.forEach(([v,l],n)=>{g.textAlign='center';const mx=x+10+cw*(n+.5);g.fillStyle=TXT;fitTo(v,23*k,cw-8,800);g.fillText(v,mx,ys);g.fillStyle='#b9c2dd';fitTo(l,14.5*k,cw-6,600);g.fillText(l,mx,ys+21*k)})
+ /* Motion Score over 7 days */
+ const sy=ys+42*k,sh=y+h-16-sy;if(sh>34&&s.week.length>2){const V=s.week.map(z=>z.s),lo=Math.min(...V),hi=Math.max(...V,lo+1),t0=s.week[0].t,t1=s.week.at(-1).t,d=V.at(-1)-V[0],up=d>=0,ln=up?'#5df2c0':'#ff8f99',lw=w-32,X=t=>x+16+lw*(t-t0)/(t1-t0),Y=v=>sy+20*k+(sh-24*k)*(1-(v-lo)/(hi-lo))
+ g.textAlign='left';fnt(g,600,14.5*k);g.fillStyle='#b9c2dd';g.fillText('7 days',x+16,sy+5*k);g.textAlign='right';fnt(g,750,15*k);g.fillStyle=ln;g.fillText((up?'+':'−')+num(Math.abs(Math.round(d))),x+w-16,sy+5*k)
+ g.save();g.beginPath();g.rect(x,sy,16+lw*ease((p-.4)/.5)+6,sh+8);g.clip();g.beginPath();s.week.forEach((z,n)=>n?g.lineTo(X(z.t),Y(z.s)):g.moveTo(X(z.t),Y(z.s)));g.strokeStyle=ln;g.lineWidth=3;g.lineJoin='round';g.stroke();g.lineTo(X(t1),sy+sh);g.lineTo(X(t0),sy+sh);g.closePath();const ar=g.createLinearGradient(0,sy,0,sy+sh);ar.addColorStop(0,ln+'44');ar.addColorStop(1,ln+'00');g.fillStyle=ar;g.fill();g.restore()}
+ g.restore()})
+ igFoot(g,'Unofficial. Tourn. avg: points in finished tournaments, before the boost. 7 days: Motion Score.')
+}
+function lineupPaint(c,m,p){
+ const f=c.width>c.height*1.2?'wide':c.height>c.width*1.2?'tall':'square',keep=IG
+ if(lineupIG?.of!==m)lineupIG={of:m,kind:'m',m:{flex:true,dur:1,wide:(c,sc,q)=>lineupDraw(c,sc,q,m)}}
+ IG=lineupIG;try{igDraw(c,f,c.width/IG_SIZE[f][0],p)}finally{IG=keep}
+}
 function paint(c,m,progress){ if(m.packFrame)return m.packFrame(c,progress);
+ if(m.kind==='draft'&&m.rows.length)return lineupPaint(c,m,progress)
  const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,Ht=c.height,U=W/1080,h=Ht/U,wide=h<800,tall=h>1200
  g.setTransform(U,0,0,U,0,0)
  radarArt(g,1080,h,progress)
@@ -10525,11 +10582,12 @@ async function download(mode){
 }
 /* any graphic of this section in the site's one image and video window */
 async function openMedia(v){
+ if(v==='draft'){const R=draftRows(exportTeam||draft);if(R.length)await Promise.race([Promise.allSettled([bigFaces(R),evLoad()]),new Promise(r=>setTimeout(r,6000))])}
  const keep=template;template=v;let m;try{m=model()}finally{template=keep}
  raceIds=exportPaths=exportTeam=null
  if(!m.rows.length)return toast('No matching creators')
  await cardFonts()
- igMedia({name:v==='evProfile'?'tournament-creator':v,title:m.title,at:v==='evProfile'?m.dates.at(-1):DATA.tNow,dur:v==='latest'||v==='movers'?3:6,native:(c,p)=>paint(c,m,p)})
+ igMedia({name:v==='evProfile'?'tournament-creator':v,title:m.title,at:v==='evProfile'?m.dates.at(-1):DATA.tNow,dur:v==='latest'||v==='movers'?3:v==='draft'?4:6,native:(c,p)=>paint(c,m,p)})
 }
 async function handleMedia(a,v){
  if(a==='export'){exportTeam=null;if(v==='race')raceIds=subset().map(r=>r.id);if(v==='paths')exportPaths=pathRows(subset()).map(r=>r.id);await openMedia(v)}
