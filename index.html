@@ -2880,7 +2880,7 @@ const EXPLAIN = {
   last4: () => '<b>Last 4h</b> is the change since the previous leaderboard update. Motion updates every 4 hours.',
   score: () => '<b>Motion Score</b> is Motion\'s own score, averaged over the last 7 days, for X, YouTube, Instagram and TikTok. #1 gets 1,000 and everyone else is scored against them. Tournament points are counted separately, from 0.',
   pps: () => '<b>Points per star</b> is Motion Score divided by stars: how much score each star buys.',
-  stars: () => '<b>Stars</b> are what a creator costs in a lineup, from ★1 to ★8. Motion sets them from the last 14 days. Your five must fit the tournament\'s star cap, now ' + STAR_CAP + '.',
+  stars: () => '<b>Stars</b> are what a creator costs in a lineup, from ★1 to ★8. Motion sets them from the last 14 days. Your five must fit the tournament\'s star cap, now ' + STAR_CAP + '.' + (frozenEv() ? ' Prices are now frozen by Motion until lineups lock.' : ''),
   plat: () => '<b>Platforms counted</b> is how many of X, YouTube, Instagram and TikTok Motion is counting for this creator right now. In the saved history, when this number fell, the score fell too in about 3 of 4 cases.',
   t20: () => '<b>Top 20 finishes</b> is how many official Motion tournaments this creator has finished in the top 20.',
   avg: () => '<b>Avg rank, 14 days</b> is the creator\'s average place across the updates of the last 14 days.',
@@ -4223,6 +4223,7 @@ let VBEST = [];
 /* Motion recalculates stars all the time, and a creator near a boundary flips between two values. If the stars a lineup
    uses could go up past the cap at the moment it is checked, say so, naming the creators and the higher value seen lately. */
 function starRisk(picks){
+  if (frozenEv()) return [];
   return picks.map(p => { const P = DATA.pts[p.id] || [], hi = Math.max(p.stars, ...P.slice(-12).map(q => q.st || 0)); return {name: p.name, cur: p.stars, hi}; }).filter(x => x.hi > x.cur);
 }
 function starWarn(picks, st){
@@ -5714,7 +5715,24 @@ function igSupply(g, t){
    Motion recalculates stars about every 30 minutes, so the saved updates can be behind. This reads the current values
    (and this tournament's lineup rules) when the page opens, every 10 minutes while it is open, and on Refresh. */
 let LIVE = null, LIVEBUSY = null;
-function applyLive(){
+/* Motion freezes the star prices for a tournament (the ones shown across its app) from the evening before lineups open until they
+   lock. While that lasts these are the stars everywhere on the site too: they decide what a lineup costs. */
+const frozenEv = () => { const n = Date.now(); return (TOUR.list || []).filter(t => t.frozen && t.frozen.s && n < Date.parse(t.lineupLocksAt)).sort(tAsc)[0] || null; };
+const cleanFrozen = z => { if (!z || typeof z !== 'object' || !z.s || typeof z.s !== 'object') return null; const s = {}; for (const k in z.s){ const v = numOr(z.s[k]); if (isId(k) && v >= 1 && v <= 8) s[k] = v; } return Object.keys(s).length ? {at: z.at, s} : null; };
+async function frozenLoad(){
+  const n = Date.now(); let ch = false;
+  await Promise.all((TOUR.list || []).filter(t => n < Date.parse(t.lineupLocksAt) && n > Date.parse(t.lineupOpensAt) - 48 * 36e5).map(async t => {
+    try { const j = (await motionGet('tournaments/' + t.tournamentId + '/lineup-stars')).j, z = j.mode === 'frozen' ? cleanFrozen({at: j.starsAsOf, s: j.scoresByTalentId}) : null;
+      if (JSON.stringify(z && z.s) !== JSON.stringify(t.frozen && t.frozen.s)){ t.frozen = z; ch = true; } } catch(e) {}   // not reachable: keep the saved prices
+  }));
+  return ch;
+}
+function applyFrozen(){
+  const t = DATA && frozenEv(); if (!t) return;
+  for (const r of DATA.rows){ const s = t.frozen.s[r.id]; if (!s) continue; r.stars = s; r.cheap = !r.young && s <= 4; r.pps = r.score != null ? r.score / s : null; }
+}
+function applyLive(){ applyLiveBoard(); applyFrozen(); }
+function applyLiveBoard(){
   if (!LIVE || !DATA) return;
   const last = SNAPS.length ? Date.parse(SNAPS[SNAPS.length - 1].asOf) : 0;
   if (Date.parse(LIVE.at) < last) return;   // a newer saved update came in since; it wins
@@ -5808,6 +5826,7 @@ async function liveRefresh(manual){
       [[1, R.rare], [2, R.epic], [3, R.legendary]].forEach(([k, v]) => { if (numOr(v) != null && numOr(v) >= 0) BOOST_CAP[k] = numOr(v); });
       const was = DATA ? Object.fromEntries(DATA.rows.map(r => [r.id, r.stars])) : {};
       LIVE = {at: j.at, by, checked: Date.now()};
+      await frozenLoad();
       render();
       if (DATA) moved = DATA.rows.filter(r => was[r.id] != null && was[r.id] !== r.stars).map(r => r.name + ' ' + was[r.id] + '→' + r.stars + '★');
       ok = true;
@@ -6376,8 +6395,9 @@ async function tourLoad(fresh){
   if (TOUR.list) return tourMerge(ix);
   const ok = /^0x[0-9a-f]{64}$/;
   TOUR.list = (ix && Array.isArray(ix.tournaments) ? ix.tournaments : []).filter(t => t && ok.test(String(t.tournamentId)) && !isNaN(Date.parse(t.startsAt)) && !isNaN(Date.parse(t.endsAt)))
-    .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}}));
+    .map(t => ({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: t.constraints && typeof t.constraints === 'object' ? t.constraints : {}, frozen: cleanFrozen(t.frozen)}));
   TOUR.list.sort(tDesc);
+  if (frozenEv() && DATA) try { render(); } catch(e) {}
   if (!TOUR.list.length && AN && AN.tour) TOUR.list = [{tournamentId: AN.tour, status: '', lineupLocksAt: new Date(LOCK_FIRST).toISOString(), startsAt: new Date(LOCK_FIRST + 2 * 36e5).toISOString(), endsAt: new Date(LOCK_FIRST + LOCK_GAP).toISOString(), constraints: {starCap: STAR_CAP}}];
   const now = Date.now(), live = TOUR.list.filter(t => Date.parse(t.lineupLocksAt || t.startsAt) - 864e5 <= now).sort(tDesc);
   TOUR.sel = (live[0] || TOUR.list[0] || {}).tournamentId || null;
@@ -6394,8 +6414,8 @@ function tourMerge(ix){
   const def0 = pickDef(), have = new Map(TOUR.list.map(t => [t.tournamentId, t])); let added = false;
   for (const t of L){
     const o = have.get(t.tournamentId), c = t.constraints && typeof t.constraints === 'object' ? t.constraints : null;
-    if (o){ for (const k of ['lineupOpensAt', 'lineupLocksAt', 'startsAt', 'endsAt']) if (t[k]) o[k] = t[k]; if (t.status) o.status = nameOf(t.status); if (c) o.constraints = c; }
-    else { TOUR.list.push({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: c}); added = true; }
+    if (o){ for (const k of ['lineupOpensAt', 'lineupLocksAt', 'startsAt', 'endsAt']) if (t[k]) o[k] = t[k]; if (t.status) o.status = nameOf(t.status); if (c) o.constraints = c; const z = cleanFrozen(t.frozen); if (z) o.frozen = z; }
+    else { TOUR.list.push({tournamentId: t.tournamentId, status: nameOf(t.status || ''), lineupOpensAt: t.lineupOpensAt, lineupLocksAt: t.lineupLocksAt, startsAt: t.startsAt, endsAt: t.endsAt, constraints: c, frozen: cleanFrozen(t.frozen)}); added = true; }
   }
   TOUR.list.sort(tDesc);
   const def1 = pickDef();
@@ -6651,6 +6671,7 @@ function anaFit(P){
 }
 /* the stars each creator cost at the lock, from the last update saved before it; older months are read when they are needed */
 function lockStars(t){
+  if (t.frozen && t.frozen.s) return new Map(Object.entries(t.frozen.s));   // fixed by Motion for this tournament
   const ms = Date.parse(t.lineupLocksAt || t.startsAt), m = new Map(); let ls = null;
   for (const s of SNAPS){ if (Date.parse(s.asOf) <= ms) ls = s; else break; }
   if (ls) for (const r of ls.rows) if (r[6] >= 1) m.set(r[0], r[6]);
@@ -7580,7 +7601,7 @@ function collect(){
  const ranks=path.filter(Number.isFinite),values=points.filter(Number.isFinite),avg=mean(values)
  const cards=chCards(r.id),picks=chPicks(r.id),c=CR?.c?.[r.id],social={}
  for(const [k,,a,b] of PLAT){social[k]=c?.m?.[k]?.[a]?.[1];social[k+'Eng']=c?.m?.[k]?.[b]?.[1]}
- const score=points.at(-1),stars=cost.at(-1)??r.stars
+ const score=points.at(-1),stars=r.stars??cost.at(-1)
  const extra=crExtra(r)
  return {id:r.id,name:r.name,myPoints:MINE[r.id]!=null&&score!=null?score*RARITY[MINE[r.id]][1]:null,move24:extra.d24,avgTravel:extra.swing,rank:r.rank,stars,score,path,points,cost,hue:parseInt(r.id.slice(0,5),16)%360,
  move:diff(path[0],r.rank),gain:diff(score,points[0]),value:stars&&score!=null?score/stars:null,
@@ -8701,7 +8722,7 @@ function studio(){
  if(targetId&&!eventList().some(t=>t.tournamentId===targetId))return intro('Lineup Studio'+ibtn('Lineup Studio',SRC.draft),'')+studioTabs(false)+'<section class="nxBox lineupPanel">'+ruleBox(rules(),[])+'</section>'
  autoFill()
  const team=draftRows(),C=rules(),cost=sum(team,r=>r.stars),total=team.length&&team.every(r=>r.score!=null)?sum(team,r=>r.score):null
- const risk=team.map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
+ const risk=(frozenEv()?[]:team).map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
  const high=cost+sum(risk,x=>x.extra)
  const over=C.cap.map((n,j)=>j&&team.filter(x=>x.j===j).length>n?RARITY[j][0]:'').filter(Boolean)
  const issue=[cost>C.star?'Over cap by '+(cost-C.star)+' stars':'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
@@ -8825,7 +8846,7 @@ function ideas(a){
  const offsets=Array.from({length:7},(_,i)=>times.indexOf(times.at(-1)-(6-i)*4*H))
  const data=a.map(r=>{
  const intervals=offsets.map(i=>r.points[i]),[prev,,,mid,,,now]=intervals,recent=r.cost.slice(-12).filter(Number.isFinite)
- return {...r,intervals,accel:[now,mid,prev].every(Number.isFinite)?now-2*mid+prev:null,starRisk:recent.length?Math.max(...recent)-r.stars:null}})
+ return {...r,intervals,accel:[now,mid,prev].every(Number.isFinite)?now-2*mid+prev:null,starRisk:frozenEv()?0:recent.length?Math.max(...recent)-r.stars:null}})
  const rate=median(list.map(r=>r.rate)),val=median(list.map(r=>r.value))
  const signed=n=>(n>0?'+':'')+num(n)
  const svg=body=>'<svg width="100%" height="34" viewBox="0 0 110 34" aria-hidden="true" fill="none">'+body+'</svg>'
@@ -10122,7 +10143,7 @@ function ruleBox(C,team){
  const options=Object.fromEntries(eventList().map(t=>[t.tournamentId,eventTitle(t)+' · '+caps(t).star+' ★']))
  const missing=targetId&&targetId!==C.t?.tournamentId
  if(missing)options[targetId]='Saved event unavailable'
- const status=missing?'Choose an available tournament':!C.t?'Rules pending':ruleStatus(C.t)
+ const status=missing?'Choose an available tournament':!C.t?'Rules pending':ruleStatus(C.t)+(C.t.frozen&&Date.now()<Date.parse(C.t.lineupLocksAt)?' · Star prices frozen':'')
  const selector=Object.keys(options).length===1&&!missing?'<b>'+esc(Object.values(options)[0])+'</b>':select('target',Object.keys(options).length?options:{'':'Loading events'},targetId||C.t?.tournamentId||'','Target event')
  const quick=missing?'':parallelEvents(C)
  return quick+'<div class="ruleBox">'+(quick&&(eventList().every(t=>eventStatus(t)[0]!=='Finished')||mode==='build'&&eventList().some(t=>t.tournamentId===targetId&&eventStatus(t)[0]!=='Finished'))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+''+'</div>'

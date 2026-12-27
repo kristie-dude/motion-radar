@@ -35,7 +35,7 @@ const WALLET = process.env.MR_WALLET || newest?.[1].snaps.at(-1).users[14]?.wall
 {
   const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), a = src.indexOf('function unpackTour(d){'), b = src.indexOf('async function tourDoc(id, fresh){'), unpack = new Function(src.slice(a, b) + ';return unpackTour')();
   for (const [t, d] of docs){
-    const f = path.join(ROOT, 'data/tournaments/small', t.tournamentId + '.json'); if (!fs.existsSync(f)){ fail(t.label + ': no small file'); continue; }
+    const f = path.join(ROOT, 'data/tournaments/small', t.tournamentId + '.json'); if (!fs.existsSync(f)){ if (d.snaps.length) fail(t.label + ': no small file'); continue; }   // none before the first update
     const s = unpack(JSON.parse(fs.readFileSync(f))), r = x => Math.round((x || 0) * 1e5);
     const key = e => JSON.stringify(e.snaps.map(q => [q.asOf, (q.users || []).map(u => [u.walletAddress, u.lineupTournamentRank, r(u.lineupFinalScore), u.lineup.map(p => [p.talentId, r(p.talentFinalScore)])]), (q.talents || []).map(c => [c.talentId, c.talentName, c.rank, r(c.talentBaseScore)])]));
     const A = JSON.parse(key(d)), B = JSON.parse(key(s)), near = (x, y) => typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) <= 1 : Array.isArray(x) ? Array.isArray(y) && x.length === y.length && x.every((v, i) => near(v, y[i])) : x === y;
@@ -47,6 +47,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), pv = crypto
 if (!html.includes(`/portraits.js?v=${pv}"`)) fail(`portraits.js changed: its address in index.html needs ?v=${pv}`);
 /* what each creator cost at the lock of a tournament, read straight from the saved updates */
 function starsAtLock(t){
+  if (t.frozen?.s){  for (const m of Object.keys(json('index.json').months)){ const d = json(m + '.json'); d.ids.forEach((id, i) => { (starsAtLock.n ??= {})[id] = d.names[i]; }); } const E = Object.entries(t.frozen.s); return {s: {rows: E.map(([id, v], i) => [i, 0, 0, 0, 0, v])}, names: E.map(([id]) => starsAtLock.n[id])}; }   // Motion's own fixed prices
   const ix = json('index.json'), ms = Date.parse(t.lineupLocksAt); let best = null;
   for (const m of Object.keys(ix.months)) for (const s of json(m + '.json').snapshots) if (Date.parse(s.asOf) <= ms && (!best || s.asOf > best.s.asOf)) best = {s, names: json(m + '.json').names};
   return best;
@@ -141,6 +142,13 @@ for (const width of [1344, 390]){
     if (seen.length < 10) fail(`analytics at ${width}px list only ${seen.length} creators`);
     for (const [n, s] of seen) if (st.has(n) && st.get(n) !== s) fail(`analytics at ${width}px: ${n} shows ${s} stars, ${st.get(n)} at the lock`);
   }
+  /* while Motion keeps star prices frozen, every tab shows those prices */
+  const ice = list.filter(t => t.frozen?.s && Date.now() < Date.parse(t.lineupLocksAt)).sort((x, y) => Date.parse(x.startsAt) - Date.parse(y.startsAt))[0];
+  if (ice) for (const m of await page.evaluate(async Z => { await tourLoad(); render(); const out = []; for (const r of DATA.rows) if (Z[r.id] && r.stars !== Z[r.id]) out.push(`${r.name}: ${r.stars} stars, Motion froze ${Z[r.id]}`);
+    location.hash = '#draft'; await new Promise(r => setTimeout(r, 1500)); document.querySelector('[data-nx="pool"][data-arg="all"]')?.click(); await new Promise(r => setTimeout(r, 1200)); let seen = 0;
+    for (const e of document.querySelectorAll('#nx article')){ const r = DATA.rows.find(r => e.innerText.split('\n').some(x => x.trim() === r.name)), x = e.innerText.match(/(?<![\d.,])([1-8]) ?★/); if (r && x){ seen++; if (+x[1] !== Z[r.id]) out.push(`Lineup Studio: ${r.name} shows ${x[0]}, Motion froze ${Z[r.id]}`); } }
+    if (seen < 5) out.push('Lineup Studio: only ' + seen + ' star prices found');
+    return out.slice(0, 5); }, ice.frozen.s)) fail(`stars at ${width}px: ${m}`);
   /* a creator in the lineup builder: the panel follows the pick, and its tournament figures are the ones in Motion's saved standings */
   await page.evaluate(() => { location.hash = '#draft'; }); await page.waitForTimeout(1500);
   for (const m of await page.evaluate(async () => {
