@@ -1870,6 +1870,9 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .mtList .mtRow h3{overflow-wrap:anywhere}
 .lineupPanel .mtSwitch .nxBtn.active{background:#39335d;border-color:#9389ed;color:white}.lineupPanel .mtSwitch .nxBtn{display:grid;height:auto;gap:4px;padding:10px 15px}
 </style><style>.optView{container-type:inline-size}
+.mustRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 0;padding-top:12px;border-top:1px solid #282e41}.mustRow>b{font-size:14px;margin-right:4px;white-space:nowrap}.mustRow .nxLabel{margin:0}.mustRow select,.mustRow .nxBtn{height:38px}
+#nx .mustChip{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 10px 0 5px;border-radius:19px;border:1px solid #6f5fd0;background:#2a2450;color:#fff;font-size:14px;font-weight:600}.mustChip:hover{border-color:#a99cff}.mustChip .nxPhoto{width:28px;height:28px;border-radius:50%;margin:0}.mustChip svg{width:13px;height:13px;color:#b9b0ee}.mustNote{margin:8px 0 0}
+.pinBtn{margin-left:auto}.pinBtn.on{color:#b3a4ff}.optPin{display:inline-flex;align-items:center;gap:2px;color:#b9adff}.optPin svg{width:11px;height:11px}
 .optTools{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .optTools .nxBtn,.optTools select{height:42px}
 .optTools .nxLabel{min-width:0}
@@ -2215,7 +2218,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
  .lineNumbers{grid-template-columns:repeat(4,auto)!important;justify-content:space-between;padding:4px 0 10px}.lineNumbers>div:nth-child(5){display:none}.lineNumbers small{font-size:11.5px!important}.lineNumbers strong{font-size:18px}
  .lineupPanel .fiveGrid{grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0 6px}
  .lineupPanel .fiveGrid .studioPick{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;gap:2px 6px;padding:7px 4px 7px 56px;text-align:left;align-items:center;border-radius:12px}
- .lineupPanel .pickTop{display:contents}.lineupPanel .pickTop>span{grid-area:2/1;justify-self:start;font-size:12px}.lineupPanel .pickTop>.nxMini{grid-area:1/3/3/4;justify-self:center}
+ .lineupPanel .pickTop{display:contents}.lineupPanel .pickTop>span{grid-area:2/1;justify-self:start;font-size:12px}.lineupPanel .pickTop>.nxMini{grid-area:1/3/3/4;justify-self:center}.lineupPanel .pickTop>.pinBtn{display:none}
  #nx .lineupPanel .pickFace{grid-area:1/1;display:block;text-align:left;min-height:0}.lineupPanel .pickFace .nxPhoto{position:absolute;left:10px;top:50%;width:36px;height:36px;margin-top:-18px;border-width:2px}#nx .lineupPanel .pickFace b{display:block;min-height:0;text-align:left;margin:0;width:100%;justify-self:start;font-size:13.5px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .lineupPanel .pickFigures{grid-area:2/1;display:flex;gap:9px;width:auto;margin-left:34px;font-size:11.5px;white-space:nowrap}.lineupPanel .pickFigures strong{display:inline;font-size:12.5px;margin:0 3px 0 0}.lineupPanel .pickFigures span+span{display:none}.lineupPanel .nxUp{font-size:13px}
  #nx .lineupPanel .fiveGrid .nxLabel{grid-area:1/2/3/3;height:38px}#nx .lineupPanel .fiveGrid .rarityText{font-size:11px;gap:4px}
@@ -7568,7 +7571,7 @@ const day=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric
 const colors=SERIES.slice(0,5)
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('nx-'+k))??f}catch{return f}}
 const save=(k,v)=>{try{localStorage.setItem('nx-'+k,JSON.stringify(v))}catch{toast('Storage unavailable. Saved for this visit only.')}}
-const glyph={down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
+const glyph={pin:'M12 16v6M8 3h8l-1.2 7 3.7 4.5h-13L9.2 10z',down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',close:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',check:'M4 13l5 5 11-12',edit:'M4 20l4-1L20 7l-4-4L4 15Z M13 6l4 4',go:'M4 12H20M14 6l6 6-6 6'}
 const icon=(k,fill=false)=>'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'
 /* a name under a narrow bar: breaks between words or at a capital inside (Choose|Rich), and shrinks until its longest part fits */
 const vcName=n=>{const cut=/([a-z])(?=[A-Z][A-Za-z]{2})/g,w=Math.max(...n.replace(cut,'$1 ').split(/\s+/).map(p=>[...p].reduce((a,c)=>a+(/[A-Zmw]/.test(c)?.8:/[ijltfr.]/.test(c)?.42:.66),0)));return '<b style="font-size:clamp(8px,calc((20cqw - 3px)/'+w.toFixed(2)+'),12px)">'+esc(n).replace(cut,'$1<wbr>')+'</b>'}
@@ -8602,7 +8605,7 @@ function applyTeam(team){
  const err=removal?'':limits().check(team)
  if(err){toast(err+' · Check the remaining stars and rarity limits.');return false}
  planCache=null
- locks=new Set([...locks].filter(id=>team.some(x=>x.id===id)));draft=team.map(({id,j})=>({id,j}));persistTeam();plans=[];return true
+ draft=team.map(({id,j})=>({id,j}));persistTeam();plans=[];return true
 }
 function collectionPick(k){
  collect()
@@ -8621,32 +8624,49 @@ function valid(team,C=rules()){
 function candidates(){
  return list.flatMap(r=>(pool==='owned'?allowed(r.id):[0,1,2,3]).filter(j=>Number.isFinite(r[goal==='value'?'score':goal])&&r.stars>0).map(j=>({id:r.id,j,st:r.stars,v:r[goal==='value'?'score':goal]*RARITY[j][1]})))
 }
+/* the best five for the chosen goal. `locks` are creators that must be in it: their value gets a bonus larger than any lineup,
+   so the exact search always takes them when the stars and rarity limits allow it, at the rarity that serves the whole five best */
+let mustNote=''
+const MUST=1e7
 function optimize(){
- const choices=candidates(),cap=rules()
- const fixed=draft.filter(x=>locks.has(x.id)),n=5-fixed.length
- const budget={star:cap.star-sum(fixed,p=>getRow(p.id).stars),cap:cap.cap.map((v,j)=>v-fixed.filter(p=>p.j===j).length)}
- const key=goal==='value'?'score':goal
- const solve=a=>{
- if(budget.star<n||budget.cap.some(x=>x<0)||fixed.some(p=>!Number.isFinite(getRow(p.id)[key])||pool==='owned'&&!allowed(p.id).includes(p.j)))return null
- a=a.filter(p=>!locks.has(p.id))
- let ratio=0,b
+ const choices=candidates(),cap=rules(),key=goal==='value'?'score':goal,must=[...locks]
+ const solve=(a,want=must)=>{
+ if(want.some(id=>!a.some(p=>p.id===id)))return null
+ let ratio=0,team
  for(let count=0;count<16;count++){
- b=n?bestPick(ratio?a.map(p=>({...p,v:p.v-ratio*p.st})):a,n,budget):{ids:[],js:{}}
- if(b.ids.length!==n)return null
- const ids=[...fixed,...b.ids.map(id=>({id,j:b.js[id]}))]
- const next=sum(ids,p=>getRow(p.id)[key]*RARITY[p.j][1])/sum(ids,p=>getRow(p.id).stars)
+ const b=bestPick(a.map(p=>({...p,v:p.v-ratio*p.st+(want.includes(p.id)?MUST:0)})),5,cap)
+ if(b.ids.length!==5||want.some(id=>!b.ids.includes(id)))return null
+ team=b.ids.map(id=>({id,j:b.js[id]}))
+ const next=sum(team,p=>getRow(p.id)[key]*RARITY[p.j][1])/sum(team,p=>getRow(p.id).stars)
  if(goal!=='value'||Math.abs(next-ratio)<1e-8)break
  ratio=next
  }
- const team=[...fixed,...b.ids.map(id=>({id,j:b.js[id]}))]
  if(!valid(team,cap))return null
- return {team,v:sum(team,p=>getRow(p.id)[goal==='value'?'score':goal]*RARITY[p.j][1])/(goal==='value'?sum(team,p=>getRow(p.id).stars):1)}
+ team.sort((x,y)=>want.includes(y.id)-want.includes(x.id))
+ return {team,v:sum(team,p=>getRow(p.id)[key]*RARITY[p.j][1])/(goal==='value'?sum(team,p=>getRow(p.id).stars):1)}
  }
+ mustNote=''
  const top=solve(choices)
- if(!top){plans=[];return toast('No legal five-card lineup in this pool. Add cards or change pool.')}
- const other=top.team.map(p=>solve(choices.filter(x=>x.id!==p.id))).filter(Boolean).sort((a,b)=>b.v-a.v)
+ if(!top){
+ plans=[]
+ if(!must.length)return toast('No legal five-card lineup in this pool. Add cards or change pool.')
+ const gone=must.filter(id=>!choices.some(p=>p.id===id)),st=sum(must.filter(id=>getRow(id)),id=>getRow(id).stars),left=5-must.length
+ mustNote=gone.length?gone.map(id=>getRow(id)?.name||'This creator').join(', ')+(pool==='owned'?(gone.length>1?' are':' is')+' not in your cards. Switch to All creators or remove.':' cannot be used for this goal.'):st>cap.star?'These need '+st+' stars, the limit is '+cap.star+'. Remove one.':left?'These use '+st+' of '+cap.star+' stars and no '+(left===1?'fifth creator fits':left+' others fit')+'. Remove one.':'These five break the rarity limits. Remove one.'
+ return
+ }
+ const other=top.team.filter(p=>!locks.has(p.id)).map(p=>solve(choices.filter(x=>x.id!==p.id))).filter(Boolean).sort((a,b)=>b.v-a.v)
  const seen=new Set()
  plans=[top,...other].filter(x=>{const key=x.team.map(p=>p.id).sort().join();if(seen.has(key))return false;seen.add(key);return true}).slice(0,3)
+ if(must.length)plans.loss=(solve(choices,[])?.v??top.v)-top.v
+}
+/* creators that must be in the suggested lineups */
+function mustRow(team){
+ const ids=[...locks].filter(getRow),free=list.filter(r=>!locks.has(r.id)&&r.stars>0&&r.score!=null&&(pool!=='owned'||allowed(r.id).length)).sort((a,b)=>a.name.localeCompare(b.name))
+ const mine=team.length<5?team.filter(r=>!locks.has(r.id)):[]
+ const loss=plans.loss,note=mustNote?'<p class="lineNote mustNote" role="status">'+esc(mustNote)+'</p>':ids.length&&loss!=null?'<p class="nxSub mustNote" role="status">'+(loss<(goal==='value'?.05:.5)?'Already part of the best lineup.':num(goal==='value'?loss:Math.round(loss))+(goal==='value'?' pts / star':' pts')+' less than the best lineup.')+'</p>':''
+ return '<div class="mustRow"><b>Must include'+ibtn('Must include','Pick 1 to 5 creators. Radar finds the best creators for the free places, within the star cap and rarity limits, and the best rarity for all five.\nYou can also press the pin on a card of your draft.')+'</b>'+ids.map(id=>btn('hold',faceTag(getRow(id).name)+esc(getRow(id).name)+icon('close'),id,'mustChip',getRow(id).name+' · remove from must include')).join('')+
+ (ids.length<5?select('must',{'':'+ Add creator',...Object.fromEntries(free.map(r=>['id:'+r.id,r.name+' · '+r.stars+' ★']))},'','Add a creator that must be in the lineup').replace('nxLabel">Add a creator that must be in the lineup','nxLabel">'):'')+
+ (mine.length&&ids.length+mine.length<=5?btn('mustPicks','+ My '+mine.length+' pick'+(mine.length>1?'s':''),'','nxBtn'):'')+(ids.length?btn('mustClear','Clear','','nxBtn flat','Clear must include'):'')+'</div>'+note
 }
 function opportunities(team,C){
  swaps=[]
@@ -8681,7 +8701,7 @@ function fiveCards(team){
  const why=j===r.j?'':limits().reason(r.id,j)
  return '<option value="'+j+'" '+(r.j===j?'selected':'')+(why?' disabled':'')+'>'+RARITY[j][0]+' ×'+RARITY[j][1]+(why?' · '+why:'')+'</option>'
  }).join('')+'</select></label>'
- return '<article class="studioPick'+(r.id===luFocus?' luOn':'')+'" data-pick="'+esc(r.id)+'" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
+ return '<article class="studioPick'+(r.id===luFocus?' luOn':'')+'" data-pick="'+esc(r.id)+'" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+(mode==='build'?btn('hold',icon('pin',locks.has(r.id)),r.id,'nxMini pinBtn'+(locks.has(r.id)?' on':''),(locks.has(r.id)?'Stop keeping ':'Keep ')+r.name+' in suggested lineups'):'')+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
  btn(mode==='build'?'luPick':'creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
  '<div class="pickFigures"><span><strong>'+num(r.score)+'</strong>pts</span><span><strong>'+num(r.stars&&r.score!=null?r.score/r.stars:null)+'</strong>pts / star</span></div></article>'
  }).join('')+'</div>'
@@ -8691,7 +8711,7 @@ function optCard(p,changed){
  const r=getRow(p.id),[tier,m]=RARITY[p.j],pts=r.score==null?null:r.score*m
  return '<button type="button" class="optCard" data-nx="creator" data-arg="'+esc(p.id)+'" data-tier="'+p.j+'" style="--tier:'+RCOL[p.j]+'">'+
  '<span class="optCost">'+r.stars+' <svg role="img" aria-label="stars" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5 15.2 8.3 22.8 9.3 17.3 14.5 18.7 22 12 18.4 5.3 22 6.7 14.5 1.2 9.3 8.8 8.3Z"/></svg></span>'+faceTag(r.name)+
- '<b class="optName">'+esc(r.name)+'</b><span class="optTier">'+tier+' ×'+m+(changed?'<span class="optNew">New</span>':'')+'</span>'+
+ '<b class="optName">'+esc(r.name)+'</b><span class="optTier">'+tier+' ×'+m+(locks.has(p.id)?'<span class="optNew optPin">'+icon('pin',true)+'Must</span>':changed?'<span class="optNew">New</span>':'')+'</span>'+
  '<span class="optPts"><b>'+num(pts)+'</b> pts</span></button>'
 }
 function optMatch({team,v},i){
@@ -8710,9 +8730,10 @@ function optMatch({team,v},i){
  '<div class="optActions">'+btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+btn('teamMedia',icon('down'),i,'nxMini','Image / video · '+heading)+'</div>'+'</div><div class="optFive">'+cards+'</div></article>'
 }
 function optimizerView(team){
- const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+(team.length&&team.length<5?btn('fillRest','Fill the rest','','nxBtn primary'):'')+btn('optimize','Best lineups','','nxBtn'+(team.length&&team.length<5?'':' primary'))+'</div>'
+ const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+btn('optimize','Best lineups','','nxBtn primary')+'</div>'
+ if(locks.size&&!plans.length)optimize()
  const note=(goal==='floor'||goal==='peak')?'Individual highs and lows can occur on different dates. Use Backtest for combined history.':''
- return '<section class="nxBox optView">'+header('Suggest a lineup',pool==='owned'?'Uses the cards you own. Fill the rest keeps your picks.':'Any rarity, within this tournament\'s star cap and rarity limits (assumes you can get those cards). Fill the rest keeps your picks.',controls)+
+ return '<section class="nxBox optView">'+header('Suggest a lineup',pool==='owned'?'Uses the cards you own':'Any rarity, assumes you can get those cards',controls)+mustRow(team)+
  (note?'<p class="nxSub">'+note+'</p>':'')+
  (plans.length?'<div class="optResults">'+plans.map(optMatch).join('')+'</div>':'')+'</section>'
 }
@@ -8736,7 +8757,7 @@ function studio(){
  '</section>'
  if(mode==='opt')mode='build'
  if(mode==='test')return title+lead+head+'<section class=nxBox>'+header('Combined history','Seven-day scores at each update × selected rarity. Only complete observations count.')+(ok.length?plot('nxDraft',[{name:'Lineup',points:totals}],'score')+stats([['Low',num(Math.min(...ok)),'Combined'],['Average',num(mean(ok)),'Combined'],['High',num(Math.max(...ok)),'Combined'],['Updates',ok.length,'Complete scores']]):empty('Add picks with score history.'))+'</section><section id="pastField" class="nxBox"></section>'
- return title+lead+head+creatorPanel()+optimizerView(team)+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
+ return title+lead+head+optimizerView(team)+creatorPanel()+(team.length===5&&!valid(team,C)?opportunities(team,C):'')+board(true)
 }
 async function pastField(){
  const el=$('pastField'),team=draftRows()
@@ -10148,9 +10169,6 @@ function ruleBox(C,team){
  const quick=missing?'':parallelEvents(C)
  return quick+'<div class="ruleBox">'+(quick&&(eventList().every(t=>eventStatus(t)[0]!=='Finished')||mode==='build'&&eventList().some(t=>t.tournamentId===targetId&&eventStatus(t)[0]!=='Finished'))?'':selector)+'<span '+(!missing?'id="mtTime"':'')+'>'+status+'</span>'+''+'</div>'
 }
-function lockBox(team){
- return team.length?'<div class="nxBtns nxGap"><span class="nxSub">Keep in optimizer</span>'+team.map(x=>btn('hold',(locks.has(x.id)?'✓ ':'+ ')+esc(x.name),x.id,locks.has(x.id)?'nxBtn active':'nxBtn')).join('')+'</div>':''
-}
 function totalsNote(team,C,total){
  const pts=sum(team,p=>getRow(p.id).score*RARITY[p.j][1]),cost=sum(team,p=>getRow(p.id).stars)
  return '<p class="nxSub">'+num(pts)+' est. pts · '+num(pts/cost)+' pts / star · '+(C.star-cost)+' ★ left'+(draft.length===5&&total!=null?' · '+(pts>total?'+':'')+num(pts-total)+' pts vs draft':'')+'</p>'
@@ -10637,13 +10655,14 @@ document.addEventListener('click',async e=>{
  case 'density':fine=!fine;break
  case 'ideas':lab='ideas';go('lab');return
  case 'heatlink':lab='heat';go('lab');return
- case 'hold':if(locks.has(v))locks.delete(v);else locks.add(v);plans=[];break
+ case 'hold':if(locks.has(v))locks.delete(v);else if(locks.size>=5)return toast('Five is the whole lineup.');else locks.add(v);plans=[];break
+ case 'mustPicks':for(const p of draft)locks.add(p.id);plans=[];break
+ case 'mustClear':locks.clear();plans=[];break
  case 'findPlan':goal='score';mode='opt';optimize();break
  case 'morePairs':showPairs=!showPairs;field();return
  case 'restore':if(!plans[+v]||!valid(plans[+v].team))return toast('Refresh these suggestions first.');if(applyTeam(plans[+v].team)){mode='build';requestAnimationFrame(()=>scrollTo(0,0))}break
  case 'switch':if(!swaps[+v]||!valid(swaps[+v].team))return toast('Recheck draft rules.');applyTeam(swaps[+v].team);break
- case 'optimize':locks.clear();optimize();break
- case 'fillRest':locks=new Set(draft.map(x=>x.id));optimize();break
+ case 'optimize':optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
  case 'deck':deck=v==='cards';save('deck',deck);break
  case 'wdeck':wdeck=v==='list'?'list':'cards';save('wdeck',wdeck);break
@@ -10797,6 +10816,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const t=e.target,k=t.dataset.change,v=t.value
+ if(k==='must'){if(v&&locks.size<5){locks.add(v.slice(3));plans=[];refresh()}return}
  if(t.id==='nxTimeline'){fieldAt=+v;field();$('nxTimeline')?.focus();return}
  if(t.dataset.col){const k=t.dataset.col;hiddenCols=t.checked?hiddenCols.filter(x=>x!==k):[...hiddenCols,k];save('hiddenCols',hiddenCols);refresh();return}
  if(t.hasAttribute('data-mine')&&!t.closest('#ctable')){if(!t.value)delete MINE[t.dataset.mine];else MINE[t.dataset.mine]=+t.value;MINEHAND=true;saveMine();ownChanged();collect();refresh();return}

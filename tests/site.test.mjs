@@ -153,6 +153,13 @@ for (const width of [1344, 390]){
     const used = document.querySelector('.lineNumbers')?.innerText.match(/Stars used\s+(\d+) \/ (\d+)/); if (!used || +used[1] > +used[2]) out.push('Lineup Studio: the suggested five uses ' + (used ? used[0].replace(/\s+/g, ' ') : 'nothing') + ' after a price change');
     if (seen < 5) out.push('Lineup Studio: only ' + seen + ' star prices found');
     return out.slice(0, 5); }, ice.frozen.s)) fail(`stars at ${width}px: ${m}`);
+  /* Must include: every suggested five holds the required creators, stays within the stars, and is never better than without them */
+  for (const m of await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), $ = q => document.querySelector(q), out = [], num = e => +(e?.innerText || '').replace(/[^\d.]/g, '');
+    location.hash = '#draft'; await w(1500); $('[data-nx="mode"][data-arg="build"]')?.click(); await w(400); $('[data-nx="pool"][data-arg="all"]')?.click(); await w(900); $('[data-nx="optimize"]')?.click(); await w(500); const free = num($('.optMain strong'));
+    const add = async n => { const s = $('[data-change="must"]'), o = [...s.options].filter(o => o.value).sort((a, b) => +b.text.match(/(\d) ★/)[1] - +a.text.match(/(\d) ★/)[1])[n]; s.value = o.value; const name = o.text.replace(/ · \d ★$/, ''); s.dispatchEvent(new Event('change', {bubbles: true})); await w(500); return name; };
+    const N = [await add(70), await add(40)], L = [...document.querySelectorAll('.optMatch')]; if (!L.length) out.push('no lineup with ' + N.join(' and '));
+    for (const e of L){ const names = [...e.querySelectorAll('.optName')].map(x => x.innerText), st = e.innerText.match(/(\d+) \/ (\d+)/); if (names.length !== 5 || N.some(n => !names.includes(n))) out.push('a lineup without ' + N.join(' and ') + ': ' + names.join(', ')); if (+st[1] > +st[2]) out.push('over the star limit: ' + st[0]); }
+    if (num($('.optMain strong')) > free + .1) out.push('better with required creators than without'); $('[data-nx="mustClear"]')?.click(); await w(400); if ($('.mustChip')) out.push('Clear leaves creators'); return out; })) fail(`must include at ${width}px: ${m}`);
   /* a creator in the lineup builder: the panel follows the pick, and its tournament figures are the ones in Motion's saved standings */
   await page.evaluate(() => { location.hash = '#draft'; }); await page.waitForTimeout(1500);
   for (const m of await page.evaluate(async () => {
