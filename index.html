@@ -8546,7 +8546,7 @@ const isAuto=()=>!!autoTeam&&JSON.stringify(draft)===autoTeam
 function autoFill(){
  if(mode!=='build'||autoOff||!targetId||!list.length||draft.length&&!isAuto())return
  if(pool==='owned'&&(walletState==='loading'||list.filter(r=>allowed(r.id).length).length<5))return
- const key=[targetId,pool,DATA.tNow,JSON.stringify(rules().cap),rules().star,AN?.at||''].join()
+ const key=[targetId,pool,DATA.tNow,JSON.stringify(rules().cap),rules().star,AN?.at||'',list.map(r=>r.stars).join('')].join()   // new star prices need a new best five
  if(key===autoKey&&draft.length)return
  autoKey=key
  const g=goal,p=plans,t=window.toast,l=locks;locks=new Set();goal='score'
@@ -8725,7 +8725,7 @@ function studio(){
  const risk=(frozenEv()?[]:team).map(r=>({name:r.name,extra:Math.max(r.stars,...(DATA.pts[r.id]||[]).slice(-12).map(p=>p.st||0))-r.stars})).filter(x=>x.extra>0)
  const high=cost+sum(risk,x=>x.extra)
  const over=C.cap.map((n,j)=>j&&team.filter(x=>x.j===j).length>n?RARITY[j][0]:'').filter(Boolean)
- const issue=[cost>C.star?'Over cap by '+(cost-C.star)+' stars':'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
+ const issue=[cost>C.star?'Over cap by '+(cost-C.star)+(cost-C.star===1?' star':' stars'):'',over.length?'Too many '+over.join(', ')+' cards':'',pool==='owned'&&team.some(r=>!allowed(r.id).includes(r.j))?'Some cards are outside your collection. Remove or change them.':'',team.length<5?'Choose '+(5-team.length)+' more creator'+(team.length===4?'':'s'):''].filter(Boolean).join(' · ')
  const tName=({build:'Build your five',opt:'Build your five',test:'Test past results'})[mode],title=intro(tName+ibtn(tName,mode==='test'?SRC.lead+'\n'+SRC.tour:SRC.draft),'',mode==='test'?timebar():'')+studioTabs(false)
  const totals=times.map((_,i)=>team.length&&team.every(r=>r.points[i]!=null)?sum(team,r=>r.points[i]):null),ok=totals.filter(Number.isFinite)
  const lead=''

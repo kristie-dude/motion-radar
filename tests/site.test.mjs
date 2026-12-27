@@ -147,6 +147,10 @@ for (const width of [1344, 390]){
   if (ice) for (const m of await page.evaluate(async Z => { await tourLoad(); render(); const out = []; for (const r of DATA.rows) if (Z[r.id] && r.stars !== Z[r.id]) out.push(`${r.name}: ${r.stars} stars, Motion froze ${Z[r.id]}`);
     location.hash = '#draft'; await new Promise(r => setTimeout(r, 1500)); document.querySelector('[data-nx="pool"][data-arg="all"]')?.click(); await new Promise(r => setTimeout(r, 1200)); let seen = 0;
     for (const e of document.querySelectorAll('#nx article')){ const r = DATA.rows.find(r => e.innerText.split('\n').some(x => x.trim() === r.name)), x = e.innerText.match(/(?<![\d.,])([1-8]) ?★/); if (r && x){ seen++; if (+x[1] !== Z[r.id]) out.push(`Lineup Studio: ${r.name} shows ${x[0]}, Motion froze ${Z[r.id]}`); } }
+    // the suggested five was made with other prices: it has to follow the frozen ones and stay within the cap
+    const w = ms => new Promise(r => setTimeout(r, ms)), T = TOUR.list.filter(t => t.frozen), keep = T.map(t => t.frozen);
+    T.forEach((t, i) => { t.frozen = {at: keep[i].at, s: Object.fromEntries(Object.keys(keep[i].s).map(k => [k, 1]))}; }); render(); NX.refresh(); await w(700); T.forEach((t, i) => { t.frozen = keep[i]; }); render(); NX.refresh(); await w(700);
+    const used = document.querySelector('.lineNumbers')?.innerText.match(/Stars used\s+(\d+) \/ (\d+)/); if (!used || +used[1] > +used[2]) out.push('Lineup Studio: the suggested five uses ' + (used ? used[0].replace(/\s+/g, ' ') : 'nothing') + ' after a price change');
     if (seen < 5) out.push('Lineup Studio: only ' + seen + ' star prices found');
     return out.slice(0, 5); }, ice.frozen.s)) fail(`stars at ${width}px: ${m}`);
   /* a creator in the lineup builder: the panel follows the pick, and its tournament figures are the ones in Motion's saved standings */
