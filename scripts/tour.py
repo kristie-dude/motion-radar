@@ -442,6 +442,21 @@ def market():
         g("push", "-q", "-f", "origin", g("commit-tree", tree, "-m", "marketplace " + iso(now())) + ":refs/heads/live")
 
 
+def frozen(t, t0, had):
+    """The star prices Motion fixed for this tournament ({at, s: {creator id: stars}}), or None while they are live. Read until lineups
+    lock, then kept: a lineup's cost is decided by these, not by the leaderboard's stars."""
+    lock, opens = when(t.get("lineupLocksAt")), when(t.get("lineupOpensAt"))
+    if not t.get("freezeStars") or not lock or not opens or t0 < opens - dt.timedelta(days=2) or (had and t0 > lock):
+        return had
+    try:
+        d = get("/tournaments/%s/lineup-stars" % t["tournamentId"].lower(), 1) or {}
+    except IOError as e:
+        print("star prices for", t.get("label"), "not read:", e)
+        return had
+    s = {k: v for k, v in (d.get("scoresByTalentId") or {}).items() if isinstance(v, int) and 1 <= v <= 8}
+    return {"at": d.get("starsAsOf"), "s": s} if d.get("mode") == "frozen" and s else had
+
+
 def main():
     sync()
     os.makedirs(DATA, exist_ok=True)
@@ -449,12 +464,16 @@ def main():
     if not isinstance(allt, list):
         raise SystemExit("no tournament list")
     t0, saved, index, lates = now(), [], [], []
+    ice = {x.get("tournamentId"): x.get("frozen") for x in read(INDEX, {}).get("tournaments", [])}
     old = {x.get("tournamentId"): x.get("prizes") for x in read(INDEX, {}).get("tournaments", [])}
     for t in allt:
         if not isinstance(t, dict) or not TID.match(str(t.get("tournamentId", "")).lower()):
             continue
         lock, end = when(t.get("lineupLocksAt")), when(t.get("endsAt"))
         index.append({k: t.get(k) for k in ("tournamentId", "label", "status", "lineupOpensAt", "lineupLocksAt", "startsAt", "endsAt", "constraints")})
+        z = frozen(t, t0, ice.get(t["tournamentId"]))
+        if z:
+            index[-1]["frozen"] = z
         try:
             index[-1]["prizes"] = prizes(t["tournamentId"].lower(), old.get(t["tournamentId"]) if lock and t0 > lock else None)   # re-read until lineups lock
         except IOError as e:

@@ -115,11 +115,11 @@
   ],
   "rewrites": [
     {
-      "source": "/m/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "source": "/m/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|lineup-stars|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
       "destination": "https://motion.game/api/$1"
     },
     {
-      "source": "/m2/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
+      "source": "/m2/(tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|lineup-stars|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)",
       "destination": "https://api.motion.game/$1"
     },
     {
@@ -144,7 +144,7 @@
         {
           "type": "query",
           "key": "path",
-          "value": "/(?<p>(?:tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)(?:\\?[A-Za-z0-9=&:._-]*)?)"
+          "value": "/(?<p>(?:tournaments/all|tournaments/0x[0-9a-f]{64}(?:/(?:rarity-multipliers|entrant-count|lineup-stars|user-leaderboard))?|analytics/tournaments/0x[0-9a-f]{64}/talent-leaderboard-public|analytics/leaderboards/global|analytics/talents/[0-9a-f-]{36}/summary|talents/[0-9a-f-]{36}/card-details)(?:\\?[A-Za-z0-9=&:._-]*)?)"
         }
       ],
       "destination": "https://motion.game/api/:p"
