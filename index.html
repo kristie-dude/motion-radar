@@ -1658,6 +1658,8 @@ body .wrap .nxScroll tr{scroll-margin-bottom:90px}
 .hubGraph,#hubEvent{background:radial-gradient(ellipse at 82% 0%,#19333188,transparent 58%),#121623}
 .hubMap,.hubRaceChart{display:block;width:100%;margin:16px auto;max-height:380px;color:#b9c5df}
 .hubMap text,.hubRaceChart text{font:14px system-ui;fill:#b9c5df}.hubRaceChart.full{max-height:none;margin:10px 0}.ovMe{margin:16px 0 0}.ovMe:empty{display:none}
+.ovFive{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.ovFive button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tier) 45%,transparent)}.ovFive button:hover{border-color:var(--tier)}.ovFive button:focus-visible{outline:2px solid #9381f9;outline-offset:2px}.ovFive b{display:block;font-size:13px;line-height:1.2}.ovFive small{color:var(--tier);font-size:12px}.ovFive em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:1300px){.ovFive button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 6px}}@media(max-width:700px){.ovFive{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.ovFive button{grid-column:span 2;padding:8px 3px;gap:4px}.ovFive button:nth-child(4){grid-column:2/span 2}.ovFive b{font-size:12px}.ovFive small{font-size:11px}}
 .hubMap circle{cursor:pointer}.hubMap circle:hover{stroke:white;stroke-width:3}
 .hubStatus,.hubRow,.hubChip,.hubHeat{display:flex;align-items:center;gap:10px}
 .hubStatus{justify-content:space-between;flex-wrap:wrap}
@@ -5387,13 +5389,22 @@ function curTiers(){ return AN ? TIERS[AN.tour] || TIERS[curEnd()] || null : nul
 /* the prize ladder, worked out once for the page and the share image: what each paid tier takes right now, and where your lineup lands */
 const TIER_COL = ['#ffc23d', '#c9d1e6', '#d0884e', '#00d8f4', '#a78bfa', '#7d8bb0'];
 const tierName = t => t[0] === t[1] ? '#' + t[0] : '#' + t[0] + '–' + t[1];
+/* every entered lineup of one tournament at the current Motion Scores. AN holds them for the main one of the week; the Commons one that runs beside it is read here */
+function entLineups(t){
+  if (!AN) return [];
+  if (!t || AN.tour === t.tournamentId) return AN.wallets.concat(AN.noCards).filter(x => x.ent);
+  const by = tourEnt(t.tournamentId), sc = new Map(DATA.rows.map(r => [r.id, r.score])), end = Date.parse(t.endsAt);
+  return Object.keys(by).map(w => { const picks = by[w].map(p => ({...p, pts: (sc.get(p.id) || 0) * RARITY[p.j][1]})).sort((a, b) => b.pts - a.pts);
+    return {w, ent: {v: picks.reduce((a, p) => a + p.pts, 0), stars: stSum(picks), end, picks}}; });
+}
 function tiersData(){
   // Motion's own standings when the site has them (the same rows as the Standings table), else every lineup read from Fluent
   const I = TOUR.info, off = I && I.src === 'official' && I.rows && I.rows.length && I.T ? I : null, mx = myX(), w = myW();
-  if(!off&&(!AN||I&&I.t&&AN.tour!==I.t.tournamentId)) return null;   // another tournament's lineups say nothing about this one
-  const all = off ? off.rows.map(x => ({w: x.w, ent: {v: x.v, stars: x.w === w && tourEnt(I.t.tournamentId)[w] ? tourEnt(I.t.tournamentId)[w].reduce((a, p) => a + p.st, 0) : null}})) : AN.wallets.concat(AN.noCards).filter(x => x.ent);
+  const tt = !off && I && I.t && AN && AN.tour !== I.t.tournamentId ? I.t : null, L0 = off ? [] : entLineups(tt);
+  if (!off && !L0.length) return null;   // another tournament's lineups say nothing about this one
+  const all = off ? off.rows.map(x => ({w: x.w, ent: {v: x.v, stars: x.w === w && tourEnt(I.t.tournamentId)[w] ? tourEnt(I.t.tournamentId)[w].reduce((a, p) => a + p.st, 0) : null}})) : L0;
   const mine = w ? all.find(x => x.w === w) || null : null;
-  const end = off ? off.end : curEnd(), T = off ? off.T : curTiers();
+  const end = off ? off.end : tt ? Date.parse(tt.endsAt) : curEnd(), T = off ? off.T : tt ? tiersOf(tt) : curTiers();
   const vals = all.map(x => x.ent.v).sort((a, b) => b - a), others = all.filter(x => x !== mine).map(x => x.ent.v).sort((a, b) => b - a);
   const cut = t => vals.length >= t[1] ? vals[t[1] - 1] : null;
   const posOf = (v, own) => 1 + (own ? vals : others).filter(o => o > v).length, tierOf = pos => T ? T.find(t => pos >= t[0] && pos <= t[1]) || null : null;
@@ -5402,7 +5413,7 @@ function tiersData(){
   const lk = isLocked({end}), started = Date.now() >= lockOf({end}) + 2 * 36e5;
   const me = [];
   if (mine) me.push(lineOf(mine.ent.v, mine.ent.stars, lk ? 'My locked lineup' : 'My entered lineup', true));
-  return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end, cap: off ? off.cap : capAt(end)};
+  return {T, all, n: all.length, others, cut, me, mine, mx, lk, started, end, five: !off && mine ? mine.ent.picks : null, cap: off ? off.cap : tt ? numOr((tt.constraints || {}).starCap) || STAR_CAP : capAt(end)};
 }
 function tiersRender(){
   const D = tiersData(); if (!D){$('tiP').hidden=true;$('tiMe').innerHTML='';return;}
@@ -5424,7 +5435,7 @@ function tiersRender(){
       '<div class="pl-mv"><small>' + L.lab + '</small><b>' + nf(L.v) + '</b><span>' + (L.st ? '★' + L.st + ' · ' + Math.round(L.v / L.st) + ' / star' : 'points') + '</span></div>' +
       '<div class="pl-mt"><span class="pl-pos">#' + L.pos + (() => { const I = TOUR.info, P = I && I.prev && D.mine ? tourRank(I.prev.L).get(D.mine.w) : null, d = P ? P - L.pos : 0; return d ? ' <b class="mv ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '▲' + d : '▼' + -d) + '</b>' : ''; })() + '<small> of ' + nf(D.n + (D.mine ? 0 : 1)) + '</small></span><span class="pl-tier">' + (L.t ? tierName(L.t) + ' · ' + L.t[2] + ' USDnr' : 'outside the paid places') + '</span></div>' +
       '<div class="pl-mg">' + (L.nt && L.need != null ? '<div class="pl-bar"><i style="--w:' + (L.prog * 100).toFixed(1) + '%"></i></div><span><b>+' + nf(L.gap) + '</b> to ' + (L.t ? '' : 'reach ') + tierName(L.nt) + ' · about +' + Math.max(1, Math.ceil(L.gap / D.cap)) + ' / star</span>' : L.pos === 1 ? '<span><b>Top place</b> right now</span>' : '') + '</div></div>').join('') +
-    '';
+    (D.five ? '<div class="ovFive">' + D.five.map(p => '<button type="button" data-nx="creator" data-arg="' + esc(p.id) + '" style="--tier:' + RCOL[p.j] + '">' + avatar(p.name, 36) + '<span><b>' + esc(p.name) + '</b><small>' + RARITY[p.j][0] + (p.st ? ' · ' + p.st + ' ★' : '') + '</small></span><em>' + nf(p.pts) + '</em></button>').join('') + '</div>' : '');
   $('tiMe').innerHTML = h;
 }
 /* only where the entered lineup beats the best one its cards can make today: a small tag on that best, with the reason */

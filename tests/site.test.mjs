@@ -213,6 +213,14 @@ for (const width of [1344, 390]){
     }
     return out;
   }, docs.filter(([, d]) => d.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0))).map(([t]) => t.tournamentId))) fail(`standings at ${width}px: ${m}`);
+  /* two tournaments can run in one week: Overview must read the entered lineups of whichever is open, the Commons one too */
+  {
+    const bad = await page.evaluate(() => { if (!ANRAW || !AN) return null; const I0 = TOUR.info, out = [];
+      for (const t of TOUR.list.filter(t => Date.parse(t.endsAt) > Date.now())){ const n = Object.keys(tourEnt(t.tournamentId)).length; if (!n) continue;
+        TOUR.info = {t, src: 'none'}; const D = tiersData(); if (!D || Math.abs(D.n - n) > 1 || D.cap !== t.constraints.starCap) out.push(tourName(t) + ' ' + n + ' entered, shown ' + (D ? D.n + ' at ' + D.cap + ' stars' : 'none')); }
+      TOUR.info = I0; return out; });
+    if (bad && bad.length) fail(`Overview at ${width}px misses entered lineups: ${bad}`);
+  }
   /* "why my place moved": for every lineup of the newest tournament my five add up to the lineup's change, whoever passed me gained more, and the panel is drawn */
   if (newest){
     const why = await page.evaluate(async id => {
