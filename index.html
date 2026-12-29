@@ -5759,6 +5759,10 @@ function applyLiveBoard(){
 }
 /* ---------- tournament scores (TSC is declared at the top): while a tournament runs, the game scores lineups with each creator's tournament score
    (every creator starts from 0 at the start), not the 7-day Motion Score. The recorder saves those scores at every update. */
+/* tournaments running now, the newest update the page has of one, and the one Motion's 4-hour clock says is due */
+const tourRunning = () => { const n = Date.now(); return (TOUR.list || []).filter(t => Date.parse(t.startsAt) <= n && n <= Date.parse(t.endsAt) + H); };
+const tourSeen = t => { const s = t && (TOUR.docs[t.tournamentId]?.snaps || []).at(-1); return s ? Date.parse(s.asOf || s.at) || 0 : 0; };
+const tourDue = t => { const a = Date.parse(t.startsAt), k = Math.floor((Math.min(Date.now(), Date.parse(t.endsAt)) - a) / (4 * H)); return k > 0 ? a + k * 4 * H : 0; };
 async function tourScores(force){
   try {
     if (await tourLoad(!!force)){ if (VIEW === 'tour' || VIEW === 'value') tourRender(); ownChanged(); }
@@ -5767,7 +5771,10 @@ async function tourScores(force){
     const now = Date.now(), L = TOUR.list || [], t = L.find(x => Date.parse(x.startsAt) <= now && now <= Date.parse(x.endsAt) + 2 * 864e5 &&
       !(now > Date.parse(x.endsAt) && L.some(y => Date.parse(y.startsAt) > Date.parse(x.startsAt) && now >= Date.parse(y.lineupOpensAt || y.startsAt))));
     if (!t){ if (TSC){ TSC = null; rescore(); } return; }
-    const d = await tourDoc(t.tournamentId, !!force), snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
+    /* the Commons tournament that runs beside the main one is read again too */
+    const beside = force ? tourRunning().filter(x => x !== t).map(x => tourDoc(x.tournamentId, true).catch(() => null)) : [];
+    const d = await tourDoc(t.tournamentId, !!force); await Promise.all(beside);
+    const snaps = (d && Array.isArray(d.snaps) ? d.snaps : []).filter(x => Array.isArray(x.talents) && x.talents.length && !isNaN(Date.parse(x.asOf || x.at)));
     const s = snaps[snaps.length - 1]; if (!s) return;
     const at = Date.parse(s.asOf || s.at); if (TSC && TSC.at === at && TSC.tid === t.tournamentId) return;
     const m = new Map(); for (const r of s.talents){ const v = r ? numOr(r.talentBaseScore ?? r.score) : null; if (r && isId(r.talentId) && v != null) m.set(r.talentId, v); }
@@ -5792,6 +5799,8 @@ const scW = () => TSC ? 'Points' : 'Motion Score', trank = r => TSC && TSC.rk.ha
 const scoreWord = () => TSC ? TSC.name + ' scores at ' + hhmm(TSC.at) : 'current Motion Scores';
 (function tscWake(){ if (!DATA) return setTimeout(tscWake, 700); tourScores(false); })();
 setInterval(() => { if (!document.hidden) tourScores(true); }, 5 * 60e3);
+/* an update is due and not here yet: look every minute for the first half hour, so it shows soon after Motion publishes it */
+setInterval(() => { if (!document.hidden && !REPLAY && tourRunning().some(t => { const d = tourDue(t); return d && tourSeen(t) < d && Date.now() - d < H / 2; })) tourScores(true); }, 60e3);
 function liveNote(){ return LIVE ? 'Live stars ' + hhmm(LIVE.checked || Date.parse(LIVE.at)) + ' · ' : ''; }
 function liveLabel(busy){
   const b = $('liveB'); b.classList.toggle('busy', !!busy); b.disabled = !!busy;
@@ -5827,7 +5836,7 @@ async function liveRefresh(manual){
   if (LIVEBUSY) return LIVEBUSY;
   LIVEBUSY = (async () => {
     liveLabel(true);
-    if (manual){ refreshLive(); tourScores(true); }
+    const tr = manual ? tourRunning() : [], tw = tr.find(t => VIEW === 'tour' && t.tournamentId === TOUR.sel) || tr.sort(tSame)[0], tw0 = tourSeen(tw), tp = manual ? (refreshLive(), tourScores(true)) : null;
     let ok = false, cards = true, moved = [];
     // Motion first: a slow or failing wallet read must never hold back the stars
     try {
@@ -5865,7 +5874,11 @@ async function liveRefresh(manual){
       if (VIEW === 'charts') refreshCharts();
     } catch(e) {}
     liveLabel(false); mwLabel(); tick(); LIVEBUSY = null;
-    if (manual) toast((!ok ? 'Could not reach Motion just now; stars may be up to a few hours old.'
+    await tp;
+    /* the tournament first: did its update come, or has Motion not published it yet */
+    const td = tw ? tourDue(tw) : 0, ts = tourSeen(tw), tt = !td ? '' : ts > tw0 ? tourName(tw) + ': ' + hhmm(ts) + ' update added. ' : ts < td ? tourName(tw) + ': the ' + hhmm(td) + ' update is not here yet. It shows by itself when Motion publishes it. ' : tourName(tw) + ' is up to date (' + hhmm(ts) + ' UTC). ';
+    const quiet = tt && ok && !moved.length && cards && (wd == null || !wd.length) && !(myX() && myX().unknown);
+    if (manual) toast(quiet ? tt.trim() : tt + (!ok ? 'Could not reach Motion just now; stars may be up to a few hours old.'
       : moved.length ? 'Stars changed: ' + moved.slice(0, 3).join(', ') + (moved.length > 3 ? ' and ' + (moved.length - 3) + ' more' : '') + '.'
         : 'Motion at ' + hhmm(LIVE ? Date.parse(LIVE.at) : Date.now()) + ': no star changes.') +
       (!cards ? ' Wallet cards could not be read.' : wd == null ? '' : wd.length ? ' Your cards: ' + wd.slice(0, 4).join(', ') + (wd.length > 4 ? ' and ' + (wd.length - 4) + ' more' : '') + '.' : ' Your cards: no changes.') +
