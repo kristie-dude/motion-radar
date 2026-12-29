@@ -9966,11 +9966,11 @@ function versus(d){
  if(L&&!at){if(VSB['x'+L.block])return {state:'none',why:'Block time unavailable. Try again later.'};blockMs(L.block).catch(()=>{VSB['x'+L.block]=1}).then(()=>{if(VIEW==='tour')showRace()});return {state:'wait'}}
  const pool=L?vsPool:'all',mineP=L?L.picks:tourPicks(d.me,new Map(d.f.creators.map(c=>[c.id,c.v])),t.tournamentId)
  if(!mineP||mineP.length!==5)return {state:'none',why:'Your five picks could not be read.'}
- const key=[t.tournamentId,w,pool,at,DATA.times.length,DATA.tNow].join()
+ const fz=t.frozen?.s,key=[t.tournamentId,w,pool,at,DATA.times.length,DATA.tNow,t.frozen?.at].join()   // while Motion freezes star prices, those are what a lineup costs, not the leaderboard's
  let S=VSC[key]
  if(!S){
   const obs={};let when=0
-  for(const id in DATA.pts){const p=DATA.pts[id].filter(q=>!q.d&&q.t<=at&&q.t>=at-6*H&&q.s!=null&&q.st>0).at(-1);if(p){obs[id]=p;when=Math.max(when,p.t)}}
+  for(const id in DATA.pts){const p=DATA.pts[id].filter(q=>!q.d&&q.t<=at&&q.t>=at-6*H&&q.s!=null&&q.st>0).at(-1);if(p){obs[id]=fz?.[id]?{...p,st:fz[id]}:p;when=Math.max(when,p.t)}}
   if(Object.keys(obs).length<20){if(!ALL_LOADED){loadAll().then(()=>{if(VIEW==='tour')showRace()});return {state:'wait'}}return {state:'none',why:'No leaderboard was saved at that moment.'}}
   const items=[];for(const id in obs)if(obs[id].t===when)for(const j of pool==='mine'?[...(L.own[id]||[])]:[0,1,2,3])items.push({id,st:obs[id].st,j,v:obs[id].s*RARITY[j][1]})
   const three=bestThree(items,C).map(b=>({picks:b.ids.map(id=>({id,j:b.js[id],s:obs[id].s*RARITY[b.js[id]][1]})).sort((a,b)=>b.s-a.s),lock:b.v}))
@@ -10204,7 +10204,7 @@ function swapInfo(from,to,j){
 }
 function eligibility(team,t){
  const cap=caps(t),lock=Date.parse(t.lineupLocksAt)
- const costs=team.map(r=>r.p?.length?r.p:DATA.pts[r.id]).map(arr=>arr?.filter(p=>p.t<=lock&&p.t>=lock-6*H&&!p.d&&p.st>0).at(-1)?.st)
+ const costs=team.map(r=>t.frozen?.s?.[r.id]||(r.p?.length?r.p:DATA.pts[r.id])?.filter(p=>p.t<=lock&&p.t>=lock-6*H&&!p.d&&p.st>0).at(-1)?.st)
  const over=cap.cap.some((n,j)=>j&&team.filter(x=>x.j===j).length>n)
  return over?'Over rarity cap':costs.some(v=>!v)?'Star eligibility unknown':(sum(costs,v=>v)>cap.star?'Over estimated cap':'Within estimated cap')+' · '+sum(costs,v=>v)+' / '+cap.star+' ★ near lock'
 }
