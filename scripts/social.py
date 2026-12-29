@@ -77,7 +77,8 @@ def page(url):
 def read_youtube(h):
     """The channel's public video feed: last 15 uploads. The channel id is looked up once and kept with the handles."""
     if not h.get("yid"):
-        m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', page("https://www.youtube.com/@" + urllib.parse.quote(h["yt"].lstrip("@"))))
+        # externalId is the channel of this page; the first "channelId" on it is often another channel it features
+        m = re.search(r'"externalId":"(UC[\w-]{22})"', page("https://www.youtube.com/@" + urllib.parse.quote(h["yt"].lstrip("@"))))
         if not m:
             return None
         h["yid"] = m.group(1)
@@ -118,7 +119,8 @@ def handles(ids, names, state, force=False):
         if not d or d.get("talentId") != cid:
             continue
         clean = lambda v: (str(v).strip() or None) if v else None
-        H[cid] = {"yid": (H.get(cid) or {}).get("yid"), "name": d.get("talentName") or names.get(cid), "x": clean(d.get("xId")), "ig": clean(d.get("instagramId")),
+        was = H.get(cid) or {}
+        H[cid] = {"yid": was.get("yid") if was.get("yt") == clean(d.get("youtubeId")) else None, "name": d.get("talentName") or names.get(cid), "x": clean(d.get("xId")), "ig": clean(d.get("instagramId")),
                   "tt": clean(d.get("tiktokId")), "yt": clean(d.get("youtubeId")), "at": iso(now())}
         got += 1
         time.sleep(0.2)
