@@ -195,7 +195,7 @@ for (const width of [1344, 390]){
     const look = async (what, el, id) => {
       if (!el || !el.getClientRects().length){ out.push(what + ': no creator to click'); return; }
       const name = el.querySelector('.nm').firstChild.textContent.trim(); el.click(); await wait(700);
-      const on = D.querySelector('[data-nx=cEvent].on')?.dataset.arg || D.querySelector('select[data-nx=cEvent]')?.value;
+      const on = D.querySelector('[data-nx=cEvent].on')?.dataset.arg || D.querySelector('select[data-change=cEvent]')?.value;
       if (!D.open) out.push(what + ': the window did not open');
       else if (!D.innerText.includes(name) || on !== id || !D.querySelector('#prChart svg path')) out.push(what + ': shows ' + on + ', wanted ' + name + ' in ' + id);
       if (D.open) D.close(); await wait(100);
@@ -213,6 +213,12 @@ for (const width of [1344, 390]){
     }
     return out;
   }, docs.filter(([, d]) => d.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0))).map(([t]) => t.tournamentId))) fail(`standings at ${width}px: ${m}`);
+  /* Refresh brings back the newest update of every running tournament, not only the main one */
+  {
+    const miss = await page.evaluate(async () => { const run = tourRunning(), was = {}; for (const t of run){ const d = await tourDoc(t.tournamentId); was[t.tournamentId] = tourSeen(t); if (d.snaps.length > 1) TOUR.docs[t.tournamentId] = {...d, snaps: d.snaps.slice(0, -1)}; }
+      await tourScores(true); return run.filter(t => tourSeen(t) < was[t.tournamentId]).map(tourName); });
+    if (miss.length) fail(`refresh at ${width}px leaves out ${miss}`);
+  }
   /* two tournaments can run in one week: Overview must read the entered lineups of whichever is open, the Commons one too */
   {
     const bad = await page.evaluate(() => { if (!ANRAW || !AN) return null; const I0 = TOUR.info, out = [];
