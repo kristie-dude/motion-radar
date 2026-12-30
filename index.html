@@ -1460,7 +1460,7 @@ body .wrap footer .hand,body .wrap footer .playrw{display:none}
 .av{display:inline-flex!important;flex:none;vertical-align:middle}
 .nxName,.nxGrow,.nxFlex,.nxRow>*{min-width:0}
 .nxScroll .nxFlex,.nxRow,.nxName,.cw,.who,td .nm,.nxScroll td,.nxScroll th{white-space:nowrap;flex-wrap:nowrap}
-.nxScroll .nxFlex{width:274px}.nxScroll .nxFlex .nxName{flex:1}
+.nxScroll .nxFlex{width:236px}.nxScroll .nxFlex .nxName{flex:1}
 .nxName span:last-child,.cw .nm,.who .nm,.nm,.mc-who .nm,.cand .nm,.slot .nm,.vc .nm{white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden;min-width:0}
 .nxScroll .nxName{max-width:230px}.nxMini,.nxTag,.nxSpark{flex:none}.nxBtns:has(.nxLabel),.tools:has(label){align-items:flex-end}
 #nx .nxBtns :is(select,input,.nxBtn),#nxDialog .nxBtns .nxBtn{height:38px;min-height:38px}
@@ -2210,7 +2210,15 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .mtList .mtRow:first-of-type{margin-top:12px}.mtEntry .nxBtns{gap:8px 18px!important}
 .mvRow .nxTabs{margin:0}#raceMount .mtGrid .mtHd:first-child h3:first-child{color:var(--text)}.hubRaceChart.in text{font:600 11px Archivo,system-ui,sans-serif}
 /* swaps, short lists and phones */
-.mtSwitch i{font-style:normal}.lineupPanel>.nxUp{font-size:13.5px;margin:4px 0}.swapBtn small{font-size:11.5px;font-weight:650;color:#aab4d0;margin-left:3px}.swapBtn small.nxUp{color:#5fe0b8}
+.mtSwitch i,.mtSwitch em{font-style:normal}.mtSwitch u{text-decoration:none}.mtSwitch q{display:none;quotes:none}
+@media(max-width:680px){.mtSwitch:has(>:nth-child(4)) :is(em,u){display:none}.mtSwitch:has(>:nth-child(4)) q{display:inline}.lineupPanel .mtSwitch:has(>:nth-child(4)) .nxBtn{flex:1 1 0;justify-items:center;text-align:center;padding:8px 2px}.lineupPanel .mtSwitch:has(>:nth-child(4)) b{font-size:11.5px}}
+.olk{display:inline-block;justify-self:start;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:650;line-height:1.35;white-space:nowrap}.olk.up{color:#7df0c8;background:#133a35}.olk.dn{color:#ffb0b0;background:#432530}
+.olkLine{height:22px;display:flex;justify-content:center;align-items:center}.optTier .olk{margin-left:6px}.optView .optTier{min-height:20px}
+@media(max-width:680px){.lineupPanel .olkLine{grid-area:3/1;height:auto;justify-content:flex-start;margin-top:3px}#nx .lineupPanel .fiveGrid .studioPick:has(.olk) .nxLabel{grid-row:1/4;align-self:center}.lineupPanel .studioPick:has(.olk) .pickTop>.nxMini{grid-row:1/4}.lineupPanel .olkLine:empty{display:none}.optTier .olk{margin-left:0}.optBy{grid-column:1/-1}.optBy .nxTabs{flex:1;display:flex}.optBy .nxTabs button{flex:1}}
+.optBy{display:flex;align-items:center;gap:6px}
+body .wrap .nxScroll td:first-child .nxName span:last-child{white-space:normal!important;overflow:visible;line-height:1.15;max-width:none}
+@media(max-width:820px){body .wrap .nxScroll td:first-child .nxName{font-size:13px;gap:5px;max-width:none}body .wrap .nxScroll td:first-child .nxFlex{width:51vw;max-width:none;gap:3px}body .wrap .nxScroll :is(td,th):first-child{max-width:none}}@media(max-width:375px){body .wrap .nxScroll td:first-child .nxName{font-size:12px}#nx .lineupPanel .fiveGrid .studioPick{grid-template-columns:minmax(0,1fr) 106px 28px}}
+.lineupPanel>.nxUp{font-size:13.5px;margin:4px 0}.swapBtn small{font-size:11.5px;font-weight:650;color:#aab4d0;margin-left:3px}.swapBtn small.nxUp{color:#5fe0b8}
 .nxMore{display:flex;justify-content:center;padding:0 20px 20px}
 .xl{white-space:nowrap}
 @media(max-width:540px){
@@ -7609,13 +7617,15 @@ const periodLabels={short:'4h',day:'24h',two:'2d',three:'3d',week:'7d',fortnight
 const byName=(r,str)=>r.name.toLowerCase().includes(str.toLowerCase().trim())
 const getRow=id=>list.find(r=>r.id===id)
 const pin=r=>btn('pin',icon('star',pins.has(r.id)),r.id,'nxMini '+(pins.has(r.id)?'on':''),(pins.has(r.id)?'Unfollow ':'Follow ')+r.name)
+const OUTLOOK='May climb: ranked 5 or more places below the usual level now. May drop: 5 or more above it. Usual level: average Motion Score of the last 28 days.\nTournaments 1 to 3: 37 of 51 “may climb” creators finished higher than their rank at the lock, 36 of 48 “may drop” creators finished lower. It can be wrong.'
+const outlook=r=>!r||!(Math.abs(r.bounce)>=5)?'':'<span class="olk '+(r.bounce>0?'up':'dn')+'" title="Now #'+r.rank+', usually about #'+r.usualRank+'">'+(r.bounce>0?'▲ May climb':'▼ May drop')+'</span>'
 const person=r=>btn('creator',avatar(r.name,32)+'<span>'+esc(r.name)+'</span>',r.id,'nxName',r.name)
 const dot=i=>'<span class="nxDot" style="background:'+colors[i]+'"></span>'
 const empty=msg=>'<p class="nxEmpty">'+msg+'</p>'
 const header=(a,b,c='')=>'<div class="nxBetween"><div><h2>'+a+'</h2>'+(b?'<p class="nxSub">'+b+'</p>':'')+'</div>'+c+'</div>'
 const sorted=(arr,k,d=-1)=>[...arr].sort((a,b)=>a[k]==null&&b[k]!=null?1:b[k]==null&&a[k]!=null?-1:(a[k]-b[k])*d||a.rank-b.rank)
-const fields={myPoints:'My points',move24:'24h move',avgTravel:'Avg. 4h move',rank:'Rank',score:'Score',move:'Places gained',gain:'Score change',stars:'Stars',value:'Points / star',vol:'Score deviation',avg:'Mean score',floor:'Low',peak:'High',best:'Best rank',swing:'Rank travel',steady:'Top 10 share %',cards:'Supply',held:'With players',holders:'Holders',picks:'Lineups',rate:'Pick rate %',density:'Cards / holder',coverage:'Platforms',t20:'Top 20 finishes',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YT engagements',instagram:'Instagram views',instagramEng:'IG engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements',event:'Tournament points',eventRank:'Tournament rank'}
-const groups={form:['score','move','gain','stars','value','picks'],risk:['avgTravel','move24','avg','vol','floor','peak','best','swing','steady'],supply:['myPoints','cards','held','holders','density','picks','rate','event','eventRank'],social:['coverage','t20','x','xEng','youtube','youtubeEng','instagram','instagramEng','tiktok','tiktokEng']}
+const fields={myPoints:'My points',move24:'24h move',avgTravel:'Avg. 4h move',rank:'Rank',score:'Score',move:'Places gained',gain:'Score change',stars:'Stars',value:'Points / star',vol:'Score deviation',avg:'Mean score',floor:'Low',peak:'High',best:'Best rank',swing:'Rank travel',steady:'Top 10 share %',exp:'Expected',bounce:'Outlook',cards:'Supply',held:'With players',holders:'Holders',picks:'Lineups',rate:'Pick rate %',density:'Cards / holder',coverage:'Platforms',t20:'Top 20 finishes',x:'X impressions',xEng:'X likes',youtube:'YouTube views',youtubeEng:'YT engagements',instagram:'Instagram views',instagramEng:'IG engagements',tiktok:'TikTok views',tiktokEng:'TikTok engagements',event:'Tournament points',eventRank:'Tournament rank'}
+const groups={form:['score','move','bounce','gain','stars','value','picks'],risk:['avgTravel','move24','avg','vol','floor','peak','best','swing','steady','exp'],supply:['myPoints','cards','held','holders','density','picks','rate','event','eventRank'],social:['coverage','t20','x','xEng','youtube','youtubeEng','instagram','instagramEng','tiktok','tiktokEng']}
 let list=[],times=[],period='week',compare=read('compare',[]),pins=new Set(read('watch',[])),metric='score',mover='up',segment='form',order='rank',dir=1,watch=false,filter='',maxStars=8,focusId='',draft=read('draft',[]),lab='ideas',xKey='rate',yKey='value',heatKey='rank',snap=-1,detailMetric='score',archiveKey=null
 const choices={score:'Score',rank:'Rank',stars:'Stars',value:'Points / star',gain:'Score change'}
 function collect(){
@@ -7640,6 +7650,10 @@ function collect(){
  picks,rate:picks!=null&&CHN?.lineups?.n?100*picks/CHN.lineups.n:null,coverage:c?.cv?.[0],t20:c?.t20,profile:c,...social,
  event:TSC?.m?.get(r.id),eventRank:TSC?.rk?.get(r.id)}
  })
+/* the usual level: average Motion Score of the last 28 days, once there are 7 days of updates. Expected = 30% score now + 70% usual;
+    Outlook compares the rank now with the rank by the usual level (project note motion-creator-indicator) */
+ for(const r of DATA.rows){const v=r.p.filter(p=>!p.d&&p.t>DATA.tNow-672*H&&p.s!=null).map(p=>p.s),q=getRow(r.id);q.usual=v.length>=42?mean(v):null;q.exp=q.usual==null||q.score==null?null:.3*q.score+.7*q.usual}
+ [...list].filter(r=>r.usual!=null).sort((a,b)=>b.usual-a.usual).forEach((r,i)=>{r.usualRank=i+1;r.bounce=r.rank-i-1})
  compare=compare.filter(getRow).slice(0,5)
  if(!compare.length)compare=sorted(list,'move').slice(0,3).map(r=>r.id)
  draft=draft.filter(p=>getRow(p.id)&&RARITY[p.j]).slice(0,5)
@@ -7749,7 +7763,7 @@ function table(drafting=false){
  const rows=visible(),keys=drafting?['stars','score','value']:groups[segment].filter(x=>!hiddenCols.includes(x))
  if(!rows.length&&VIEW==='roster'&&rosterScope==='mine'&&!list.some(ownsCreator))return empty('Load a wallet or set My card in Table → Ownership. '+btn('reset','Show all creators','','nxBtn flat'))
  if(!rows.length)return empty(((watch&&!pins.size||VIEW==='roster'&&rosterScope==='following'&&!list.some(r=>pins.has(r.id)))?'Use the bookmark next to a creator to follow them.':'No matches.')+' '+btn('reset','Clear filters','','nxBtn flat'))
- return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,socialLabel(k,fields[k]))+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
+ return '<div class="nxScroll"><table><thead><tr><th>'+sortHead('rank','#')+' &nbsp; Creator</th>'+(drafting?'<th>Draft</th>':'')+keys.map(k=>'<th>'+sortHead(k,socialLabel(k,fields[k]))+'</th>').join('')+(drafting?'':segment==='supply'?'<th>My card</th>':'<th>Score trend</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><div class="nxFlex"><span class="nxSmall">'+r.rank+'</span>'+person(r)+(drafting?'':pin(r))+'</div></td>'+(drafting?'<td>'+pickBtn(r)+'</td>':'')+keys.map(k=>'<td>'+(k==='move'?delta(r.move):k==='bounce'?outlook(r)||'—':k==='stars'?'★ '+num(r.stars):k==='score'?'<b>'+num(r.score)+'</b>':num(r[k]))+'</td>').join('')+(drafting?'':segment==='supply'?'<td>'+mineSel(r)+'</td>':'<td>'+spark(r.points)+'</td>')+'</tr>').join('')+'</tbody></table></div>'
 }
 const small=()=>matchMedia('(max-width:540px)').matches
 let filtersOpen=false,wdeck=read('wdeck',small()?'list':'cards'),deckAll=false
@@ -7973,7 +7987,7 @@ async function archivePlayers(){
 }
 
 let deck=read('deck',!matchMedia('(max-width:760px)').matches)
-const defs={myPoints:'General score multiplied by the rarity of your saved card.',move24:'Change in position over 24 hours. Positive means a climb.',avgTravel:'Average absolute change in position between updates across seven days.',rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',cards:'Copies still outstanding across all rarities, including those held by Motion. Burned copies are excluded.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
+const defs={myPoints:'General score multiplied by the rarity of your saved card.',move24:'Change in position over 24 hours. Positive means a climb.',avgTravel:'Average absolute change in position between updates across seven days.',rank:'Position on the latest leaderboard. Lower is better.',score:'Motion’s rolling seven-day score at the latest update.',move:'First rank minus current rank in this window. Positive means a climb.',gain:'Latest score minus the first score of the window.',stars:'Current star cost of a lineup slot for this creator.',value:'Latest score divided by the current star cost.',vol:'Population standard deviation of scores in this window. Higher means less consistent.',avg:'Average across recorded scores in the selected window.',floor:'Lowest recorded score in this window.',peak:'Highest recorded score in this window.',best:'Best observed position in this window.',swing:'Sum of places gained and lost across consecutive updates, regardless of direction.',steady:'Percentage of observed ranks in the top ten.',exp:'30% Motion Score now + 70% average Motion Score of the last 28 days.',bounce:OUTLOOK.replace('\n',' '),cards:'Copies still outstanding across all rarities, including those held by Motion. Burned copies are excluded.',held:'Copies currently held by players.',holders:'Distinct player wallets holding this creator.',picks:'Number of submitted lineups containing this creator.',rate:'Submitted lineups containing the creator divided by all submitted lineups, as a percentage.',density:'Copies held by players divided by distinct holders.',coverage:'Number of social platforms counted by Motion.',t20:'Top 20 finishes reported by Motion in the latest creator snapshot.',event:'Points in the current tournament scoring feed.',eventRank:'Position by points in the current tournament.'}
 for(const k of groups.social.slice(2))defs[k]='Daily average of '+fields[k]+' over the three days in the latest platform snapshot.'
 const fieldHelp=(k,label)=>'<button type="button" class="fieldHelp" data-help="'+esc(fields[k]+' · '+defs[k])+'">'+esc(label)+'</button>'
 const helpBtn=k=>'<button type="button" class="nxHint" aria-label="'+esc(fields[k]+'. '+defs[k])+'" data-help="'+esc(fields[k]+' · '+defs[k])+'">?</button>'
@@ -8726,16 +8740,16 @@ function fiveCards(team){
  return '<option value="'+j+'" '+(r.j===j?'selected':'')+(why?' disabled':'')+'>'+RARITY[j][0]+' ×'+RARITY[j][1]+(why?' · '+why:'')+'</option>'
  }).join('')+'</select></label>'
  return '<article class="studioPick'+(r.id===luFocus?' luOn':'')+'" data-pick="'+esc(r.id)+'" style="--edge:'+RCOL[r.j]+'"><div class="pickTop"><span>'+num(r.stars)+' ★</span>'+(mode==='build'?btn('hold',icon('pin',locks.has(r.id)),r.id,'nxMini pinBtn'+(locks.has(r.id)?' on':''),(locks.has(r.id)?'Stop keeping ':'Keep ')+r.name+' in suggested lineups'):'')+btn('pick',icon('close'),r.id,'nxMini','Remove '+r.name)+'</div>'+
- btn(mode==='build'?'luPick':'creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
+ btn(mode==='build'?'luPick':'creator',faceTag(r.name)+'<b>'+esc(r.name)+'</b>',r.id,'pickFace',r.name)+(team.some(outlook)?'<div class="olkLine">'+outlook(r)+'</div>':'')+selector.replace('<select','<span aria-hidden="true" class="rarityText">'+RARITY[r.j][0]+' ×'+RARITY[r.j][1]+'</span><select')+
  '<div class="pickFigures"><span><strong>'+num(r.score)+'</strong>pts</span><span><strong>'+num(r.stars&&r.score!=null?r.score/r.stars:null)+'</strong>pts / star</span></div></article>'
  }).join('')+'</div>'
 }
-const objectiveNames={score:'Latest points',value:'Points / star',avg:'Mean points',floor:'Sum of lows',peak:'Sum of highs'}
+const objectiveNames={score:'Score now',exp:'Expected points',value:'Points / star',avg:'Mean points',floor:'Sum of lows',peak:'Sum of highs'}
 function optCard(p,changed){
- const r=getRow(p.id),[tier,m]=RARITY[p.j],pts=r.score==null?null:r.score*m
+ const r=getRow(p.id),[tier,m]=RARITY[p.j],base=goal==='exp'?r.exp:r.score,pts=base==null?null:base*m
  return '<button type="button" class="optCard" data-nx="creator" data-arg="'+esc(p.id)+'" data-tier="'+p.j+'" style="--tier:'+RCOL[p.j]+'">'+
  '<span class="optCost">'+r.stars+' <svg role="img" aria-label="stars" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5 15.2 8.3 22.8 9.3 17.3 14.5 18.7 22 12 18.4 5.3 22 6.7 14.5 1.2 9.3 8.8 8.3Z"/></svg></span>'+faceTag(r.name)+
- '<b class="optName">'+esc(r.name)+'</b><span class="optTier">'+tier+' ×'+m+(locks.has(p.id)?'<span class="optNew optPin">'+icon('pin',true)+'Must</span>':changed?'<span class="optNew">New</span>':'')+'</span>'+
+ '<b class="optName">'+esc(r.name)+'</b><span class="optTier">'+tier+' ×'+m+(locks.has(p.id)?'<span class="optNew optPin">'+icon('pin',true)+'Must</span>':changed?'<span class="optNew">New</span>':'')+outlook(r)+'</span>'+
  '<span class="optPts"><b>'+num(pts)+'</b> pts</span></button>'
 }
 function optMatch({team,v},i){
@@ -8749,12 +8763,13 @@ function optMatch({team,v},i){
  const heading=i?'Alternative '+i:'Best match'
  return '<article class="optionLine optMatch"><div class="optSummary"><h3>'+heading+'</h3>'+
  '<div class="optMain"><strong>'+num(v)+'</strong><span>'+objectiveNames[goal]+'</span></div>'+
- '<div class="optFacts">'+stat(side,num(goal==='value'?total:total==null?null:total/stars))+stat('Stars',stars+' / '+rules().star)+
- (goal!=='score'&&goal!=='value'?stat('Est. points',num(total)):'')+'</div>'+
+ '<div class="optFacts">'+stat(side,num(goal==='value'?total:goal==='exp'?v/stars:total==null?null:total/stars))+stat('Stars',stars+' / '+rules().star)+
+ (goal!=='score'&&goal!=='value'?stat(goal==='exp'?'Score now':'Est. points',num(total)):'')+'</div>'+
  '<div class="optActions">'+btn('restore','Use lineup',i,'nxBtn'+(i?'':' primary'),'Use lineup · '+heading)+btn('teamMedia',icon('down'),i,'nxMini','Image / video · '+heading)+'</div>'+'</div><div class="optFive">'+cards+'</div></article>'
 }
 function optimizerView(team){
- const controls='<div class="optTools">'+select('goal',objectiveNames,goal,'Maximize')+btn('optimize','Best lineups','','nxBtn primary')+'</div>'
+ const more={'':'More goals',value:objectiveNames.value,avg:objectiveNames.avg,floor:objectiveNames.floor,peak:objectiveNames.peak}
+ const controls='<div class="optTools"><div class="optBy">'+tabs('basis',{score:'Score now',exp:'Expected'},goal)+ibtn('Score now or Expected','Score now: today’s Motion Score.\nExpected: 30% score now + 70% average of the last 28 days, so creators who may climb count for more and those who may drop for less.\nBest five at 30 stars, final points without card boost, Expected vs Score now: Tournament 1 3,783 vs 2,588, Tournament 2 4,109 vs 3,226, Tournament 3 3,239 vs 3,152. No guarantee.')+'</div>'+select('goal',more,more[goal]?goal:'','').replace('nxLabel"><select aria-label="goal"','nxLabel"><select aria-label="More goals"')+btn('optimize','Best lineups','','nxBtn primary')+'</div>'
  if(locks.size&&!plans.length)optimize()
  const note=(goal==='floor'||goal==='peak')?'Individual highs and lows can occur on different dates. Use Backtest for combined history.':''
  return '<section class="nxBox optView">'+header('Suggest a lineup',pool==='owned'?'Uses the cards you own':'Any rarity, assumes you can get those cards',controls)+mustRow(team)+
@@ -8842,7 +8857,7 @@ function allGrid(){
  if(!rows.length)return empty('No matches.')+' '+btn('reset','Clear filters','','nxBtn flat')
  return shortDeck(rows.map(r=>{
  const sel=draft.find(p=>p.id===r.id),j=sel?sel.j:bestRarities([...draft,{id:r.id,j:0}],C).find(p=>p.id===r.id)?.j||0,pts=r.score==null?null:r.score*RARITY[j][1]
- return '<article class="wcCard'+(sel?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>#'+r.rank+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star</div>'+btn('pick',sel?'✓ Remove':'+ Add to draft',r.id,'nxBtn'+(sel?' primary':''))+'</article>'}))
+ return '<article class="wcCard'+(sel?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>#'+r.rank+'</small></div>'+person(r)+outlook(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star</div>'+btn('pick',sel?'✓ Remove':'+ Add to draft',r.id,'nxBtn'+(sel?' primary':''))+'</article>'}))
 }
 /* the most points a set of creators can give within the event's rarity limits: higher scores get the stronger boosts
    (Legendary, then Epic, then Rare, then Common); stars do not depend on rarity */
@@ -8858,7 +8873,7 @@ function walletGrid(){
  const cards=own.map(({r,j})=>{
  const selected=draft.find(p=>p.id===r.id),on=selected?.j===j,n=counts?.[r.id]?.[j],pts=r.score==null?null:r.score*RARITY[j][1]
  const entered=entryFor(targetId).some(p=>p.id===r.id&&p.j===j)
- return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(x?.own?.[r.id]?.[j]?num(availableCopies(r.id,j))+' available':entered?'In entry':'Saved')+'</small></div>'+person(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
+ return '<article class="wcCard'+(on?' wcOn':'')+'" style="--tier:'+RCOL[j]+'"><div class="nxBetween"><b>'+RARITY[j][0]+' ×'+RARITY[j][1]+'</b><small>'+(x?.own?.[r.id]?.[j]?num(availableCopies(r.id,j))+' available':entered?'In entry':'Saved')+'</small></div>'+person(r)+outlook(r)+'<div class="nxBetween"><strong>'+num(pts)+' pts</strong><span>'+num(r.stars)+' ★</span></div><div class="nxSub">'+num(pts!=null&&r.stars?pts/r.stars:null)+' pts / star'+(entered?' · Entered':'')+'</div>'+btn('wcPick',on?'✓ Remove':selected?'Switch rarity':'+ Add to draft',r.id+':'+j,'nxBtn'+(on?' primary':''))+'</article>'
  })
  if(cards.length)return shortDeck(cards)
  if(list.some(r=>allowed(r.id).length))return empty('No cards match these filters.')+btn('wcReset','Clear filters')
@@ -9471,7 +9486,7 @@ function detail(r){
  const change=d=>d==null?'No baseline':d===0?'Unchanged':(d>0?'↑ ':'↓ ')+num(Math.abs(d))
  const opts=list.filter(x=>x.id!==r.id).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+esc(x.id)+'" '+(peerId===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')
  const old=dlg.scrollTop
- dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>'+(evNow?esc(tourName(evNow.run.t))+' · '+date(evNow.run.last.t):ev?'Tournaments':'General leaderboard · '+date(DATA.tNow))+'</small></div></div><div class="prActions">'+pin(r)+(ev&&!evNow?'':exportBtn(ev?'evProfile':'profile'))+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
+ dlg.innerHTML='<header class="prHead"><div class="prWho">'+faceTag(r.name)+'<div><h2>'+esc(r.name)+'</h2><small>'+(evNow?esc(tourName(evNow.run.t))+' · '+date(evNow.run.last.t):ev?'Tournaments':'General leaderboard · '+date(DATA.tNow))+'</small>'+(ev?'':outlook(r)&&outlook(r)+ibtn('Outlook',OUTLOOK))+'</div></div><div class="prActions">'+pin(r)+(ev&&!evNow?'':exportBtn(ev?'evProfile':'profile'))+btn('pick',chosen?'Remove pick':'+ Lineup',r.id,'nxBtn primary')+btn('close',icon('close'),'','nxMini','Close profile')+'</div></header>'+
  '<div class="prScope">'+tabs('cScope',{gen:'General',event:'Tournaments'},cScope)+(ev&&evHas?evPicker('cEvent',r.id,cEvent):'')+'</div>'+
  (evNone?'':'<div class="prStats">'+figures(ev?evFigures(r,cEvent):genFigures(r))+'</div>')+
  '<div class="prBody">'+(evNone?empty(evNone):'<div class="prTools">'+(ev?tabs('cMetric',{points:'Points',place:'Place'},cMetric):tabs('detail',metricNames,detailMetric)+tabs('prTime',periodLabels,period))+'</div>'+
@@ -10056,7 +10071,7 @@ function parallelEvents(C){
  if(rows.length<2)return ''
  return '<div class="mtSwitch">'+rows.map(t=>{
  const id=t.tournamentId
- return btn('setEvent','<b>'+esc(eventTitle(t))+'</b><span>'+caps(t).star+' ★ · '+eventStatus(t)[0]+'<i> · '+readTeam(id).length+'/5</i></span>',id,id===targetId?'nxBtn active':'nxBtn')
+ return btn('setEvent','<b>'+esc(eventTitle(t)).replace('Tournament ','<em>Tournament </em><q>T</q>')+'</b><span>'+caps(t).star+' ★<u> · '+eventStatus(t)[0]+'</u><i> · '+readTeam(id).length+'/5</i></span>',id,id===targetId?'nxBtn active':'nxBtn')
  }).join('')+'</div>'
 }
 setInterval(()=>{
@@ -10745,6 +10760,7 @@ document.addEventListener('click',async e=>{
  case 'restore':if(!plans[+v]||!valid(plans[+v].team))return toast('Refresh these suggestions first.');if(applyTeam(plans[+v].team)){mode='build';requestAnimationFrame(()=>scrollTo(0,0))}break
  case 'switch':if(!swaps[+v]||!valid(swaps[+v].team))return toast('Recheck draft rules.');applyTeam(swaps[+v].team);break
  case 'optimize':optimize();break
+ case 'basis':goal=v;optimize();break
  case 'collectCard':if(!getRow(v))return;detail(getRow(v));return
  case 'deck':deck=v==='cards';save('deck',deck);break
  case 'wdeck':wdeck=v==='list'?'list':'cards';save('wdeck',wdeck);break
@@ -10918,7 +10934,7 @@ document.addEventListener('change',e=>{
  else if(k==='max')maxStars=+v
  else if(k==='x')xKey=v
  else if(k==='y')yKey=v
- else if(k==='goal'){goal=v;plans=[]}
+ else if(k==='goal'){goal=v||'score';optimize()}
  else if(k.startsWith('rarity-')){applyTeam(draft.map(p=>p.id===k.slice(7)?{...p,j:+v}:p))}
  else return mediaChange(k,v)
  refresh()

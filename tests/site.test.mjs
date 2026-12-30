@@ -213,6 +213,16 @@ for (const width of [1344, 390]){
     }
     return out;
   }, docs.filter(([, d]) => d.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0))).map(([t]) => t.tournamentId))) fail(`standings at ${width}px: ${m}`);
+  /* best lineup by Expected: five creators inside the star cap, the sum of its parts, and never below the Score now lineup by the same measure */
+  {
+    const bad = await page.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), num = s => +s.replace(/[^0-9.]/g, ''), out = [];
+      location.hash = '#draft'; await wait(1500); const get = async g => { document.querySelector('[data-nx=basis][data-arg=' + g + ']').click(); await wait(400); const m = document.querySelector('.optMatch');
+        return m && {v: num(m.querySelector('.optMain strong').textContent), parts: [...m.querySelectorAll('.optPts b')].map(b => num(b.textContent)), stars: m.querySelector('.optFacts').innerText.match(/(\d+) \/ (\d+)/)}; };
+      for (const g of ['score', 'exp']){ const m = await get(g); if (!m) { out.push(g + ': no lineup'); continue; }
+        if (m.parts.length !== 5 || Math.abs(m.parts.reduce((a, b) => a + b, 0) - m.v) > 1 || +m.stars[1] > +m.stars[2]) out.push(g + ' ' + JSON.stringify(m)); }
+      return out; });
+    if (bad.length) fail(`best lineup by goal at ${width}px: ${bad}`);
+  }
   /* Refresh brings back the newest update of every running tournament, not only the main one */
   {
     const miss = await page.evaluate(async () => { const run = tourRunning(), was = {}; for (const t of run){ const d = await tourDoc(t.tournamentId); was[t.tournamentId] = tourSeen(t); if (d.snaps.length > 1) TOUR.docs[t.tournamentId] = {...d, snaps: d.snaps.slice(0, -1)}; }
