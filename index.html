@@ -1926,7 +1926,7 @@ body .metricTip,body #prTooltip,body .nxTip,body .mc-tip,body #tip{background:#2
 .optView .optCard{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;justify-items:start;padding:7px 9px;gap:3px 10px;border-width:1px;border-left:3px solid var(--tier);background:linear-gradient(95deg,color-mix(in srgb,var(--tier) 15%,transparent),transparent),#121521}
 .optCard .nxPhoto{grid-row:1/3;grid-column:1;width:36px;height:36px;margin:0}
 .optName{min-height:0;grid-column:2;grid-row:1;text-align:left}
-.optCost,.optNew{position:static}
+.optCost,.optNew,.optTier .olk{position:static}.optTier .olk{transform:none}
 .optCost{grid-column:3;grid-row:2;justify-self:end}
 .optTier{grid-column:2;grid-row:2}
 .optNew{grid-column:2;grid-row:2;justify-self:end}
@@ -2213,7 +2213,7 @@ body .rpRead{position:fixed;width:min(255px,92vw);pointer-events:none}
 .mtSwitch i,.mtSwitch em{font-style:normal}.mtSwitch u{text-decoration:none}.mtSwitch q{display:none;quotes:none}
 @media(max-width:680px){.mtSwitch:has(>:nth-child(4)) :is(em,u){display:none}.mtSwitch:has(>:nth-child(4)) q{display:inline}.lineupPanel .mtSwitch:has(>:nth-child(4)) .nxBtn{flex:1 1 0;justify-items:center;text-align:center;padding:8px 2px}.lineupPanel .mtSwitch:has(>:nth-child(4)) b{font-size:11.5px}}
 .olk{display:inline-block;justify-self:start;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:650;line-height:1.35;white-space:nowrap}.olk.up{color:#7df0c8;background:#133a35}.olk.dn{color:#ffb0b0;background:#432530}
-.olkLine{height:22px;display:flex;justify-content:center;align-items:center}.optTier .olk{margin-left:6px}.optView .optTier{min-height:20px}
+.olkLine{height:22px;display:flex;justify-content:center;align-items:center}.optTier .olk{position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}.optView .optTier{min-height:20px}
 @media(max-width:680px){.lineupPanel .olkLine{grid-area:3/1;height:auto;justify-content:flex-start;margin-top:3px}#nx .lineupPanel .fiveGrid .studioPick:has(.olk) .nxLabel{grid-row:1/4;align-self:center}.lineupPanel .studioPick:has(.olk) .pickTop>.nxMini{grid-row:1/4}.lineupPanel .olkLine:empty{display:none}.optTier .olk{margin-left:0}.optBy{grid-column:1/-1}.optBy .nxTabs{flex:1;display:flex}.optBy .nxTabs button{flex:1}}
 .optBy{display:flex;align-items:center;gap:6px}
 body .wrap .nxScroll td:first-child .nxName span:last-child{white-space:normal!important;overflow:visible;line-height:1.15;max-width:none}

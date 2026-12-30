@@ -243,7 +243,8 @@ for (const width of [1344, 390]){
     for (const t of TOUR.list){
       const doc = await tourDoc(t.tournamentId).catch(() => null); if (!doc || !doc.snaps.some(s => (s.talents || []).some(c => c.talentBaseScore > 0))) continue;
       const base = NX.eventFacts(t, doc), me = base && base.f && base.f.rows[0]; if (!me) continue;
-      const q = NX.versus({...base, me, pos: 1}), st = lockStars(t), get = id => st.get ? st.get(id) : st[id]; if (q.state !== 'ok') continue; n++; if (t.frozen) fz++;
+      let q = NX.versus({...base, me, pos: 1}); for (let i = 0; q.state === 'wait' && i < 40; i++){ await new Promise(r => setTimeout(r, 500)); q = NX.versus({...base, me, pos: 1}); }   // the lock block's time is read from the chain
+      const st = lockStars(t), get = id => st.get ? st.get(id) : st[id]; if (q.state !== 'ok') continue; n++; if (t.frozen) fz++;
       for (const r of q.rows) if (r.k !== 'me'){ const cost = r.picks.reduce((a, p) => a + (get(p.id) || 0), 0); if (cost > t.constraints.starCap) out.push(tourName(t) + ' ' + r.name + ' costs ' + cost + ' of ' + t.constraints.starCap); }
     }
     if (!n) out.push('nothing compared'); if (TOUR.list.some(t => t.frozen && Date.parse(t.startsAt) < Date.now()) && !fz) out.push('no tournament with frozen prices compared'); return out;
