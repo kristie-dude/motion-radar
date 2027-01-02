@@ -130,6 +130,21 @@ def handles(ids, names, state, force=False):
     return H
 
 
+def fill(H):
+    """Accounts whose posts Motion counts but whose handle is blank on its card: found and checked by hand on 2 Jan 2027
+    (scripts/accounts.json). Motion's own handle, once it is there, wins. "found" names the fields that came from us."""
+    for cid, x in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "accounts.json"), {}).items():
+        h = H.get(cid)
+        if not h:
+            continue
+        h["found"] = [k for k in ("ig", "tt", "yt") if x.get(k) and (not h.get(k) or k in h.get("found", []) and h[k] == x[k])]
+        for k in h["found"]:
+            h[k] = x[k]
+        if "yt" in h["found"] and x.get("yid"):
+            h["yid"] = x["yid"]
+    return H
+
+
 def youtube(H, t0):
     path = os.path.join(DIR, "youtube.json")
     Y = read(path, {})
@@ -303,7 +318,7 @@ def run(ids, names=None, force=False):
     if not force and time.time() - last < (600 if new_read() else EVERY):
         return False
     t0 = iso(now())
-    H = handles(ids, names or {}, state)
+    H = fill(handles(ids, names or {}, state))
     H = {k: v for k, v in H.items() if k in set(ids)}
     Y = youtube(H, t0)
     tiktok(H, t0)
